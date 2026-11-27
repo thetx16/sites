@@ -1,0 +1,18 @@
+CONFETE · BUFFET DE FESTAS E EVENTOS — como usar esta página
+Template UPW-CONFETE-A9F3 · licença __UPW_LICENCA__ · © 2026 Upward Academy
+
+1. ABRIR: dê dois cliques em index.html. Funciona sem instalar nada.
+2. WHATSAPP: abra js/main.js e troque o número em NEGOCIO.whatsapp (só números, com 55 e DDD).
+   As mensagens de cada botão estão no próprio index.html, no atributo data-whatsapp.
+   O formulário "Agendar visita" monta a mensagem sozinho com o tipo de festa, a data e o número de convidados.
+3. TEXTOS E PREÇOS: estão todos no index.html. Os valores "a partir de R$ por convidado", a capacidade
+   e a metragem do salão são EXEMPLOS: troque pelos números reais do buffet.
+4. ENDEREÇO E HORÁRIO: seção "Endereço", perto do fim do index.html. O mapa é um desenho decorativo;
+   o botão "Abrir no mapa" leva ao Google Maps (troque o endereço no link).
+5. CORES E FONTES: no começo de css/estilo.css (bloco :root). O acento coral é --coral.
+6. FOTOS: ficam em img/. Para trocar, salve a sua com o mesmo nome (ex.: img/hero.webp e img/hero-800.webp).
+   Use fotos reais do salão e das festas sempre que puder.
+7. DEPOIMENTOS: são exemplos. Troque pelos de clientes reais antes de publicar.
+8. PUBLICAR: envie a pasta inteira para a sua hospedagem (Hostinger, Netlify, Vercel...).
+
+Criada por Upward Academy · https://app.upwardacademy.com.br/app/templates

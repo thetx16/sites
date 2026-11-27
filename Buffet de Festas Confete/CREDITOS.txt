@@ -1,0 +1,12 @@
+Fotos gratuitas do Unsplash (https://unsplash.com/license): uso livre, inclusive comercial.
+Troque pelas fotos reais do negócio antes de publicar.
+
+img/infantil.webp  ←  https://unsplash.com/photos/1531956531700-dc0ee0f1f9a5 (1600×1066)
+img/jardim.webp  ←  https://unsplash.com/photos/1533120921505-7f40f5237ee1 (1600×2400)
+img/quinze.webp  ←  https://unsplash.com/photos/1741969494307-55394e3e4071 (1600×1066)
+img/corporativo.webp  ←  https://unsplash.com/photos/1617201460038-6e5555a8a1f5 (1600×2397)
+img/casamento.webp  ←  https://unsplash.com/photos/1655386068478-e8283085cac7 (1600×2400)
+img/hero.webp  ←  https://unsplash.com/photos/1751257576155-9f25d26fb6ef (1600×1066)
+img/decoracao.webp  ←  https://unsplash.com/photos/1751257514567-e80a6ef2e515 (1600×2400)
+
+Template UPW-CONFETE-A9F3 · licença __UPW_LICENCA__ · © 2026 Upward Academy

@@ -1,0 +1,3 @@
+# Confete · template UPW-CONFETE-A9F3 · licença __UPW_LICENCA__ · Upward Academy
+User-agent: *
+Allow: /
