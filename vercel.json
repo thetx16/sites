@@ -1,5 +1,5 @@
 {
   "trailingSlash": true,
-  "buildCommand": "mkdir -p portfolio; for d in serena-estetica renascenca-wifi; do mkdir -p portfolio/$d; cp -R $d/index.html $d/assets $d/robots.txt portfolio/$d/; done; cp -R serena-estetica/images serena-estetica/favicon.svg portfolio/serena-estetica/",
+  "buildCommand": "sh build.sh",
   "outputDirectory": "portfolio"
 }
