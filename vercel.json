@@ -1,5 +1,5 @@
 {
   "trailingSlash": true,
-  "buildCommand": "mkdir -p portfolio/serena-estetica && cp -R serena-estetica/index.html serena-estetica/assets serena-estetica/images serena-estetica/favicon.svg serena-estetica/robots.txt portfolio/serena-estetica/",
+  "buildCommand": "mkdir -p portfolio/serena-estetica portfolio/renascenca-wifi && cp -R serena-estetica/index.html serena-estetica/assets serena-estetica/images serena-estetica/favicon.svg serena-estetica/robots.txt portfolio/serena-estetica/ && cp -R renascenca-wifi/index.html renascenca-wifi/assets renascenca-wifi/robots.txt portfolio/renascenca-wifi/",
   "outputDirectory": "portfolio"
 }
