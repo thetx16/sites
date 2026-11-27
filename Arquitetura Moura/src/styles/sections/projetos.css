@@ -1,0 +1,577 @@
+/* ==========================================================================
+   projetos · prefixo .proj-  (ver docs/BRIEF.md)
+   A única dobra escura: fundo transparente (o <body> escurece com
+   html[data-tema="noite"]) e TODO texto pelos tokens --tema-*.
+   Modos:
+   · padrão (celular, tablet, movimento reduzido): carrossel nativo com snap;
+   · html.js-motion ≥ 1024px: palco preso (100svh) e trilha em translateX.
+   Todos os cartões assentam numa "linha do horizonte" (.proj-horizonte):
+   foto em cima, ficha embaixo.
+   ========================================================================== */
+.proj {
+  /* borda esquerda do conteúdo da .wrap e início da coluna 2 (desktop) */
+  --proj-borda: calc(max(0px, (100% - var(--largura) - 2 * var(--gutter)) / 2) + var(--gutter));
+  --proj-inicio: var(--gutter);
+  --proj-gap: 4vw;
+  /* largura dos cartões e altura da "zona" acima do horizonte. No celular
+     (< 600px) todas as fotos são quadradas: mesma altura, sem vão em cima
+     das paisagens (um cartão por vez, o horizonte continua reto) */
+  --proj-w-paisagem: 82vw;
+  --proj-w-retrato: 82vw;
+  --proj-r-paisagem: 1 / 1;
+  --proj-r-retrato: 1 / 1;
+  --proj-zona: 82vw;
+  --proj-tema: color var(--dur-tema) var(--ease-in-out);
+
+  padding-block: var(--pad-sec) var(--space-9);
+  color: var(--tema-tinta-2);
+  transition: var(--proj-tema);
+}
+
+/* ------------------------------------------------------------ Tinta do tema */
+.proj .rotulo {
+  color: var(--tema-muted);
+  transition: var(--proj-tema);
+}
+
+.proj .rotulo__num,
+.proj h2,
+.proj h3,
+.proj .num {
+  color: var(--tema-tinta);
+  transition: var(--proj-tema);
+}
+
+.proj .ficha {
+  color: var(--tema-tinta-2);
+  transition: var(--proj-tema);
+}
+
+.proj .ficha dt {
+  opacity: 1;
+  color: var(--tema-tinta-2);
+  transition: var(--proj-tema);
+}
+
+.proj .ficha dd {
+  color: var(--tema-tinta);
+  transition: var(--proj-tema);
+}
+
+.proj :focus-visible {
+  outline-color: var(--tema-tinta);
+}
+
+/* ------------------------------------------------------------ Cabeçalho */
+.proj-cabeca {
+  row-gap: var(--space-7);
+  align-items: end;
+}
+
+.proj-cabeca__texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.proj-cabeca__texto h2 {
+  max-width: 14ch;
+}
+
+.proj-apoio {
+  max-width: 44ch;
+  color: var(--tema-tinta-2);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  transition: var(--proj-tema);
+}
+
+.proj-cabeca__conta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--tema-risco);
+  transition: border-color var(--dur-tema) var(--ease-in-out);
+}
+
+.proj-cabeca__num {
+  font-style: italic;
+}
+
+.proj-cabeca__ficha {
+  color: var(--tema-muted);
+  font-size: var(--fs-ficha);
+  font-weight: 500;
+  letter-spacing: var(--track-ficha);
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: var(--proj-tema);
+}
+
+@media (min-width: 1024px) {
+  .proj-cabeca__texto {
+    grid-column: 1 / span 7;
+  }
+
+  .proj-cabeca__conta {
+    grid-column: 10 / span 3;
+    align-self: end;
+    justify-content: space-between;
+  }
+}
+
+/* ------------------------------------------------------------ Palco e trilha
+   Padrão = carrossel nativo (celular, tablet, movimento reduzido).        */
+.proj-palco {
+  position: relative;
+  margin-top: var(--space-6);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proj-horizonte {
+  position: absolute;
+  top: var(--proj-zona);
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--tema-risco);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: background-color var(--dur-tema) var(--ease-in-out);
+}
+
+.proj-trilha {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--proj-gap);
+  padding-inline: var(--proj-inicio);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--proj-inicio);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proj-trilha::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cartão: zona acima do horizonte (foto assentada na linha) + ficha */
+.proj-card,
+.proj-fim {
+  flex: none;
+  display: grid;
+  grid-template-rows: var(--proj-zona) auto;
+  width: var(--proj-w-retrato);
+  scroll-snap-align: start;
+}
+
+.proj-card--paisagem {
+  width: var(--proj-w-paisagem);
+}
+
+.proj-card__zona,
+.proj-fim__zona {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+}
+
+.proj-card__foto {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: var(--proj-r-retrato);
+  background: var(--noite-2);
+}
+
+.proj-card--paisagem .proj-card__foto {
+  aspect-ratio: var(--proj-r-paisagem);
+}
+
+.proj-card__foto img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+/* recorte quadrado do celular: a Casa Baleia guarda o mar à direita */
+@media (max-width: 599.98px) {
+  .proj-card__foto--praia img {
+    object-position: 64% 50%;
+  }
+}
+
+.proj-card__info {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--space-3);
+  padding-top: var(--space-5);
+  max-width: 40rem;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.proj-card__info > * {
+  grid-column: 2;
+}
+
+.proj-card__num {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: baseline;
+  color: var(--tema-muted);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--fs-h3);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: var(--proj-tema);
+}
+
+.proj-card__info h3 {
+  grid-row: 1;
+}
+
+.proj-card__info .ficha {
+  margin-top: var(--space-4);
+  gap: 6px 24px;
+}
+
+.proj-card__frase {
+  max-width: 38ch;
+  margin-top: var(--space-4);
+  color: var(--tema-tinta-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  transition: var(--proj-tema);
+}
+
+/* Cartão final: texto assentado no horizonte, botão embaixo */
+.proj-fim__zona {
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+}
+
+.proj-fim h3 {
+  max-width: 18ch;
+  font-size: calc(var(--fs-h3) * 1.12);
+}
+
+.proj-fim__texto {
+  max-width: 34ch;
+  color: var(--tema-tinta-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  transition: var(--proj-tema);
+}
+
+.proj-fim__acao {
+  padding-top: var(--space-5);
+}
+
+/* ------------------------------------------------------------ Controles */
+.proj-controles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-inline: var(--gutter);
+  color: var(--tema-tinta);
+  transition: var(--proj-tema);
+}
+
+.proj-progresso {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--tema-risco);
+  overflow: hidden;
+  transition: background-color var(--dur-tema) var(--ease-in-out);
+}
+
+.proj-progresso__fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.proj-contador {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--tema-muted);
+  font-size: var(--fs-ficha);
+  font-weight: 500;
+  letter-spacing: var(--track-ficha);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: var(--proj-tema);
+}
+
+.proj-contador__janela {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.4em;
+  color: var(--tema-tinta);
+  transition: var(--proj-tema);
+}
+
+.proj-contador__atual {
+  display: inline-block;
+}
+
+.proj-contador__total {
+  white-space: pre;
+}
+
+.proj-navs {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.proj-nav {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--tema-risco);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tema-tinta);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--dur-tema) var(--ease-in-out),
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    opacity var(--dur) var(--ease-out);
+}
+
+.proj-nav svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.proj-nav:focus-visible {
+  border-color: var(--tema-tinta);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proj-nav:hover {
+    border-color: var(--tema-tinta);
+  }
+
+  .proj-nav[data-proj-nav='1']:hover svg {
+    transform: translateX(3px);
+  }
+
+  .proj-nav[data-proj-nav='-1']:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+.proj-nav[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------ Tablet */
+@media (min-width: 600px) {
+  .proj {
+    --proj-w-paisagem: 62vw;
+    --proj-w-retrato: 37vw;
+    --proj-r-paisagem: 4 / 3;
+    --proj-r-retrato: 4 / 5;
+    --proj-zona: calc(62vw * 0.75);
+  }
+}
+
+/* ------------------------------------------------------------ Desktop
+   Tamanhos de revista: paisagem 54vw em 3:2, retrato 28vw em 4:5 (limitados
+   pela altura útil acima do horizonte). A trilha começa na coluna 2.     */
+@media (min-width: 1024px) {
+  .proj {
+    --proj-hz: 0.68;
+    --proj-teto: calc(100svh * var(--proj-hz) - 104px);
+    --proj-inicio: calc(
+      var(--proj-borda) + (min(100% - 2 * var(--gutter), var(--largura)) + var(--coluna-gap)) / 12
+    );
+    --proj-gap: 6vw;
+    --proj-w-paisagem: min(54vw, var(--proj-teto) * 1.5);
+    --proj-w-retrato: min(28vw, var(--proj-teto) * 0.8);
+    --proj-r-paisagem: 3 / 2;
+    --proj-zona: var(--proj-teto);
+  }
+
+  .proj-palco {
+    --proj-margem: max(44px, calc(var(--gutter) * 0.8));
+    margin-top: var(--space-7);
+  }
+
+  /* a margem esquerda fica livre para o folio: fotos e horizonte saem por
+     um corte limpo a ~48px da borda, como a margem de uma página */
+  .proj-janela {
+    clip-path: inset(0 0 0 var(--proj-margem));
+  }
+
+  .proj-horizonte {
+    left: var(--proj-margem);
+  }
+
+  .proj-controles {
+    padding-inline: var(--proj-inicio);
+  }
+
+  .proj-progresso {
+    flex: 0 0 clamp(120px, 10vw, 180px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .proj {
+    --proj-hz: 0.6;
+    --proj-teto: calc(100svh * var(--proj-hz) - 96px);
+  }
+
+  .proj-card__info h3,
+  .proj-card__num {
+    font-size: 1.5rem;
+  }
+
+  .proj-card__info {
+    padding-top: var(--space-4);
+  }
+
+  .proj-card__info .ficha,
+  .proj-card__frase {
+    margin-top: var(--space-3);
+  }
+}
+
+/* ------------------------------------------------------------ Palco preso
+   Só com movimento (html.js-motion) e ≥ 1024px: a trilha anda em x.      */
+@media (min-width: 1024px) {
+  html.js-motion .proj-palco {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  html.js-motion .proj-horizonte {
+    top: calc(100% * var(--proj-hz));
+  }
+
+  html.js-motion .proj-janela {
+    position: absolute;
+    inset: 0;
+  }
+
+  html.js-motion .proj-trilha {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+
+  html.js-motion .proj-card,
+  html.js-motion .proj-fim {
+    height: 100%;
+    grid-template-rows: calc(100% * var(--proj-hz)) minmax(0, 1fr);
+  }
+
+  /* parallax interno: a foto é 80px mais larga e anda ±40px em x */
+  html.js-motion .proj-card__foto img {
+    left: -40px;
+    width: calc(100% + 80px);
+    max-width: none;
+  }
+
+  html.js-motion .proj-controles {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 4px);
+    justify-content: flex-start;
+    margin: 0;
+    padding-inline: var(--proj-inicio);
+    pointer-events: none;
+  }
+
+  html.js-motion .proj-controles > * {
+    pointer-events: auto;
+  }
+
+  /* cartão no centro: legenda 100%; os outros recuam */
+  html.js-motion .proj-palco.is-pin .proj-card__info,
+  html.js-motion .proj-palco.is-pin .proj-fim__zona,
+  html.js-motion .proj-palco.is-pin .proj-fim__acao {
+    opacity: 0.65;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  html.js-motion .proj-palco.is-pin .is-ativo .proj-card__info,
+  html.js-motion .proj-palco.is-pin .is-ativo .proj-fim__zona,
+  html.js-motion .proj-palco.is-pin .is-ativo .proj-fim__acao {
+    opacity: 1;
+  }
+
+  html.js-motion .proj-palco.tem-cursor {
+    cursor: none;
+  }
+
+  html.js-motion .proj-palco.tem-cursor a,
+  html.js-motion .proj-palco.tem-cursor button {
+    cursor: pointer;
+  }
+
+  html.js-motion .proj-palco.is-arrastando {
+    cursor: grabbing;
+  }
+}
+
+/* ------------------------------------------------------------ Cursor próprio
+   (criado pelo projetos.js no <body>, só com mouse e palco preso)       */
+.proj-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-folio) + 5);
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(242, 236, 226, 0.92);
+  color: var(--text);
+  font-size: var(--fs-ficha);
+  font-weight: 500;
+  letter-spacing: var(--track-ficha);
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-cursor {
+    display: none;
+  }
+}

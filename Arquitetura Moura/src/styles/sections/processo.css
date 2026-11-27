@@ -1,0 +1,218 @@
+/* ==========================================================================
+   processo · prefixo .proc-  (ver docs/BRIEF.md)
+   Fundo areia. Desktop: cabeça sticky (colunas 1–5) + etapas (7–12) com a
+   .proc-linha no início da coluna 7 — o mesmo x onde o fio de materiais
+   termina. Celular: a linha corre no gutter + 8px e o conteúdo recua.
+   ========================================================================== */
+.proc[data-dobra] {
+  /* --muted (tokens) já dá 5.06:1 sobre areia */
+  --proc-linha-x: 8px; /* x da linha dentro do .wrap */
+  --proc-recuo: 40px; /* início do texto das etapas, a partir do .wrap */
+  background: var(--areia);
+  padding-block: var(--pad-sec);
+}
+
+/* ------------------------------------------------------------ Trilho */
+.proc-trilhos {
+  position: absolute;
+  top: 0;
+  bottom: var(--pad-sec);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.proc-linha {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: var(--proc-linha-h, 100%);
+  margin-left: var(--proc-linha-x);
+  background: var(--line-2);
+}
+
+.proc-linha__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: 50% 0;
+}
+
+html.js-motion .proc-linha__fill {
+  transform: scaleY(0);
+}
+
+/* ------------------------------------------------------------ Cabeça */
+.proc-grade {
+  position: relative;
+  row-gap: clamp(64px, 9vw, 112px);
+  align-items: start;
+}
+
+.proc-cabeca {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.proc-cabeca h2 {
+  max-width: 11ch;
+}
+
+.proc-apoio {
+  max-width: 40ch;
+  color: var(--text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+
+.proc-foto {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.proc-foto__img {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-1);
+}
+
+.proc-cta {
+  margin-top: var(--space-2);
+}
+
+/* ------------------------------------------------------------ Etapas */
+.proc-etapas {
+  min-width: 0;
+}
+
+.proc-lista {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.proc-etapa {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.proc-ponto {
+  position: absolute;
+  top: 19px;
+  left: calc(var(--proc-linha-x) - var(--proc-recuo) - 4px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--areia);
+}
+
+.proc-ponto::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.proc-etapa__num {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color 0.6s var(--ease-out);
+}
+
+.proc-etapa__texto {
+  display: grid;
+  gap: var(--space-3);
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.proc-etapa__texto p {
+  max-width: 48ch;
+  color: var(--text-2);
+}
+
+.proc-etapa__texto .ficha {
+  margin-top: var(--space-2);
+}
+
+/* Inativa (o preenchimento ainda não passou): ponto vazado, número --soft,
+   texto a 0.5. Só com movimento; sem ele (e no reduce) tudo fica ativo. */
+html.js-motion .proc-etapa:not(.is-ativa) .proc-ponto::after {
+  transform: scale(0);
+}
+
+html.js-motion .proc-etapa:not(.is-ativa) .proc-etapa__num {
+  color: var(--soft);
+}
+
+html.js-motion .proc-etapa:not(.is-ativa) .proc-etapa__texto {
+  opacity: 0.5;
+}
+
+.proc-nota {
+  max-width: 52ch;
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-ficha);
+  font-weight: 500;
+  letter-spacing: var(--track-ficha);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------ Desktop */
+@media (min-width: 1024px) {
+  .proc[data-dobra] {
+    --proc-linha-x: 0px;
+    --proc-recuo: 56px;
+  }
+
+  .proc-linha {
+    grid-column: 7;
+  }
+
+  .proc-cabeca {
+    grid-column: 1 / 6;
+    position: sticky;
+    top: var(--proc-topo, 112px);
+  }
+
+  /* a foto encolhe (até 60% da coluna) em telas baixas para a cabeça
+     sticky caber inteira abaixo da nav */
+  .proc-foto {
+    width: clamp(60%, (100vh - 620px) * 1.5, 100%);
+  }
+
+  .proc-etapas {
+    grid-column: 7 / 13;
+    padding-left: var(--proc-recuo);
+  }
+}
+
+/* ------------------------------------------------------------ Celular */
+@media (max-width: 1023.98px) {
+  .proc-grade {
+    padding-left: calc(var(--gutter) + var(--proc-recuo));
+  }
+
+  .proc-etapa__num {
+    font-size: 2.5rem;
+  }
+
+  .proc-ponto {
+    top: 15px;
+  }
+}

@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Base · reset, tipografia editorial, grade, tema dia/noite, folio e estados
+   de animação. Compartilhado: NÃO editar nas dobras.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--pagina);
+  color-scheme: light;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--pagina);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  /* Transição "Noite": o fundo escurece/clareia junto com html[data-tema] */
+  transition: background-color var(--dur-tema) var(--ease-in-out);
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* :where() zera a especificidade: a classe da dobra pode dar padding */
+:where(ul[role='list'], ol[role='list']) {
+  padding: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------ Tipografia
+   Títulos: Fraunces (serif editorial, eixo óptico automático), leve, sem
+   caixa alta. <em> dentro de títulos = itálico (o "toque de revista").    */
+h1,
+h2,
+h3 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 300;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  letter-spacing: var(--track-display);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.04;
+  letter-spacing: var(--track-display);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 350;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  color: var(--linho);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ------------------------------------------------------------ Dobras
+   Toda dobra tem fundo sólido de linho (pode trocar por --areia/--papel no
+   seu CSS). A de projetos é transparente: mostra o fundo do <body>, que
+   escurece com html[data-tema="noite"].                                  */
+[data-dobra] {
+  position: relative;
+  background: var(--linho);
+}
+
+[data-dobra='projetos'] {
+  background: transparent;
+}
+
+/* Conteúdo centralizado com as margens laterais da página */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--largura) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Grade de 12 colunas (desktop). Abaixo de 1024px vira coluna única: as
+   dobras posicionam os filhos com grid-column só dentro de @media ≥ 1024. */
+.grade-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--coluna-gap);
+}
+
+@media (max-width: 1023.98px) {
+  .grade-12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grade-12 > * {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------ Folio
+   Cabeça corrida de revista na margem esquerda (≥ 1024px): "02 / 08 ·
+   Projetos". Atualizado pelo main.js conforme a dobra no meio da tela
+   (atributo data-folio de cada <section>). Some no topo.                 */
+.folio {
+  position: fixed;
+  top: 50%;
+  left: max(10px, calc(var(--gutter) / 2 - 8px));
+  z-index: var(--z-folio);
+  display: none;
+  align-items: center;
+  gap: 12px;
+  color: var(--tema-muted);
+  font-size: var(--fs-ficha);
+  font-weight: 500;
+  letter-spacing: var(--track-ficha);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  opacity: 0;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    color var(--dur-tema) var(--ease-in-out);
+}
+
+@media (min-width: 1024px) {
+  .folio {
+    display: flex;
+  }
+}
+
+.folio.is-visivel {
+  opacity: 1;
+}
+
+.folio__num {
+  color: var(--tema-tinta);
+  transition: color var(--dur-tema) var(--ease-in-out);
+}
+
+.folio__risco {
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.folio__janela {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.folio__nome {
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------ Animação
+   Estados iniciais SÓ com html.js-motion (o index.html desliga em 8s se o
+   JS não subir).                                                         */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.js-motion [data-reveal='fade'] {
+  transform: none;
+}
+
+html.js-motion [data-reveal='scale'] {
+  transform: scale(0.97);
+}
+
+/* [data-foto]: a foto abre de baixo para cima por uma máscara */
+html.js-motion [data-foto] {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* A máscara corta tudo fora da linha: o respiro em cima guarda os acentos
+   das maiúsculas (É, Ã, Ç); o de baixo, as descendentes. */
+.split-line-mask {
+  padding-block: 0.22em 0.1em;
+  margin-block: -0.22em -0.1em;
+}
+
+html.js-motion [data-split]:not(.is-split) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

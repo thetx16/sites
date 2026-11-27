@@ -1,0 +1,93 @@
+<!-- ======================================================================
+     ESTÚDIO · a sócia. Colagem editorial: retrato 4:5 (parallax interno) +
+     foto pequena de materiais emoldurada sobre o canto inferior direito
+     (parallax próprio, mais rápido). Ao lado, citação que "acende" palavra
+     por palavra com a rolagem, bio, ficha e assinatura.
+     ====================================================================== -->
+<section id="estudio" class="est" data-dobra="estudio" data-folio="Estúdio" aria-labelledby="estudio-titulo">
+  <div class="wrap grade-12 est-grade">
+    <figure class="est-retrato">
+      <div class="est-quadro">
+        <div class="foto est-foto" data-est-foto>
+          <div class="est-foto__par" data-parallax="36">
+            <img
+              src="/src/assets/img/cecilia-1200.webp"
+              srcset="
+                /src/assets/img/cecilia-480.webp   480w,
+                /src/assets/img/cecilia-800.webp   800w,
+                /src/assets/img/cecilia-1200.webp 1200w,
+                /src/assets/img/cecilia-1600.webp 1600w
+              "
+              sizes="(min-width: 1024px) 38vw, (min-width: 768px) 72vw, 100vw"
+              width="1200"
+              height="1490"
+              alt="Retrato de Cecília Moura, de camisa de linho, apoiada na mesa do estúdio ao lado de uma maquete branca; ao fundo, uma estante de amostras."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="est-detalhe" data-est-detalhe>
+          <div class="foto foto--moldura est-detalhe__moldura">
+            <img
+              src="/src/assets/img/materiais-800.webp"
+              srcset="
+                /src/assets/img/materiais-480.webp 480w,
+                /src/assets/img/materiais-800.webp 800w
+              "
+              sizes="(min-width: 1024px) 16vw, 46vw"
+              width="800"
+              height="537"
+              alt="Amostras de materiais sobre linho, vistas de cima: travertino, concreto, madeiras, terracota e latão."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+      <figcaption class="legenda est-legenda"><span>Cecília Moura no estúdio</span><span>Jardim Europa</span></figcaption>
+    </figure>
+
+    <div class="est-texto">
+      <p class="rotulo" data-reveal><span class="rotulo__num">06</span>Estúdio</p>
+      <h2 id="estudio-titulo" class="est-titulo" data-split>Cecília Moura, arquiteta e sócia <em>fundadora</em>.</h2>
+
+      <blockquote class="est-citacao" data-reveal="fade">
+        <span class="est-citacao__aspa" aria-hidden="true">“</span>
+        <p class="est-citacao__texto">Só começo a desenhar uma casa depois de entender como a família acorda.</p>
+      </blockquote>
+
+      <div class="est-bio">
+        <p data-reveal>
+          Formada pela FAU-USP, com passagens por escritórios em Lisboa e em São Paulo, Cecília fundou o estúdio em
+          2009 com uma ideia simples: projetar menos casas, e melhor.
+        </p>
+        <p data-reveal data-reveal-delay="0.08">
+          Hoje lidera uma equipe de nove arquitetos e designers numa casa-ateliê no Jardim Europa, onde cada cliente é
+          recebido com a mesa de materiais posta.
+        </p>
+      </div>
+
+      <dl class="ficha est-ficha" data-reveal>
+        <div><dt>Formação</dt><dd>FAU-USP</dd></div>
+        <div><dt>Estúdio</dt><dd>desde 2009</dd></div>
+        <div><dt>Equipe</dt><dd>9 pessoas</dd></div>
+        <div><dt>Registro</dt><dd>CAU A000000-0 (exemplo)</dd></div>
+      </dl>
+
+      <p class="est-assinatura" data-reveal="fade">
+        <span class="est-assinatura__risco" aria-hidden="true"></span>
+        <span class="est-assinatura__nome">Cecília Moura</span>
+      </p>
+
+      <div class="est-acoes" data-reveal>
+        <a class="btn btn--escuro" href="#contato" data-wa="estudio">
+          <span class="btn__rotulo">Conversar com a Cecília</span>
+          <span class="btn__seta" aria-hidden="true">→</span>
+        </a>
+        <a class="link-seta" href="#contato" data-est-rolar>Enviar briefing <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>

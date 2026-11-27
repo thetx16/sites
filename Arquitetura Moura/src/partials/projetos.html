@@ -1,0 +1,242 @@
+<!-- ======================================================================
+     PROJETOS · a única dobra escura (transição "Noite" ligada pelo
+     projetos.js). Desktop com movimento: palco preso e trilha horizontal.
+     Celular, tablet e movimento reduzido: carrossel nativo com snap.
+     ====================================================================== -->
+<section id="projetos" class="proj" data-dobra="projetos" data-folio="Projetos" aria-labelledby="projetos-titulo">
+  <header class="wrap grade-12 proj-cabeca">
+    <div class="proj-cabeca__texto">
+      <p class="rotulo"><span class="rotulo__num">02</span>Projetos</p>
+      <h2 id="projetos-titulo" data-split>Casas que já têm <em>moradores</em>.</h2>
+      <p class="proj-apoio" data-reveal data-reveal-delay="0.15">
+        Uma seleção de obras entregues nos últimos anos. Arraste para o lado — ou continue rolando.
+      </p>
+    </div>
+    <div class="proj-cabeca__conta" data-reveal data-reveal-delay="0.25">
+      <p class="num proj-cabeca__num">05</p>
+      <p class="proj-cabeca__ficha">obras selecionadas</p>
+    </div>
+  </header>
+
+  <div class="proj-palco" data-proj-palco>
+    <div class="proj-horizonte" aria-hidden="true"></div>
+
+    <div class="proj-janela">
+      <div class="proj-trilha" data-proj-trilha>
+        <article class="proj-card proj-card--paisagem" aria-labelledby="proj-1">
+          <div class="proj-card__zona">
+            <figure class="proj-card__foto" data-foto>
+              <img
+                src="/src/assets/img/fachada-1200.webp"
+                srcset="
+                  /src/assets/img/fachada-480.webp   480w,
+                  /src/assets/img/fachada-800.webp   800w,
+                  /src/assets/img/fachada-1200.webp 1200w,
+                  /src/assets/img/fachada-1600.webp 1600w
+                "
+                sizes="(min-width: 1024px) 56vw, (min-width: 600px) 62vw, 123vw"
+                width="1600"
+                height="1073"
+                alt="Casa Cidade Jardim: volume de concreto com brises de madeira suspenso sobre o jardim e a piscina"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="proj-card__info">
+            <p class="proj-card__num" aria-hidden="true">01</p>
+            <h3 id="proj-1">Casa Cidade Jardim</h3>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>São Paulo, SP</dd></div>
+              <div><dt>Área</dt><dd>720 m²</dd></div>
+              <div><dt>Ano</dt><dd>2024</dd></div>
+              <div><dt>Escopo</dt><dd>Arquitetura e interiores</dd></div>
+            </dl>
+            <p class="proj-card__frase">
+              Um volume de concreto suspenso sobre o jardim, com brises de cumaru que filtram o sol da tarde.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-card proj-card--paisagem" aria-labelledby="proj-2">
+          <div class="proj-card__zona">
+            <figure class="proj-card__foto proj-card__foto--praia" data-foto>
+              <img
+                src="/src/assets/img/praia-1200.webp"
+                srcset="
+                  /src/assets/img/praia-480.webp   480w,
+                  /src/assets/img/praia-800.webp   800w,
+                  /src/assets/img/praia-1200.webp 1200w,
+                  /src/assets/img/praia-1600.webp 1600w
+                "
+                sizes="(min-width: 1024px) 56vw, (min-width: 600px) 62vw, 123vw"
+                width="1600"
+                height="1073"
+                alt="Casa Baleia: varanda com pergolado de madeira clara e sofá de linho aberta para o mar e a mata"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="proj-card__info">
+            <p class="proj-card__num" aria-hidden="true">02</p>
+            <h3 id="proj-2">Casa Baleia</h3>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>São Sebastião, SP</dd></div>
+              <div><dt>Área</dt><dd>540 m²</dd></div>
+              <div><dt>Ano</dt><dd>2023</dd></div>
+              <div><dt>Escopo</dt><dd>Arquitetura e interiores</dd></div>
+            </dl>
+            <p class="proj-card__frase">
+              Varanda de freijó aberta para o mar e a mata; a casa inteira se abre nos dias de calor.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-card proj-card--retrato" aria-labelledby="proj-3">
+          <div class="proj-card__zona">
+            <figure class="proj-card__foto" data-foto>
+              <img
+                src="/src/assets/img/apartamento-800.webp"
+                srcset="
+                  /src/assets/img/apartamento-480.webp   480w,
+                  /src/assets/img/apartamento-800.webp   800w,
+                  /src/assets/img/apartamento-1200.webp 1200w,
+                  /src/assets/img/apartamento-1600.webp 1600w
+                "
+                sizes="(min-width: 1024px) 30vw, (min-width: 600px) 37vw, 82vw"
+                width="1600"
+                height="1986"
+                alt="Apartamento Alto de Pinheiros: sala de jantar em madeira com estante e a copa das árvores pela janela"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="proj-card__info">
+            <p class="proj-card__num" aria-hidden="true">03</p>
+            <h3 id="proj-3">Apartamento Alto de Pinheiros</h3>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>São Paulo, SP</dd></div>
+              <div><dt>Área</dt><dd>310 m²</dd></div>
+              <div><dt>Ano</dt><dd>2023</dd></div>
+              <div><dt>Escopo</dt><dd>Interiores</dd></div>
+            </dl>
+            <p class="proj-card__frase">
+              Planta liberada, marcenaria sob medida e a copa das árvores como paisagem.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-card proj-card--retrato" aria-labelledby="proj-4">
+          <div class="proj-card__zona">
+            <figure class="proj-card__foto" data-foto>
+              <img
+                src="/src/assets/img/escada-800.webp"
+                srcset="
+                  /src/assets/img/escada-480.webp   480w,
+                  /src/assets/img/escada-800.webp   800w,
+                  /src/assets/img/escada-1200.webp 1200w,
+                  /src/assets/img/escada-1600.webp 1600w
+                "
+                sizes="(min-width: 1024px) 30vw, (min-width: 600px) 37vw, 82vw"
+                width="1600"
+                height="1986"
+                alt="Casa Pacaembu: escada solta de madeira maciça contra o concreto aparente, sob luz zenital"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="proj-card__info">
+            <p class="proj-card__num" aria-hidden="true">04</p>
+            <h3 id="proj-4">Casa Pacaembu</h3>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>São Paulo, SP</dd></div>
+              <div><dt>Área</dt><dd>460 m²</dd></div>
+              <div><dt>Ano</dt><dd>2022</dd></div>
+              <div><dt>Escopo</dt><dd>Reforma e interiores</dd></div>
+            </dl>
+            <p class="proj-card__frase">
+              Escada solta em madeira maciça contra o concreto aparente, sob a luz zenital.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-card proj-card--retrato" aria-labelledby="proj-5">
+          <div class="proj-card__zona">
+            <figure class="proj-card__foto" data-foto>
+              <img
+                src="/src/assets/img/banho-800.webp"
+                srcset="
+                  /src/assets/img/banho-480.webp   480w,
+                  /src/assets/img/banho-800.webp   800w,
+                  /src/assets/img/banho-1200.webp 1200w,
+                  /src/assets/img/banho-1600.webp 1600w
+                "
+                sizes="(min-width: 1024px) 30vw, (min-width: 600px) 37vw, 82vw"
+                width="1600"
+                height="1986"
+                alt="Casa Jardim América: banho todo em travertino com metais de latão, aberto para um jardim interno"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="proj-card__info">
+            <p class="proj-card__num" aria-hidden="true">05</p>
+            <h3 id="proj-5">Casa Jardim América</h3>
+            <dl class="ficha">
+              <div><dt>Local</dt><dd>São Paulo, SP</dd></div>
+              <div><dt>Área</dt><dd>610 m²</dd></div>
+              <div><dt>Ano</dt><dd>2021</dd></div>
+              <div><dt>Escopo</dt><dd>Arquitetura e interiores</dd></div>
+            </dl>
+            <p class="proj-card__frase">
+              Banho em travertino aberto para um jardim interno, como uma pequena clareira.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-fim" aria-labelledby="proj-fim-titulo">
+          <div class="proj-fim__zona">
+            <h3 id="proj-fim-titulo">Portfólio completo, plantas e visitas a obras entregues.</h3>
+            <p class="proj-fim__texto">Sob consulta, para quem está começando um projeto com o estúdio.</p>
+          </div>
+          <div class="proj-fim__acao">
+            <a class="btn btn--claro" data-wa="projetos" href="#contato">
+              <span class="btn__rotulo">Pedir portfólio</span>
+              <span class="btn__seta" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="proj-controles">
+      <p class="proj-contador">
+        <span class="sr-only">Projeto </span>
+        <span class="proj-contador__janela"><span class="proj-contador__atual">01</span></span>
+        <span class="proj-contador__total"><span aria-hidden="true"> / </span><span class="sr-only"> de </span>05</span>
+      </p>
+      <div class="proj-progresso" aria-hidden="true"><span class="proj-progresso__fill"></span></div>
+      <div class="proj-navs">
+        <button class="proj-nav" type="button" data-proj-nav="-1" aria-label="Projeto anterior">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="proj-nav" type="button" data-proj-nav="1" aria-label="Próximo projeto">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
