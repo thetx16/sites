@@ -1,0 +1,12 @@
+Fotos gratuitas do Unsplash (https://unsplash.com/license): uso livre, inclusive comercial.
+Troque pelas fotos reais do negócio antes de publicar.
+
+img/suite-jardim.webp  ←  https://unsplash.com/photos/1774280954999-9758f11f3d41 (1600×1066)
+img/suite-mirante.webp  ←  https://unsplash.com/photos/1776763018821-8feeaeeee0a5 (1600×1066)
+img/suite-classica.webp  ←  https://unsplash.com/photos/1761757821641-3b347c034042 (1600×1200)
+img/suite-clara.webp  ←  https://unsplash.com/photos/1759264244726-adde4e4318fc (1600×1066)
+img/jantar.webp  ←  https://unsplash.com/photos/1603122747359-ec6e6bd89c7c (1600×2400)
+img/detalhe.webp  ←  https://unsplash.com/photos/1759264244746-140bbbc54e1b (1600×1066)
+img/serra.webp  ←  https://unsplash.com/photos/1614088459293-5669fadc3448 (1600×1200)
+
+Template UPW-SERRACLARA-H6M2 · licença __UPW_LICENCA__ · © 2026 Upward Academy

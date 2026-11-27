@@ -1,0 +1,387 @@
+<!--
+  Serra Clara · Pousada na serra — template de página criado por Upward Academy.
+  © 2026 Upward Academy · UPW-SERRACLARA-H6M2 · licença __UPW_LICENCA__
+  Uso e adaptação para clientes finais permitidos; revenda e redistribuição proibidas (LICENCA.txt).
+  https://app.upwardacademy.com.br/app/templates
+-->
+<!doctype html>
+<html lang="pt-BR" data-upw="UPW-SERRACLARA-H6M2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serra Clara · Pousada na Serra da Mantiqueira</title>
+  <meta name="description" content="Oito suítes no alto da serra, café da manhã de fogão a lenha, trilhas e lareira acesa à noite. Reserve sua estadia na Pousada Serra Clara pelo WhatsApp.">
+  <meta name="author" content="Upward Academy">
+  <meta name="copyright" content="© 2026 Upward Academy">
+  <meta name="upw-template" content="UPW-SERRACLARA-H6M2">
+  <meta name="upw-licenca" content="__UPW_LICENCA__">
+  <meta property="og:title" content="Serra Clara · Pousada na serra">
+  <meta property="og:description" content="Suítes com vista, café de fogão a lenha, trilhas e lareira. Reservas pelo WhatsApp.">
+  <meta property="og:image" content="img/serra.webp">
+  <meta name="theme-color" content="#f1ece3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e1b16'/%3E%3Cpath d='M10 46 26 24l8 10 6-7 14 19Z' fill='%23e9dcc4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Serra Clara · Pousada na serra","creator":{"@type":"Organization","name":"Upward Academy","url":"https://app.upwardacademy.com.br/app/templates"},"copyrightHolder":{"@type":"Organization","name":"Upward Academy"},"identifier":"UPW-SERRACLARA-H6M2"}
+  </script>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="topo__barra">
+    <a class="marca" href="#inicio" aria-label="Serra Clara, voltar ao início">
+      <svg class="marca__icone" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31 16 14l6 8 5-6 9 15Z" /></svg>
+      <span>Serra Clara</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#pousada">A pousada</a>
+      <a href="#suites">Suítes</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#politicas">Políticas</a>
+      <a href="#chegar">Como chegar</a>
+    </nav>
+    <a class="botao botao--pequeno topo__cta" href="#" data-whatsapp="Olá! Quero consultar datas na Pousada Serra Clara.">Reservar</a>
+    <button class="topo__abrir" id="abrir" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__moldura">
+      <img class="hero__foto" src="img/serra.webp" srcset="img/serra-800.webp 800w, img/serra.webp 1600w" sizes="100vw" width="1600" height="1200" fetchpriority="high" alt="Lago verde entre montanhas cobertas de mata, com um casarão de madeira à beira d'água">
+      <div class="hero__conteudo">
+        <div class="hero__texto">
+          <p class="pilula pilula--vidro surge"><i class="ponto"></i> Agenda aberta para o inverno</p>
+          <h1 class="hero__titulo surge">Devagar,<br><em>lá em cima.</em></h1>
+          <p class="hero__lead surge">Oito suítes no alto da Serra da Mantiqueira, com café de fogão a lenha, trilhas na mata e a lareira acesa quando a neblina desce.</p>
+          <div class="hero__acoes surge">
+            <a class="botao botao--claro" href="#" data-whatsapp="Olá! Quero consultar datas na Pousada Serra Clara.">Consultar datas <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+            <a class="botao botao--vidro" href="#suites">Ver as suítes</a>
+          </div>
+        </div>
+        <aside class="hero__cartao surge" aria-label="Valores">
+          <span class="hero__cartao-rotulo">Diárias a partir de</span>
+          <strong class="hero__cartao-preco">R$ 690</strong>
+          <span class="hero__cartao-nota">para duas pessoas, com café da manhã · valor de exemplo</span>
+        </aside>
+      </div>
+      <span class="hero__coord" aria-hidden="true">22°27′S · 45°40′O · 1.400 m</span>
+    </div>
+  </section>
+
+  <!-- ============ A POUSADA ============ -->
+  <section class="secao" id="pousada">
+    <div class="wrap pousada">
+      <div class="pousada__topo">
+        <p class="pilula"><i class="ponto"></i> A pousada</p>
+        <p class="pousada__frase revela">Uma casa de pedra e madeira no meio da mata, feita para quem quer <em>desligar o despertador</em> e <span class="apagado">ouvir de novo o barulho da chuva no telhado.</span></p>
+      </div>
+      <div class="pousada__grade">
+        <figure class="pousada__foto revela">
+          <img src="img/detalhe-800.webp" srcset="img/detalhe-800.webp 800w, img/detalhe.webp 1600w" sizes="(max-width: 900px) 92vw, 44vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Cabeceira de cama em linho com arandela acesa e mesa de cabeceira de tronco">
+        </figure>
+        <div class="pousada__texto revela">
+          <p>A Serra Clara começou como a casa de férias da família. Hoje são oito suítes espalhadas pelo terreno, cada uma com a sua varanda, enxoval de algodão e aquecedor para as noites frias.</p>
+          <p>Aqui ninguém corre. O café vai até as 11h, a trilha começa no portão e, no fim da tarde, a lenha já está separada perto da lareira.</p>
+          <ul class="fatos">
+            <li><strong><span class="conta" data-ate="8">0</span></strong><span>suítes com varanda</span></li>
+            <li><strong><span class="conta" data-ate="12">0</span> ha</strong><span>de mata preservada</span></li>
+            <li><strong><span class="conta" data-ate="1400">0</span> m</strong><span>de altitude</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUÍTES ============ -->
+  <section class="secao secao--papel" id="suites">
+    <div class="wrap">
+      <div class="cabeca cabeca--lado">
+        <div>
+          <p class="pilula"><i class="ponto"></i> Quartos e suítes</p>
+          <h2 class="titulo-l">Quatro jeitos de <em>acordar na serra</em></h2>
+        </div>
+        <p class="cabeca__texto">Todas com café da manhã, enxoval de algodão, aquecedor e Wi-Fi. Valores de exemplo para duas pessoas: ajuste no arquivo.</p>
+      </div>
+      <div class="suites">
+        <article class="suite revela">
+          <figure class="suite__foto">
+            <img src="img/suite-clara-800.webp" srcset="img/suite-clara-800.webp 800w, img/suite-clara.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Suíte clara com cama de casal, enxoval branco e cabeceira de linho">
+            <span class="pilula pilula--vidro suite__tag">Mais pedida</span>
+          </figure>
+          <div class="suite__corpo">
+            <h3>Suíte Clara</h3>
+            <p class="suite__meta">24 m² · cama queen · varanda para o jardim</p>
+            <div class="suite__base">
+              <p class="suite__preco"><span>Diárias a partir de</span><b>R$ 690</b></p>
+              <a class="seta-link" href="#" data-whatsapp="Olá! Quero consultar datas para a Suíte Clara." aria-label="Consultar datas da Suíte Clara"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="suite revela">
+          <figure class="suite__foto">
+            <img src="img/suite-classica-800.webp" srcset="img/suite-classica-800.webp 800w, img/suite-classica.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Suíte com cama de ferro, colcha estampada, quadros na parede e piso de madeira em espinha de peixe">
+            <span class="pilula pilula--vidro suite__tag">Aceita pets</span>
+          </figure>
+          <div class="suite__corpo">
+            <h3>Suíte Clássica</h3>
+            <p class="suite__meta">28 m² · cama king · escrivaninha e poltrona</p>
+            <div class="suite__base">
+              <p class="suite__preco"><span>Diárias a partir de</span><b>R$ 780</b></p>
+              <a class="seta-link" href="#" data-whatsapp="Olá! Quero consultar datas para a Suíte Clássica." aria-label="Consultar datas da Suíte Clássica"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="suite revela">
+          <figure class="suite__foto">
+            <img src="img/suite-jardim-800.webp" srcset="img/suite-jardim-800.webp 800w, img/suite-jardim.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Suíte de madeira com cama de casal e parede de vidro aberta para a mata">
+            <span class="pilula pilula--vidro suite__tag">Vista da mata</span>
+          </figure>
+          <div class="suite__corpo">
+            <h3>Suíte Jardim</h3>
+            <p class="suite__meta">32 m² · cama king · parede de vidro para a mata</p>
+            <div class="suite__base">
+              <p class="suite__preco"><span>Diárias a partir de</span><b>R$ 920</b></p>
+              <a class="seta-link" href="#" data-whatsapp="Olá! Quero consultar datas para a Suíte Jardim." aria-label="Consultar datas da Suíte Jardim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="suite revela">
+          <figure class="suite__foto">
+            <img src="img/suite-mirante-800.webp" srcset="img/suite-mirante-800.webp 800w, img/suite-mirante.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Suíte ampla com poltronas de couro, luminária de pé acesa e mesa de centro">
+            <span class="pilula pilula--vidro suite__tag">Com lareira</span>
+          </figure>
+          <div class="suite__corpo">
+            <h3>Suíte Mirante</h3>
+            <p class="suite__meta">42 m² · cama king · sala com lareira própria</p>
+            <div class="suite__base">
+              <p class="suite__preco"><span>Diárias a partir de</span><b>R$ 1.150</b></p>
+              <a class="seta-link" href="#" data-whatsapp="Olá! Quero consultar datas para a Suíte Mirante." aria-label="Consultar datas da Suíte Mirante"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAIXA ============ -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa__trilho">
+      <span>neblina às sete</span><span>café de fogão a lenha</span><span>trilha do mirante</span><span>lareira acesa</span><span>céu estrelado</span>
+      <span>neblina às sete</span><span>café de fogão a lenha</span><span>trilha do mirante</span><span>lareira acesa</span><span>céu estrelado</span>
+    </div>
+  </div>
+
+  <!-- ============ EXPERIÊNCIAS ============ -->
+  <section class="secao secao--escura" id="experiencias">
+    <div class="wrap">
+      <div class="cabeca cabeca--lado">
+        <div>
+          <p class="pilula pilula--escura"><i class="ponto"></i> Experiências</p>
+          <h2 class="titulo-l">O dia passa <em>no ritmo da serra</em></h2>
+        </div>
+        <p class="cabeca__texto">Três momentos que fazem parte de toda estadia, sem custo extra.</p>
+      </div>
+      <div class="experiencias">
+        <article class="exp exp--cafe revela">
+          <span class="exp__num">01</span>
+          <svg class="exp__icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28Z"/><path d="M34 21h3a5 5 0 0 1 0 10h-3"/><path d="M16 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8"/></svg>
+          <div class="exp__texto">
+            <h3>Café da manhã</h3>
+            <p>Mesa posta até as 11h: pão de fermentação natural, queijos da região, bolo do dia e ovos feitos na hora no fogão a lenha.</p>
+          </div>
+        </article>
+        <article class="exp exp--foto revela">
+          <img src="img/serra-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Vista do alto da trilha: lago, mata e montanhas">
+          <span class="exp__num">02</span>
+          <div class="exp__texto">
+            <h3>Trilhas</h3>
+            <p>Três trilhas saem do portão da pousada. A do mirante leva cerca de 40 minutos e termina com a vista do vale. Guia local sob agendamento.</p>
+          </div>
+        </article>
+        <article class="exp exp--foto exp--lareira revela">
+          <img src="img/jantar-800.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Mesa à luz de velas com luminária acesa e espelho dourado ao fundo">
+          <span class="exp__num">03</span>
+          <div class="exp__texto">
+            <h3>Lareira e noite</h3>
+            <p>A sala da lareira acende às 18h. Tem vinho da casa, chocolate quente e, às sextas, fondue com reserva.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIA ============ -->
+  <section class="secao" id="galeria" aria-labelledby="galeria-titulo">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="pilula"><i class="ponto"></i> Fotos</p>
+        <h2 class="titulo-l" id="galeria-titulo">Um passeio <em>pela casa</em></h2>
+      </div>
+      <div class="bento">
+        <figure class="bento__item bento__item--a revela"><img src="img/serra.webp" srcset="img/serra-800.webp 800w, img/serra.webp 1600w" sizes="(max-width: 760px) 92vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Lago entre montanhas com casarão de madeira e deque à beira d'água"><figcaption>O lago, a 5 minutos a pé</figcaption></figure>
+        <figure class="bento__item bento__item--b revela"><img src="img/jantar-800.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Mesas do salão à luz de velas, com cadeira verde e espelho dourado"><figcaption>Salão à noite</figcaption></figure>
+        <figure class="bento__item bento__item--c revela"><img src="img/suite-jardim-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Quarto de madeira aberto para um jardim de folhagens"><figcaption>Suíte Jardim</figcaption></figure>
+        <figure class="bento__item bento__item--d revela"><img src="img/detalhe-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Arandela acesa sobre cabeceira de linho"><figcaption>Detalhes</figcaption></figure>
+        <figure class="bento__item bento__item--e revela"><img src="img/suite-classica-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="Suíte clássica com cama de ferro e piso de madeira"><figcaption>Suíte Clássica</figcaption></figure>
+        <figure class="bento__item bento__item--f revela"><img src="img/suite-mirante-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Sala da Suíte Mirante com poltronas e luminária"><figcaption>Suíte Mirante</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO RESERVAR ============ -->
+  <section class="secao secao--papel" id="reservar">
+    <div class="wrap reservar">
+      <div class="reservar__texto">
+        <p class="pilula"><i class="ponto"></i> Como reservar</p>
+        <h2 class="titulo-l">Reserva por <em>mensagem,</em> sem formulário</h2>
+        <ol class="passos">
+          <li class="revela"><span>1</span><div><h3>Escolha a suíte e as datas</h3><p>Se ainda estiver em dúvida, conte quantas pessoas vêm e a gente sugere a melhor opção.</p></div></li>
+          <li class="revela"><span>2</span><div><h3>Mande uma mensagem no WhatsApp</h3><p>Respondemos com a disponibilidade e o valor total da estadia, já com o café incluído.</p></div></li>
+          <li class="revela"><span>3</span><div><h3>Confirme com o sinal</h3><p>A reserva fica garantida com 50% via Pix. O restante você acerta no check-in.</p></div></li>
+        </ol>
+        <a class="botao" href="#" data-whatsapp="Olá! Quero reservar uma suíte na Serra Clara. Datas: ___ Pessoas: ___">Reservar pelo WhatsApp <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+      </div>
+      <div class="conversa revela" aria-label="Exemplo de conversa de reserva">
+        <div class="conversa__topo">
+          <span class="conversa__avatar" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 31 16 14l6 8 5-6 9 15Z" /></svg></span>
+          <div><b>Pousada Serra Clara</b><small>costuma responder em minutos</small></div>
+        </div>
+        <div class="conversa__corpo">
+          <p class="balao balao--eu">Oi! Tem a Suíte Mirante de 11 a 13 de julho, para duas pessoas?</p>
+          <p class="balao">Oi! Tem sim. São duas diárias com café da manhã e a lareira da suíte já abastecida.</p>
+          <p class="balao">Posso segurar as datas por 24h enquanto você confirma o sinal?</p>
+          <p class="balao balao--eu">Pode! Me manda a chave Pix.</p>
+        </div>
+        <p class="conversa__nota">Conversa de exemplo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POLÍTICAS ============ -->
+  <section class="secao" id="politicas">
+    <div class="wrap">
+      <div class="cabeca cabeca--lado">
+        <div>
+          <p class="pilula"><i class="ponto"></i> Políticas</p>
+          <h2 class="titulo-l">Bom saber <em>antes de subir</em></h2>
+        </div>
+        <p class="cabeca__texto">Regras de exemplo: ajuste para as da sua pousada.</p>
+      </div>
+      <div class="politicas">
+        <div class="politica revela"><span class="politica__rotulo">Check-in</span><b>14h às 20h</b><p>Chegando depois das 20h, avise antes: deixamos a chave com o caseiro.</p></div>
+        <div class="politica revela"><span class="politica__rotulo">Check-out</span><b>Até as 12h</b><p>Saída mais tarde sob consulta, conforme a ocupação do dia.</p></div>
+        <div class="politica revela"><span class="politica__rotulo">Pets</span><b>Bem-vindos</b><p>Na Suíte Clássica e na Suíte Clara, até 15 kg, com aviso na reserva.</p></div>
+        <div class="politica revela"><span class="politica__rotulo">Crianças</span><b>Todas as idades</b><p>Berço e cama extra sob pedido. Até 5 anos não pagam diária.</p></div>
+        <div class="politica revela"><span class="politica__rotulo">Mínimo de diárias</span><b>2 noites</b><p>Em fins de semana. Em feriados prolongados, 3 noites.</p></div>
+        <div class="politica revela"><span class="politica__rotulo">Cancelamento</span><b>Até 15 dias antes</b><p>O sinal é devolvido ou vira crédito para outra data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section class="secao secao--areia" id="depoimentos">
+    <div class="wrap">
+      <div class="cabeca">
+        <p class="pilula"><i class="ponto"></i> Hóspedes</p>
+        <h2 class="titulo-l">Quem sobe, <em>volta</em></h2>
+      </div>
+      <div class="depoimentos">
+        <blockquote class="depo depo--grande revela"><p>“Chegamos numa sexta com neblina e só fomos olhar o celular no domingo. A Suíte Mirante com a lareira acesa já vale a viagem.”</p><footer>Juliana e Pedro · São Paulo</footer></blockquote>
+        <blockquote class="depo revela"><p>“O café da manhã é um evento. Ovo caipira no fogão a lenha e bolo de milho ainda quente.”</p><footer>Renata C. · Campinas</footer></blockquote>
+        <blockquote class="depo revela"><p>“Levamos o Tobias e ele foi tratado como hóspede. A trilha do mirante virou programa da família.”</p><footer>Marcos L. · Belo Horizonte</footer></blockquote>
+      </div>
+      <p class="nota-exemplo">Depoimentos de exemplo: troque pelos dos seus hóspedes.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMO CHEGAR ============ -->
+  <section class="secao" id="chegar">
+    <div class="wrap chegar">
+      <div class="chegar__texto">
+        <p class="pilula"><i class="ponto"></i> Como chegar</p>
+        <h2 class="titulo-l">A estrada sobe, <em>o ritmo desce</em></h2>
+        <dl class="dados">
+          <div><dt>Endereço</dt><dd data-info="endereco">Estrada da Serra Clara, km 00 · Serra da Mantiqueira · MG</dd></div>
+          <div><dt>Acesso</dt><dd>Os últimos 4 km são de terra batida, em bom estado. Qualquer carro chega.</dd></div>
+          <div><dt>Contato</dt><dd><a href="#" data-whatsapp="Olá! Tenho uma dúvida sobre a Pousada Serra Clara." data-info="telefone">(11) 90000-0000</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">@pousadaserraclara</a></dd></div>
+        </dl>
+        <ul class="distancias" aria-label="Tempo aproximado de carro">
+          <li><span>São Paulo</span><b>3h30</b></li>
+          <li><span>Campinas</span><b>2h40</b></li>
+          <li><span>Rio de Janeiro</span><b>4h50</b></li>
+          <li><span>Belo Horizonte</span><b>6h</b></li>
+        </ul>
+        <p class="nota-exemplo nota-exemplo--esq">Tempos aproximados de carro, de exemplo.</p>
+      </div>
+      <div class="mapa revela">
+        <svg class="mapa__linhas" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M-20 420c80-40 120-120 210-130s140 60 230 30 120-110 210-120"/>
+            <path d="M-20 450c90-40 130-110 215-118s150 70 235 40 120-100 200-108"/>
+            <path d="M-20 480c95-36 140-96 222-104s160 78 240 50 118-86 190-94"/>
+            <path d="M-20 510c100-30 150-80 230-88s170 84 245 60 115-70 180-78"/>
+            <path d="M-20 540c110-26 160-64 240-72s176 90 250 70 110-56 170-62"/>
+            <path d="M120 250c40-70 140-90 190-40s20 130-60 140-170-30-130-100Z"/>
+            <path d="M150 250c30-50 110-62 146-26s12 96-48 104-128-26-98-78Z"/>
+            <path d="M185 250c22-30 74-38 98-14s6 58-32 62-84-16-66-48Z"/>
+            <path d="M380 140c50-40 130-30 150 20s-40 100-100 90-100-70-50-110Z"/>
+            <path d="M410 150c34-26 90-18 102 16s-28 66-70 60-66-48-32-76Z"/>
+          </g>
+          <path class="mapa__estrada" d="M-10 600C60 520 90 470 170 430s130-30 170-90 40-80 60-110" fill="none" stroke-width="3" stroke-dasharray="8 8"/>
+        </svg>
+        <div class="mapa__pino" aria-hidden="true"><span></span></div>
+        <div class="mapa__cartao">
+          <b>Pousada Serra Clara</b>
+          <span>Estrada da Serra Clara, km 00</span>
+          <a class="botao botao--pequeno" href="https://maps.google.com/?q=Serra+da+Mantiqueira+MG" target="_blank" rel="noopener">Abrir no mapa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAMADA ============ -->
+  <section class="chamada" aria-labelledby="chamada-titulo">
+    <div class="wrap chamada__caixa revela">
+      <h2 class="titulo-l" id="chamada-titulo">A lareira já está <em>esperando.</em></h2>
+      <p>Mande as datas e a gente responde com a disponibilidade das suítes.</p>
+      <a class="botao botao--claro" href="#" data-whatsapp="Olá! Quero consultar datas na Pousada Serra Clara.">Consultar datas no WhatsApp <span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" data-upw="UPW-SERRACLARA-H6M2">
+  <div class="wrap rodape__grade">
+    <div>
+      <a class="marca" href="#inicio">
+        <svg class="marca__icone" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31 16 14l6 8 5-6 9 15Z" /></svg>
+        <span>Serra Clara</span>
+      </a>
+      <p class="rodape__frase">Pousada com oito suítes no alto da Serra da Mantiqueira.</p>
+    </div>
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#reservar">Como reservar</a><a href="#politicas">Políticas</a><a href="#chegar">Como chegar</a>
+    </nav>
+    <div class="rodape__contato">
+      <a href="#" data-whatsapp="Olá! Quero consultar datas na Pousada Serra Clara.">(11) 90000-0000</a>
+      <span>Estrada da Serra Clara, km 00 · MG</span>
+    </div>
+  </div>
+  <div class="wrap rodape__base">
+    <span>© <span id="ano">2026</span> Serra Clara · página de demonstração com dados fictícios.</span>
+    <span>Criada por <a href="https://app.upwardacademy.com.br/app/templates" target="_blank" rel="noopener">Upward Academy</a></span>
+  </div>
+  <p class="rodape__marca" aria-hidden="true">Serra Clara</p>
+</footer>
+
+<a class="zap-flutuante" href="#" data-whatsapp="Olá! Quero consultar datas na Pousada Serra Clara." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.4Z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
