@@ -1,5 +1,5 @@
 {
   "trailingSlash": true,
-  "buildCommand": "mkdir -p portfolio/serena-estetica portfolio/renascenca-wifi && cp -R serena-estetica/index.html serena-estetica/assets serena-estetica/images serena-estetica/favicon.svg serena-estetica/robots.txt portfolio/serena-estetica/ && cp -R renascenca-wifi/index.html renascenca-wifi/assets renascenca-wifi/robots.txt portfolio/renascenca-wifi/",
+  "buildCommand": "mkdir -p portfolio; for d in serena-estetica renascenca-wifi; do mkdir -p portfolio/$d; cp -R $d/index.html $d/assets $d/robots.txt portfolio/$d/; done; cp -R serena-estetica/images serena-estetica/favicon.svg portfolio/serena-estetica/",
   "outputDirectory": "portfolio"
 }
