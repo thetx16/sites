@@ -108,3 +108,12 @@
 @media(prefers-reduced-motion:reduce){.editorial-v7 .v7-reveal.v7-wait{opacity:1;translate:none}.editorial-v7 #lp>section:not(.hero),.editorial-v7 #agenda .wrap,.editorial-v7 #lp>section:not(.hero) .btn{animation:none!important}}
 /* Align snap stops with the editorial container, rather than the viewport edge. */
 .editorial-v7 #galeria .gal{scroll-padding-inline:max(22px,calc((100vw - 1144px)/2))}
+
+/* GSAP editorial motion — keep fixed navigation and the intro outside the smooth content. */
+#smooth-wrapper,#smooth-content{width:100%}
+html.trier-smooth{scroll-behavior:auto}
+html.trier-motion .v7-reveal{transition:none}
+html.trier-motion .v7-reveal:focus-within{opacity:1!important;transform:none!important}
+.editorial-v7 .btn:active{transform:translateY(0) scale(.985)}
+.editorial-v7 .sticky{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility .36s}
+@media(prefers-reduced-motion:reduce){html.trier-motion .v7-reveal{opacity:1!important;transform:none!important}.editorial-v7 .sticky{transition:none}}
