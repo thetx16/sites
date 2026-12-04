@@ -1,7 +1,7 @@
 /* Trier Wailer V2: camera push, optical defocus, page reveal. */
 .tw-intro-running { overflow: hidden; }
 .tw-intro {
-  --tw-bg: #000; --tw-peak: 2.5;
+  --tw-bg: #000; --tw-peak: 1.78;
   position: fixed; inset: 0; z-index: 2147483000;
   display: grid; place-items: center; overflow: hidden;
   pointer-events: auto; isolation: isolate;
@@ -17,7 +17,7 @@
 }
 .tw-intro__camera {
   transform-origin:center;
-  animation:tw-intro-approach .8s cubic-bezier(.62,.02,.85,.52) 1.85s both;
+  animation:tw-intro-approach 1s cubic-bezier(.33,.08,.45,1) 1.65s both;
 }
 .tw-intro__camera svg { display:block; width:100%; height:auto; overflow:visible; }
 .tw-intro__line {
@@ -38,8 +38,8 @@
 }
 @keyframes tw-intro-defocus {
   0% { opacity:1; filter:blur(0px); }
-  32% { opacity:.85; filter:blur(6px); }
-  100% { opacity:0; filter:blur(24px); }
+  32% { opacity:.9; filter:blur(4px); }
+  100% { opacity:0; filter:blur(16px); }
 }
 @keyframes tw-intro-reveal { 0%,12%{opacity:1} 100%{opacity:0} }
 @media (max-width:600px) { .tw-intro__stage { width:min(53vw, 280px, 85vh); } }

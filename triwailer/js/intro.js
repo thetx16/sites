@@ -49,7 +49,7 @@
       const width=stage.clientWidth * bounds.width / 7430;
       const height=stage.clientWidth * bounds.height / 7430;
       const peak=Math.min(root.clientWidth*.96/width,root.clientHeight*.90/height);
-      root.style.setProperty('--tw-peak',String(Math.max(1,peak)));
+      root.style.setProperty('--tw-peak',String(Math.max(1,Math.min(1.78,peak))));
     };
     fit();
     if(window.ResizeObserver){resizeObserver=new ResizeObserver(fit);resizeObserver.observe(root);}
