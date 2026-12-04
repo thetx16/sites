@@ -13,11 +13,11 @@
 }
 .tw-intro__stage {
   position:relative; width:min(36vw, 460px, 85vh); transform-origin:center;
-  animation:tw-intro-defocus .55s cubic-bezier(.35,.0,.55,1) 2.65s both;
+  animation:tw-intro-defocus .75s cubic-bezier(.35,.0,.55,1) 2.65s both;
 }
 .tw-intro__camera {
   transform-origin:center;
-  animation:tw-intro-approach 1s cubic-bezier(.33,.08,.45,1) 1.65s both;
+  animation:tw-intro-approach 1.75s cubic-bezier(.38,.06,.65,.78) 1.65s both;
 }
 .tw-intro__camera svg { display:block; width:100%; height:auto; overflow:visible; }
 .tw-intro__line {
