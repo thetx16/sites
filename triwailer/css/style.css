@@ -117,42 +117,7 @@ body{overflow-x:hidden} .wrap{width:min(1240px,100%);padding-inline:24px} sectio
  .band{background-position:58% center;min-height:70svh}
 }
 
-/* V4 — revelação cromática localizada; uma única fotografia colorida. */
-@property --trier-wave-radius {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-.hero .bg {
-  --trier-wave-x: 72%;
-  --trier-wave-y: 40%;
-  --trier-wave-radius: 0px;
-  filter: grayscale(1);
-  transition: filter .65s ease;
-}
-@media (hover:hover) and (pointer:fine) {
-  /* Fallback para navegadores sem máscara + backdrop-filter. */
-  .hero.is-wave-active .bg {filter:grayscale(0)}
-  @supports ((backdrop-filter:grayscale(1)) or (-webkit-backdrop-filter:grayscale(1))) and ((mask-image:radial-gradient(circle,transparent,black)) or (-webkit-mask-image:radial-gradient(circle,transparent,black))) {
-    .hero .bg, .hero.is-wave-active .bg {
-      filter:none;
-      transition:--trier-wave-radius .6s cubic-bezier(.22,.65,.3,1);
-    }
-    .hero.is-wave-active .bg {--trier-wave-radius:clamp(180px,25vw,340px)}
-    .hero .bg::before {
-      content:"";
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      -webkit-backdrop-filter:grayscale(1);
-      backdrop-filter:grayscale(1);
-      -webkit-mask-image:radial-gradient(circle at var(--trier-wave-x) var(--trier-wave-y),transparent 0,transparent calc(var(--trier-wave-radius) * .44),#000 max(1px,var(--trier-wave-radius)));
-      mask-image:radial-gradient(circle at var(--trier-wave-x) var(--trier-wave-y),transparent 0,transparent calc(var(--trier-wave-radius) * .44),#000 max(1px,var(--trier-wave-radius)));
-    }
-    .hero .bg::after {pointer-events:none}
-  }
-}
-/* No touch, mantém a estética preto e branco; nenhuma interação involuntária. */
+/* Enquadramento mobile da hero. */
 @media(max-width:819px){.hero .bg{background-position:79% top}}
 @media(prefers-reduced-motion:reduce){.hero .bg{transition:none!important}}
 
@@ -166,9 +131,7 @@ body{overflow-x:hidden} .wrap{width:min(1240px,100%);padding-inline:24px} sectio
   /* Suaviza a presença perto do rosto e da área do texto. */
   -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.52) 27%,rgba(0,0,0,.82) 54%,rgba(0,0,0,.5) 76%,#000 100%);
   mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.52) 27%,rgba(0,0,0,.82) 54%,rgba(0,0,0,.5) 76%,#000 100%);
-  filter:grayscale(1); transition:filter .8s ease;
 }
-.hero.is-wave-active .hero-flora {filter:grayscale(.55)}
 .flora-particle {
   position:absolute; left:var(--x); top:-90px; width:var(--size); height:var(--size);
   opacity:0; filter:blur(var(--blur));
@@ -226,11 +189,9 @@ body{overflow-x:hidden} .wrap{width:min(1240px,100%);padding-inline:24px} sectio
    CSS puro; a camada original V5 continua intacta. */
 .hero-flora-depth {
  position:absolute; inset:0; z-index:1; pointer-events:none; overflow:hidden;
- filter:grayscale(1); transition:filter .8s ease;
  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.43) 30%,#000 56%,rgba(0,0,0,.63) 78%,#000);
  mask-image:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.43) 30%,#000 56%,rgba(0,0,0,.63) 78%,#000);
 }
-.hero.is-wave-active .hero-flora-depth {filter:grayscale(.55)}
 .micro-flora {
  position:absolute; top:-24px; left:var(--mx); width:var(--ms); height:var(--ms);
  opacity:0; filter:blur(var(--mb));

@@ -2,7 +2,6 @@
 'use strict';
 const c=window.HERO_CONFIG, hero=document.querySelector('.hero'), bg=hero.querySelector('.plane--background'), bride=hero.querySelector('.plane--bride'), foreground=hero.querySelector('.plane--foreground');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:767px)');
-const scene=hero.querySelector('.hero-scene');
 const params=new URLSearchParams(location.search);
 if(params.has('preview')||params.get('clean')==='1'||location.hash==='#clean')document.body.classList.add('hero-preview-only');
 let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0;
@@ -34,10 +33,10 @@ function tick(now){frame=0;const dt=last?clamp((now-last)/1000,0,.05):1/60;last=
   const a=1-Math.exp(-c.smoothing*dt);x+=(tx-x)*a;y+=(ty-y)*a;draw();
   if(!auto&&!hasPointer&&Math.abs(x)<.0005&&Math.abs(y)<.0005){x=y=0;draw();last=0;return;}start();
 }
-function reset(){hasPointer=false;targetX=targetY=0;hero.classList.remove('is-wave-active');start();}
-hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hasPointer=true;scene.style.setProperty('--wave-x',`${e.clientX-r.left}px`);scene.style.setProperty('--wave-y',`${e.clientY-r.top}px`);hero.classList.add('is-wave-active');targetX=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);targetY=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);start();},{passive:true});
+function reset(){hasPointer=false;targetX=targetY=0;start();}
+hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hasPointer=true;targetX=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);targetY=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);start();},{passive:true});
 hero.addEventListener('pointerleave',reset);hero.addEventListener('pointercancel',reset);window.addEventListener('blur',reset);
-const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=0;hero.classList.remove('is-wave-active');draw()}else start()};
+const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=0;draw()}else start()};
 reduced.addEventListener('change',sync);fine.addEventListener('change',()=>{reset();sync()});narrow.addEventListener('change',layout);
 if('ResizeObserver'in window)new ResizeObserver(layout).observe(hero);else window.addEventListener('resize',layout);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;hero.classList.toggle('is-offscreen',!visible);if(visible)start();else{reset();stop()}}).observe(hero);
