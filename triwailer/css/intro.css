@@ -44,3 +44,12 @@
 @keyframes tw-intro-reveal { 0%,12%{opacity:1} 100%{opacity:0} }
 @media (max-width:600px) { .tw-intro__stage { width:min(53vw, 280px, 85vh); } }
 @media (prefers-reduced-motion:reduce) { .tw-intro{display:none!important;} }
+
+/* GSAP controls the entire sequence; CSS keyframes remain a no-library fallback. */
+.tw-intro.tw-intro--gsap .tw-intro__backdrop,
+.tw-intro.tw-intro--gsap .tw-intro__stage,
+.tw-intro.tw-intro--gsap .tw-intro__camera,
+.tw-intro.tw-intro--gsap .tw-intro__line,
+.tw-intro.tw-intro--gsap .tw-intro__fill { animation:none; }
+.tw-intro.tw-intro--gsap .tw-intro__line { opacity:0; }
+.tw-intro.tw-intro--gsap .tw-intro__camera { will-change:transform; }
