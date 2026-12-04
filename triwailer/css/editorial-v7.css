@@ -1,10 +1,10 @@
 /* Trier Wailer V7 — original editorial layout; design principles inspired by Confete.
    Isolated from the existing hero and optical/parallax engine. */
-.editorial-v7{--v7-display:'Instrument Serif','Bodoni Moda',Georgia,serif;--v7-gold:#ab8c32;--v7-deepgold:#76571e;--v7-lightgold:#f2dfb8;--v7-radius:24px;--v7-space:clamp(78px,9vw,138px)}
+.editorial-v7{--v7-display:'Instrument Serif',Georgia,serif;--v7-gold:#ab8c32;--v7-deepgold:#76571e;--v7-lightgold:#f2dfb8;--v7-radius:24px;--v7-space:clamp(78px,9vw,138px)}
 .editorial-v7 #lp>section:not(.hero):not(.band){padding-block:var(--v7-space);overflow:hidden}
 .editorial-v7 #lp>section:not(.hero)>.wrap{width:min(1240px,100%);padding-inline:clamp(22px,4vw,48px)}
 .editorial-v7 #lp>section:not(.hero) h2{font-size:clamp(36px,5.35vw,78px);line-height:1.03;letter-spacing:-.043em;text-wrap:balance}
-.editorial-v7 #lp>section:not(.hero) h2 em{font-family:var(--v7-display);font-weight:400;font-size:1.09em;letter-spacing:-.025em;color:var(--v7-deepgold)}
+.editorial-v7 #lp>section:not(.hero) h2 em{font-family:var(--v7-display);font-weight:400;font-size:1.09em;letter-spacing:-.01em;color:var(--v7-deepgold)}
 .editorial-v7 #lp>section.dark h2 em,.editorial-v7 #manifesto h2 em{color:var(--v7-lightgold)}
 .editorial-v7 #lp>section:not(.hero) .eyebrow{display:flex;align-items:center;gap:11px;font-size:10px;letter-spacing:.2em;font-weight:600;margin-bottom:22px}
 .editorial-v7 #lp>section:not(.hero) .eyebrow::before{content:'';width:26px;height:1px;background:currentColor;flex:none}
