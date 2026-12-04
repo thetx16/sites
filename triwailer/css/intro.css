@@ -9,15 +9,15 @@
 .tw-intro[data-theme="light"] { --tw-bg: #fff; }
 .tw-intro__backdrop {
   position:absolute; inset:0; background:var(--tw-bg);
-  animation:tw-intro-reveal .75s cubic-bezier(.45,0,.2,1) 2.65s both;
+  animation:tw-intro-reveal .6s cubic-bezier(.45,0,.2,1) 2.15s both;
 }
 .tw-intro__stage {
   position:relative; width:min(36vw, 460px, 85vh); transform-origin:center;
-  animation:tw-intro-defocus .75s cubic-bezier(.35,.0,.55,1) 2.65s both;
+  animation:tw-intro-defocus .6s cubic-bezier(.35,.0,.55,1) 2.15s both;
 }
 .tw-intro__camera {
   transform-origin:center;
-  animation:tw-intro-approach 1.75s cubic-bezier(.38,.06,.65,.78) 1.65s both;
+  animation:tw-intro-approach 1.10s cubic-bezier(.32,.08,.6,.78) 1.65s both;
 }
 .tw-intro__camera svg { display:block; width:100%; height:auto; overflow:visible; }
 .tw-intro__line {
