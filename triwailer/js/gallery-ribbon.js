@@ -8,7 +8,7 @@ if(!section)return;
 const original=section.querySelector('.gal'), enhancement=section.querySelector('.tw-ribbon-enhancement');
 const stage=enhancement?.querySelector('.tw-ribbon-stage'),track=enhancement?.querySelector('.tw-ribbon-track');
 if(!original||!stage||!track)return;
-const photos=[...original.querySelectorAll('figure')].map(f=>({src:f.querySelector('img').getAttribute('src'),caption:f.querySelector('figcaption').textContent}));
+const photos=[...original.querySelectorAll('figure')].map(f=>{const img=f.querySelector('img');return {src:img.getAttribute('src'),width:img.getAttribute('width'),height:img.getAttribute('height'),caption:f.querySelector('figcaption').textContent};});
 if(!photos.length)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let phase=.5,count=0,cards=[],width=0,height=0,frame=0,lastTime=0,visible=false,running=!reduced.matches,pointer=null,dragging=false,lastX=0,downX=0,downY=0;
@@ -19,7 +19,7 @@ function rebuild(){
  count=nextCount;track.replaceChildren();
  cards=Array.from({length:count},(_,index)=>{
   const photo=photos[index%photos.length],card=document.createElement('div'),img=document.createElement('img'),caption=document.createElement('span');
-  card.className='tw-ribbon-card';img.src=photo.src;img.alt='';img.decoding='async';img.draggable=false;
+  card.className='tw-ribbon-card';if(photo.width)img.width=Number(photo.width);if(photo.height)img.height=Number(photo.height);img.src=photo.src;img.alt='';img.decoding='async';img.draggable=false;
   caption.className='tw-ribbon-caption';caption.textContent=photo.caption;
   card.append(img,caption);track.append(card);return card;
  });
