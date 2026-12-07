@@ -29,8 +29,8 @@ function draw(){
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
 function start(){if(!frame&&visible&&!document.hidden&&!reduced.matches&&!document.documentElement.classList.contains('tw-intro-running'))frame=requestAnimationFrame(tick);}
-function tick(now){frame=0;const dt=last?clamp((now-last)/1000,0,.05):1/60;last=now;clock+=dt;
-  const auto=!fine.matches, idle=auto?0.72:c.idleAmplitude;
+function tick(now){frame=0;if(narrow.matches&&!fine.matches&&last&&now-last<31){start();return;}const dt=last?clamp((now-last)/1000,0,.05):1/60;last=now;clock+=dt;
+  const auto=!fine.matches, idle=auto?(narrow.matches?.48:.72):c.idleAmplitude;
   const tx=hasPointer?targetX:(auto?Math.sin(clock*c.idleSpeed)*idle:0),ty=hasPointer?targetY:(auto?Math.sin(clock*c.idleSpeed*.73+.8)*idle*.5:0);
   const a=1-Math.exp(-c.smoothing*dt);x+=(tx-x)*a;y+=(ty-y)*a;draw();
   if(!auto&&Math.abs(x-tx)<.0005&&Math.abs(y-ty)<.0005){last=0;return;}start();

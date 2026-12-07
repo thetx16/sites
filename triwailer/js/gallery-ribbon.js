@@ -41,10 +41,10 @@ function render(){
   const weight=(1-d)**power,depth=a+(1-a)*weight;
   const x=radius*Math.sign(u)*(a*d+(1-a)*(1-(1-d)**(power+1))/(power+1))/integral;
   const scale=baseScale*depth,y=height*.075*(1-weight),card=cards[i];
-  card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+') rotateY('+(u*12).toFixed(2)+'deg)';
+  card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+')'+(mobile?'':' rotateY('+(u*12).toFixed(2)+'deg)');
   card.style.zIndex=String(Math.round(weight*1000));
   card.style.visibility=Math.abs(x)>width/2+peakWidth*depth*.56+16?'hidden':'visible';
-  card.style.filter='brightness('+(mobile?.94+.06*weight:.75+.25*weight).toFixed(2)+')';
+  card.style.filter=mobile?'none':'brightness('+(.75+.25*weight).toFixed(2)+')';
   card.style.opacity=mobile?'1':(.65+.35*weight).toFixed(3);
  }
 }
@@ -52,7 +52,8 @@ function stop(){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;}
 function schedule(){if(!frame&&running&&visible&&!document.hidden&&!dragging&&!shiftTween){lastTime=0;frame=requestAnimationFrame(tick);}}
 function tick(now){
  frame=0;
- const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
+ if(width<820&&lastTime&&now-lastTime<31){if(running&&visible&&!document.hidden&&!dragging)frame=requestAnimationFrame(tick);return;}
+ const dt=lastTime?Math.min((now-lastTime)/1000,.07):0;lastTime=now;
  phase=wrap(phase+dt*.019);render();
  if(running&&visible&&!document.hidden&&!dragging)frame=requestAnimationFrame(tick);
  else lastTime=0;
