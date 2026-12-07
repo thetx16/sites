@@ -398,6 +398,41 @@ body.hero-preview-only .tw-site-petals{display:none}
  body.editorial-v7 #experiencia .tw-steps-photo-note{font-size:10px;line-height:12px}
 }
 </style>
+<style id="tw-mobile-hero-polish-v26">
+@media(max-width:819px){
+ /* Keep the logo in the content flow, below the protected portrait area.
+    The desktop logo remains in its original absolute position. */
+ body.editorial-v7 #hero:not(.tw-film){display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0}
+ body.editorial-v7 #hero .tw-film-stage{background-color:#171210}
+ body.editorial-v7 #hero .logo:not([hidden]){
+  position:relative;inset:auto;transform:none;flex:none;display:block;
+  width:clamp(116px,34vw,145px);height:auto;max-height:none;
+  margin:var(--tw-hero-clear) auto 10px;object-fit:contain;z-index:4;
+ }
+ body.editorial-v7 #hero .brand-fallback:not([hidden]){width:auto;font-size:17px;text-align:center}
+ body.editorial-v7 #hero .logo[hidden]{display:none!important}
+ body.editorial-v7 #hero .wrap{margin:0 auto;padding-top:0}
+ /* Blend the entire photographic group into the identical stage colour.
+    Complete the opaque gradient before the raster edge, and feather the
+    remaining edge itself. Only the inner planes receive parallax transforms. */
+ body.editorial-v7 #hero .hero-scene,
+ html.tw-film-enabled body.editorial-v7 #hero .tw-film-stage .hero-scene{
+  inset:0 0 auto;height:var(--tw-hero-photo);overflow:hidden;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  transform:none!important;background:#171210;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 77%,rgba(0,0,0,.86) 84%,rgba(0,0,0,.35) 91%,transparent 98%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 77%,rgba(0,0,0,.86) 84%,rgba(0,0,0,.35) 91%,transparent 98%,transparent 100%);
+ }
+ body.editorial-v7 #hero .hero-scene .readability{
+  inset:0;background:linear-gradient(180deg,rgba(23,18,16,.23) 0%,rgba(23,18,16,0) 18%,rgba(23,18,16,0) 40%,rgba(23,18,16,.18) 54%,rgba(23,18,16,.51) 69%,rgba(23,18,16,.86) 81%,#171210 90%,#171210 100%);
+ }
+ html.tw-intro-running #hero .logo{opacity:0!important}
+ html.tw-hero-copy-ready #hero .logo:not([hidden]){animation:tw-copy-once .95s cubic-bezier(.22,1,.36,1) both!important}
+}
+@media(max-width:819px) and (prefers-reduced-motion:reduce){
+ html.tw-intro-running #hero .logo,html.tw-hero-copy-ready #hero .logo:not([hidden]){opacity:1!important;animation:none!important;translate:none!important}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
