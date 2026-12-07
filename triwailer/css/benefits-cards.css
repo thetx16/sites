@@ -81,3 +81,16 @@
 #diferencial .tw-benefit-bride{position:absolute;z-index:2;inset:auto auto -8px 50%;height:calc(100% + 32px);width:110%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0);filter:drop-shadow(0 12px 12px #30221823);pointer-events:none;}
 @media(max-width:1000px){#diferencial .tw-benefit-bride{height:calc(100% + 22px);width:104%;bottom:-5px;}}
 @media(prefers-reduced-motion:reduce){#diferencial .tw-benefit-bride{transform:translateX(-50%)!important;}}
+
+/* Approved transparent photograph — keep original alpha, no SVG clipping. */
+#diferencial .tw-benefit-bride{
+ inset:auto auto -5px 54%;width:139%;height:calc(100% + 40px);
+ object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 10px 12px #30221819);
+}
+@media(min-width:1001px) and (max-width:1150px){
+ #diferencial .tw-benefit-bride{width:132%;left:53%;height:calc(100% + 28px);}
+}
+@media(max-width:1000px){
+ #diferencial .tw-benefit-bride{left:50%;width:108%;height:calc(100% + 24px);bottom:-4px;}
+}

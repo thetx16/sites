@@ -1,0 +1,22 @@
+/* Approved bridal portrait — continuous, softly graduated overlay. */
+#thanks{position:relative;isolation:isolate;min-height:100svh;background:#171210;color:#f7f0e6;overflow:hidden;}
+#thanks .img{
+ position:absolute;inset:0 0 auto;z-index:-1;
+ height:clamp(470px,56vw,850px);width:100%;
+ background-color:#171210;
+ background-image:linear-gradient(180deg,rgba(23,18,16,.09) 0%,rgba(23,18,16,.15) 24%,rgba(23,18,16,.31) 47%,rgba(23,18,16,.59) 68%,rgba(23,18,16,.88) 87%,#171210 100%),url('../assets/obrigado-retrato-aprovado.png');
+ background-size:100% 100%,cover;
+ background-position:center,center top;
+ background-repeat:no-repeat;pointer-events:none;
+}
+#thanks .wrap{position:relative;max-width:900px;padding:clamp(245px,29vw,435px) 24px 70px;margin:0 auto;}
+#thanks .eyebrow{color:#e6c784;}
+#thanks h1{text-wrap:balance;text-shadow:0 2px 24px #17121044;}
+#thanks h1 em{color:#f2dfb8;}
+#thanks .lead{max-width:680px;margin-inline:auto;}
+#thanks .btn{border-radius:999px;}
+@media(max-width:700px){
+ #thanks .img{height:clamp(440px,105vw,570px);background-position:center,60% top;}
+ #thanks .wrap{padding:clamp(230px,58vw,310px) 20px 60px;}
+ #thanks h1{font-size:clamp(34px,9vw,48px);}
+}
