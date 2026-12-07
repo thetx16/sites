@@ -32,7 +32,7 @@ function update(){
   if(b!==lastMobileShift){grid.style.setProperty('--steps-mobile-shift',b);lastMobileShift=b;}
  }
  if(!visible)return;
- const focal=mobile.matches?clamp(Math.max(innerHeight*.48,visual.getBoundingClientRect().bottom+30),innerHeight*.48,innerHeight*.78):innerHeight*.44;
+ const focal=mobile.matches?clamp(Math.max(innerHeight*.48,visualColumn.getBoundingClientRect().bottom+22),innerHeight*.48,innerHeight*.78):innerHeight*.44;
  let index=0;
  for(let i=steps.length-1;i>=0;i--){if(steps[i].getBoundingClientRect().top<=focal){index=i;break;}}
  if(pendingJump!==null){index=pendingJump;}

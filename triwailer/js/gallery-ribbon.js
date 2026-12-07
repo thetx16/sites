@@ -14,7 +14,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let phase=.5,count=0,cards=[],width=0,height=0,frame=0,lastTime=0,visible=false,running=!reduced.matches,pointer=null,dragging=false,lastX=0,downX=0,downY=0;
 const wrap=v=>((v%1)+1)%1;
 function rebuild(){
- const nextCount=photos.length*(width<700?1:2);
+ const nextCount=photos.length*(width<820?1:2);
  if(count===nextCount)return;
  count=nextCount;track.replaceChildren();
  cards=Array.from({length:count},(_,index)=>{
@@ -28,14 +28,14 @@ function render(){
  if(!width||!height)return;
  rebuild();
  // The central image is closest to the viewer; both edges recede symmetrically.
- const mobile=width<700;
- const a=mobile?.32:.22,power=1.28;
+ const mobile=width<820;
+ const a=mobile?.24:.22,power=1.28;
  const integral=a+(1-a)/(power+1);
- const peakWidth=Math.min(width*(mobile?.48:.29),height*.88*240/320);
+ const peakWidth=Math.min(width*(mobile?.50:.29),height*.88*240/320);
  const baseScale=peakWidth/240;
  // Integral spacing follows the same perspective curve as size.
  // Put the loop seam completely outside the visible area.
- const radius=width/2+peakWidth*a/2+12;
+ const radius=mobile?width*.76:width/2+peakWidth*a/2+12;
  for(let i=0;i<count;i++){
   const u=wrap(i/count+phase)*2-1,d=Math.abs(u);
   const weight=(1-d)**power,depth=a+(1-a)*weight;
@@ -43,8 +43,8 @@ function render(){
   const scale=baseScale*depth,y=height*.075*(1-weight),card=cards[i];
   card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+') rotateY('+(u*12).toFixed(2)+'deg)';
   card.style.zIndex=String(Math.round(weight*1000));
-  card.style.filter='brightness('+(.75+.25*weight).toFixed(2)+')';
-  card.style.opacity=(.65+.35*weight).toFixed(3);
+  card.style.filter='brightness('+(mobile?.94+.06*weight:.75+.25*weight).toFixed(2)+')';
+  card.style.opacity=mobile?'1':(.65+.35*weight).toFixed(3);
  }
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;}

@@ -1,19 +1,19 @@
 (()=>{
 'use strict';
 const c=window.HERO_CONFIG, hero=document.querySelector('.hero'), bg=hero.querySelector('.plane--background'), bride=hero.querySelector('.plane--bride'), foreground=hero.querySelector('.plane--foreground');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:767px)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:819px)');
 const params=new URLSearchParams(location.search);
 if(params.has('preview')||params.get('clean')==='1'||location.hash==='#clean')document.body.classList.add('hero-preview-only');
 let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function layout(){
-  w=hero.clientWidth;h=hero.clientHeight;
+  w=hero.clientWidth;h=narrow.matches?(hero.querySelector('.hero-scene')?.clientHeight||hero.clientHeight):hero.clientHeight;
   const bw=Math.max(w,h*c.aspect)*c.background.overscan,bh=bw/c.aspect;
   Object.assign(bg.style,{width:`${bw}px`,height:`${bh}px`,left:`${(w-bw)/2}px`,top:`${(h-bh)/2}px`});
-  const mobile=narrow.matches, sh=h*(mobile?c.mobile.subjectHeight:c.bride.height), sw=sh*c.aspect;
-  const anchor=mobile?c.mobile.faceAnchor:.765;
+  const mobile=narrow.matches, sh=h*(mobile?.98:c.bride.height), sw=sh*c.aspect;
+  const anchor=mobile?.56:.765;
   const left=Math.max(w-sw+(mobile?15:42),w*anchor-sw*c.bride.faceX) - (mobile?0:Math.min(c.bride.offsetLeftMax,w*c.bride.offsetLeftRatio));
-  const top=h-sh+(mobile?h*.025:h*.035);
+  const top=h-sh+(mobile?0:h*.035);
   Object.assign(bride.style,{width:`${sw}px`,height:`${sh}px`,left:`${left}px`,top:`${top}px`});
   const fw=Math.max(w,h*c.aspect)*c.foreground.overscan,fh=fw/c.aspect;
   Object.assign(foreground.style,{width:`${fw}px`,height:`${fh}px`,left:`${(w-fw)/2}px`,top:`${(h-fh)/2}px`});
@@ -38,7 +38,7 @@ hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.poi
 hero.addEventListener('pointerleave',reset);hero.addEventListener('pointercancel',reset);window.addEventListener('blur',reset);
 const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=0;draw()}else start()};
 reduced.addEventListener('change',sync);fine.addEventListener('change',()=>{reset();sync()});narrow.addEventListener('change',layout);
-if('ResizeObserver'in window)new ResizeObserver(layout).observe(hero);else window.addEventListener('resize',layout);
+if('ResizeObserver'in window){const ro=new ResizeObserver(layout);ro.observe(hero);ro.observe(hero.querySelector('.hero-scene'));}else window.addEventListener('resize',layout);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;hero.classList.toggle('is-offscreen',!visible);if(visible)start();else{reset();stop()}}).observe(hero);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 document.addEventListener('trier:intro-layout',layout);
