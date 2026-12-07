@@ -73,3 +73,11 @@
 @media(max-width:700px){
  #diferencial .tw-benefit-visual{width:100%;max-width:380px;min-height:clamp(300px,94vw,420px);margin:0 auto;}
 }
+
+/* Real photograph: independently clipped layer above the matching ivory glass panel. */
+#diferencial .tw-benefit-visual{z-index:2;overflow:visible;}
+#diferencial .tw-benefit-scene{overflow:visible;}
+#diferencial .tw-benefit-backdrop{inset:0;background:linear-gradient(145deg,#ffffffb8,#fffaf15c);border:1px solid #ab8c3235;border-radius:18px;box-shadow:0 5px 22px #48351e08;backdrop-filter:blur(8px);}
+#diferencial .tw-benefit-bride{position:absolute;z-index:2;inset:auto auto -8px 50%;height:calc(100% + 32px);width:110%;max-width:none;max-height:none;object-fit:contain;object-position:center bottom;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0);filter:drop-shadow(0 12px 12px #30221823);pointer-events:none;}
+@media(max-width:1000px){#diferencial .tw-benefit-bride{height:calc(100% + 22px);width:104%;bottom:-5px;}}
+@media(prefers-reduced-motion:reduce){#diferencial .tw-benefit-bride{transform:translateX(-50%)!important;}}
