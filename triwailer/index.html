@@ -76,7 +76,7 @@ body.editorial-v7 #experiencia .tw-steps-heading h2 .tw-word span,body.editorial
 </style>
 <style id="tw-reveal-lens-v13">
 .tw-word,.tw-film-word,.tw-finale-word{clip-path:none;}
-.tw-ink{white-space:normal}
+.tw-ink{white-space:nowrap}.tw-ring-holder{display:inline-block;position:relative}
 .tw-ink svg{pointer-events:none}
 .tw-film-word .tw-film-char{opacity:1}
 @media(prefers-reduced-motion:reduce){.tw-word,.tw-film-word,.tw-finale-word{clip-path:none!important}}
@@ -427,7 +427,7 @@ function start(){
   let path=h.querySelector('.tw-static-ink path');
   if(marked[s.id]){
    const em=h.querySelector('em'),target=em?.lastElementChild;
-   if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8');path.setAttribute('pathLength','1');svg.append(path);target.parentElement.append(svg);target.classList.remove('tw-ink');target.parentElement.classList.add('tw-ink');}
+   if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8');path.setAttribute('pathLength','1');svg.append(path);const ring=document.createElement('span');ring.className='tw-ink tw-ring-holder';target.classList.remove('tw-ink');target.replaceWith(ring);ring.append(target,svg);}
   }
   window.trierMotion?.add(h,chars,{title:true,typed:true,path});
  }
