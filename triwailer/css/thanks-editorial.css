@@ -4,7 +4,7 @@
  position:absolute;inset:0 0 auto;z-index:-1;
  height:clamp(470px,56vw,850px);width:100%;
  background-color:#171210;
- background-image:linear-gradient(180deg,rgba(23,18,16,.09) 0%,rgba(23,18,16,.15) 24%,rgba(23,18,16,.31) 47%,rgba(23,18,16,.59) 68%,rgba(23,18,16,.88) 87%,#171210 100%),url('../assets/obrigado-retrato-aprovado.png');
+ background-image:linear-gradient(180deg,rgba(23,18,16,.09) 0%,rgba(23,18,16,.15) 24%,rgba(23,18,16,.31) 47%,rgba(23,18,16,.59) 68%,rgba(23,18,16,.88) 87%,#171210 100%),url('../assets/obrigado-retrato-aprovado.webp');
  background-size:100% 100%,cover;
  background-position:center,center top;
  background-repeat:no-repeat;pointer-events:none;

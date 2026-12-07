@@ -13,5 +13,6 @@ mkdir -p portfolio/triwailer/obrigado
 cp -R triwailer/obrigado/. portfolio/triwailer/obrigado/
 
 (cd arquitetura-moura && npm ci --ignore-scripts --no-audit --no-fund && BASE_PATH=/arquitetura-moura/ npm run build)
+node triwailer/optimize-images.cjs
 mkdir -p portfolio/arquitetura-moura
 cp -R arquitetura-moura/dist/. portfolio/arquitetura-moura/

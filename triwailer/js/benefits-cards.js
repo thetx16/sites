@@ -11,7 +11,7 @@ function clearTimer(){clearTimeout(timer);timer=0;}
 function schedule(){clearTimer();if(!disposed&&visible&&!document.hidden&&!reduced.matches&&!paused&&!hover&&!focus)timer=setTimeout(()=>select((current+1)%photos.length,false),2000);}
 function getImage(i){
  if(images[i])return images[i];
- const img=new Image(1086,1448);
+ const img=new Image(950,1267);
  img.className='tw-benefit-bride';img.alt=photos[i][1];img.decoding='async';img.setAttribute('aria-hidden','true');
  img.src='assets/vestidos/'+photos[i][0]+'.webp';scene.append(img);images[i]=img;return img;
 }
