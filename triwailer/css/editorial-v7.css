@@ -157,3 +157,47 @@ html.trier-motion .v7-reveal:focus-within{opacity:1!important;transform:none!imp
  #tranquilidade .trier-review blockquote p{font-size:16px;line-height:1.55;}
  #tranquilidade .trier-review figcaption{font-size:11px;}
 }
+
+/* Editorial split — balanced photography without forced cropping. */
+.editorial-v7 #historia>.wrap,
+.editorial-v7 #curadoria>.wrap{
+ width:min(1240px,100%);max-width:1240px!important;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:clamp(32px,5vw,72px);align-items:center;text-align:left;
+ padding-inline:clamp(24px,4vw,48px);
+}
+.editorial-v7 #historia .v7-story-copy,
+.editorial-v7 #curadoria .cur>div{min-width:0;max-width:520px;text-align:left!important;}
+.editorial-v7 #historia .lead,
+.editorial-v7 #curadoria .lead{max-width:510px;line-height:1.7;}
+/* The family portrait is landscape: retain its original 1600 × 1067 composition. */
+.editorial-v7 #historia>.wrap>img{
+ grid-column:2;grid-row:1;width:100%!important;max-width:560px!important;
+ height:auto!important;max-height:none;aspect-ratio:auto;
+ object-fit:contain;object-position:center;justify-self:center;
+ align-self:center;margin:0!important;border-radius:18px;
+}
+/* Rental portrait: preserve its native proportions and avoid oversized imagery. */
+.editorial-v7 #curadoria>.wrap>img{
+ grid-column:1;grid-row:1;width:min(100%,420px);max-width:420px;
+ height:auto!important;max-height:none;aspect-ratio:auto;
+ object-fit:contain;object-position:center;justify-self:center;
+ align-self:center;margin:0!important;border-radius:18px;
+}
+.editorial-v7 #curadoria .cur>div{grid-column:2;grid-row:1;}
+@media(max-width:900px){
+ .editorial-v7 #historia>.wrap,.editorial-v7 #curadoria>.wrap{
+  grid-template-columns:minmax(0,1fr);gap:30px;max-width:680px!important;
+ }
+ .editorial-v7 #historia .v7-story-copy,.editorial-v7 #curadoria .cur>div{
+  grid-column:1;grid-row:1;max-width:none;
+ }
+ .editorial-v7 #historia>.wrap>img,.editorial-v7 #curadoria>.wrap>img{
+  grid-column:1;grid-row:2;max-width:100%!important;
+ }
+ .editorial-v7 #curadoria>.wrap>img{width:min(100%,380px);}
+}
+@media(max-width:600px){
+ .editorial-v7 #historia>.wrap,.editorial-v7 #curadoria>.wrap{padding-inline:20px;gap:24px;}
+ .editorial-v7 #historia>.wrap>img,.editorial-v7 #curadoria>.wrap>img{border-radius:14px;}
+}
