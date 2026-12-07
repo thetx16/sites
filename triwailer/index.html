@@ -84,6 +84,17 @@ body.editorial-v7 #experiencia .tw-steps-heading h2 .tw-word span,body.editorial
 #manifesto .tw-manifesto-lens.is-active{opacity:1}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){#manifesto .tw-manifesto-lens{display:none!important}}
 </style>
+<style id="tw-finale-v14-style">
+#experiencia .tw-steps-finale{padding-top:clamp(30px,5vh,54px);padding-bottom:clamp(190px,42vh,390px);overflow:visible;}
+#experiencia .tw-finale-copy{font-family:var(--v7-display,var(--serif,Georgia));font-weight:400;font-size:clamp(52px,5.65vw,86px);line-height:1.1;letter-spacing:-.045em;color:var(--champ,#f2dfb8);margin:0;white-space:nowrap;text-wrap:nowrap;transform-origin:0% 100%;}
+#experiencia .tw-finale-intro{display:inline-block;font-style:normal;}
+#experiencia .tw-finale-ink{font:inherit;font-style:italic;letter-spacing:-.04em;display:inline-block;position:relative;}
+#experiencia .tw-finale-ink svg{left:-12%;top:-10%;width:124%;height:124%;overflow:visible;pointer-events:none;color:#d7b978;}
+#experiencia .tw-finale-ink path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+@media(max-width:960px){#experiencia .tw-steps-finale{padding-bottom:clamp(170px,38svh,310px)}#experiencia .tw-finale-copy{font-size:clamp(49px,10vw,76px)}}
+@media(max-width:380px){#experiencia .tw-finale-copy{font-size:clamp(40px,12vw,49px)}}
+@media(prefers-reduced-motion:reduce){#experiencia .tw-finale-copy{opacity:1!important;visibility:visible!important;transform:none!important}#experiencia .tw-finale-ink path{stroke-dashoffset:0!important}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -199,7 +210,7 @@ body.editorial-v7 #experiencia .tw-steps-heading h2 .tw-word span,body.editorial
  </li></ol></div>
  <div class="tw-steps-finale">
   <div class="tw-finale-label"><span aria-hidden="true">✓</span> 05 / 05 · A sua experiência</div>
-  <p class="tw-finale-copy">Um vestido que só poderia ser <em class="tw-finale-ink">seu.<svg viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M104 11 C79 -2 23 1 7 19 C-10 40 22 57 65 55 C102 54 125 37 116 20 C111 11 95 7 84 6"/></svg></em></p>
+  <p class="tw-finale-copy" aria-label="Só seu."><span class="tw-finale-intro">Só</span> <em class="tw-finale-ink">seu.<svg viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M104 11 C79 -2 23 1 7 19 C-10 40 22 57 65 55 C102 54 125 37 116 20 C111 11 95 7 84 6"/></svg></em></p>
  </div></div>
 </div><div class="tw-steps-mobile-cta"><a class="btn" href="#agendar">Quero viver essa experiência</a></div>
 </div></section>
@@ -546,33 +557,35 @@ const layout=matchMedia('(max-width:819px)');
 layout.addEventListener('change',()=>{cleanup();init();});
 });
 </script>
-<script id="tw-finale-v10">
+<script id="tw-finale-v14">
 document.addEventListener('DOMContentLoaded',()=>{
  const g=window.gsap,ST=window.ScrollTrigger,finale=document.querySelector('.tw-steps-finale');
  if(!g||!ST||!finale)return;
+ const line=finale.querySelector('.tw-finale-copy'),label=finale.querySelector('.tw-finale-label'),path=finale.querySelector('.tw-finale-ink path');
+ if(!line||!label||!path)return;
  const media=g.matchMedia();
- media.add('(prefers-reduced-motion: no-preference)',()=>{
-  const line=finale.querySelector('.tw-finale-copy'),label=finale.querySelector('.tw-finale-label'),path=finale.querySelector('path');
-  const original=line.innerHTML,oldLabel=line.getAttribute('aria-label');
-  line.setAttribute('aria-label',line.textContent);
-  const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT),nodes=[],words=[];
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){
-   const frag=document.createDocumentFragment();
-   for(const word of node.data.split(/(\s+)/)){
-    if(!word)continue;
-    if(/^\s+$/.test(word)){frag.append(document.createTextNode(word));continue;}
-    const el=document.createElement('span');el.className='tw-finale-word';el.setAttribute('aria-hidden','true');el.textContent=word;frag.append(el);words.push(el);
-   }
-   node.replaceWith(frag);
-  }
-  const mobile=matchMedia('(max-width:960px)');
-  const timeline=g.timeline({scrollTrigger:{trigger:finale,start:()=>mobile.matches?'top 68%':'top 82%',end:()=>mobile.matches?'top 42%':'top 32%',scrub:.35,invalidateOnRefresh:true}});
-  timeline.fromTo(label,{opacity:.65,y:6},{opacity:1,y:0,duration:.18,ease:'none'},0)
-   .fromTo(words,{clipPath:'inset(-30% 100% -30% 0%)'},{clipPath:'inset(-30% 0% -30% 0%)',duration:.25,stagger:{amount:.36},ease:'none'},.12)
-   .fromTo(path,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.inOut'},.68);
-  return ()=>{line.innerHTML=original;if(oldLabel===null)line.removeAttribute('aria-label');else line.setAttribute('aria-label',oldLabel);};
- });
+ function build(){
+  media.add('(prefers-reduced-motion: no-preference)',()=>{
+   const length=path.getTotalLength();
+   if(!Number.isFinite(length)||length<=0)return;
+   const mobile=matchMedia('(max-width:960px)');
+   const timeline=g.timeline({scrollTrigger:{
+    id:'tw-experience-finale-v14',trigger:finale,
+    start:()=>mobile.matches?'top 94%':'top 92%',
+    end:()=>mobile.matches?'top 51%':'top 35%',
+    scrub:.25,invalidateOnRefresh:true
+   }});
+   timeline.fromTo(label,{opacity:0,y:9},{opacity:1,y:0,duration:.22,ease:'power2.out'},0)
+    .fromTo(line,{autoAlpha:0,scale:.86,yPercent:28,transformOrigin:'0% 100%'},{autoAlpha:1,scale:1,yPercent:0,duration:.75,ease:'expo.out'},.16)
+    .fromTo(path,{attr:{'stroke-dasharray':length+' '+length,'stroke-dashoffset':length}},{attr:{'stroke-dashoffset':0},duration:.8,ease:'power2.inOut'},.72)
+    .to({},{duration:.22});
+   return ()=>{path.removeAttribute('stroke-dasharray');path.removeAttribute('stroke-dashoffset');};
+  });
+  ST.refresh();
+ }
+ if(document.documentElement.classList.contains('tw-intro-running')){
+  document.addEventListener('trier:intro-end',build,{once:true});
+ }else build();
  document.fonts?.ready.then(()=>ST.refresh());
 });
 </script>
