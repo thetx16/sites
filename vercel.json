@@ -78,6 +78,11 @@
       "source": "/triwailer/obrigado/index.html",
       "destination": "/triwailer/obrigado/",
       "permanent": true
+    },
+    {
+      "source": "/triwailer/privacidade/index.html",
+      "destination": "/triwailer/privacidade/",
+      "permanent": true
     }
   ]
 }

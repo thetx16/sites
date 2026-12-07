@@ -15,4 +15,4 @@ const sticky=$('sticky'),hero=$('hero'),agendar=$('agendar');function updateStic
 const gallery=document.querySelector('.gal');document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{const step=gallery.querySelector('figure').getBoundingClientRect().width+18;gallery.scrollBy({left:Number(b.dataset.dir)*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
 
 
-document.querySelectorAll('a[href="#privacidade"]').forEach(a=>a.addEventListener('click',()=>{$('privacidade').open=true}));
+

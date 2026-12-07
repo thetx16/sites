@@ -11,6 +11,8 @@ done
 # Include the Trier Wailer thank-you page and its relative assets.
 mkdir -p portfolio/triwailer/obrigado
 cp -R triwailer/obrigado/. portfolio/triwailer/obrigado/
+mkdir -p portfolio/triwailer/privacidade
+cp -R triwailer/privacidade/. portfolio/triwailer/privacidade/
 
 (cd arquitetura-moura && npm ci --ignore-scripts --no-audit --no-fund && BASE_PATH=/arquitetura-moura/ npm run build)
 node triwailer/optimize-images.cjs
