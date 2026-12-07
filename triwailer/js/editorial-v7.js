@@ -19,10 +19,17 @@ function reveal(els,immediate=false){
  pending.forEach(el=>{revealed.add(el);animated.add(el);});
  g.to(pending,{opacity:1,y:0,duration:immediate?0:.78,ease:'power3.out',stagger:immediate?0:.075,overwrite:true,clearProps:'opacity,transform',onComplete:()=>pending.forEach(el=>animated.delete(el))});
 }
+function resetReveal(els){
+ for(const el of els){
+  if(el.contains(document.activeElement))continue;
+  revealed.delete(el);animated.delete(el);g.killTweensOf(el);
+  g.set(el,{opacity:0,y:desktop.matches?22:14});
+ }
+}
 function clearMotion(){
  triggers.forEach(t=>t.kill());triggers=[];
  for(const el of nodes){g.killTweensOf(el);g.set(el,{clearProps:'opacity,transform'});el.classList.remove('v7-wait');}
- animated.clear();
+ animated.clear();revealed.clear();
  if(smoother){smoother.kill();smoother=null;}
  root.classList.remove('trier-smooth','trier-motion');
  root.style.removeProperty('scroll-behavior');document.body.style.removeProperty('scroll-behavior');
@@ -36,13 +43,12 @@ function build(){
   try{smoother=SS.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:.8,smoothTouch:0,effects:false,normalizeScroll:false,onUpdate:()=>window.updateSticky?.()});}
   catch(e){SS.get()?.kill();smoother=null;root.classList.remove('trier-smooth');root.style.removeProperty('scroll-behavior');document.body.style.removeProperty('scroll-behavior');}
  }
- const pending=nodes.filter(el=>!revealed.has(el));
- for(const el of pending){
-  if(el.getBoundingClientRect().top<innerHeight*.96||el.contains(document.activeElement)){revealed.add(el);}
-  else g.set(el,{opacity:0,y:desktop.matches?22:14});
+ for(const el of nodes){
+  const r=el.getBoundingClientRect();
+  if((r.top<innerHeight&&r.bottom>0)||el.contains(document.activeElement))revealed.add(el);
+  else resetReveal([el]);
  }
- const waiting=pending.filter(el=>!revealed.has(el));
- if(waiting.length)triggers=ST.batch(waiting,{start:'top 94%',once:true,interval:.075,batchMax:4,onEnter:batch=>reveal(batch),onEnterBack:batch=>reveal(batch)});
+ if(nodes.length)triggers=ST.batch(nodes,{start:'top bottom',end:'bottom top',interval:.045,batchMax:4,onEnter:batch=>reveal(batch),onEnterBack:batch=>reveal(batch),onLeave:batch=>resetReveal(batch),onLeaveBack:batch=>resetReveal(batch)});
  ST.refresh();
 }
 function queueRefresh(){cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(()=>ST.refresh());}

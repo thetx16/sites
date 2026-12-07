@@ -146,7 +146,7 @@ html.tw-film-enabled #hero.tw-film::before,html.tw-film-enabled #manifesto.tw-fi
  <div class="tw-steps-meta"><span class="tw-steps-phase">ETAPA 01 / 05</span><div class="tw-steps-dots" role="group" aria-label="Selecionar etapa"><button type="button" data-step-jump="0" aria-label="Etapa 1: Você é ouvida" aria-current="step"><span></span></button><button type="button" data-step-jump="1" aria-label="Etapa 2: O seu vestido ganha traço"><span></span></button><button type="button" data-step-jump="2" aria-label="Etapa 3: A matéria do seu sonho"><span></span></button><button type="button" data-step-jump="3" aria-label="Etapa 4: O dia em que você se vê"><span></span></button><button type="button" data-step-jump="4" aria-label="Etapa 5: O seu grande dia"><span></span></button></div></div>
  <p class="tw-steps-photo-note">Imagens ilustrativas da coleção</p>
  </div></div>
- <div class="tw-steps-timeline"><div class="tw-steps-rail" aria-hidden="true"><span></span></div>
+ <div class="tw-steps-timeline"><div class="tw-steps-list-track"><div class="tw-steps-rail" aria-hidden="true"><span></span></div>
  <ol class="tw-steps-list"><li class="tw-step is-active" data-step="0" id="experiencia-etapa-1">
  <span class="tw-step-marker" aria-hidden="true"></span>
  <button type="button" class="tw-step-index" data-step-jump="0" aria-current="step">Etapa I <span aria-hidden="true">/ 01</span></button>
@@ -172,6 +172,10 @@ html.tw-film-enabled #hero.tw-film::before,html.tw-film-enabled #manifesto.tw-fi
  <button type="button" class="tw-step-index" data-step-jump="4">Etapa V <span aria-hidden="true">/ 05</span></button>
  <h3>O seu grande dia</h3><p>Você entra e não precisa pensar no vestido. Só viver.</p>
  </li></ol></div>
+ <div class="tw-steps-finale">
+  <div class="tw-finale-label"><span aria-hidden="true">✓</span> 05 / 05 · A sua experiência</div>
+  <p class="tw-finale-copy">Um vestido que só poderia ser <em class="tw-finale-ink">seu.<svg viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M104 11 C79 -2 23 1 7 19 C-10 40 22 57 65 55 C102 54 125 37 116 20 C111 11 95 7 84 6"/></svg></em></p>
+ </div></div>
 </div><div class="tw-steps-mobile-cta"><a class="btn" href="#agendar">Quero viver essa experiência</a></div>
 </div></section>
 <section class="tw-benefits" id="diferencial">
@@ -342,13 +346,17 @@ function start(){
    const em=h.querySelector('em'),target=em?.lastElementChild;
    if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8');path.setAttribute('pathLength','1');svg.append(path);target.append(svg);}
   }
-  if(g&&st&&h.getBoundingClientRect().top>innerHeight*.85){
+  if(g&&st){
    const typed=s.id==='para-quem'||s.id==='historia';
    const tl=g.timeline({paused:true});
-   tl.fromTo(chars,{opacity:0,...(typed?{}:{y:12})},{opacity:1,...(typed?{}:{y:0}),duration:typed?.16:.55,stagger:typed?.022:.085,ease:'power2.out',clearProps:'opacity,transform'});
+   tl.fromTo(chars,{opacity:0,...(typed?{}:{y:12})},{opacity:1,...(typed?{}:{y:0}),duration:typed?.16:.55,stagger:typed?.022:.085,ease:'power2.out'});
    if(path)tl.fromTo(path,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.85,ease:'power2.inOut'},'-=.12');
-   st.create({trigger:h,start:'top 86%',once:true,onEnter:()=>tl.play(),onEnterBack:()=>tl.play()});
-   reduce.addEventListener('change',()=>{if(reduce.matches)tl.progress(1).pause()});
+   const show=()=>{if(reduce.matches){tl.progress(1).pause();return;}tl.restart();};
+   const reset=()=>{if(!reduce.matches)tl.pause(0);};
+   const r=h.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)tl.progress(1).pause();
+   st.create({trigger:h,start:'top bottom',end:'bottom top',onEnter:show,onEnterBack:show,onLeave:reset,onLeaveBack:reset});
+   reduce.addEventListener('change',()=>{if(reduce.matches)tl.progress(1).pause();else if(h.getBoundingClientRect().top>=innerHeight||h.getBoundingClientRect().bottom<=0)reset();});
   }
  }
  schedule();
@@ -410,9 +418,9 @@ function setup(){
    const mobile=matchMedia('(max-width:819px)').matches;
    const [first,second]=frames;
    // Opening copy is immediately available; only its cinematic entrance is time-based.
-   if(initialHero&&window.scrollY<100){
-    g.fromTo(first.split.chars,{opacity:0},{opacity:1,duration:.23,stagger:.018,ease:'power1.out',clearProps:'opacity',delay:.12});
-   }
+   const heroLetters=g.fromTo(first.split.chars,{opacity:0},{opacity:1,duration:.23,stagger:.018,ease:'power1.out',paused:true,immediateRender:false});
+   if(initialHero&&window.scrollY<100)heroLetters.restart();
+   else heroLetters.progress(1);
    initialHero=false;
    for(const [i,entry] of frames.entries()){
     const {section,frame,split:data}=entry;const stage=frame.firstElementChild;
@@ -436,6 +444,7 @@ function setup(){
      t.to(frame.querySelector('.wrap'),{y:mobile?-5:-12,duration:.52,ease:'sine.inOut'},.68);
     }
    }
+   st.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:()=>heroLetters.restart()});
   });
   st.sort();st.refresh();
  }catch(err){cleanup();st.refresh();console.warn('Trier cinematic fallback',err);}
@@ -448,6 +457,36 @@ if(root.classList.contains('tw-intro-running')){
 reduce.addEventListener('change',()=>{if(reduce.matches){cleanup();st.refresh();}else init();});
 const layout=matchMedia('(max-width:819px)');
 layout.addEventListener('change',()=>{cleanup();init();});
+});
+</script>
+<script id="tw-finale-v10">
+document.addEventListener('DOMContentLoaded',()=>{
+ const g=window.gsap,ST=window.ScrollTrigger,finale=document.querySelector('.tw-steps-finale');
+ if(!g||!ST||!finale)return;
+ const media=g.matchMedia();
+ media.add('(prefers-reduced-motion: no-preference)',()=>{
+  const line=finale.querySelector('.tw-finale-copy'),label=finale.querySelector('.tw-finale-label'),path=finale.querySelector('path');
+  const original=line.innerHTML,oldLabel=line.getAttribute('aria-label');
+  line.setAttribute('aria-label',line.textContent);
+  const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT),nodes=[],words=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+   const frag=document.createDocumentFragment();
+   for(const word of node.data.split(/(\s+)/)){
+    if(!word)continue;
+    if(/^\s+$/.test(word)){frag.append(document.createTextNode(word));continue;}
+    const el=document.createElement('span');el.className='tw-finale-word';el.setAttribute('aria-hidden','true');el.textContent=word;frag.append(el);words.push(el);
+   }
+   node.replaceWith(frag);
+  }
+  const mobile=matchMedia('(max-width:960px)');
+  const timeline=g.timeline({scrollTrigger:{trigger:finale,start:()=>mobile.matches?'top 68%':'top 82%',end:()=>mobile.matches?'top 42%':'top 32%',scrub:.35,invalidateOnRefresh:true}});
+  timeline.fromTo(label,{opacity:0,y:10},{opacity:1,y:0,duration:.18,ease:'none'},0)
+   .fromTo(words,{opacity:0,y:8},{opacity:1,y:0,duration:.25,stagger:{amount:.36},ease:'none'},.12)
+   .fromTo(path,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.inOut'},.68);
+  return ()=>{line.innerHTML=original;if(oldLabel===null)line.removeAttribute('aria-label');else line.setAttribute('aria-label',oldLabel);};
+ });
+ document.fonts?.ready.then(()=>ST.refresh());
 });
 </script>
 </body></html>
