@@ -160,6 +160,36 @@ body.editorial-v7 #manifesto h2{font-size:clamp(36px,min(4.65vw,7vh),66px);line-
  html.tw-film-enabled #manifesto .tw-film-stage{transform:none!important}
 }
 </style>
+<style id="tw-footer-handoff-v19">
+/* A single soft handoff after the logo overlay finishes. No character reset. */
+html.tw-intro-managed #hero .wrap{animation:none!important}
+html.tw-intro-running #hero .wrap{opacity:0!important;pointer-events:none}
+html.tw-hero-copy-ready #hero .wrap{animation:tw-copy-once .95s cubic-bezier(.22,1,.36,1) both!important}
+@keyframes tw-copy-once{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){html.tw-intro-running #hero .wrap,html.tw-hero-copy-ready #hero .wrap{animation:none!important;opacity:1!important;translate:none!important;pointer-events:auto}}
+body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe-area-inset-bottom,0px));text-align:left;color:#e9ded0;border:0;background:transparent}
+.tw-footer-inner{width:min(1144px,100%);margin:auto;border-top:1px solid #d7b97855;padding-top:clamp(42px,6vw,72px)}
+.tw-footer-grid{display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:clamp(24px,5vw,80px);align-items:start;padding-bottom:clamp(36px,5vw,62px)}
+.tw-footer-brand img{display:block;width:clamp(140px,14vw,195px);height:auto;margin:0 0 20px}
+.tw-footer-brand p,.tw-footer-visit p{margin:0 0 14px;font-size:16px;line-height:1.65;color:#e9ded0}
+.tw-footer-kicker{font-size:11px;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;color:#d7b978}
+.tw-footer h2{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f2dfb8;margin:0 0 19px;line-height:1.5}
+.tw-footer-nav{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tw-footer-nav h2{margin-bottom:5px}
+.tw-footer-nav a,.tw-footer-top{font-size:15px;line-height:1.6;color:#e9ded0;text-decoration:none;transition:color .2s}
+.tw-footer-nav a:hover,.tw-footer-top:hover{color:#f2dfb8;text-decoration:underline;text-underline-offset:4px}
+.tw-footer-visit .btn{font-size:11px;letter-spacing:.08em;padding:14px 19px;margin-top:8px;min-height:48px;max-width:100%}
+.tw-footer-bottom{display:grid;grid-template-columns:1fr 1fr auto;align-items:start;gap:20px;padding-top:24px;border-top:1px solid #d7b97830;color:#cbbdab}
+.tw-footer-bottom>p{font-size:13px;line-height:1.5;margin:0}
+.tw-footer-bottom .preview-privacy{width:100%;margin:0;max-width:100%;color:#cbbdab}
+.tw-footer-bottom .preview-privacy summary{min-height:0;font-size:13px;gap:10px;line-height:1.5}
+.tw-footer-bottom .preview-privacy p{font-size:14px;line-height:1.65}
+.tw-footer-top{white-space:nowrap;font-size:13px}
+.tw-footer-top span{margin-left:6px;color:#d7b978}
+@media(max-width:900px){.tw-footer-grid{grid-template-columns:1fr 1fr;gap:32px}.tw-footer-brand{grid-column:1/-1}.tw-footer-bottom{grid-template-columns:1fr 1fr}.tw-footer-bottom .preview-privacy{grid-column:1/-1;grid-row:2}.tw-footer-top{justify-self:end}}
+@media(max-width:540px){.tw-footer-grid,.tw-footer-bottom{grid-template-columns:1fr;gap:26px}.tw-footer-brand{grid-column:auto}.tw-footer-bottom .preview-privacy{grid-column:auto;grid-row:auto}.tw-footer-top{justify-self:start}.tw-footer-visit .btn{width:100%}}
+.sticky.tw-footer-visible{visibility:hidden!important;pointer-events:none!important;opacity:0!important;}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -377,7 +407,36 @@ body.editorial-v7 #manifesto h2{font-size:clamp(36px,min(4.65vw,7vh),66px);line-
 <p class="demo-message" role="status">Demonstração: nenhum dado será enviado ao CRM.</p></div></form>
 </div></section>
 </main>
-<footer>Trier Wailer Tecidos &amp; Atelier · Pato Branco e Francisco Beltrão, PR · desde 1994<details class="preview-privacy" id="privacidade"><summary>Privacidade nesta prévia</summary><p>O formulário é demonstrativo e não envia os dados ao ateliê ou CRM. Apenas o primeiro nome é guardado temporariamente na sessão do navegador para personalizar a confirmação e removido após a leitura. Esta prévia carrega fontes externas do Google. A política de privacidade definitiva será necessária antes da captação real de dados.</p></details></footer></div></div>
+<footer class="tw-footer" id="rodape">
+ <div class="tw-footer-inner">
+  <div class="tw-footer-grid">
+   <div class="tw-footer-brand">
+    <a href="#hero" aria-label="Trier Wailer — voltar ao início"><img src="assets/logo.webp" alt="Trier Wailer Tecidos e Atelier" width="509" height="220" loading="lazy" decoding="async"></a>
+    <p>Vestidos de noiva sob medida.<br>Uma história que atravessa gerações.</p>
+    <span class="tw-footer-kicker">Ateliê de noivas · desde 1994</span>
+   </div>
+   <nav class="tw-footer-nav" aria-label="Navegação do rodapé">
+    <h2>Explore</h2>
+    <a href="#experiencia">A experiência no ateliê</a>
+    <a href="#diferencial">O diferencial Trier</a>
+    <a href="#galeria">Noivas Trier</a>
+    <a href="#historia">Nossa história</a>
+    <a href="#perguntas">Perguntas frequentes</a>
+   </nav>
+   <div class="tw-footer-visit">
+    <h2>Seu próximo encontro</h2>
+    <p>Pato Branco · PR<br>Francisco Beltrão · PR</p>
+    <p>Atendimento com hora marcada.</p>
+    <a class="btn" href="#agendar">Agendar minha experiência</a>
+   </div>
+  </div>
+  <div class="tw-footer-bottom">
+   <p>© 2026 Trier Wailer Tecidos &amp; Atelier.</p>
+   <details class="preview-privacy" id="privacidade"><summary>Privacidade nesta prévia</summary><p>O formulário é demonstrativo e não envia os dados ao ateliê ou CRM. Apenas o primeiro nome é guardado temporariamente na sessão do navegador para personalizar a confirmação e removido após a leitura. Esta prévia carrega fontes externas do Google. A política de privacidade definitiva será necessária antes da captação real de dados.</p></details>
+   <a class="tw-footer-top" href="#hero">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div>
+ </div>
+</footer></div></div>
 <div class="sticky off" id="sticky"><a class="btn" href="#agendar">Agendar minha experiência</a></div>
 <script defer="True" src="js/main.js"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=16"></script><script defer src="js/gallery-ribbon.js?v=15"></script><script defer src="js/experience-steps.js"></script><script defer src="js/review-stack.js"></script><script defer src="js/benefits-cards.js?v=18"></script><script defer src="js/experience-flow.js"></script>
 <script id="tw-safe-reveals-v11">
@@ -575,7 +634,7 @@ function start(){
   window.trierMotion?.add(h,words,{title:true,typed:true});
  }
  for(const p of main.querySelectorAll('p.lead,p.sub,#experiencia .tw-step p,#diferencial .tw-benefit-card p')){
-  if(!p.closest('#manifesto'))window.trierMotion?.registerText(p);
+  if(!p.closest('#manifesto,#hero'))window.trierMotion?.registerText(p);
  }
  schedule();
 }
@@ -594,7 +653,7 @@ g.registerPlugin(st);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.getElementById('hero'),manifesto=document.getElementById('manifesto');
 if(!hero||!manifesto)return;
-let built=false,ctx=null,frames=[],initialHero=true;
+let built=false,ctx=null,frames=[];
 function split(h){
  const old=h.innerHTML,originalLabel=h.getAttribute('aria-label'),label=h.textContent;
  h.setAttribute('aria-label',label);
@@ -630,14 +689,11 @@ function setup(){
  root.classList.add('tw-film-enabled');
  try{
   for(const [section,tag] of [[hero,'h1'],[manifesto,'h2']]){
-   const frame=wrap(section),data=split(frame.querySelector(tag));frames.push({section,frame,split:data});
+   const frame=wrap(section),data=section===hero?{chars:[],restore(){}}:split(frame.querySelector(tag));frames.push({section,frame,split:data});
   }
   ctx=g.context(()=>{
    const mobile=matchMedia('(max-width:819px)').matches;
-   const [first,second]=frames;
-   // Opening copy is immediately available; only its cinematic entrance is time-based.
-   first.unregister=window.trierMotion?.add(hero.querySelector('h1'),hero.querySelectorAll('.tw-film-word'),{title:true,typed:true,initial:initialHero&&window.scrollY<100});
-   initialHero=false;
+   // Hero text is revealed once by the intro handoff, never reset by ScrollTrigger.
    for(const [i,entry] of frames.entries()){
     const {section,frame,split:data}=entry;const stage=frame.firstElementChild;
     const canPin=innerHeight>=600&&section.offsetHeight<=innerHeight*1.08;
@@ -654,8 +710,8 @@ function setup(){
      t.to(stage,{scale:mobile?.967:.947,force3D:true,duration:1,ease:'sine.inOut'},0);
     }else{
      const letters=data.chars,typing={p:0};
-     const initialInset=mobile?4:8,finalInset=mobile?2.25:4.5;
-     const initialRadius=mobile?18:28,finalRadius=mobile?16:28;
+     const initialInset=mobile?4:8,finalInset=initialInset;
+     const initialRadius=mobile?18:28,finalRadius=initialRadius;
      const clip=(inset,radius)=>'inset('+inset+'% round '+radius+'px)';
      let lastCount=-1;
      function renderLetters(){
@@ -685,8 +741,8 @@ function setup(){
 }
 function init(){requestAnimationFrame(()=>{setup();document.dispatchEvent(new CustomEvent('trier:intro-layout'));st.refresh();});}
 if(root.classList.contains('tw-intro-running')){
- document.addEventListener('trier:intro-end',init,{once:true});
- setTimeout(()=>{if(!built&&!root.classList.contains('tw-intro-running'))init()},6500);
+ document.addEventListener('trier:intro-prepare',init,{once:true});
+ document.addEventListener('trier:intro-end',()=>{if(!built)init();},{once:true});
 }else init();
 reduce.addEventListener('change',()=>{if(reduce.matches){cleanup();st.refresh();}else init();});
 const layout=matchMedia('(max-width:819px)');
@@ -755,6 +811,27 @@ document.addEventListener('DOMContentLoaded',()=>{
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('blur',hide);
  mode.addEventListener('change',hide);
  window.gsap?.ticker.add(()=>{if(point&&!document.hidden)queue();});
+});
+</script>
+<script id="tw-hero-handoff-v19">
+(()=>{
+ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let revealed=false;
+ function reveal(){
+  if(revealed)return;
+  revealed=true;
+  if(!reduce.matches)root.classList.add('tw-hero-copy-ready');
+ }
+ document.addEventListener('trier:intro-end',reveal,{once:true});
+ if(!root.classList.contains('tw-intro-running'))revealed=true;
+ // No hidden fallback if the intro fails or reduced motion is enabled.
+})();
+</script>
+<script id="tw-footer-sticky-v19">
+document.addEventListener('DOMContentLoaded',()=>{
+ const footer=document.getElementById('rodape'),sticky=document.getElementById('sticky');
+ if(!footer||!sticky||!('IntersectionObserver'in window))return;
+ new IntersectionObserver(([entry])=>{sticky.classList.toggle('tw-footer-visible',entry.isIntersecting);},{threshold:0}).observe(footer);
 });
 </script>
 </body></html>
