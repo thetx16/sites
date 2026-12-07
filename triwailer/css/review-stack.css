@@ -1,0 +1,22 @@
+/* Stacked review cards — independent of the global scroll-reveal transforms. */
+.editorial-v7 #lp>section#tranquilidade.tw-review-stack{overflow:clip;}
+.editorial-v7 #tranquilidade>.tw-review-grid{align-items:start;position:relative;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);}
+#tranquilidade .tw-review-copy-column{min-width:0;position:relative;}
+#tranquilidade .tw-review-progress{display:none;}
+.editorial-v7 #tranquilidade .tw-review-deck{display:flex;flex-direction:column;gap:16px;position:relative;min-width:0;isolation:isolate;}
+.editorial-v7 #tranquilidade .tw-review-deck .trier-review{flex:none;position:relative;min-height:0;justify-content:flex-start;background:linear-gradient(145deg,#342a20 0%,#211a15 65%,#1d1713 100%);border:1px solid #f2dfb83b;box-shadow:0 12px 30px #0c080626;overflow:hidden;}
+#tranquilidade .tw-review-deck .trier-review blockquote{min-height:0;flex:1;align-items:center;}
+#tranquilidade .tw-review-deck .trier-review figcaption{margin-top:auto;}
+@media(min-width:901px) and (min-height:600px){
+ .editorial-v7 #tranquilidade.is-stacking .tw-review-deck{gap:clamp(50px,9vh,92px);padding-bottom:clamp(85px,14vh,135px);}
+ .editorial-v7 #tranquilidade.is-stacking .tw-review-deck .trier-review{min-height:var(--review-card-height,260px);will-change:transform;transform:translate3d(0,var(--review-shift,0px),0);z-index:var(--review-layer,1);}
+ #tranquilidade.is-stacking .tw-review-copy-column{transform:translate3d(0,var(--review-copy-shift,0px),0);will-change:transform;}
+ #tranquilidade.is-stacking .tw-review-progress{display:flex;align-items:center;gap:14px;margin-top:30px;max-width:220px;color:#dfc797;font:500 12px/1.4 var(--sans);letter-spacing:.1em;}
+ #tranquilidade .tw-review-progress>span{white-space:nowrap;}
+ #tranquilidade .tw-review-progress>div{height:1px;background:#f2dfb840;flex:1;position:relative;}
+ #tranquilidade .tw-review-progress i{position:absolute;inset:0 auto 0 0;width:var(--review-progress,11.11%);background:#e6c784;}
+}
+@media(max-width:900px){
+ .editorial-v7 #tranquilidade>.tw-review-grid{grid-template-columns:minmax(0,1fr);gap:30px;}
+}
+@media(prefers-reduced-motion:reduce){#tranquilidade .tw-review-copy-column,#tranquilidade .tw-review-deck .trier-review{transform:none!important;will-change:auto!important;}}
