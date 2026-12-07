@@ -475,6 +475,11 @@ body.editorial-v7 #galeria .tw-ribbon-card,body.editorial-v7 #diferencial .tw-be
 body.editorial-v7 #diferencial :is(.tw-benefit-card,.tw-benefit-backdrop){backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(145deg,#fffdf7e8,#fffaf0c9)}
 @media(prefers-reduced-motion:reduce){body.editorial-v7 #experiencia .tw-steps-photo{transition:none!important}}
 </style>
+<style id="tw-agenda-map-v29">
+body.editorial-v7 #agenda .tw-agenda-map{width:100%;max-width:960px;margin:clamp(24px,3vw,40px) auto 0;position:relative;isolation:isolate;border:1px solid #ab8c3248;border-radius:20px;overflow:hidden;background:#e8dfce;box-shadow:0 8px 24px #51371812;box-sizing:border-box}
+body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:clamp(300px,36vw,420px);border:0;max-width:100%}
+@media(max-width:819px){body.editorial-v7 #agenda .tw-agenda-map{border-radius:14px;margin-top:24px}body.editorial-v7 #agenda .tw-agenda-map iframe{height:320px}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -651,7 +656,10 @@ body.editorial-v7 #diferencial :is(.tw-benefit-card,.tw-benefit-backdrop){backdr
 <h2>Um vestido assim <em>pede tempo.</em></h2>
 <p class="lead">Começar cedo é o que permite desenhar, provar e ajustar com calma. Recomendamos de 6 a 12 meses antes do casamento. <span class="c">CONFIRMAR prazo</span></p>
 <p style="margin-top:28px"><a class="btn line tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Reservar o meu horário</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
-<p class="lead" style="margin-top:44px;font-size:14.5px">Ateliê em <b>Pato Branco</b> e <b>Francisco Beltrão</b>: uma experiência deste nível, perto de você. <span class="p">endereços e mapa</span></p>
+<p class="lead" style="margin-top:44px;font-size:14.5px">Ateliê em <b>Pato Branco</b> e <b>Francisco Beltrão</b>: uma experiência deste nível, perto de você.</p>
+<div class="tw-agenda-map" role="region" aria-label="Localização do ateliê no Google Maps">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3583.965692394133!2d-53.041553400000005!3d-26.0673776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f072daa25d578f%3A0xe35bced10e5005a1!2sTrier%20Wailer%20Tecidos%20%26%20Atelier!5e0!3m2!1spt-BR!2sbr!4v1796674438037!5m2!1spt-BR!2sbr" title="Localização Trier Wailer Tecidos &amp; Atelier — Google Maps" width="600" height="450" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
 </div></section>
 <section id="curadoria"><div class="wrap cur" style="max-width:900px">
 <img alt="Noiva em vestido tomara que caia" class="v7-reveal" decoding="async" loading="lazy" onerror="this.classList.add('asset-missing')" src="assets/curadoria.webp" width="1012" height="1350"/>
