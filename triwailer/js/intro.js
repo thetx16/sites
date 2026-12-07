@@ -70,8 +70,12 @@
       document.dispatchEvent(new CustomEvent('trier:intro-prepare'));
       const hero=document.querySelector('#hero');
       const images=[...document.querySelectorAll('#hero .plane img,#hero .logo')];
-      const assets=Promise.allSettled([document.fonts?.ready,...images.map(im=>im.decode?im.decode():Promise.resolve())]);
-      await Promise.race([assets,new Promise(resolve=>setTimeout(resolve,950))]);
+      // Resolve typography before the overlay reveals the page. A bounded wait
+      // keeps a slow network from blocking the landing page indefinitely.
+      const fonts=document.fonts;
+      const fontJobs=fonts?[fonts.load('500 48px "Bricolage Grotesque"'),fonts.load('400 18px "Bricolage Grotesque"'),fonts.load('italic 400 48px "Instrument Serif"'),fonts.load('400 32px "Instrument Serif"'),fonts.ready]:[];
+      const bounded=(jobs,ms)=>Promise.race([Promise.allSettled(jobs),new Promise(resolve=>setTimeout(resolve,ms))]);
+      await Promise.all([bounded(fontJobs,3300),bounded(images.map(im=>im.decode?im.decode():Promise.resolve()),950)]);
       if(overlay!==root)return;
       document.dispatchEvent(new CustomEvent('trier:intro-layout'));
       window.ScrollTrigger?.refresh();
