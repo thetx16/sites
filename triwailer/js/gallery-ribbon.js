@@ -1,5 +1,5 @@
 /* Perspective ribbon based on the supplied Entre reference:
-   depth = .145 + .855 * |u|^2.2; integral spacing keeps adjacent frames aligned.
+   Inverted perspective: largest at the center; integral spacing keeps frames aligned.
    Original five photographs stay in the HTML as an accessible, no-JS gallery. */
 (()=>{
 'use strict';
@@ -12,11 +12,10 @@ if(!original||!stage||!track||!pause)return;
 const photos=[...original.querySelectorAll('figure')].map(f=>({src:f.querySelector('img').getAttribute('src'),caption:f.querySelector('figcaption').textContent}));
 if(!photos.length)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const a=.145,power=2.2,integral=a+(1-a)/(power+1);
-let phase=.027,count=0,cards=[],width=0,height=0,frame=0,lastTime=0,visible=false,running=!reduced.matches,pointer=null,dragging=false,lastX=0,downX=0,downY=0;
+let phase=.5,count=0,cards=[],width=0,height=0,frame=0,lastTime=0,visible=false,running=!reduced.matches,pointer=null,dragging=false,lastX=0,downX=0,downY=0;
 const wrap=v=>((v%1)+1)%1;
 function rebuild(){
- const nextCount=photos.length*(width<700?2:3);
+ const nextCount=photos.length*(width<700?1:2);
  if(count===nextCount)return;
  count=nextCount;track.replaceChildren();
  cards=Array.from({length:count},(_,index)=>{
@@ -29,14 +28,24 @@ function rebuild(){
 function render(){
  if(!width||!height)return;
  rebuild();
- const edgeFraction=1.025/(count*integral),radius=(width/2+12)/(1-edgeFraction),step=2/count;
- const maxWidth=radius*step/integral*1.025,heightLimit=height*1.2/320,baseScale=Math.min(maxWidth/240,heightLimit);
+ // The central image is closest to the viewer; both edges recede symmetrically.
+ const mobile=width<700;
+ const a=mobile?.32:.22,power=1.28;
+ const integral=a+(1-a)/(power+1);
+ const peakWidth=Math.min(width*(mobile?.48:.29),height*.88*240/320);
+ const baseScale=peakWidth/240;
+ // Integral spacing follows the same perspective curve as size.
+ // Put the loop seam completely outside the visible area.
+ const radius=width/2+peakWidth*a/2+12;
  for(let i=0;i<count;i++){
-  const u=wrap(i/count+phase)*2-1,d=Math.abs(u),depth=a+(1-a)*d**power;
-  const x=radius*(a*u+(1-a)*Math.sign(u)*d**(power+1)/(power+1))/integral;
-  const scale=baseScale*depth,y=8*d*d,card=cards[i];
-  card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+') rotateY('+(-u*9).toFixed(2)+'deg)';
-  card.style.zIndex=String(Math.round(d*100));card.style.filter='brightness('+(.83+.17*d).toFixed(2)+')';
+  const u=wrap(i/count+phase)*2-1,d=Math.abs(u);
+  const weight=(1-d)**power,depth=a+(1-a)*weight;
+  const x=radius*Math.sign(u)*(a*d+(1-a)*(1-(1-d)**(power+1))/(power+1))/integral;
+  const scale=baseScale*depth,y=height*.075*(1-weight),card=cards[i];
+  card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+') rotateY('+(u*12).toFixed(2)+'deg)';
+  card.style.zIndex=String(Math.round(weight*1000));
+  card.style.filter='brightness('+(.75+.25*weight).toFixed(2)+')';
+  card.style.opacity=(.65+.35*weight).toFixed(3);
  }
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;}
