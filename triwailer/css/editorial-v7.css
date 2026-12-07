@@ -22,7 +22,9 @@
 .editorial-v7 #para-quem .eyebrow::after,.editorial-v7 #agenda .eyebrow::after{content:'';width:26px;height:1px;background:currentColor}
 .editorial-v7 #para-quem h2{max-width:900px;margin:auto}
 .editorial-v7 #para-quem .lead{max-width:660px;margin-top:30px}
-.editorial-v7 #para-quem .wrap::after{content:'';display:block;width:1px;height:44px;background:linear-gradient(transparent,var(--gold));margin:36px auto 0}
+.editorial-v7 #para-quem .wrap::after{content:'';display:block;width:20px;height:44px;margin:36px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='44' viewBox='0 0 20 44'%3E%3Cpath d='M10 3v34m-7-7 7 7 7-7' fill='none' stroke='%23ab8c32' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:trier-down-cue 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes trier-down-cue{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(7px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.editorial-v7 #para-quem .wrap::after{animation:none}}
 /* Experience — asymmetric chapter cards, with preserved roman numbering. */
 .editorial-v7 #experiencia .wrap{display:block;max-width:1240px}
 .editorial-v7 #experiencia .editorial-heading{position:static;max-width:900px;margin-bottom:clamp(30px,5vw,58px)}
