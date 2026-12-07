@@ -190,6 +190,67 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 @media(max-width:540px){.tw-footer-grid,.tw-footer-bottom{grid-template-columns:1fr;gap:26px}.tw-footer-brand{grid-column:auto}.tw-footer-bottom .preview-privacy{grid-column:auto;grid-row:auto}.tw-footer-top{justify-self:start}.tw-footer-visit .btn{width:100%}}
 .sticky.tw-footer-visible{visibility:hidden!important;pointer-events:none!important;opacity:0!important;}
 </style>
+<style id="tw-magnetic-v20-style">
+@property --tw-border-angle {syntax:"<angle>";initial-value:0deg;inherits:false;}
+@keyframes tw-metal-edge{to{--tw-border-angle:360deg}}
+@keyframes tw-metal-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#diferencial .tw-benefits-curves{display:none!important}
+body.editorial-v7 .tw-ink svg,body.editorial-v7 #experiencia .tw-static-ink svg,body.editorial-v7 #experiencia .tw-finale-ink svg{left:-12%;top:-13%;width:124%;height:130%;overflow:visible;pointer-events:none}
+body.editorial-v7 #experiencia .tw-finale-intro{margin-right:.12em}
+body.editorial-v7 .btn.tw-magnetic{
+ --mx:0px;--my:0px;--tx:0px;--ty:0px;--ix:0px;--iy:0px;--gx:50%;--gy:50%;
+ --tw-edge:#fff7dc;--tw-ring:#ae8544;
+ position:relative;isolation:isolate;overflow:hidden;display:inline-flex;
+ align-items:center;justify-content:center;gap:clamp(8px,1vw,13px);
+ border-radius:999px;border:1px solid #c1a06a;
+ padding-block:12px;min-height:48px;
+ background:linear-gradient(115deg,#bb9455 0%,#f9edcf 25%,#e0bf82 51%,#fff2d7 75%,#c39b58 100%)!important;
+ background-size:240% 100%!important;color:#241a10!important;
+ animation:tw-metal-flow 7s ease-in-out infinite!important;
+ box-shadow:inset 0 1px 1px #ffffffad,inset 0 -2px 5px #78522022,0 6px 18px #17121026;
+ transform:none;translate:var(--mx) var(--my);
+ transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .35s ease,border-color .35s;
+ text-shadow:none;
+}
+body.editorial-v7 .btn.tw-magnetic.line{
+ background:linear-gradient(115deg,#f5ead4 0%,#fff9eb 30%,#e5c895 62%,#f5ead4 100%)!important;
+ background-size:240% 100%!important;color:#382818!important;border-color:#b69559;
+}
+body.editorial-v7 .btn.tw-magnetic::before{
+ content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;
+ background:conic-gradient(from var(--tw-border-angle),#fff9e8 0deg,#e1b96e 24deg,transparent 90deg,transparent 285deg,#af7834 335deg,#fff9e8 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ pointer-events:none;animation:tw-metal-edge 2.5s linear infinite;opacity:.85;
+}
+body.editorial-v7 .btn.tw-magnetic::after{
+ content:"";position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit;
+ background:radial-gradient(circle at var(--gx) var(--gy),#fff9e8db 0%,#fff5d93b 25%,transparent 62%);
+ transform:none;opacity:0;transition:opacity .35s;pointer-events:none;
+}
+body.editorial-v7 .btn.tw-magnetic:hover::after,body.editorial-v7 .btn.tw-magnetic.tw-attracted::after{left:0;opacity:1}
+body.editorial-v7 .btn.tw-magnetic:not(:disabled):hover,body.editorial-v7 .btn.tw-magnetic.tw-attracted{
+ transform:none;box-shadow:inset 0 1px 2px #fff9e9,0 9px 28px #98733b45,0 0 18px #d7b97827;border-color:#e9c88e;
+}
+body.editorial-v7 .btn.tw-magnetic:active{transform:scale(.985)}
+.tw-magnetic-label{position:relative;z-index:2;display:block;min-width:0;line-height:1.35;translate:var(--tx) var(--ty);transition:translate .35s cubic-bezier(.23,1,.32,1)}
+.tw-magnetic-icon{flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #9e753e50;border-radius:50%;background:linear-gradient(145deg,#fff4d6b3,#b78c4b39);color:#53391a;translate:var(--ix) var(--iy);transition:translate .35s cubic-bezier(.23,1,.32,1),background .35s;position:relative;z-index:2}
+.tw-magnetic-icon svg{width:16px;height:16px;display:block;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.tw-magnetic:hover .tw-magnetic-icon svg,.tw-magnetic.tw-attracted .tw-magnetic-icon svg{transform:translateX(2px)}
+.tw-flow-prev.tw-magnetic .tw-magnetic-icon{order:-1}
+.tw-flow-prev.tw-magnetic:hover .tw-magnetic-icon svg{transform:translateX(-2px)}
+body.editorial-v7 .btn.tw-magnetic:focus-visible{outline:2px solid #a37c3d;outline-offset:4px}
+body.editorial-v7 .btn.tw-magnetic:disabled{opacity:.5;animation:none!important;translate:none;box-shadow:none;cursor:not-allowed}
+body.editorial-v7 .btn.tw-magnetic:disabled::before{animation-play-state:paused}
+body.editorial-v7 .btn.tw-magnetic[hidden]{display:none!important}
+body.editorial-v7 .sticky .btn.tw-magnetic{min-height:44px;padding-block:8px}
+body.editorial-v7 .tw-footer-visit .btn.tw-magnetic{padding-inline:14px}
+body.editorial-v7 #agendar .tw-flow-nav .btn.tw-magnetic{gap:6px;padding-inline:12px}
+body.editorial-v7 button.tw-magnetic-control:not(:disabled){transition:translate .35s cubic-bezier(.23,1,.32,1),box-shadow .3s,border-color .3s;translate:var(--mx,0px) var(--my,0px)}
+body.editorial-v7 button.tw-magnetic-control.tw-attracted{box-shadow:0 0 0 1px #d7b978,0 3px 14px #d7b97840}
+@media(max-width:600px){.tw-magnetic-icon{width:25px;height:25px;flex-basis:25px}.tw-magnetic-icon svg{width:14px;height:14px}body.editorial-v7 .btn.tw-magnetic{gap:7px;padding-inline:15px}body.editorial-v7 #agendar .tw-flow-nav .btn.tw-magnetic{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){body.editorial-v7 .btn.tw-magnetic,body.editorial-v7 .btn.tw-magnetic::before{animation:none!important;translate:none;transition:none}.tw-magnetic-label,.tw-magnetic-icon{translate:none;transition:none}body.editorial-v7 button.tw-magnetic-control{translate:none}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -256,7 +317,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <div class="eyebrow" id="eye">Ateliê de noivas · desde 1994</div>
 <h1>Vestidos de noiva sob medida <em>para mulheres exigentes.</em></h1>
 <p class="sub">Desenhado a partir de você e ajustado em cada prova, para a noiva que não aceita menos do que se sentir única.</p>
-<a class="btn" href="#agendar" id="hCta">Agendar minha experiência</a>
+<a class="btn tw-magnetic" href="#agendar" id="hCta"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 <small>Atendimento com hora marcada</small>
 </div>
 </section>
@@ -268,8 +329,8 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <section class="dark tw-steps" id="experiencia"><div class="wrap tw-steps-wrap">
 <div class="tw-steps-grid">
  <div class="tw-steps-heading-column"><div class="tw-steps-heading">
- <div class="eyebrow">A sua experiência no ateliê</div><h2>Cada etapa gira em torno de uma pessoa: <em><span class="tw-static-ink">você.<svg viewBox="0 0 120 54" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8"/></svg></span></em></h2>
- <div class="tw-steps-desktop-cta"><a class="btn" href="#agendar">Quero viver essa experiência</a></div>
+ <div class="eyebrow">A sua experiência no ateliê</div><h2>Cada etapa gira em torno de uma pessoa: <em><span class="tw-static-ink">você.<svg viewBox="0 0 120 54" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M106 10 C82 -1 30 1 12 15 C-2 26 3 41 24 48 C47 57 91 54 110 40 C125 29 122 17 106 10 Z"/></svg></span></em></h2>
+ <div class="tw-steps-desktop-cta"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Quero viver essa experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
  </div></div>
  <div class="tw-steps-visual-column"><div class="tw-steps-visual">
  <div class="tw-steps-target" aria-hidden="true"><span></span></div>
@@ -305,12 +366,12 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
  </li></ol></div>
  <div class="tw-steps-finale">
   <div class="tw-finale-label"><span aria-hidden="true">✓</span> 05 / 05 · A sua experiência</div>
-  <p class="tw-finale-copy" aria-label="Só seu."><span class="tw-finale-intro">Só</span> <em class="tw-finale-ink">seu.<svg viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M104 11 C79 -2 23 1 7 19 C-10 40 22 57 65 55 C102 54 125 37 116 20 C111 11 102 7 93 6 C96 7 100 9 104 11"/></svg></em></p>
+  <p class="tw-finale-copy" aria-label="Só seu."><span class="tw-finale-intro">Só</span> <em class="tw-finale-ink">seu.<svg viewBox="0 0 120 58" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M106 10 C82 -1 30 1 12 15 C-2 26 3 41 24 48 C47 57 91 54 110 40 C125 29 122 17 106 10 Z"/></svg></em></p>
  </div></div>
-</div><div class="tw-steps-mobile-cta"><a class="btn" href="#agendar">Quero viver essa experiência</a></div>
+</div><div class="tw-steps-mobile-cta"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Quero viver essa experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div></section>
 <section class="tw-benefits" id="diferencial">
-<div class="tw-benefits-curves" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <div class="wrap tw-benefits-wrap">
 <header class="tw-benefits-header v7-reveal"><div class="eyebrow">O diferencial Trier</div><h2>O que um vestido <em>criado para você</em> entrega.</h2></header>
 <div class="tw-benefits-grid">
@@ -321,7 +382,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <article class="tw-benefit-card tw-benefit-5 v7-reveal"><div class="tw-benefit-top"><span class="tw-benefit-number" aria-hidden="true">// 05</span><h3>Detalhes que ficam</h3></div><p>Bordado com as suas iniciais, última prova com música e o desenho original em um quadro. <span class="c">CONFIRMAR o que é oferecido</span></p><div class="tw-benefit-footer">TRIER WAILER · ATELIER</div></article>
 <div class="tw-benefit-visual" role="region" aria-label="Vestidos de noiva Trier" aria-roledescription="carrossel"><div class="tw-benefit-scene"><div class="tw-benefit-backdrop" aria-hidden="true"></div><img class="tw-benefit-bride is-current" src="assets/vestidos/04.webp" alt="Vestido tomara que caia em renda" width="1086" height="1448" loading="lazy" decoding="async"></div><div class="tw-bride-guide" hidden><div class="tw-bride-dots" role="group" aria-label="Escolher vestido"><button type="button" data-bride="0" aria-label="Vestido 1: renda estruturada" aria-current="true"><span class="tw-bride-thumb"><img src="assets/vestidos/04.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></span></button><button type="button" data-bride="1" aria-label="Vestido 2: ombro a ombro"><span class="tw-bride-thumb"><img src="assets/vestidos/01.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></span></button><button type="button" data-bride="2" aria-label="Vestido 3: mangas em renda"><span class="tw-bride-thumb"><img src="assets/vestidos/02.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></span></button><button type="button" data-bride="3" aria-label="Vestido 4: volume e cauda"><span class="tw-bride-thumb"><img src="assets/vestidos/03.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></span></button><button type="button" data-bride="4" aria-label="Vestido 5: brilho e véu"><span class="tw-bride-thumb"><img src="assets/vestidos/05.webp" alt="" width="1086" height="1448" loading="lazy" decoding="async"></span></button></div><button class="tw-bride-pause tw-bride-keyboard-pause" type="button" aria-label="Pausar troca automática" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><span class="tw-bride-status" role="status" aria-live="polite"></span></div></div>
 </div>
-<div class="tw-benefits-cta v7-reveal"><a class="btn" href="#agendar">Agendar minha experiência</a></div>
+<div class="tw-benefits-cta v7-reveal"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div></section>
 <section class="dark" id="galeria" style="padding-left:0;padding-right:0">
 <div class="wrap narrow v7-reveal"><div class="v7-gallery-copy"><div class="eyebrow">Noivas Trier</div><h2>Elas viveram <em>a experiência.</em></h2></div><div class="gal-controls"><button aria-label="Foto anterior" data-dir="-1" type="button">←</button><span>01 / 05</span><button aria-label="Próxima foto" data-dir="1" type="button">→</button></div></div>
@@ -364,7 +425,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <div class="eyebrow">Agenda de criação 2027</div>
 <h2>Um vestido assim <em>pede tempo.</em></h2>
 <p class="lead">Começar cedo é o que permite desenhar, provar e ajustar com calma. Recomendamos de 6 a 12 meses antes do casamento. <span class="c">CONFIRMAR prazo</span></p>
-<p style="margin-top:28px"><a class="btn line" href="#agendar">Reservar o meu horário</a></p>
+<p style="margin-top:28px"><a class="btn line tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Reservar o meu horário</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
 <p class="lead" style="margin-top:44px;font-size:14.5px">Ateliê em <b>Pato Branco</b> e <b>Francisco Beltrão</b>: uma experiência deste nível, perto de você. <span class="p">endereços e mapa</span></p>
 </div></section>
 <section id="curadoria"><div class="wrap cur" style="max-width:900px">
@@ -373,7 +434,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <div class="eyebrow">Curadoria de aluguel</div>
 <h2>Está com o prazo apertado? <em>Temos uma curadoria incrível para você.</em></h2>
 <p class="lead">Uma seleção de vestidos de noiva para aluguel, com o mesmo olhar do ateliê. Você escolhe com orientação, prova com calma e ajusta ao seu corpo, sem abrir mão de se sentir única.</p>
-<p style="margin-top:28px"><a class="btn line" data-int="aluguel" href="#agendar">Quero conhecer a curadoria</a></p>
+<p style="margin-top:28px"><a class="btn line tw-magnetic" data-int="aluguel" href="#agendar"><span class="tw-magnetic-label">Quero conhecer a curadoria</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p>
 <p class="lead" style="font-size:13px"><span class="c">CONFIRMAR foto, peças disponíveis e prazo mínimo</span></p>
 </div>
 </div></section>
@@ -401,8 +462,8 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
 <label><input name="int" type="radio" value="aluguel"/><span>Aluguel</span></label>
 </div></fieldset></div>
 <div class="tw-flow-step" data-flow-step="5"><h3 class="tw-flow-question" tabindex="-1" hidden>Quanto pretende investir?</h3><fieldset><legend>Quanto pretende investir?</legend><div class="chips" id="faixas"></div><span class="ex">VALORES DE EXEMPLO · confirmar com o Léo</span></fieldset></div></div>
-<div class="tw-flow-nav" hidden><button class="btn line tw-flow-prev" type="button">← Voltar</button><button class="btn tw-flow-next" type="button">Continuar <span aria-hidden="true">→</span></button></div>
-<button class="btn" type="submit" disabled>Quero viver essa experiência</button>
+<div class="tw-flow-nav" hidden><button class="btn line tw-flow-prev tw-magnetic" type="button"><span class="tw-magnetic-label">Voltar</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button class="btn tw-flow-next tw-magnetic" type="button"><span class="tw-magnetic-label">Continuar</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+<button class="btn tw-magnetic" type="submit" disabled><span class="tw-magnetic-label">Quero viver essa experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <div class="tw-flow-foot"><p class="small">Usamos seus dados só para falar sobre o seu atendimento. <a href="#privacidade">Privacidade nesta prévia</a>.</p>
 <p class="demo-message" role="status">Demonstração: nenhum dado será enviado ao CRM.</p></div></form>
 </div></section>
@@ -427,7 +488,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
     <h2>Seu próximo encontro</h2>
     <p>Pato Branco · PR<br>Francisco Beltrão · PR</p>
     <p>Atendimento com hora marcada.</p>
-    <a class="btn" href="#agendar">Agendar minha experiência</a>
+    <a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
    </div>
   </div>
   <div class="tw-footer-bottom">
@@ -437,7 +498,7 @@ body.editorial-v7 .tw-footer{padding:0 clamp(20px,4vw,48px) calc(40px + env(safe
   </div>
  </div>
 </footer></div></div>
-<div class="sticky off" id="sticky"><a class="btn" href="#agendar">Agendar minha experiência</a></div>
+<div class="sticky off" id="sticky"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 <script defer="True" src="js/main.js"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=16"></script><script defer src="js/gallery-ribbon.js?v=15"></script><script defer src="js/experience-steps.js"></script><script defer src="js/review-stack.js"></script><script defer src="js/benefits-cards.js?v=18"></script><script defer src="js/experience-flow.js"></script>
 <script id="tw-safe-reveals-v11">
 (()=>{
@@ -446,6 +507,28 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const entries=new Map(),margin=110;
 let frame=0,lastPosition='';
 const clamp=v=>Math.max(0,Math.min(1,v));
+const rings=new WeakMap();
+function drawRing(path,p,threshold=.78){
+ if(!path)return;
+ let r=rings.get(path);
+ if(!r){
+  path.removeAttribute('pathLength');
+  const length=path.getTotalLength();
+  if(!Number.isFinite(length)||length<=0)return;
+  r={length,drawn:false};rings.set(path,r);
+  path.style.transition='none';
+  path.style.strokeDasharray=length+' '+length;
+  path.style.strokeDashoffset=String(length);
+  path.getBoundingClientRect();
+ }
+ if(reduced.matches){path.style.transition='none';path.style.strokeDashoffset='0';r.drawn=true;return;}
+ if(p<=0){path.style.transition='none';path.style.strokeDashoffset=String(r.length);r.drawn=false;return;}
+ if(p>=threshold&&!r.drawn){
+  path.getBoundingClientRect();
+  path.style.transition='stroke-dashoffset .85s cubic-bezier(.4,0,.2,1)';
+  path.style.strokeDashoffset='0';r.drawn=true;
+ }
+}
 const side=r=>r.top>=innerHeight+margin?'below':r.bottom<=-margin?'above':null;
 function showChar(el,yes){if(yes)el.style.removeProperty('visibility');else el.style.setProperty('visibility','hidden','important');}
 function paint(e,p){
@@ -457,7 +540,7 @@ function paint(e,p){
   for(let i=from;i<to;i++)showChar(e.chars[i],i<k);
   e.count=k;
  }
- if(e.path){const v=clamp((p-.78)/.22);e.path.style.strokeDasharray='1 1';e.path.style.strokeDashoffset=String(1-v);}
+ if(e.path)drawRing(e.path,p,.79);
  e.last=p;
 }
 function stop(e){if(e.raf)cancelAnimationFrame(e.raf);e.raf=0;for(const a of e.animations)a.cancel();e.animations=[];}
@@ -540,7 +623,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const 
 reduced.addEventListener('change',()=>{for(const e of entries.values())complete(e);schedule();});
 document.addEventListener('focusin',ev=>{for(const e of entries.values())if(e.anchor.contains(ev.target))complete(e);});
 window.gsap?.ticker.add(tick);
-window.trierMotion={add,schedule,registerText};
+window.trierMotion={add,schedule,registerText,drawRing};
 })();
 </script>
 <script id="tw-immersive-motion-v8">
@@ -612,7 +695,7 @@ function start(){
   let path=h.querySelector('.tw-static-ink path');
   if(marked[s.id]){
    const em=h.querySelector('em'),target=em?.lastElementChild;
-   if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8');path.setAttribute('pathLength','1');svg.append(path);const ring=document.createElement('span');ring.className='tw-ink tw-ring-holder';target.classList.remove('tw-ink');target.replaceWith(ring);ring.append(target,svg);}
+   if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M106 10 C82 -1 30 1 12 15 C-2 26 3 41 24 48 C47 57 91 54 110 40 C125 29 122 17 106 10 Z');path.setAttribute('pathLength','1');svg.append(path);const ring=document.createElement('span');ring.className='tw-ink tw-ring-holder';target.classList.remove('tw-ink');target.replaceWith(ring);ring.append(target,svg);}
   }
   window.trierMotion?.add(h,chars,{title:true,typed:true,path});
  }
@@ -754,14 +837,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const finale=document.querySelector('.tw-steps-finale'),line=finale?.querySelector('.tw-finale-copy'),label=finale?.querySelector('.tw-finale-label'),path=finale?.querySelector('.tw-finale-ink path');
  if(!line||!label||!path||!window.trierMotion)return;
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
- path.setAttribute('pathLength','1');
  // Measure the stable finale container, never the animated headline itself.
  window.trierMotion.add(finale,[],{render:p=>{
-  const enter=ease(clamp(p/.67)),draw=ease(clamp((p-.64)/.36));
+  const enter=ease(clamp(p/.61));
   line.style.opacity=String(enter);line.style.visibility=enter===0?'hidden':'visible';
   line.style.transform='translate3d(0,'+(1-enter)*30+'px,0) scale('+(.58+.42*enter)+')';
   label.style.opacity=String(clamp(p/.22));label.style.transform='translateY('+((1-clamp(p/.22))*8)+'px)';
-  path.style.strokeDasharray='1 1';path.style.strokeDashoffset=String(1-draw);
+  window.trierMotion.drawRing(path,p,.61);
  }});
 });
 </script>
@@ -832,6 +914,58 @@ document.addEventListener('DOMContentLoaded',()=>{
  const footer=document.getElementById('rodape'),sticky=document.getElementById('sticky');
  if(!footer||!sticky||!('IntersectionObserver'in window))return;
  new IntersectionObserver(([entry])=>{sticky.classList.toggle('tw-footer-visible',entry.isIntersecting);},{threshold:0}).observe(footer);
+});
+</script>
+<script id="tw-magnetic-v20">
+document.addEventListener('DOMContentLoaded',()=>{
+ const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const controls=[...document.querySelectorAll('button:not(.tw-magnetic)')];
+ controls.forEach(el=>el.classList.add('tw-magnetic-control'));
+ const buttons=[...document.querySelectorAll('.tw-magnetic,.tw-magnetic-control')];
+ const set=(el,k,v)=>el.style.setProperty(k,v);
+ let active=null,raf=0,point=null;
+ function reset(){
+  if(!active)return;
+  active.classList.remove('tw-attracted');
+  for(const k of ['--mx','--my','--tx','--ty','--ix','--iy'])set(active,k,'0px');
+  active=null;
+ }
+ function paint(){
+  raf=0;
+  if(!fine.matches||!point){reset();return;}
+  const {x,y}=point;
+  let el=null,best=Infinity,dx=0,dy=0,rect=null;
+  for(const b of buttons){
+   if(b.disabled||b.hidden||!b.getClientRects().length)continue;
+   const r=b.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight||r.width===0||r.height===0)continue;
+   const ex=Math.max(r.left-x,0,x-r.right),ey=Math.max(r.top-y,0,y-r.bottom);
+   const d=Math.hypot(ex,ey);
+   const reach=b.classList.contains('tw-magnetic')?28:8;
+   if(d>reach||d>=best)continue;
+   // Do not attract a control that is covered by a different interface.
+   const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+   if(!hit||(!b.contains(hit)&&hit!==b))continue;
+   el=b;best=d;dx=x-r.left-r.width/2;dy=y-r.top-r.height/2;rect=r;
+  }
+  if(el!==active)reset();
+  if(!el)return;
+  active=el;el.classList.add('tw-attracted');
+  const mag=el.classList.contains('tw-magnetic')?1:.35;
+  const limit=(n,m)=>Math.max(-m,Math.min(m,n));
+  const factor=Math.max(0,1-Math.hypot(dx,dy)/Math.max(200,rect.width*.7));
+  set(el,'--mx',limit(dx*factor*.175,8)*mag+'px');set(el,'--my',limit(dy*factor*.175,5)*mag+'px');
+  set(el,'--tx',limit(-dx*factor*.06,4)+'px');set(el,'--ty',limit(-dy*factor*.06,2)+'px');
+  set(el,'--ix',limit(dx*factor*.10,5)+'px');set(el,'--iy',limit(dy*factor*.075,3)+'px');
+  set(el,'--gx',limit((x-rect.left)/rect.width*100,100)+'%');set(el,'--gy',limit((y-rect.top)/rect.height*100,100)+'%');
+ }
+ function queue(){if(!raf)raf=requestAnimationFrame(paint)}
+ addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType==='touch')return;point={x:e.clientX,y:e.clientY};queue();},{passive:true});
+ addEventListener('scroll',()=>{point=null;reset();},{passive:true});
+ document.addEventListener('pointerleave',()=>{point=null;reset();});
+ addEventListener('blur',()=>{point=null;reset();});
+ fine.addEventListener('change',()=>{point=null;reset();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){point=null;reset();}});
 });
 </script>
 </body></html>
