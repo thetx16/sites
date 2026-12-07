@@ -5,7 +5,7 @@ const visual=document.querySelector('#diferencial .tw-benefit-visual'),scene=vis
 if(!scene||!first||!guide)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
 const photos=[['04','Vestido tomara que caia em renda'],['01','Vestido com decote ombro a ombro'],['02','Vestido com mangas em renda'],['03','Vestido com cauda longa'],['05','Vestido com brilho e véu']];
-const images=[first],dots=[...guide.querySelectorAll('[data-bride]')],pause=guide.querySelector('.tw-bride-pause'),status=guide.querySelector('.tw-bride-status');
+const images=[first],dots=[...guide.querySelectorAll('[data-bride]')],status=guide.querySelector('.tw-bride-status');
 let current=0,desired=0,token=0,timer=0,visible=false,hover=false,focus=false,paused=false,disposed=false;
 function clearTimer(){clearTimeout(timer);timer=0;}
 function schedule(){clearTimer();if(!disposed&&visible&&!document.hidden&&!reduced.matches&&!paused&&!hover&&!focus)timer=setTimeout(()=>select((current+1)%photos.length,false),2000);}
@@ -22,7 +22,7 @@ async function ready(img){
 function warmNext(){if(visible&&!document.hidden&&!reduced.matches)getImage((current+1)%photos.length);}
 async function select(i,manual){
  clearTimer();desired=(i+photos.length)%photos.length;const next=desired,t=++token;
- if(next===current){schedule();return;}
+ if(next===current){if(manual)paused=true;schedule();return;}
  const incoming=getImage(next);
  if(!await ready(incoming)||t!==token){if(t===token)schedule();return;}
  if(disposed||(!manual&&(!visible||document.hidden||paused||hover||focus||reduced.matches))){schedule();return;}
@@ -34,20 +34,18 @@ async function select(i,manual){
  setTimeout(()=>{if(!outgoing.classList.contains('is-current'))outgoing.classList.remove('is-leaving');},1550);
  current=next;
  dots.forEach((dot,j)=>{if(j===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
- if(manual){status.textContent='Vestido '+(current+1)+' de 5: '+photos[current][1];paused=true;pause.setAttribute('aria-pressed','true');pause.setAttribute('aria-label','Retomar troca automática');pause.querySelector('span').textContent='▶';}
+ if(manual){status.textContent='Vestido '+(current+1)+' de 5: '+photos[current][1];paused=true;}
  warmNext();schedule();
 }
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>select(i,true)));
 guide.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.key))return;ev.preventDefault();const n=(desired+(['ArrowRight','ArrowDown'].includes(ev.key)?1:-1)+photos.length)%photos.length;dots[n].focus();select(n,true);});
-pause.addEventListener('click',()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Retomar troca automática':'Pausar troca automática');pause.querySelector('span').textContent=paused?'▶':'Ⅱ';schedule();});
 guide.addEventListener('pointerenter',()=>{hover=fine.matches;schedule();});
-guide.addEventListener('pointerleave',()=>{hover=false;if(paused&&pause.getAttribute('aria-pressed')==='true'&&!focus&&desired===current){/* Manual choice stays selected until the user resumes. */}schedule();});
+guide.addEventListener('pointerleave',()=>{hover=false;schedule();});
 visual.addEventListener('focusin',()=>{focus=true;schedule();});
 visual.addEventListener('focusout',()=>{requestAnimationFrame(()=>{focus=visual.contains(document.activeElement);schedule();});});
 document.addEventListener('visibilitychange',schedule);
-reduced.addEventListener('change',()=>{pause.hidden=reduced.matches;schedule();});
-pause.hidden=reduced.matches;
-if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)warmNext();schedule();},{threshold:.12}).observe(scene);else visible=true;
+reduced.addEventListener('change',schedule);
+if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)warmNext();else{paused=false;token++;}schedule();},{threshold:.12}).observe(scene);else visible=true;
 if(window.gsap){const move=(x,y)=>window.gsap.to(scene,{'--bride-x':x+'px','--bride-y':y+'px',duration:.55,ease:'power3.out',overwrite:true});scene.addEventListener('pointermove',ev=>{if(!fine.matches||reduced.matches||ev.pointerType==='touch')return;const r=scene.getBoundingClientRect();move(((ev.clientX-r.left)/r.width-.5)*12,((ev.clientY-r.top)/r.height-.5)*8);});scene.addEventListener('pointerleave',()=>move(0,0));}
 guide.hidden=false;schedule();
 })();
