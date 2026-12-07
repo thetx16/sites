@@ -1041,6 +1041,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function remember(e){if(!mode.matches||e.pointerType==='touch')return;point={x:e.clientX,y:e.clientY};queue();}
  document.addEventListener('pointermove',remember,{passive:true,capture:true});
  document.addEventListener('pointerover',remember,{passive:true,capture:true});
+ document.addEventListener('wheel',remember,{passive:true,capture:true});
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget)forget();},{passive:true});
  document.addEventListener('pointercancel',forget,{passive:true});
  source.addEventListener('load',queue);
