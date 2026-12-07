@@ -14,7 +14,7 @@ html.tw-immersive footer{border-top:0}
 html.tw-immersive #lp>section::before,html.tw-immersive #lp>section::after,html.tw-immersive #lp .pin-spacer>section::before,html.tw-immersive #lp .pin-spacer>section::after,html.tw-immersive footer::after{content:none!important}
 html.tw-immersive body::after{inset:0;animation:none!important;transform:none!important;opacity:.055;mix-blend-mode:soft-light;pointer-events:none}
 @media(max-width:819px){html.tw-immersive body::after{opacity:.04}}
-html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section{background-color:transparent!important;background-image:none!important;color:var(--tw-fg,#171210);transition:color .22s linear}
+html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section{background-color:transparent!important;background-image:none!important;color:var(--tw-fg,#171210);transition:none}
 html.tw-immersive .tw-canvas-section .eyebrow,html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section h2 em{color:var(--tw-accent,#76551b)}
 html.tw-immersive .tw-canvas-section .btn.line{color:var(--tw-accent);border-color:currentColor}
 html.tw-immersive .tw-canvas-section#agenda .wrap{color:#171210}
@@ -279,6 +279,64 @@ html.tw-film-enabled #hero.tw-film::before,html.tw-film-enabled #manifesto.tw-fi
 <footer>Trier Wailer Tecidos &amp; Atelier · Pato Branco e Francisco Beltrão, PR · desde 1994<details class="preview-privacy" id="privacidade"><summary>Privacidade nesta prévia</summary><p>O formulário é demonstrativo e não envia os dados ao ateliê ou CRM. Apenas o primeiro nome é guardado temporariamente na sessão do navegador para personalizar a confirmação e removido após a leitura. Esta prévia carrega fontes externas do Google. A política de privacidade definitiva será necessária antes da captação real de dados.</p></details></footer></div></div>
 <div class="sticky off" id="sticky"><a class="btn" href="#agendar">Agendar minha experiência</a></div>
 <script defer="True" src="js/main.js"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js"></script><script defer src="js/gallery-ribbon.js"></script><script defer src="js/experience-steps.js"></script><script defer src="js/review-stack.js"></script><script defer src="js/benefits-cards.js"></script><script defer src="js/experience-flow.js"></script>
+<script id="tw-safe-reveals-v11">
+(()=>{
+'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const entries=new Map(),margin=100;
+let frame=0,lastPosition='';
+const outside=r=>r.bottom<-margin||r.top>innerHeight+margin;
+function stop(e){for(const a of e.animations)a.cancel();e.animations=[];}
+function play(e,initial=false){
+ stop(e);
+ if(reduced.matches||document.hidden||e.anchor.contains(document.activeElement))return;
+ const r=e.anchor.getBoundingClientRect(),seen=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+ // Do not restart animation for text that is already in the reading area.
+ if(!initial&&seen>Math.min(80,r.height*.45))return;
+ const floor=initial?.35:seen>0?.65:.18;
+ const stagger=e.typed?Math.min(18,330/Math.max(1,e.targets.length-1)):Math.min(65,280/Math.max(1,e.targets.length-1));
+ for(const [i,el] of e.targets.entries()){
+  if(!el.animate||!el.isConnected)continue;
+  const frames=e.typed?[{opacity:floor},{opacity:1}]:[{opacity:floor,translate:'0 8px'},{opacity:1,translate:'0 0'}];
+  try{e.animations.push(el.animate(frames,{duration:e.typed?230:450,delay:i*stagger,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));}catch{}
+ }
+ if(e.path?.animate)try{e.animations.push(e.path.animate([{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],{duration:650,delay:Math.min(500,e.targets.length*stagger+90),easing:'ease-in-out',fill:'backwards'}));}catch{}
+}
+function add(anchor,targets,options={}){
+ if(!anchor||!targets?.length)return;
+ const prior=entries.get(anchor);if(prior)stop(prior);
+ const e={anchor,targets:[...targets],typed:!!options.typed,path:options.path||null,armed:outside(anchor.getBoundingClientRect()),animations:[]};
+ entries.set(anchor,e);
+ if(options.initial&&!e.armed)play(e,true);
+ schedule();
+ return ()=>{stop(e);if(entries.get(anchor)===e)entries.delete(anchor);};
+}
+function update(){
+ frame=0;if(document.hidden)return;
+ for(const [anchor,e] of entries){
+  if(!anchor.isConnected){stop(e);entries.delete(anchor);continue;}
+  if(reduced.matches){stop(e);e.armed=false;continue;}
+  const r=anchor.getBoundingClientRect();
+  if(!r.height||!r.width)continue;
+  if(outside(r)){if(!e.armed){stop(e);e.armed=true;}continue;}
+  if(e.armed&&r.top<innerHeight+20&&r.bottom>-20){e.armed=false;play(e);}
+ }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+function tick(){
+ const content=document.getElementById('smooth-content');
+ const pos=scrollY+'|'+(content?.getBoundingClientRect().top.toFixed(1)||'')+'|'+innerHeight;
+ if(pos!==lastPosition){lastPosition=pos;schedule();}
+}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+addEventListener('pageshow',schedule);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const e of entries.values())stop(e);}else schedule();});
+reduced.addEventListener('change',()=>{for(const e of entries.values()){stop(e);e.armed=outside(e.anchor.getBoundingClientRect());}schedule();});
+document.addEventListener('focusin',ev=>{for(const e of entries.values())if(e.anchor.contains(ev.target)||e.targets.some(t=>t.contains(ev.target))){stop(e);e.armed=false;}});
+window.gsap?.ticker.add(tick);
+window.trierMotion={add,schedule};
+})();
+</script>
 <script id="tw-immersive-motion-v8">
 (()=>{'use strict';
 const root=document.documentElement,main=document.querySelector('#lp'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -306,8 +364,10 @@ function paint(){
   let t=Math.max(0,Math.min(1,(span-d)/(2*span)));t=t*t*(3-2*t);
   color=mix(color,colors[theme(sections[i])],t);
  }
- const lum=color[0]*.2126+color[1]*.7152+color[2]*.0722;
- const fg=lum<125?'#f7f0e6':'#171210',accent=lum<125?'#f2dfb8':'#76551b';
+ const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
+ const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
+ const light=lum<.18;
+ const fg=light?'#fff8ed':'#171210',accent=light?'#f8e7c6':'#4b3518';
  const key=color.join(',')+fg;
  if(key!==last){root.style.setProperty('--tw-canvas',rgb(color));main.style.setProperty('--tw-fg',fg);main.style.setProperty('--tw-accent',accent);last=key;}
  if(current!==idx){current=idx;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=rgb(colors[theme(sections[idx])]);}
@@ -346,18 +406,7 @@ function start(){
    const em=h.querySelector('em'),target=em?.lastElementChild;
    if(target){target.classList.add('tw-ink');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 120 54');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M105 10 C77 -3 14 1 5 22 C-5 46 54 57 100 43 C127 34 126 14 93 8');path.setAttribute('pathLength','1');svg.append(path);target.append(svg);}
   }
-  if(g&&st){
-   const typed=s.id==='para-quem'||s.id==='historia';
-   const tl=g.timeline({paused:true});
-   tl.fromTo(chars,{opacity:0,...(typed?{}:{y:12})},{opacity:1,...(typed?{}:{y:0}),duration:typed?.16:.55,stagger:typed?.022:.085,ease:'power2.out'});
-   if(path)tl.fromTo(path,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.85,ease:'power2.inOut'},'-=.12');
-   const show=()=>{if(reduce.matches){tl.progress(1).pause();return;}tl.restart();};
-   const reset=()=>{if(!reduce.matches)tl.pause(0);};
-   const r=h.getBoundingClientRect();
-   if(r.top<innerHeight&&r.bottom>0)tl.progress(1).pause();
-   st.create({trigger:h,start:'top bottom',end:'bottom top',onEnter:show,onEnterBack:show,onLeave:reset,onLeaveBack:reset});
-   reduce.addEventListener('change',()=>{if(reduce.matches)tl.progress(1).pause();else if(h.getBoundingClientRect().top>=innerHeight||h.getBoundingClientRect().bottom<=0)reset();});
-  }
+  window.trierMotion?.add(h,chars,{typed:s.id==='para-quem'||s.id==='historia',path});
  }
  schedule();
 }
@@ -403,7 +452,7 @@ function wrap(section){
 }
 function cleanup(){
  if(ctx){ctx.revert();ctx=null;}
- for(const f of frames){f.split.restore();const stage=f.frame.firstElementChild;while(stage.firstChild)f.section.insertBefore(stage.firstChild,f.frame);f.frame.remove();f.section.classList.remove('tw-film');}
+ for(const f of frames){f.unregister?.();f.split.restore();const stage=f.frame.firstElementChild;while(stage.firstChild)f.section.insertBefore(stage.firstChild,f.frame);f.frame.remove();f.section.classList.remove('tw-film');}
  frames=[];root.classList.remove('tw-film-enabled');built=false;
 }
 function setup(){
@@ -418,9 +467,7 @@ function setup(){
    const mobile=matchMedia('(max-width:819px)').matches;
    const [first,second]=frames;
    // Opening copy is immediately available; only its cinematic entrance is time-based.
-   const heroLetters=g.fromTo(first.split.chars,{opacity:0},{opacity:1,duration:.23,stagger:.018,ease:'power1.out',paused:true,immediateRender:false});
-   if(initialHero&&window.scrollY<100)heroLetters.restart();
-   else heroLetters.progress(1);
+   first.unregister=window.trierMotion?.add(hero.querySelector('h1'),first.split.chars,{typed:true,initial:initialHero&&window.scrollY<100});
    initialHero=false;
    for(const [i,entry] of frames.entries()){
     const {section,frame,split:data}=entry;const stage=frame.firstElementChild;
@@ -437,14 +484,14 @@ function setup(){
      t.to(frame,{clipPath:'inset('+inset+'% round '+(mobile?14:26)+'px)',duration:1,ease:'sine.inOut'},0);
      t.to(stage,{scale:mobile?.967:.947,force3D:true,duration:1,ease:'sine.inOut'},0);
     }else{
-     t.fromTo(data.chars,{opacity:0},{opacity:1,duration:.13,stagger:{amount:.53},ease:'none'},0);
+     t.fromTo(data.chars,{opacity:.5},{opacity:1,duration:.13,stagger:{amount:.53},ease:'none'},0);
      const inset=mobile?2.25:4.5;
      t.to(frame,{clipPath:'inset('+inset+'% round '+(mobile?16:28)+'px)',duration:.52,ease:'sine.inOut'},.68);
      t.to(stage,{scale:mobile?.957:.912,force3D:true,duration:.52,ease:'sine.inOut'},.68);
      t.to(frame.querySelector('.wrap'),{y:mobile?-5:-12,duration:.52,ease:'sine.inOut'},.68);
     }
    }
-   st.create({trigger:hero,start:'top bottom',end:'bottom top',onEnterBack:()=>heroLetters.restart()});
+   // Hero text re-entry is handled by actual viewport geometry.
   });
   st.sort();st.refresh();
  }catch(err){cleanup();st.refresh();console.warn('Trier cinematic fallback',err);}
@@ -481,8 +528,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const mobile=matchMedia('(max-width:960px)');
   const timeline=g.timeline({scrollTrigger:{trigger:finale,start:()=>mobile.matches?'top 68%':'top 82%',end:()=>mobile.matches?'top 42%':'top 32%',scrub:.35,invalidateOnRefresh:true}});
-  timeline.fromTo(label,{opacity:0,y:10},{opacity:1,y:0,duration:.18,ease:'none'},0)
-   .fromTo(words,{opacity:0,y:8},{opacity:1,y:0,duration:.25,stagger:{amount:.36},ease:'none'},.12)
+  timeline.fromTo(label,{opacity:.65,y:6},{opacity:1,y:0,duration:.18,ease:'none'},0)
+   .fromTo(words,{opacity:.5,y:5},{opacity:1,y:0,duration:.25,stagger:{amount:.36},ease:'none'},.12)
    .fromTo(path,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:'power1.inOut'},.68);
   return ()=>{line.innerHTML=original;if(oldLabel===null)line.removeAttribute('aria-label');else line.setAttribute('aria-label',oldLabel);};
  });
