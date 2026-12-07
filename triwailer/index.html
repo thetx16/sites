@@ -316,9 +316,52 @@ body.editorial-v7 .btn.tw-magnetic.tw-offscreen,body.editorial-v7 .btn.tw-magnet
 }
 @media(prefers-reduced-motion:reduce){body.editorial-v7 .btn.tw-magnetic,body.editorial-v7 .btn.tw-magnetic::before{animation:none!important}}
 </style>
+<style id="tw-atmosphere-v23">
+/* A single viewport-fixed atmospheric plane behind the scrolling content.
+   It does not participate in layout, hit testing, or the smooth-scroll transform. */
+body.editorial-v7 #smooth-wrapper{position:relative;z-index:1}
+body.editorial-v7 .tw-site-petals{
+ position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ contain:strict;opacity:0;transition:opacity .6s ease;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 5%,rgba(0,0,0,.64) 10%,transparent 18%,transparent 82%,rgba(0,0,0,.64) 90%,#000 95%,#000 100%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 5%,rgba(0,0,0,.64) 10%,transparent 18%,transparent 82%,rgba(0,0,0,.64) 90%,#000 95%,#000 100%);
+}
+html.tw-immersive:not(.tw-intro-running) .tw-site-petals{opacity:1}
+.tw-site-petal{
+ position:absolute;left:var(--x);top:-120px;width:var(--size);height:var(--size);
+ opacity:0;animation:tw-atmosphere-fall var(--duration) linear var(--delay) infinite;
+}
+.tw-site-petal i{
+ position:absolute;inset:0;display:block;height:78%;border-radius:56% 44% 64% 36% / 44% 61% 39% 56%;
+ background:radial-gradient(ellipse at 30% 22%,#fff9ed 0%,#eee1ce 30%,#c6a68a 72%,#9b785e 100%);
+ filter:blur(var(--blur));transform-origin:48% 52%;
+ animation:trier-flora-turn calc(var(--duration) * .58) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes tw-atmosphere-fall{
+ 0%{transform:translate3d(0,0,0);opacity:0}
+ 10%{opacity:var(--alpha)}
+ 33%{transform:translate3d(calc(var(--drift)*.65),calc((100vh + 240px)*.33),0)}
+ 65%{transform:translate3d(calc(var(--drift)*-.25),calc((100vh + 240px)*.65),0)}
+ 90%{opacity:var(--alpha)}
+ 100%{transform:translate3d(var(--drift),calc(100vh + 240px),0);opacity:0}
+}
+html.tw-petals-paused .tw-site-petal,html.tw-petals-paused .tw-site-petal i,html.tw-intro-running .tw-site-petal,html.tw-intro-running .tw-site-petal i{animation-play-state:paused}
+body.hero-preview-only .tw-site-petals{display:none}
+@media(max-width:819px){
+ body.editorial-v7 .tw-site-petals{
+  -webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.5) 3%,transparent 9%,transparent 91%,rgba(0,0,0,.5) 97%,#000);
+  mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.5) 3%,transparent 9%,transparent 91%,rgba(0,0,0,.5) 97%,#000);
+ }
+ html.tw-immersive:not(.tw-intro-running) .tw-site-petals{opacity:.7}
+ .tw-site-petal.tw-petal-near{display:none}
+ .tw-site-petal{width:calc(var(--size)*.75);height:calc(var(--size)*.75)}
+}
+@media(prefers-reduced-motion:reduce){body.editorial-v7 .tw-site-petals{display:none!important}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
+<div class="tw-site-petals" aria-hidden="true"><span class="tw-site-petal tw-petal-near" style="--x:2%;--size:76px;--blur:10px;--duration:23s;--delay:-5s;--drift:15px;--angle:-32deg;--alpha:0.24"><i></i></span><span class="tw-site-petal" style="--x:8%;--size:44px;--blur:5px;--duration:26s;--delay:-16s;--drift:13px;--angle:65deg;--alpha:0.25"><i></i></span><span class="tw-site-petal" style="--x:13%;--size:35px;--blur:4px;--duration:31s;--delay:-24s;--drift:-9px;--angle:112deg;--alpha:0.18"><i></i></span><span class="tw-site-petal tw-petal-near" style="--x:0.5%;--size:95px;--blur:13px;--duration:35s;--delay:-28s;--drift:16px;--angle:-70deg;--alpha:0.2"><i></i></span><span class="tw-site-petal" style="--x:5%;--size:53px;--blur:7px;--duration:29s;--delay:-9s;--drift:-12px;--angle:34deg;--alpha:0.24"><i></i></span><span class="tw-site-petal tw-petal-near" style="--x:96%;--size:84px;--blur:11px;--duration:28s;--delay:-21s;--drift:-15px;--angle:32deg;--alpha:0.24"><i></i></span><span class="tw-site-petal" style="--x:91%;--size:47px;--blur:6px;--duration:24s;--delay:-5s;--drift:-14px;--angle:-95deg;--alpha:0.25"><i></i></span><span class="tw-site-petal" style="--x:87%;--size:38px;--blur:4px;--duration:32s;--delay:-17s;--drift:10px;--angle:82deg;--alpha:0.18"><i></i></span><span class="tw-site-petal tw-petal-near" style="--x:99%;--size:100px;--blur:14px;--duration:36s;--delay:-13s;--drift:-16px;--angle:110deg;--alpha:0.21"><i></i></span><span class="tw-site-petal" style="--x:94%;--size:58px;--blur:8px;--duration:27s;--delay:-23s;--drift:12px;--angle:-22deg;--alpha:0.23"><i></i></span></div>
 <div id="smooth-wrapper"><div id="smooth-content"><main id="lp" tabindex="-1">
 <section class="hero" id="hero">
 <div aria-hidden="true" class="hero-scene">
@@ -1036,5 +1079,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  fine.addEventListener('change',()=>{point=null;reset();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){point=null;reset();}});
 });
+</script>
+<script id="tw-atmosphere-v23-js">
+(()=>{const root=document.documentElement;const sync=()=>root.classList.toggle('tw-petals-paused',document.hidden);document.addEventListener('visibilitychange',sync);sync();})();
 </script>
 </body></html>
