@@ -117,3 +117,13 @@ html.trier-motion .v7-reveal:focus-within{opacity:1!important;transform:none!imp
 .editorial-v7 .btn:active{transform:translateY(0) scale(.985)}
 .editorial-v7 .sticky{transition:transform .36s cubic-bezier(.22,1,.36,1),visibility .36s}
 @media(prefers-reduced-motion:reduce){html.trier-motion .v7-reveal{opacity:1!important;transform:none!important}.editorial-v7 .sticky{transition:none}}
+
+/* Actual review excerpts supplied for the preview, anonymized; publication approval pending. */
+.editorial-v7 #tranquilidade .trier-review{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;padding:clamp(18px,2vw,27px);min-height:0;position:relative;}
+#tranquilidade .trier-review-head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:24px;}
+#tranquilidade .trier-review-stars{color:#e6c784;letter-spacing:.16em;font:500 15px/1 var(--sans);letter-spacing:.13em;}
+#tranquilidade .trier-review-mark{font:400 58px/.85 var(--serif);color:#d7bc89;opacity:.55;align-self:flex-start;}
+#tranquilidade .trier-review blockquote{margin:0;padding:0;border:0;background:none;}
+#tranquilidade .trier-review blockquote p{margin:0;color:var(--paper);font:400 clamp(15px,1.18vw,17px)/1.6 var(--sans);max-width:100%;overflow-wrap:break-word;}
+#tranquilidade .trier-review figcaption{font:400 11px/1.5 var(--sans);color:#d8c7a8;letter-spacing:.01em;}
+#tranquilidade .trier-review figcaption span{padding-inline:3px;}
