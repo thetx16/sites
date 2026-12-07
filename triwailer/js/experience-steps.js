@@ -8,13 +8,26 @@ const steps=[...grid.querySelectorAll('.tw-step')],photos=[...grid.querySelector
 const rail=grid.querySelector('.tw-steps-rail'),fill=rail.querySelector('span'),phase=grid.querySelector('.tw-steps-phase');
 const heading=grid.querySelector('.tw-steps-heading'),visual=grid.querySelector('.tw-steps-visual'),visualColumn=grid.querySelector('.tw-steps-visual-column');
 const mobile=matchMedia('(max-width:960px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let active=-1,visible=true,queued=false,tickerOn=false,pendingJump=null,lastShift='',lastMobileShift='',lastProgress='';
+let active=-1,visible=true,queued=false,tickerOn=false,pendingJump=null,lastShift='',lastMobileShift='',lastProgress='',photoIndex=0,photoRequest=0,desiredPhoto=0;
+const loaded=new WeakSet(),leaveTimers=new WeakMap();
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+async function showPhoto(index){
+ if(index===desiredPhoto)return;desiredPhoto=index;const id=++photoRequest,next=photos[index];if(!next)return;
+ try{if(!loaded.has(next)){next.loading='eager';if(next.decode)await next.decode();else if(!next.complete)await new Promise((resolve,reject)=>{next.addEventListener('load',resolve,{once:true});next.addEventListener('error',reject,{once:true});});if(!next.naturalWidth)throw Error('Image unavailable');loaded.add(next);}}catch{if(id===photoRequest)desiredPhoto=photoIndex;return;}
+ if(id!==photoRequest||index===photoIndex)return;
+ const old=photos[photoIndex];
+ clearTimeout(leaveTimers.get(old));clearTimeout(leaveTimers.get(next));
+ for(const im of photos){if(im!==old&&im!==next)im.classList.remove('is-active','is-underlay');}
+ old?.classList.add('is-underlay');old?.classList.remove('is-active');
+ next.classList.remove('is-underlay');next.classList.add('is-active');photoIndex=index;
+ photos.forEach((im,i)=>im.setAttribute('aria-hidden',String(i!==index)));
+ leaveTimers.set(old,setTimeout(()=>{if(old!==photos[photoIndex]&&!old?.classList.contains('is-active'))old?.classList.remove('is-underlay');},850));
+}
 function select(index){
  if(active===index)return;
  active=index;
  steps.forEach((el,i)=>el.classList.toggle('is-active',i===index));
- photos.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-hidden',String(i!==index));});
+ showPhoto(index);
  buttons.forEach(el=>{if(Number(el.dataset.stepJump)===index)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
  phase.textContent='ETAPA '+String(index+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
 }
@@ -36,6 +49,7 @@ function update(){
  let index=0;
  for(let i=steps.length-1;i>=0;i--){if(steps[i].getBoundingClientRect().top<=focal){index=i;break;}}
  if(pendingJump!==null){index=pendingJump;}
+ else if(active>=0&&index!==active){const boundary=steps[Math.max(index,active)].getBoundingClientRect().top;if(Math.abs(boundary-focal)<12)index=active;}
  select(index);
  const marker=steps[active].querySelector('.tw-step-marker').getBoundingClientRect();
  const railRect=rail.getBoundingClientRect();

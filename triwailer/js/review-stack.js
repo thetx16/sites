@@ -7,7 +7,7 @@ if(!grid)return;
 const copy=grid.querySelector('.tw-review-copy-column'),deck=grid.querySelector('.tw-review-deck'),cards=[...deck.querySelectorAll('.trier-review')],progress=copy.querySelector('.tw-review-progress');
 if(!cards.length)return;
 const mode=matchMedia('(min-width:901px) and (min-height:600px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-let enabled=false,visible=false,frame=0,ticking=false,active=-1,heights=[],tops=[],maxH=0;
+let enabled=false,visible=false,frame=0,ticking=false,active=-1,heights=[],tops=[],maxH=0,measureKey='';
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 function select(i){
  if(active===i)return;active=i;
@@ -24,6 +24,8 @@ function reset(){
  for(const card of cards){card.style.removeProperty('--review-shift');card.style.removeProperty('--review-layer');}
 }
 function measure(){
+ const key=mode.matches+'|'+grid.clientWidth+'|'+innerHeight+'|'+document.fonts?.status;
+ if(key===measureKey)return;measureKey=key;
  reset();enabled=mode.matches;
  if(!enabled){setTicker(false);return;}
  section.classList.add('is-stacking');

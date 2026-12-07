@@ -43,12 +43,13 @@ function render(){
   const scale=baseScale*depth,y=height*.075*(1-weight),card=cards[i];
   card.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+') rotateY('+(u*12).toFixed(2)+'deg)';
   card.style.zIndex=String(Math.round(weight*1000));
+  card.style.visibility=Math.abs(x)>width/2+peakWidth*depth*.56+16?'hidden':'visible';
   card.style.filter='brightness('+(mobile?.94+.06*weight:.75+.25*weight).toFixed(2)+')';
   card.style.opacity=mobile?'1':(.65+.35*weight).toFixed(3);
  }
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=0;}
-function schedule(){if(!frame&&running&&visible&&!document.hidden&&!dragging){lastTime=0;frame=requestAnimationFrame(tick);}}
+function schedule(){if(!frame&&running&&visible&&!document.hidden&&!dragging&&!shiftTween){lastTime=0;frame=requestAnimationFrame(tick);}}
 function tick(now){
  frame=0;
  const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
@@ -64,11 +65,11 @@ function stepBy(direction){
  if(!count)return;
  if(shiftTween){shiftTween.kill();shiftTween=null;}
  if(window.gsap&&!reduced.matches){
-  const progress={value:0};let prev=0;
-  shiftTween=window.gsap.to(progress,{value:direction/count,duration:.6,ease:'power2.inOut',onUpdate:()=>{phase=wrap(phase+progress.value-prev);prev=progress.value;render();},onComplete:()=>{shiftTween=null;}});
+  const progress={value:0};let prev=0;stop();
+  shiftTween=window.gsap.to(progress,{value:direction/count,duration:.6,ease:'power2.inOut',onUpdate:()=>{phase=wrap(phase+progress.value-prev);prev=progress.value;render();},onComplete:()=>{shiftTween=null;schedule();}});
  }else{phase=wrap(phase+direction/count);render();}
 }
-function measure(){width=stage.clientWidth;height=stage.clientHeight;render();}
+function measure(){const w=stage.clientWidth,h=stage.clientHeight;if(w===width&&h===height&&cards.length)return;width=w;height=h;render();}
 try{
  enhancement.hidden=false;measure();
  if(!cards.length)throw new Error('Gallery could not initialize');

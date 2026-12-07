@@ -6,7 +6,7 @@ if(!scene||!first||!guide)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
 const photos=[['04','Vestido tomara que caia em renda'],['01','Vestido com decote ombro a ombro'],['02','Vestido com mangas em renda'],['03','Vestido com cauda longa'],['05','Vestido com brilho e véu']];
 const images=[first],dots=[...guide.querySelectorAll('[data-bride]')],status=guide.querySelector('.tw-bride-status');
-let current=0,desired=0,token=0,timer=0,visible=false,hover=false,focus=false,paused=false,disposed=false;
+let current=0,desired=0,token=0,timer=0,visible=false,hover=false,focus=false,paused=false,disposed=false;const leaveTimers=new WeakMap();
 function clearTimer(){clearTimeout(timer);timer=0;}
 function schedule(){clearTimer();if(!disposed&&visible&&!document.hidden&&!reduced.matches&&!paused&&!hover&&!focus)timer=setTimeout(()=>select((current+1)%photos.length,false),2000);}
 function getImage(i){
@@ -28,10 +28,11 @@ async function select(i,manual){
  if(disposed||(!manual&&(!visible||document.hidden||paused||hover||focus||reduced.matches))){schedule();return;}
  const outgoing=images[current];
  for(const im of images){if(!im||im===outgoing||im===incoming)continue;im.classList.remove('is-current','is-leaving');im.setAttribute('aria-hidden','true');}
+ clearTimeout(leaveTimers.get(outgoing));clearTimeout(leaveTimers.get(incoming));
  outgoing.classList.remove('is-current');outgoing.classList.add('is-leaving');outgoing.setAttribute('aria-hidden','true');
  incoming.classList.remove('is-leaving');void incoming.offsetWidth;
  incoming.classList.add('is-current');incoming.removeAttribute('aria-hidden');
- setTimeout(()=>{if(!outgoing.classList.contains('is-current'))outgoing.classList.remove('is-leaving');},1550);
+ leaveTimers.set(outgoing,setTimeout(()=>{if(!outgoing.classList.contains('is-current'))outgoing.classList.remove('is-leaving');},1550));
  current=next;
  dots.forEach((dot,j)=>{if(j===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
  if(manual){status.textContent='Vestido '+(current+1)+' de 5: '+photos[current][1];paused=true;}

@@ -5,7 +5,7 @@ const g=window.gsap, ST=window.ScrollTrigger, SS=window.ScrollSmoother;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const desktop=matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
 const root=document.documentElement;
-let smoother=null,initialized=false,refreshFrame=0;
+let smoother=null,initialized=false,refreshFrame=0,refreshKey='';
 function build(){
  if(smoother){smoother.kill();smoother=null;}
  root.classList.remove('trier-smooth','trier-motion');
@@ -17,12 +17,13 @@ function build(){
  }
  ST.refresh();window.trierMotion?.schedule();
 }
-function queueRefresh(){cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(()=>{ST.refresh();window.trierMotion?.schedule();});}
+function queueRefresh(force=false){cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(()=>{const key=document.documentElement.clientWidth+'|'+document.getElementById('smooth-content').scrollHeight+'|'+document.fonts?.status;if(force!==true&&key===refreshKey)return;refreshKey=key;ST.refresh();window.trierMotion?.schedule();});}
 function targetFor(hash){try{return hash&&hash!=='#'?document.getElementById(decodeURIComponent(hash.slice(1))):null}catch{return null}}
 function init(){
  if(initialized)return;initialized=true;
  if(!g||!ST)return;
  g.registerPlugin(ST);if(SS)g.registerPlugin(SS);
+ ST.config({ignoreMobileResize:true});
  try{build();}catch(e){console.warn('Trier smooth fallback',e);root.classList.remove('trier-smooth');}
  desktop.addEventListener('change',build);reduced.addEventListener('change',build);
  // Animate text or independent cards, never a whole interactive container or a parent of split text.
@@ -43,7 +44,7 @@ function init(){
   ST.refresh();smoother.scrollTo(target,true,'top top');
  });
  addEventListener('hashchange',()=>{const target=targetFor(location.hash);if(smoother&&target)smoother.scrollTo(target,true,'top top');});
- document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')queueRefresh()},true);
+ document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')queueRefresh(true)},true);
  document.fonts?.ready.then(queueRefresh);
  addEventListener('load',queueRefresh,{once:true});
  if(smoother&&targetFor(location.hash))smoother.scrollTo(targetFor(location.hash),false,'top top');

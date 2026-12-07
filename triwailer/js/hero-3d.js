@@ -4,10 +4,12 @@ const c=window.HERO_CONFIG, hero=document.querySelector('.hero'), bg=hero.queryS
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:819px)');
 const params=new URLSearchParams(location.search);
 if(params.has('preview')||params.get('clean')==='1'||location.hash==='#clean')document.body.classList.add('hero-preview-only');
-let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0;
+let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0,layoutKey='';
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function layout(){
   w=hero.clientWidth;h=narrow.matches?(hero.querySelector('.hero-scene')?.clientHeight||hero.clientHeight):hero.clientHeight;
+  if(!w||!h)return;
+  const key=w+'|'+h+'|'+narrow.matches;if(key===layoutKey)return;layoutKey=key;
   const bw=Math.max(w,h*c.aspect)*c.background.overscan,bh=bw/c.aspect;
   Object.assign(bg.style,{width:`${bw}px`,height:`${bh}px`,left:`${(w-bw)/2}px`,top:`${(h-bh)/2}px`});
   const mobile=narrow.matches, sh=h*(mobile?.98:c.bride.height), sw=sh*c.aspect;
@@ -31,7 +33,7 @@ function tick(now){frame=0;const dt=last?clamp((now-last)/1000,0,.05):1/60;last=
   const auto=!fine.matches, idle=auto?0.72:c.idleAmplitude;
   const tx=hasPointer?targetX:(auto?Math.sin(clock*c.idleSpeed)*idle:0),ty=hasPointer?targetY:(auto?Math.sin(clock*c.idleSpeed*.73+.8)*idle*.5:0);
   const a=1-Math.exp(-c.smoothing*dt);x+=(tx-x)*a;y+=(ty-y)*a;draw();
-  if(!auto&&!hasPointer&&Math.abs(x)<.0005&&Math.abs(y)<.0005){x=y=0;draw();last=0;return;}start();
+  if(!auto&&Math.abs(x-tx)<.0005&&Math.abs(y-ty)<.0005){last=0;return;}start();
 }
 function reset(){hasPointer=false;targetX=targetY=0;start();}
 hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType==='touch'||document.documentElement.classList.contains('tw-intro-running'))return;const r=hero.getBoundingClientRect();hasPointer=true;targetX=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);targetY=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);start();},{passive:true});
@@ -43,5 +45,5 @@ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.is
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 document.addEventListener('trier:intro-layout',layout);
 document.addEventListener('trier:intro-end',()=>{hasPointer=false;targetX=targetY=x=y=0;last=0;draw();start();});
-layout();Promise.all([...hero.querySelectorAll('.plane img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{hero.classList.add('is-ready');sync()});
+layout();sync();
 })();

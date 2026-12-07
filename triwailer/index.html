@@ -462,6 +462,19 @@ html.tw-intro-running:not(.tw-intro-revealing) #hero h1 em,#hero.is-offscreen h1
 @media(prefers-reduced-motion:reduce){body.editorial-v7 #hero h1 em{animation:none!important;background-position:50% 50%}}
 @media(forced-colors:active){body.editorial-v7 #hero h1 em{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;animation:none!important}}
 </style>
+<style id="tw-render-stability-v28">
+body.editorial-v7 #hero .scene-entry,body.editorial-v7 #hero.is-ready .scene-entry{
+ animation:none!important;opacity:1;filter:none;transform:none;
+}
+body.editorial-v7 #hero .plane img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.editorial-v7 #hero .tw-film-frame,body.editorial-v7 #manifesto .tw-film-frame{isolation:isolate}
+body.editorial-v7 #experiencia .tw-steps-photo{z-index:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.editorial-v7 #experiencia .tw-steps-photo.is-underlay{opacity:1;transform:scale(1);z-index:1}
+body.editorial-v7 #experiencia .tw-steps-photo.is-active{z-index:2}
+body.editorial-v7 #galeria .tw-ribbon-card,body.editorial-v7 #diferencial .tw-benefit-bride{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.editorial-v7 #diferencial :is(.tw-benefit-card,.tw-benefit-backdrop){backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(145deg,#fffdf7e8,#fffaf0c9)}
+@media(prefers-reduced-motion:reduce){body.editorial-v7 #experiencia .tw-steps-photo{transition:none!important}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -711,13 +724,13 @@ html.tw-intro-running:not(.tw-intro-revealing) #hero h1 em,#hero.is-offscreen h1
  </div>
 </footer></div></div>
 <div class="sticky off" id="sticky"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=24"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=16"></script><script defer src="js/gallery-ribbon.js?v=24"></script><script defer src="js/experience-steps.js?v=24"></script><script defer src="js/review-stack.js"></script><script defer src="js/benefits-cards.js?v=22"></script><script defer src="js/experience-flow.js?v=25"></script>
+<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=28"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=28"></script><script defer src="js/gallery-ribbon.js?v=28"></script><script defer src="js/experience-steps.js?v=28"></script><script defer src="js/review-stack.js?v=28"></script><script defer src="js/benefits-cards.js?v=28"></script><script defer src="js/experience-flow.js?v=25"></script>
 <script id="tw-safe-reveals-v11">
 (()=>{
 'use strict';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const entries=new Map(),margin=110;
-let frame=0,lastPosition='';
+const entries=new Map(),margin=160;
+let frame=0,lastPosition='',scrollSample=scrollY,refreshing=false,settle=0,travel=0;
 const clamp=v=>Math.max(0,Math.min(1,v));
 const rings=new WeakMap();
 function drawRing(path,p,threshold=.78){
@@ -778,7 +791,7 @@ function add(anchor,targets,options={}){
  if(!anchor||(!targets?.length&&!options.path&&!options.render))return;
  const prior=entries.get(anchor);if(prior){complete(prior);entries.delete(anchor);}
  const rect=anchor.getBoundingClientRect(),position=side(rect),isTitle=!!options.title;
- const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render};
+ const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
  entries.set(anchor,e);
  if(e.title){paint(e,reduced.matches||!position?1:0);if(options.initial&&!position&&!reduced.matches){e.finished=false;paint(e,0);playOpening(e);}}
  schedule();
@@ -802,7 +815,8 @@ function registerText(anchor){
  return add(anchor,words,{title:true,typed:true});
 }
 function update(){
- frame=0;if(document.hidden)return;
+ frame=0;if(document.hidden||refreshing)return;
+ const now=scrollY;travel+=Math.abs(now-scrollSample);scrollSample=now;
  for(const [anchor,e] of entries){
   if(!anchor.isConnected){stop(e);entries.delete(anchor);continue;}
   if(reduced.matches){complete(e);continue;}
@@ -810,16 +824,20 @@ function update(){
   const r=anchor.getBoundingClientRect();if(!r.height||!r.width)continue;
   const outside=side(r);
   if(outside){
-   if(e.side!==outside||e.finished){stop(e);e.side=outside;e.finished=false;if(e.title)paint(e,0);}
+   if(e.outside!==outside){e.outside=outside;e.outsideAt=travel;}
+   if((e.side!==outside||e.finished)&&travel-e.outsideAt>=40){
+    stop(e);e.side=outside;e.finished=false;if(e.title)paint(e,0);
+   }
    continue;
   }
+  e.outside=null;
   if(e.finished||!e.side)continue;
   if(anchor.contains(document.activeElement)){complete(e);continue;}
   // One cursor through the entire text, in DOM/reading order. Once fully shown,
   // never hide it again while it is still visible, even inside a sticky column.
   const h=innerHeight;
   const p=e.side==='below'?clamp((h*.96-r.top)/(h*.48)):clamp((r.bottom+h*.02)/(h*.48));
-  if(e.title){const stable=e.custom?p:Math.max(e.last,p);paint(e,stable);if(stable>=1)complete(e);}
+  if(e.title){const stable=Math.max(e.last,p);paint(e,stable);if(stable>=1)complete(e);}
   else if(p>0){e.finished=true;for(const el of e.targets){try{e.animations.push(el.animate([{opacity:.35,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out',fill:'none'}));}catch{}}}
  }
 }
@@ -835,6 +853,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const 
 reduced.addEventListener('change',()=>{for(const e of entries.values())complete(e);schedule();});
 document.addEventListener('focusin',ev=>{for(const e of entries.values())if(e.anchor.contains(ev.target))complete(e);});
 window.gsap?.ticker.add(tick);
+document.addEventListener('DOMContentLoaded',()=>{
+ const st=window.ScrollTrigger;if(!st)return;
+ st.addEventListener('refreshInit',()=>{refreshing=true;cancelAnimationFrame(settle);});
+ st.addEventListener('refresh',()=>{cancelAnimationFrame(settle);settle=requestAnimationFrame(()=>{settle=requestAnimationFrame(()=>{scrollSample=scrollY;refreshing=false;for(const e of entries.values()){e.outside=null;e.outsideAt=travel;}schedule();});});});
+});
 window.trierMotion={add,schedule,registerText,drawRing};
 })();
 </script>
@@ -848,7 +871,7 @@ const theme=s=>s.classList.contains('dark')||s.classList.contains('hero')||s.cla
 const canvas=sections.filter(s=>!s.matches('.hero,.band'));
 canvas.forEach(s=>s.classList.add('tw-canvas-section'));
 root.classList.add('tw-immersive');
-let frame=0,last='',current=null,canvasPosition='';
+let frame=0,last='',current=null,canvasPosition='',lightTheme=null;
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const rgb=a=>'rgb('+a.join(',')+')';
 function paint(){
@@ -867,7 +890,9 @@ function paint(){
  }
  const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
  const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
- const light=lum<.18;
+ if(lightTheme===null)lightTheme=lum<.18;
+ if(lightTheme&&lum>.22)lightTheme=false;else if(!lightTheme&&lum<.14)lightTheme=true;
+ const light=lightTheme;
  const fg=light?'#fff8ed':'#171210',accent=light?'#f8e7c6':'#4b3518';
  const key=color.join(',')+fg;
  if(key!==last){root.style.setProperty('--tw-canvas',rgb(color));main.style.setProperty('--tw-fg',fg);main.style.setProperty('--tw-accent',accent);last=key;}
