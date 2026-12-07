@@ -5,6 +5,7 @@ const g=window.gsap, ST=window.ScrollTrigger, SS=window.ScrollSmoother;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const desktop=matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
 const root=document.documentElement;
+const compact=matchMedia('(max-width:819px) and (pointer:coarse)');
 let smoother=null,initialized=false,refreshFrame=0,refreshKey='';
 function build(){
  if(smoother){smoother.kill();smoother=null;}
@@ -15,7 +16,7 @@ function build(){
   try{smoother=SS.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:.8,smoothTouch:0,effects:false,normalizeScroll:false,onUpdate:()=>window.updateSticky?.()});}
   catch(e){SS.get()?.kill();smoother=null;root.classList.remove('trier-smooth');root.style.removeProperty('scroll-behavior');document.body.style.removeProperty('scroll-behavior');}
  }
- ST.refresh();window.trierMotion?.schedule();
+ if(!compact.matches)ST.refresh();window.trierMotion?.schedule();
 }
 function queueRefresh(force=false){cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(()=>{const key=document.documentElement.clientWidth+'|'+document.getElementById('smooth-content').scrollHeight+'|'+document.fonts?.status;if(force!==true&&key===refreshKey)return;refreshKey=key;ST.refresh();window.trierMotion?.schedule();});}
 function targetFor(hash){try{return hash&&hash!=='#'?document.getElementById(decodeURIComponent(hash.slice(1))):null}catch{return null}}

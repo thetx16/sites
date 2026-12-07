@@ -497,6 +497,37 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  body.editorial-v7 #lp section.tw-mobile-offscreen *,body.editorial-v7 #lp section.tw-mobile-offscreen *::before,body.editorial-v7 #lp section.tw-mobile-offscreen *::after{animation-play-state:paused!important}
 }
 </style>
+<style id="tw-mobile-scroll-v31">
+@media(max-width:819px) and (pointer:coarse){
+ /* Each section is a static painted surface. Its top edge blends into the previous surface in document flow. */
+ html.tw-immersive{background:#171210!important;overscroll-behavior-y:none}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section{
+  --tw-local:#f7f0e6;--tw-prev:#f7f0e6;--tw-fg:#171210;--tw-accent:#4b3518;
+  background-color:var(--tw-local)!important;
+  background-image:linear-gradient(to bottom,var(--tw-prev) 0,var(--tw-local) 76px)!important;
+  background-size:100% 100%!important;background-repeat:no-repeat!important;
+  color:var(--tw-fg)!important;
+ }
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section.dark{--tw-local:#171210;--tw-fg:#fff8ed;--tw-accent:#f8e7c6}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section.ivory{--tw-local:#eee4d7}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section:is(#para-quem,#diferencial,#historia,#tranquilidade){--tw-prev:#171210}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section:is(#curadoria,#agendar){--tw-prev:#eee4d7}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section .eyebrow,
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section h2 em{color:var(--tw-accent)}
+ html.tw-immersive body.editorial-v7 #hero.tw-film,html.tw-immersive body.editorial-v7 #manifesto.tw-film{background:#171210!important}
+ body.editorial-v7 #hero .tw-film-frame,body.editorial-v7 #manifesto .tw-film-frame{clip-path:none!important;-webkit-clip-path:none!important;overflow:hidden;background:#171210;transform-origin:center center}
+ body.editorial-v7 #hero .tw-film-stage,body.editorial-v7 #manifesto .tw-film-stage{transform:none!important}
+ /* The readability gradient already reaches the exact stage colour before its edge. */
+ body.editorial-v7 #hero .hero-scene,html.tw-film-enabled body.editorial-v7 #hero .tw-film-stage .hero-scene{mask-image:none!important;-webkit-mask-image:none!important}
+ /* Static surfaces do not require a viewport-wide blend or continuously rasterized mask. */
+ html.tw-immersive body::after{display:none}
+ body.editorial-v7 .tw-site-petals{display:none}
+ body.editorial-v7 #lp>section.tw-canvas-section .wrap{position:relative}
+ body.editorial-v7 #hero .plane img{filter:none}
+ html.tw-touch-scrolling #hero .hero-flora *,html.tw-touch-scrolling #hero h1 em{animation-play-state:paused!important}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section#agenda h2 em{color:#76551b}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -749,7 +780,7 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  </div>
 </footer></div></div>
 <div class="sticky off" id="sticky"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=30"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=28"></script><script defer src="js/gallery-ribbon.js?v=30"></script><script defer src="js/experience-steps.js?v=28"></script><script defer src="js/review-stack.js?v=28"></script><script defer src="js/benefits-cards.js?v=28"></script><script defer src="js/experience-flow.js?v=25"></script>
+<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=31"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=31"></script><script defer src="js/gallery-ribbon.js?v=30"></script><script defer src="js/experience-steps.js?v=28"></script><script defer src="js/review-stack.js?v=28"></script><script defer src="js/benefits-cards.js?v=28"></script><script defer src="js/experience-flow.js?v=25"></script>
 <script id="tw-safe-reveals-v11">
 (()=>{
 'use strict';
@@ -846,7 +877,7 @@ function update(){
  for(const [anchor,e] of entries){
   if(!anchor.isConnected){stop(e);entries.delete(anchor);continue;}
   if(reduced.matches){complete(e);continue;}
-  if(e.raf)continue;
+  if(e.raf||(compact.matches&&e.finished))continue;
   const r=anchor.getBoundingClientRect();if(!r.height||!r.width)continue;
   const outside=side(r);
   if(outside){
@@ -903,7 +934,7 @@ const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const rgb=a=>'rgb('+a.join(',')+')';
 function paint(){
  frame=0;
- if(reduce.matches)return;
+ if(reduce.matches||compact.matches)return;
  const mid=innerHeight*.5;
  const starts=sections.map(s=>(s.parentElement?.classList.contains('pin-spacer')?s.parentElement:s).getBoundingClientRect().top);
  let idx=0;for(let i=1;i<starts.length;i++){if(starts[i]<=mid)idx=i;}
@@ -925,7 +956,12 @@ function paint(){
  if(key!==last){root.style.setProperty('--tw-canvas',rgb(color));main.style.setProperty('--tw-fg',fg);main.style.setProperty('--tw-accent',accent);last=key;}
  if(current!==idx){current=idx;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=rgb(colors[theme(sections[idx])]);}
 }
-function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+function schedule(){if(!compact.matches&&!frame)frame=requestAnimationFrame(paint)}
+function canvasMode(){
+ if(compact.matches){cancelAnimationFrame(frame);frame=0;root.style.removeProperty('--tw-canvas');main.style.removeProperty('--tw-fg');main.style.removeProperty('--tw-accent');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#171210';last='';current=null;lightTheme=null;}
+ else schedule();
+}
+compact.addEventListener('change',canvasMode);canvasMode();
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
 let started=false;
 function start(){
@@ -933,7 +969,7 @@ function start(){
  const g=window.gsap,st=window.ScrollTrigger;
  if(st&&!compact.matches){st.create({start:0,end:'max',onUpdate:schedule,onRefresh:schedule});}
  // ScrollSmoother can move its content after native scroll events.
- if(g)g.ticker.add(()=>{if(!window.ScrollSmoother?.get()||document.hidden)return;
+ if(g)g.ticker.add(()=>{if(compact.matches||!window.ScrollSmoother?.get()||document.hidden)return;
   const content=document.getElementById('smooth-content');
   const pos=scrollY+'|'+(content?.getBoundingClientRect().top.toFixed(2)||'')+'|'+innerHeight;
   if(pos!==canvasPosition){canvasPosition=pos;schedule();}
@@ -1004,7 +1040,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const root=document.documentElement,g=window.gsap,st=window.ScrollTrigger;
 if(!g||!st||document.body.classList.contains('hero-preview-only'))return;
-g.registerPlugin(st);
+g.registerPlugin(st);st.config({ignoreMobileResize:true});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.getElementById('hero'),manifesto=document.getElementById('manifesto');
 if(!hero||!manifesto)return;
@@ -1047,20 +1083,31 @@ function setup(){
    const frame=wrap(section),data=section===hero?{chars:[],restore(){}}:split(frame.querySelector(tag));frames.push({section,frame,split:data});
   }
   ctx=g.context(()=>{
-   const mobile=matchMedia('(max-width:819px)').matches;
+   const mobile=matchMedia('(max-width:819px)').matches, touch=matchMedia('(max-width:819px) and (pointer:coarse)').matches;
    const cardInset=mobile?4:8,cardRadius=mobile?18:28,cardScale=1-2*cardInset/100+.002;
    // Hero text is revealed once by the intro handoff, never reset by ScrollTrigger.
    for(const [i,entry] of frames.entries()){
     const {section,frame,split:data}=entry;const stage=frame.firstElementChild;
-    const canPin=innerHeight>=600&&section.offsetHeight<=innerHeight*1.08;
+    const canPin=!touch&&innerHeight>=600&&section.offsetHeight<=innerHeight*1.08;
     const distance=()=>Math.round(innerHeight*(i===0?(mobile?.43:.72):(canPin?(mobile?1.45:2.05):.70)));
     const t=g.timeline({defaults:{ease:'none'},scrollTrigger:{
      id:i===0?'tw-hero-film':'tw-manifesto-film',trigger:section,
-     start:canPin?'top top':i===0?'top top':'top 70%',
-     end:()=>'+='+distance(),pin:canPin,pinSpacing:canPin,scrub:mobile?.35:.65,
+     start:touch?(i===0?'top top':'top 85%'):(canPin?'top top':i===0?'top top':'top 70%'),
+     end:touch?(i===0?'bottom 25%':'bottom 15%'):()=>'+='+distance(),pin:canPin,pinSpacing:canPin,scrub:touch?true:mobile?.35:.65,
      anticipatePin:canPin?1:0,invalidateOnRefresh:true,refreshPriority:i===0?10:5
     }});
-    if(i===0){
+    if(touch){
+     // Single transformed, rounded surface; no nested clip-path or fixed scroll pin on touch.
+     if(i===0){t.to(frame,{scale:cardScale,borderRadius:cardRadius,force3D:true,duration:1,ease:'none'},0);}
+     else{const letters=data.chars;const type={p:0};let shown=0;
+      for(const ch of letters)ch.style.visibility='hidden';
+      function reveal(){const count=Math.max(shown,Math.floor(type.p*letters.length+1e-6));for(let j=shown;j<count;j++)letters[j].style.removeProperty('visibility');shown=count;}
+      t.fromTo(frame,{scale:cardScale,borderRadius:cardRadius},{scale:1,borderRadius:0,force3D:true,duration:.22,ease:'none'},0);
+      t.to(type,{p:1,duration:.38,ease:'none',onUpdate:reveal,onComplete:reveal},.10);
+      t.to(frame,{scale:cardScale,borderRadius:cardRadius,force3D:true,duration:.25,ease:'none'},.75);
+      t.eventCallback('onComplete',()=>{type.p=1;reveal();});
+     }
+    }else if(i===0){
      t.to(frame,{clipPath:'inset('+cardInset+'% round '+cardRadius+'px)',duration:1,ease:'sine.inOut'},0);
      t.to(stage,{scale:cardScale,force3D:true,duration:1,ease:'sine.inOut'},0);
     }else{
@@ -1100,8 +1147,9 @@ if(root.classList.contains('tw-intro-running')){
  document.addEventListener('trier:intro-end',()=>{if(!built)init();},{once:true});
 }else init();
 reduce.addEventListener('change',()=>{if(reduce.matches){cleanup();st.refresh();}else init();});
-const layout=matchMedia('(max-width:819px)');
-layout.addEventListener('change',()=>{cleanup();init();});
+const layout=matchMedia('(max-width:819px)'),touchLayout=matchMedia('(max-width:819px) and (pointer:coarse)');
+let rebuildFrame=0;function rebuild(){cancelAnimationFrame(rebuildFrame);rebuildFrame=requestAnimationFrame(()=>{cleanup();init();});}
+layout.addEventListener('change',rebuild);touchLayout.addEventListener('change',rebuild);
 });
 </script>
 <script id="tw-finale-v16">

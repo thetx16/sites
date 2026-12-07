@@ -2,6 +2,7 @@
 'use strict';
 const c=window.HERO_CONFIG, hero=document.querySelector('.hero'), bg=hero.querySelector('.plane--background'), bride=hero.querySelector('.plane--bride'), foreground=hero.querySelector('.plane--foreground');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:819px)');
+const compact=matchMedia('(max-width:819px) and (pointer:coarse)');let scrolling=false,scrollTimer=0;
 const params=new URLSearchParams(location.search);
 if(params.has('preview')||params.get('clean')==='1'||location.hash==='#clean')document.body.classList.add('hero-preview-only');
 let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0,layoutKey='';
@@ -28,7 +29,7 @@ function draw(){
   hero.style.setProperty('--hero-px',`${x*9}px`);hero.style.setProperty('--hero-py',`${y*5}px`);
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
-function start(){if(!frame&&visible&&!document.hidden&&!reduced.matches&&!document.documentElement.classList.contains('tw-intro-running'))frame=requestAnimationFrame(tick);}
+function start(){if(!frame&&visible&&!document.hidden&&!reduced.matches&&!scrolling&&!document.documentElement.classList.contains('tw-intro-running'))frame=requestAnimationFrame(tick);}
 function tick(now){frame=0;if(narrow.matches&&!fine.matches&&last&&now-last<31){start();return;}const dt=last?clamp((now-last)/1000,0,.05):1/60;last=now;clock+=dt;
   const auto=!fine.matches, idle=auto?(narrow.matches?.48:.72):c.idleAmplitude;
   const tx=hasPointer?targetX:(auto?Math.sin(clock*c.idleSpeed)*idle:0),ty=hasPointer?targetY:(auto?Math.sin(clock*c.idleSpeed*.73+.8)*idle*.5:0);
@@ -42,6 +43,8 @@ const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=
 reduced.addEventListener('change',sync);fine.addEventListener('change',()=>{reset();sync()});narrow.addEventListener('change',layout);
 if('ResizeObserver'in window){const ro=new ResizeObserver(layout);ro.observe(hero);ro.observe(hero.querySelector('.hero-scene'));}else window.addEventListener('resize',layout);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;hero.classList.toggle('is-offscreen',!visible);if(visible)start();else{reset();stop()}}).observe(hero);
+addEventListener('scroll',()=>{if(!compact.matches||!visible)return;scrolling=true;stop();document.documentElement.classList.add('tw-touch-scrolling');clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;document.documentElement.classList.remove('tw-touch-scrolling');start();},140);},{passive:true});
+compact.addEventListener('change',()=>{if(!compact.matches){clearTimeout(scrollTimer);scrolling=false;document.documentElement.classList.remove('tw-touch-scrolling');start();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 document.addEventListener('trier:intro-layout',layout);
 document.addEventListener('trier:intro-end',()=>{hasPointer=false;targetX=targetY=x=y=0;last=0;draw();start();});
