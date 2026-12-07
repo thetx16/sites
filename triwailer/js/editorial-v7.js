@@ -73,7 +73,8 @@ function init(){
  if(smoother&&targetFor(location.hash))smoother.scrollTo(targetFor(location.hash),false,'top top');
 }
 if(document.querySelector('.tw-intro')){
+ document.addEventListener('trier:intro-prepare',init,{once:true});
  document.addEventListener('trier:intro-end',init,{once:true});
- setTimeout(init,4500);
+ setTimeout(init,5800);
 }else init();
 })();

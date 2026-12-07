@@ -1,5 +1,15 @@
 /* Trier Wailer V2: camera push, optical defocus, page reveal. */
-.tw-intro-running { overflow: hidden; }
+/* Stable scroll geometry throughout the intro and its handoff. */
+html.tw-intro-managed{scrollbar-gutter:stable;}
+html.tw-intro-running{overflow-y:scroll;scroll-behavior:auto!important;overscroll-behavior:none;}
+.tw-intro-running .tw-intro{touch-action:none;}
+/* The overlay is the single reveal animation. Prevent the old independent
+   zoom/copy animations from restarting when the intro class is removed. */
+html.tw-intro-managed .hero .scene-entry,
+html.tw-intro-managed .hero .wrap{animation:none!important;}
+html.tw-intro-managed.tw-intro-revealing .hero{animation:tw-hero-fade .86s cubic-bezier(.22,1,.36,1) both;}
+@keyframes tw-hero-fade{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html.tw-intro-managed .hero{animation:none!important}}
 .tw-intro {
   --tw-bg: #000; --tw-peak: 1.78;
   position: fixed; inset: 0; z-index: 2147483000;

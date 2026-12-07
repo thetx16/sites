@@ -26,7 +26,7 @@ function draw(){
   hero.style.setProperty('--hero-px',`${x*9}px`);hero.style.setProperty('--hero-py',`${y*5}px`);
 }
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
-function start(){if(!frame&&visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);}
+function start(){if(!frame&&visible&&!document.hidden&&!reduced.matches&&!document.documentElement.classList.contains('tw-intro-running'))frame=requestAnimationFrame(tick);}
 function tick(now){frame=0;const dt=last?clamp((now-last)/1000,0,.05):1/60;last=now;clock+=dt;
   const auto=!fine.matches, idle=auto?0.72:c.idleAmplitude;
   const tx=hasPointer?targetX:(auto?Math.sin(clock*c.idleSpeed)*idle:0),ty=hasPointer?targetY:(auto?Math.sin(clock*c.idleSpeed*.73+.8)*idle*.5:0);
@@ -34,12 +34,14 @@ function tick(now){frame=0;const dt=last?clamp((now-last)/1000,0,.05):1/60;last=
   if(!auto&&!hasPointer&&Math.abs(x)<.0005&&Math.abs(y)<.0005){x=y=0;draw();last=0;return;}start();
 }
 function reset(){hasPointer=false;targetX=targetY=0;start();}
-hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hasPointer=true;targetX=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);targetY=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);start();},{passive:true});
+hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType==='touch'||document.documentElement.classList.contains('tw-intro-running'))return;const r=hero.getBoundingClientRect();hasPointer=true;targetX=clamp(2*(e.clientX-r.left)/r.width-1,-1,1);targetY=clamp(2*(e.clientY-r.top)/r.height-1,-1,1);start();},{passive:true});
 hero.addEventListener('pointerleave',reset);hero.addEventListener('pointercancel',reset);window.addEventListener('blur',reset);
 const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=0;draw()}else start()};
 reduced.addEventListener('change',sync);fine.addEventListener('change',()=>{reset();sync()});narrow.addEventListener('change',layout);
 if('ResizeObserver'in window)new ResizeObserver(layout).observe(hero);else window.addEventListener('resize',layout);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;hero.classList.toggle('is-offscreen',!visible);if(visible)start();else{reset();stop()}}).observe(hero);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+document.addEventListener('trier:intro-layout',layout);
+document.addEventListener('trier:intro-end',()=>{hasPointer=false;targetX=targetY=x=y=0;last=0;draw();start();});
 layout();Promise.all([...hero.querySelectorAll('.plane img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{hero.classList.add('is-ready');sync()});
 })();

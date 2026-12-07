@@ -5,7 +5,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const script = document.currentScript;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let overlay, timer, resizeObserver, timeline;
+  let overlay, timer, resizeObserver, timeline, inputLock;
   const node = (tag, attrs) => { const el=document.createElementNS(NS,tag); for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v); return el; };
   const timing = i => {
     // Signature follows reading order; then the serif wordmark and subtitle.
@@ -16,11 +16,12 @@
   };
   function finish(){
     clearTimeout(timer);
+    inputLock?.abort(); inputLock=null;
     if(timeline){timeline.kill();timeline=null;}
     resizeObserver?.disconnect(); resizeObserver=null;
     if(!overlay) return;
     overlay.remove(); overlay=null;
-    document.documentElement.classList.remove('tw-intro-running');
+    document.documentElement.classList.remove('tw-intro-running','tw-intro-revealing');
     document.dispatchEvent(new CustomEvent('trier:intro-end'));
   }
   function play(theme='dark'){
@@ -48,7 +49,34 @@
       strokes.push({shape,outline,delay,duration});
     });
     svg.append(fills,lines); camera.append(svg); stage.append(camera); root.append(backdrop,stage); overlay=root;
-    document.documentElement.classList.add('tw-intro-running'); document.body.prepend(root);
+    const page=document.documentElement;
+    page.classList.add('tw-intro-managed','tw-intro-running');
+    document.body.prepend(root);
+    // Keep viewport width stable; block only user input, not document layout.
+    inputLock=new AbortController();
+    const signal=inputLock.signal;
+    const block=e=>{if(e.cancelable)e.preventDefault();};
+    window.addEventListener('wheel',block,{passive:false,signal});
+    window.addEventListener('touchmove',block,{passive:false,signal});
+    window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))block(e);},{signal});
+    const domReady=new Promise(resolve=>{
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',resolve,{once:true});
+      else resolve();
+    });
+    // All defer scripts have executed by DOMContentLoaded. Warm up the final
+    // layout, fonts, images and smooth-scroll engine behind the opaque overlay.
+    const prepared=domReady.then(async()=>{
+      if(overlay!==root)return;
+      document.dispatchEvent(new CustomEvent('trier:intro-prepare'));
+      const hero=document.querySelector('#hero');
+      const images=[...document.querySelectorAll('#hero .plane img,#hero .logo')];
+      const assets=Promise.allSettled([document.fonts?.ready,...images.map(im=>im.decode?im.decode():Promise.resolve())]);
+      await Promise.race([assets,new Promise(resolve=>setTimeout(resolve,950))]);
+      if(overlay!==root)return;
+      document.dispatchEvent(new CustomEvent('trier:intro-layout'));
+      window.ScrollTrigger?.refresh();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    });
     // Measure the visible artwork, not the transparent margins of the original SVG.
     let peakScale=1.78;
     const fit=()=>{
@@ -78,9 +106,16 @@
             camera.style.transform='scale('+(1+(peakScale-1)*motion.progress)+')';
           }},'approach')
           .addLabel('reveal',2.15)
+          .addPause('reveal',()=>{
+            prepared.then(()=>{
+              if(overlay!==root||timeline!==tl)return;
+              page.classList.add('tw-intro-revealing');
+              tl.resume();
+            });
+          })
           .to(stage,{opacity:.9,filter:'blur(4px)',duration:.192,ease:'power1.in'},'reveal')
           .to(stage,{opacity:0,filter:'blur(16px)',duration:.408,ease:'power1.out'},'reveal+=0.192')
-          .to(backdrop,{opacity:0,duration:.528,ease:'power2.inOut'},'reveal+=0.072');
+          .to(backdrop,{opacity:0,duration:.86,ease:'power2.inOut'},'reveal+=0.072');
         tl.play(0);
       }catch(error){
         if(timeline){timeline.kill();timeline=null;}
@@ -92,7 +127,7 @@
     }
     // CSS fallback also completes if GSAP could not initialize.
     backdrop.addEventListener('animationend',e=>{if(e.animationName==='tw-intro-reveal' && overlay===root)finish();});
-    timer=setTimeout(()=>{if(overlay===root)finish();},4200);
+    timer=setTimeout(()=>{if(overlay===root)finish();},6200);
     document.dispatchEvent(new CustomEvent('trier:intro-start',{detail:{theme}}));
   }
   window.TrierIntro={play,skip:finish};
