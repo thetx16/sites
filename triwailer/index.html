@@ -20,6 +20,36 @@ html.tw-immersive #lp>section.tw-canvas-section::before,html.tw-immersive #lp>se
 .tw-ink path{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 @media(prefers-reduced-motion:reduce){.tw-word{opacity:1!important;transform:none!important}.tw-ink path{stroke-dashoffset:0!important}}
 </style>
+
+<style id="tw-cinematic-scroll-v9">
+/* The photograph, optical planes and typography move together, not the scroll pin. */
+html.tw-film-enabled #hero.tw-film,html.tw-film-enabled #manifesto.tw-film{
+ position:relative;display:block;isolation:isolate;overflow:visible;
+ background:none!important;padding:0!important;height:auto;min-height:100vh;min-height:100svh;max-height:none;
+}
+.tw-film-frame{position:relative;width:100%;min-height:inherit;display:flex;isolation:isolate;overflow:hidden;transform-origin:50% 50%;border-radius:0;background:#171210;backface-visibility:hidden;}
+#hero .tw-film-frame{align-items:center;min-height:max(620px,100svh)}
+#hero .tw-film-frame>.wrap{position:relative;z-index:3}
+#hero .tw-film-frame>.logo{z-index:4}
+#manifesto .tw-film-frame{
+ min-height:100svh;align-items:flex-end;justify-content:center;text-align:center;
+ background:linear-gradient(180deg,rgba(23,18,16,.04) 10%,transparent 35%,rgba(23,18,16,.42) 70%,rgba(23,18,16,.86) 100%),url("assets/manifesto.webp") center 48%/cover no-repeat;
+ padding:clamp(32px,6vh,75px) clamp(20px,5vw,85px) clamp(58px,10vh,108px);
+}
+#manifesto .tw-film-frame>.wrap{position:relative;z-index:3;max-width:900px;width:100%;padding:0;margin:0;color:#fff}
+body.editorial-v7 #manifesto h2{font-size:clamp(35px,min(4.7vw,7vh),67px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance;margin:0;color:#fff;text-shadow:0 2px 24px #17121080}
+body.editorial-v7 #lp #manifesto h2 em{display:inline;font-family:var(--v7-display,var(--serif));font-size:1.09em;font-weight:400;color:#f2dfb8;background:none!important;padding:0!important;box-shadow:none!important;text-shadow:0 2px 16px #171210b0;}
+.tw-film-word{display:inline-block;white-space:nowrap}
+.tw-film-char{display:inline;opacity:1}
+html.tw-film-enabled #hero.tw-film::before,html.tw-film-enabled #manifesto.tw-film::before{display:none}
+#hero .tw-film-frame .hero-flora,#hero .tw-film-frame .hero-flora-depth{pointer-events:none}
+@media(max-width:819px){
+ #hero .tw-film-frame{align-items:flex-end}
+ #manifesto .tw-film-frame{background-position:58% center;padding-bottom:clamp(50px,10vh,82px)}
+ body.editorial-v7 #manifesto h2{font-size:clamp(29px,7.6vw,43px)}
+}
+@media(prefers-reduced-motion:reduce){.tw-film-frame{transform:none!important;border-radius:0!important}.tw-film-char{opacity:1!important}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -165,7 +195,7 @@ html.tw-immersive #lp>section.tw-canvas-section::before,html.tw-immersive #lp>se
 <figure data-frame="05"><img alt="Noiva com decote ombro a ombro" decoding="async" loading="lazy" onerror="this.classList.add('asset-missing')" src="assets/ombro.webp" width="857" height="1150"/><figcaption>Ombro a ombro</figcaption></figure>
 </div>
 </section>
-<section class="band" id="manifesto"><div class="wrap narrow v7-reveal">
+<section class="band" id="manifesto"><div class="wrap narrow">
 <h2>No dia em que todos os olhares são seus, <em>nada pode estar quase certo.</em></h2>
 </div></section>
 <section class="dark tw-review-stack" id="tranquilidade"><div class="wrap tw-review-grid">
@@ -255,7 +285,7 @@ function paint(){
  const mid=innerHeight*.5, rects=sections.map(s=>s.getBoundingClientRect());
  let idx=rects.findIndex(r=>r.bottom>mid);if(idx<0)idx=sections.length-1;
  let color=colors[theme(sections[idx])];
- const range=Math.min(innerHeight*.25,220);
+ const range=Math.min(innerHeight*.42,380);
  for(let i=1;i<sections.length;i++){
   const d=rects[i].top-mid;
   if(Math.abs(d)<range){let t=(range-d)/(2*range);t=t*t*(3-2*t);color=mix(colors[theme(sections[i-1])],colors[theme(sections[i])],t);break;}
@@ -275,7 +305,7 @@ function start(){
  if(g)g.ticker.add(()=>{if(window.ScrollSmoother?.get())schedule()});
  const marked={'para-quem':'Ele nasce para você.','experiencia':'você.','agenda':'pede tempo.'};
  for(const s of sections){
-  if(s.matches('.hero'))continue;
+  if(s.matches('.hero,.band'))continue;
   const h=s.querySelector('h2');if(!h)continue;
   const label=h.textContent;
   h.setAttribute('aria-label',label);
@@ -315,5 +345,92 @@ reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('
 if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 schedule();
 })();
+</script>
+
+<script id="tw-cinematic-scroll-v9-js">
+document.addEventListener('DOMContentLoaded',()=>{
+'use strict';
+const root=document.documentElement,g=window.gsap,st=window.ScrollTrigger;
+if(!g||!st||document.body.classList.contains('hero-preview-only'))return;
+g.registerPlugin(st);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const hero=document.getElementById('hero'),manifesto=document.getElementById('manifesto');
+if(!hero||!manifesto)return;
+let built=false,ctx=null,frames=[],initialHero=true;
+function split(h){
+ const old=h.innerHTML,originalLabel=h.getAttribute('aria-label'),label=h.textContent;
+ h.setAttribute('aria-label',label);
+ const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[],chars=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){
+  const frag=document.createDocumentFragment();
+  for(const word of n.data.split(/(\s+)/)){
+   if(!word)continue;
+   if(/^\s+$/.test(word)){frag.append(document.createTextNode(word));continue;}
+   const wrap=document.createElement('span');wrap.className='tw-film-word';wrap.setAttribute('aria-hidden','true');
+   for(const ch of Array.from(word)){const span=document.createElement('span');span.className='tw-film-char';span.textContent=ch;wrap.append(span);chars.push(span);}
+   frag.append(wrap);
+  }
+  n.replaceWith(frag);
+ }
+ return {chars,restore(){h.innerHTML=old;if(originalLabel===null)h.removeAttribute('aria-label');else h.setAttribute('aria-label',originalLabel);}};
+}
+function wrap(section){
+ const frame=document.createElement('div');frame.className='tw-film-frame';
+ while(section.firstChild)frame.append(section.firstChild);
+ section.append(frame);section.classList.add('tw-film');return frame;
+}
+function cleanup(){
+ if(ctx){ctx.revert();ctx=null;}
+ for(const f of frames){f.split.restore();while(f.frame.firstChild)f.section.insertBefore(f.frame.firstChild,f.frame);f.frame.remove();f.section.classList.remove('tw-film');}
+ frames=[];root.classList.remove('tw-film-enabled');built=false;
+}
+function setup(){
+ if(built||reduce.matches||document.body.classList.contains('hero-preview-only'))return;
+ built=true;
+ root.classList.add('tw-film-enabled');
+ try{
+  for(const [section,tag] of [[hero,'h1'],[manifesto,'h2']]){
+   const frame=wrap(section),data=split(frame.querySelector(tag));frames.push({section,frame,split:data});
+  }
+  ctx=g.context(()=>{
+   const mobile=matchMedia('(max-width:819px)').matches;
+   const [first,second]=frames;
+   // Opening copy is immediately available; only its cinematic entrance is time-based.
+   if(initialHero&&window.scrollY<100){
+    g.fromTo(first.split.chars,{opacity:0},{opacity:1,duration:.23,stagger:.018,ease:'power1.out',clearProps:'opacity',delay:.12});
+   }
+   initialHero=false;
+   for(const [i,entry] of frames.entries()){
+    const {section,frame,split:data}=entry;
+    const canPin=innerHeight>=600&&section.offsetHeight<=innerHeight*1.08;
+    const distance=()=>Math.round(innerHeight*(i===0?(mobile?.43:.72):(mobile?.68:1.12)));
+    const t=g.timeline({defaults:{ease:'none'},scrollTrigger:{
+     id:i===0?'tw-hero-film':'tw-manifesto-film',trigger:section,
+     start:canPin?'top top':i===0?'top top':'top 70%',
+     end:()=>'+='+distance(),pin:canPin,pinSpacing:canPin,scrub:mobile?.35:.65,
+     anticipatePin:canPin?1:0,invalidateOnRefresh:true,refreshPriority:i===0?10:5
+    }});
+    if(i===0){
+     t.to(frame,{scale:mobile?.965:.945,borderRadius:mobile?14:26,duration:1,ease:'sine.inOut'},0);
+    }else{
+     t.fromTo(data.chars,{opacity:0},{opacity:1,duration:.13,stagger:{amount:.53},ease:'none'},0);
+     t.to(frame,{scale:mobile?.955:.91,borderRadius:mobile?16:28,duration:.52,ease:'sine.inOut'},.68);
+     t.to(frame.querySelector('.wrap'),{y:mobile?-5:-12,duration:.52,ease:'sine.inOut'},.68);
+    }
+   }
+  });
+  st.sort();st.refresh();
+ }catch(err){cleanup();st.refresh();console.warn('Trier cinematic fallback',err);}
+}
+function init(){requestAnimationFrame(()=>{setup();document.dispatchEvent(new CustomEvent('trier:intro-layout'));st.refresh();});}
+if(root.classList.contains('tw-intro-running')){
+ document.addEventListener('trier:intro-end',init,{once:true});
+ setTimeout(()=>{if(!built&&!root.classList.contains('tw-intro-running'))init()},6500);
+}else init();
+reduce.addEventListener('change',()=>{if(reduce.matches){cleanup();st.refresh();}else init();});
+const layout=matchMedia('(max-width:819px)');
+layout.addEventListener('change',()=>{cleanup();init();});
+});
 </script>
 </body></html>
