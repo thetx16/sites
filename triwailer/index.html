@@ -101,6 +101,65 @@ body.editorial-v7 #experiencia .tw-steps-heading h2 .tw-word span,body.editorial
 #experiencia .tw-finale-intro{margin-right:.085em;}
 @media(prefers-reduced-motion:reduce){.tw-reading-char,.tw-film-char{visibility:visible!important}}
 </style>
+<style id="tw-type-film-v17">
+/* Editorial reading scale. Larger H1, restrained section headings, accessible body copy. */
+body.editorial-v7{font-size:18px;line-height:1.65}
+body.editorial-v7 #hero h1{font-size:clamp(38px,10vw,54px);line-height:1.025;letter-spacing:-.043em}
+body.editorial-v7 #hero h1 em{font-size:1.025em;line-height:1.035}
+body.editorial-v7 #hero p.sub{font-size:clamp(17px,4.5vw,19px);line-height:1.55;font-weight:400;max-width:54ch;color:#f7eee2;text-shadow:0 1px 10px #17121080}
+body.editorial-v7 #hero .eyebrow{font-size:11px;letter-spacing:.18em}
+body.editorial-v7 #hero small{font-size:11px;letter-spacing:.12em;color:#e2d6c7}
+body.editorial-v7 #lp section:not(.hero):not(.band) h2{font-size:clamp(32px,8.2vw,43px);line-height:1.10;letter-spacing:-.035em}
+body.editorial-v7 #lp section:not(.hero):not(.band) h2 em{font-size:1.055em;line-height:1.12}
+body.editorial-v7 #lp section:not(.hero) .lead{font-size:clamp(17px,1.45vw,20px);line-height:1.65;font-weight:400;text-wrap:pretty}
+body.editorial-v7 #para-quem .lead{max-width:720px}
+body.editorial-v7 #lp section:not(.hero) .eyebrow{font-size:11px;letter-spacing:.16em;line-height:1.5}
+body.editorial-v7 #experiencia .tw-step p,body.editorial-v7 #diferencial .tw-benefit-card p,body.editorial-v7 #tranquilidade .trier-review blockquote p,body.editorial-v7 #perguntas .tw-faq-answer p{font-size:clamp(17px,1.3vw,18px);line-height:1.62;font-weight:400}
+body.editorial-v7 #experiencia .tw-step h3,body.editorial-v7 #diferencial .tw-benefit-card h3{font-size:clamp(25px,2.2vw,32px);line-height:1.16}
+body.editorial-v7 #perguntas .v7-faq-list summary{font-size:clamp(18px,1.6vw,22px);line-height:1.4}
+body.editorial-v7 #tranquilidade .trier-review figcaption,body.editorial-v7 #experiencia .tw-steps-photo-note{font-size:13px;line-height:1.5}
+body.editorial-v7 #agendar .tw-flow-foot .small{font-size:14px;line-height:1.55}
+body.editorial-v7 #agendar .tw-flow-step>label,body.editorial-v7 #agendar .tw-flow-step legend{font-size:12px;line-height:1.5}
+body.editorial-v7 #lp .btn{font-size:12px;line-height:1.35}
+body.editorial-v7 footer{font-size:14px;line-height:1.55}
+@media(min-width:820px){
+ body.editorial-v7 #hero .wrap>*{max-width:min(680px,51vw)}
+ body.editorial-v7 #hero h1{font-size:clamp(50px,min(5.65vw,9.2vh),86px);line-height:1.035;text-wrap:wrap}
+ body.editorial-v7 #hero p.sub{font-size:clamp(18px,1.4vw,21px);max-width:min(580px,47vw);margin-block:24px 28px}
+ body.editorial-v7 #lp section:not(.hero):not(.band) h2{font-size:clamp(36px,3.65vw,56px)}
+ body.editorial-v7 #lp section#experiencia .tw-steps-heading h2{font-size:clamp(34px,3.1vw,49px)}
+}
+@media(max-height:680px) and (min-width:820px){
+ body.editorial-v7 #hero h1{font-size:clamp(42px,min(5.1vw,8.2vh),56px)}
+ body.editorial-v7 #hero .wrap{padding-top:94px;padding-bottom:28px}
+ body.editorial-v7 #hero p.sub{font-size:18px;margin-block:17px 20px}
+}
+@media(max-width:390px){
+ body.editorial-v7 #hero h1{font-size:clamp(35px,10vw,40px)}
+ body.editorial-v7 #hero .wrap{padding-top:100px;padding-bottom:27px}
+ body.editorial-v7 #hero p.sub{font-size:17px;margin-block:16px 20px}
+}
+@media(max-width:960px){
+ body.editorial-v7 #lp section#experiencia .tw-steps-heading h2{font-size:clamp(32px,7.5vw,42px)}
+}
+@media(max-width:819px){
+ body.editorial-v7 #lp .btn{letter-spacing:.085em}
+}
+/* A single rounded mask on the stationary outer frame; the stage overscans it slightly. */
+html.tw-film-enabled #manifesto .tw-film-frame{clip-path:inset(8% round 28px)}
+html.tw-film-enabled #manifesto .tw-film-stage{transform:scale(.842);transform-origin:50% 50%;min-height:100svh;box-sizing:border-box}
+body.editorial-v7 #manifesto .tw-film-stage>.wrap{max-width:min(960px,90vw)}
+body.editorial-v7 #manifesto h2{font-size:clamp(36px,min(4.65vw,7vh),66px);line-height:1.10}
+@media(max-width:819px){
+ html.tw-film-enabled #manifesto .tw-film-frame{clip-path:inset(4% round 18px)}
+ html.tw-film-enabled #manifesto .tw-film-stage{transform:scale(.922)}
+ body.editorial-v7 #manifesto h2{font-size:clamp(30px,8vw,44px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.tw-film-enabled #manifesto .tw-film-frame{clip-path:none!important}
+ html.tw-film-enabled #manifesto .tw-film-stage{transform:none!important}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -582,7 +641,7 @@ function setup(){
    for(const [i,entry] of frames.entries()){
     const {section,frame,split:data}=entry;const stage=frame.firstElementChild;
     const canPin=innerHeight>=600&&section.offsetHeight<=innerHeight*1.08;
-    const distance=()=>Math.round(innerHeight*(i===0?(mobile?.43:.72):(mobile?.68:1.12)));
+    const distance=()=>Math.round(innerHeight*(i===0?(mobile?.43:.72):(canPin?(mobile?1.45:2.05):.70)));
     const t=g.timeline({defaults:{ease:'none'},scrollTrigger:{
      id:i===0?'tw-hero-film':'tw-manifesto-film',trigger:section,
      start:canPin?'top top':i===0?'top top':'top 70%',
@@ -595,6 +654,9 @@ function setup(){
      t.to(stage,{scale:mobile?.967:.947,force3D:true,duration:1,ease:'sine.inOut'},0);
     }else{
      const letters=data.chars,typing={p:0};
+     const initialInset=mobile?4:8,finalInset=mobile?2.25:4.5;
+     const initialRadius=mobile?18:28,finalRadius=mobile?16:28;
+     const clip=(inset,radius)=>'inset('+inset+'% round '+radius+'px)';
      let lastCount=-1;
      function renderLetters(){
       const count=Math.floor(typing.p*letters.length+1e-6);
@@ -603,11 +665,17 @@ function setup(){
       lastCount=count;
      }
      renderLetters();
-     t.to(typing,{p:1,duration:.66,ease:'none',onUpdate:renderLetters},0);
-     const inset=mobile?2.25:4.5;
-     t.to(frame,{clipPath:'inset('+inset+'% round '+(mobile?16:28)+'px)',duration:.52,ease:'sine.inOut'},.68);
-     t.to(stage,{scale:mobile?.957:.912,force3D:true,duration:.52,ease:'sine.inOut'},.68);
-     t.to(frame.querySelector('.wrap'),{y:mobile?-5:-12,duration:.52,ease:'sine.inOut'},.68);
+     // Expand to the viewport before the first letter appears. Keep one mask and
+     // a tiny overscan in the stage to prevent exposed pixel seams during scaling.
+     t.fromTo(frame,{clipPath:clip(initialInset,initialRadius)},{clipPath:clip(0,0),duration:.30,ease:'sine.inOut'},0);
+     t.fromTo(stage,{scale:1-2*initialInset/100+.002},{scale:1.002,force3D:true,duration:.30,ease:'sine.inOut'},0);
+     t.to(typing,{p:1,duration:.62,ease:'none',onUpdate:renderLetters,onComplete:renderLetters,onReverseComplete:renderLetters},.30);
+     // One subtle cinematic push while the text types, then settle before receding.
+     t.to(stage,{scale:mobile?1.012:1.026,duration:.62,ease:'sine.inOut'},.30);
+     t.to(stage,{scale:1.002,duration:.22,ease:'sine.inOut'},.92);
+     t.to({}, {duration:.14},1.14);
+     t.to(frame,{clipPath:clip(finalInset,finalRadius),duration:.36,ease:'sine.inOut'},1.28);
+     t.to(stage,{scale:1-2*finalInset/100+.002,force3D:true,duration:.36,ease:'sine.inOut'},1.28);
     }
    }
    // Hero text re-entry is handled by actual viewport geometry.
@@ -659,6 +727,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   const rect=stage.getBoundingClientRect(),outer=section.querySelector('.tw-film-frame')?.getBoundingClientRect()||rect;
   if(point.x<Math.max(rect.left,outer.left)||point.x>Math.min(rect.right,outer.right)||point.y<Math.max(rect.top,outer.top)||point.y>Math.min(rect.bottom,outer.bottom)||point.y<0||point.y>innerHeight){hide();return;}
+  const hit=document.elementFromPoint(point.x,point.y);
+  if(!hit||!stage.contains(hit)){hide();return;}
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
   const x=(point.x-rect.left)*w/rect.width,y=(point.y-rect.top)*h/rect.height;
   const size=canvas.offsetWidth||140,dpr=Math.min(devicePixelRatio||1,2),px=Math.round(size*dpr);
