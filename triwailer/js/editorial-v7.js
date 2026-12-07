@@ -26,13 +26,10 @@ function init(){
  try{build();}catch(e){console.warn('Trier smooth fallback',e);root.classList.remove('trier-smooth');}
  desktop.addEventListener('change',build);reduced.addEventListener('change',build);
  // Animate text or independent cards, never a whole interactive container or a parent of split text.
+ // Do not apply opacity to ancestors of the sequential text reveal.
  for(const el of document.querySelectorAll('#lp .v7-reveal')){
-  if(el.matches('form,.gal,.v7-faq-list')||el.querySelector('form'))continue;
-  if(el.querySelector('h2')){
-   for(const t of el.querySelectorAll('.eyebrow,p.lead,p.sub'))window.trierMotion?.add(t,[t]);
-  }else if(!el.closest('.gal'))window.trierMotion?.add(el,[el]);
+  if(el.matches('img'))window.trierMotion?.add(el,[el]);
  }
- for(const t of document.querySelectorAll('#experiencia .tw-step h3,#experiencia .tw-step p,#tranquilidade .v7-trust-copy .lead'))window.trierMotion?.add(t,[t]);
  document.addEventListener('click',e=>{
   if(!smoother||e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
   const a=e.target.closest('a[href^="#"]');if(!a)return;
