@@ -67,5 +67,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/triwailer/index.html",
+      "destination": "/triwailer/",
+      "permanent": true
+    },
+    {
+      "source": "/triwailer/obrigado/index.html",
+      "destination": "/triwailer/obrigado/",
+      "permanent": true
+    }
   ]
 }
