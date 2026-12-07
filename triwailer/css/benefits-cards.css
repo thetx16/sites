@@ -52,3 +52,24 @@
  #diferencial .tw-benefits-cta .btn{width:100%;max-width:380px;}
 }
 @media(prefers-reduced-motion:reduce){#diferencial .tw-benefit-bride{transform:none!important;will-change:auto;}#diferencial .tw-benefit-card{transition:none;}}
+
+/* Empty photo panel — exact grid alignment until the final portrait is supplied. */
+#diferencial .tw-benefit-visual{
+ align-self:stretch;align-items:stretch;min-height:0;
+}
+#diferencial .tw-benefit-scene{
+ flex:1 1 auto;align-self:stretch;height:auto;min-height:0;margin:0;
+}
+#diferencial .tw-benefit-backdrop{
+ inset:0;border-radius:18px;
+}
+@media(min-width:1001px){
+ #diferencial .tw-benefit-visual{grid-column:3;grid-row:1/span 3;}
+}
+@media(min-width:701px) and (max-width:1000px){
+ #diferencial .tw-benefit-5{grid-column:1/-1;grid-row:3;}
+ #diferencial .tw-benefit-visual{grid-column:1/-1;grid-row:4;min-height:340px;width:100%;max-width:460px;justify-self:center;}
+}
+@media(max-width:700px){
+ #diferencial .tw-benefit-visual{width:100%;max-width:380px;min-height:clamp(300px,94vw,420px);margin:0 auto;}
+}
