@@ -119,7 +119,7 @@
  opacity:0;visibility:hidden;
  transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) scale(calc(var(--bride-scale,1.14) * var(--bride-zoom)));
  filter:blur(var(--bride-blur)) drop-shadow(0 10px 12px #30221819);
- transition:opacity .72s cubic-bezier(.22,1,.36,1),filter .72s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1),visibility 0s linear .72s;
+ transition:opacity 1.5s cubic-bezier(.22,1,.36,1),filter 1.5s cubic-bezier(.22,1,.36,1),transform 1.5s cubic-bezier(.22,1,.36,1),visibility 0s linear 1.5s;
 }
 #diferencial .tw-benefit-bride.is-current{
  --bride-zoom:1;--bride-blur:0px;opacity:1;visibility:visible;z-index:3;transition-delay:0s;
@@ -139,3 +139,36 @@
 #diferencial .tw-benefits-cta{margin-top:clamp(72px,7vw,92px);}
 @media(max-width:1000px){#diferencial .tw-benefits-cta{margin-top:74px;}}
 @media(prefers-reduced-motion:reduce){#diferencial .tw-benefit-bride{transition:none!important;filter:drop-shadow(0 10px 12px #30221819);transform:translateX(-50%) scale(var(--bride-scale,1.14))!important;}}
+
+/* V18: compact vertical portrait selector, no lower navigation bar. */
+#diferencial .tw-bride-guide{
+ left:auto;right:-34px;top:50%;bottom:auto;transform:translateY(-50%);
+ margin:0;display:flex;flex-direction:column;gap:5px;width:auto;max-width:none;
+ padding:6px;border-radius:999px;background:#f7f0e6dc;
+ border:1px solid #ab8c3230;box-shadow:0 5px 18px #30221812;
+}
+#diferencial .tw-bride-guide[hidden]{display:none;}
+#diferencial .tw-bride-dots{display:flex;flex-direction:column;gap:5px;}
+#diferencial .tw-bride-dots button{
+ width:46px;height:46px;min-height:46px;border-radius:50%;padding:3px;
+ border:1px solid #ab8c3240;background:transparent;
+ transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+#diferencial .tw-bride-dots button::before{content:none;}
+#diferencial .tw-bride-thumb{
+ display:block;width:100%;height:100%;overflow:hidden;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 30%,#fffdfa,#e5d9c4);
+}
+#diferencial .tw-bride-thumb img{
+ width:100%;height:100%;display:block;object-fit:contain;object-position:center bottom;
+ transform:scale(1.08);transform-origin:center bottom;
+}
+#diferencial .tw-bride-dots button[aria-current="true"]{border-color:#987333;box-shadow:0 0 0 1.5px #987333;}
+#diferencial .tw-bride-dots button:hover{border-color:#987333;transform:scale(1.06);}
+#diferencial .tw-bride-keyboard-pause{width:36px;min-height:34px;height:34px;border-radius:50%;font-size:14px;align-self:center;}
+#diferencial .tw-bride-keyboard-pause[hidden]{display:none;}
+#diferencial .tw-benefits-cta{margin-top:clamp(32px,4vw,48px);}
+@media(max-width:1150px){#diferencial .tw-bride-guide{right:-18px;}}
+@media(max-width:1000px){#diferencial .tw-bride-guide{right:4px;padding:4px;gap:3px;}#diferencial .tw-bride-dots{gap:3px;}}
+@media(max-width:700px){#diferencial .tw-bride-guide{right:3px;}#diferencial .tw-bride-dots button{width:44px;height:44px;min-height:44px;}#diferencial .tw-bride-keyboard-pause{min-height:30px;height:30px;}}
+@media(prefers-reduced-motion:reduce){#diferencial .tw-bride-dots button{transition:none;}}
