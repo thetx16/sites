@@ -7,8 +7,7 @@ const section=document.getElementById('galeria');
 if(!section)return;
 const original=section.querySelector('.gal'), enhancement=section.querySelector('.tw-ribbon-enhancement');
 const stage=enhancement?.querySelector('.tw-ribbon-stage'),track=enhancement?.querySelector('.tw-ribbon-track');
-const pause=enhancement?.querySelector('.tw-ribbon-pause');
-if(!original||!stage||!track||!pause)return;
+if(!original||!stage||!track)return;
 const photos=[...original.querySelectorAll('figure')].map(f=>({src:f.querySelector('img').getAttribute('src'),caption:f.querySelector('figcaption').textContent}));
 if(!photos.length)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,10 +57,6 @@ function tick(now){
  else lastTime=0;
 }
 function updateMotion(){
- pause.setAttribute('aria-pressed',String(!running));
- pause.setAttribute('aria-label',running?'Pausar movimento':'Reproduzir movimento');
- pause.querySelector('.tw-ribbon-label').textContent=running?'Pausar movimento':'Reproduzir movimento';
- pause.querySelector('.tw-ribbon-icon').textContent=running?'Ⅱ':'▶';
  if(!running)stop();else schedule();
 }
 let shiftTween=null;
@@ -78,8 +73,6 @@ try{
  enhancement.hidden=false;measure();
  if(!cards.length)throw new Error('Gallery could not initialize');
  section.classList.add('tw-ribbon-ready');original.removeAttribute('tabindex');original.classList.remove('v7-reveal','v7-wait');
- pause.addEventListener('click',()=>{running=!running;updateMotion();});
- enhancement.querySelectorAll('[data-ribbon-step]').forEach(btn=>btn.addEventListener('click',()=>stepBy(Number(btn.dataset.ribbonStep))));
  stage.addEventListener('pointerdown',e=>{
   if(pointer!==null||(e.pointerType==='mouse'&&e.button!==0))return;
   pointer=e.pointerId;downX=lastX=e.clientX;downY=e.clientY;
