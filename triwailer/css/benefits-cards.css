@@ -1,0 +1,54 @@
+/* Cards Soluções adaptation — reference grid, glass panels, organic curves,
+   cutout layered above its own card; all tokens use the Trier palette. */
+.editorial-v7 #lp>section#diferencial.tw-benefits{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 80% 30%,#fff8ee 0%,#f7f0e6 54%,#eee4d7 100%);}
+.editorial-v7 #diferencial>.tw-benefits-wrap{width:min(1240px,100%);max-width:1240px;display:block;position:relative;z-index:1;padding-inline:clamp(20px,4vw,48px);}
+#diferencial .tw-benefits-curves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+#diferencial .tw-benefits-curves i{position:absolute;display:block;width:clamp(600px,80vw,1180px);height:clamp(480px,58vw,830px);right:-22%;top:0;border:1px solid #ab8c3224;border-radius:50%;transform:rotate(-24deg);}
+#diferencial .tw-benefits-curves i:nth-child(2){width:clamp(720px,95vw,1380px);height:clamp(550px,70vw,980px);right:-29%;top:-5%;border-color:#ab8c321c;}
+#diferencial .tw-benefits-curves i:nth-child(3){width:clamp(480px,65vw,940px);height:clamp(400px,46vw,670px);right:-14%;top:6%;}
+#diferencial .tw-benefits-header{max-width:850px;margin:0 auto clamp(30px,4vw,56px);text-align:center;}
+#diferencial .tw-benefits-header .eyebrow{justify-content:center;}
+#diferencial .tw-benefits-header .eyebrow::after{content:'';width:26px;height:1px;background:currentColor;}
+#diferencial .tw-benefits-header h2{margin:0;text-wrap:balance;}
+#diferencial .tw-benefits-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto;gap:18px;align-items:stretch;position:relative;}
+#diferencial .tw-benefit-card{min-width:0;min-height:210px;padding:clamp(19px,2.1vw,28px);border:1px solid #ab8c3235;border-radius:18px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;background:linear-gradient(145deg,#ffffffb8,#fffaf15c);box-shadow:0 5px 22px #48351e08;transition:background .35s,border-color .35s,box-shadow .35s;backdrop-filter:blur(8px);}
+#diferencial .tw-benefit-card:hover{background:linear-gradient(145deg,#fff,#fff8e9);border-color:#ab8c3270;box-shadow:0 12px 30px #48351e14;}
+#diferencial .tw-benefit-top{display:flex;flex-direction:column;gap:13px;}
+#diferencial .tw-benefit-number{display:inline-flex;align-self:flex-start;background:#171210;color:#f2dfb8;border-radius:4px;padding:5px 10px;font:600 11px/1.2 var(--sans);letter-spacing:.1em;}
+#diferencial .tw-benefit-card h3{font:500 clamp(23px,2.1vw,30px)/1.1 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:0;}
+#diferencial .tw-benefit-card p{font:400 16px/1.58 var(--sans);color:#44382b;margin:0;}
+#diferencial .tw-benefit-card .c{white-space:normal;}
+#diferencial .tw-benefit-footer{margin-top:auto;padding-top:12px;border-top:1px solid #ab8c3225;font:600 10px/1.4 var(--sans);letter-spacing:.13em;color:#76571e;}
+#diferencial .tw-benefit-1{grid-column:1;grid-row:1}
+#diferencial .tw-benefit-2{grid-column:2;grid-row:1}
+#diferencial .tw-benefit-3{grid-column:1;grid-row:2}
+#diferencial .tw-benefit-4{grid-column:2;grid-row:2}
+#diferencial .tw-benefit-5{grid-column:1/span 2;grid-row:3;min-height:172px;}
+#diferencial .tw-benefit-visual{grid-column:3;grid-row:1/span 3;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;}
+/* A portrait-like window masks only the surplus veil; the head stays above the panel. */
+#diferencial .tw-benefit-scene{position:relative;width:100%;height:clamp(380px,40vw,545px);margin-top:18px;isolation:isolate;}
+#diferencial .tw-benefit-backdrop{position:absolute;inset:49px 0 0;border-radius:22px;border:1px solid #ab8c324f;overflow:hidden;background:radial-gradient(ellipse at 62% 28%,#f2dfb8,#c4a66d 75%,#ab8c32);box-shadow:0 12px 36px #38261418;}
+#diferencial .tw-benefit-halo{position:absolute;width:80%;height:65%;top:8%;left:10%;border:1px solid #fff7d680;border-radius:50%;transform:rotate(-18deg);}
+#diferencial .tw-benefit-bride-window{position:absolute;inset:-8px -12px 0 -24px;overflow:hidden;pointer-events:none;filter:drop-shadow(0 10px 20px #2a211d2b);}
+#diferencial .tw-benefit-bride{position:absolute;height:auto;width:clamp(560px,49vw,825px);max-width:none;right:-4%;bottom:0;transform:translate3d(var(--bride-x,0px),var(--bride-y,0px),0);will-change:transform;}
+#diferencial .tw-benefits-cta{display:flex;justify-content:center;margin-top:clamp(32px,4vw,48px);}
+#diferencial .tw-benefits-cta .btn{min-width:min(100%,280px);}
+@media(max-width:1000px) and (min-width:701px){
+ #diferencial .tw-benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #diferencial .tw-benefit-5{grid-column:1;grid-row:3;}
+ #diferencial .tw-benefit-visual{grid-column:2;grid-row:3;min-height:340px;}
+ #diferencial .tw-benefit-scene{height:340px;margin-top:0;}
+ #diferencial .tw-benefit-bride{width:590px;right:-4%;}
+}
+@media(max-width:700px){
+ #diferencial .tw-benefits-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;}
+ #diferencial .tw-benefit-card,#diferencial .tw-benefit-visual{grid-column:auto;grid-row:auto;min-height:0;}
+ #diferencial .tw-benefit-card{padding:22px;gap:12px;}
+ #diferencial .tw-benefit-card h3{font-size:25px;}
+ #diferencial .tw-benefit-visual{width:min(100%,380px);margin:12px auto 0;}
+ #diferencial .tw-benefit-scene{height:clamp(300px,94vw,420px);margin-top:0;}
+ #diferencial .tw-benefit-bride{width:clamp(530px,174vw,730px);right:-5%;}
+ #diferencial .tw-benefit-backdrop{inset:40px 0 0;}
+ #diferencial .tw-benefits-cta .btn{width:100%;max-width:380px;}
+}
+@media(prefers-reduced-motion:reduce){#diferencial .tw-benefit-bride{transform:none!important;will-change:auto;}#diferencial .tw-benefit-card{transition:none;}}
