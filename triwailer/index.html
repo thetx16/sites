@@ -1605,7 +1605,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  addEventListener('resize',()=>{if(mode.matches){measure();queue();}},{passive:true});
 });
 </script>
-<script id="tw-curadoria-croqui-v47-js">
+<script id="tw-curadoria-croqui-v48-js">
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const section=document.getElementById('curadoria'),track=section?.querySelector('.tw-croqui-track'),stage=track?.querySelector('.tw-croqui-stage'),photo=stage?.querySelector('.tw-croqui-photo'),drawing=stage?.querySelector('.tw-croqui-drawing'),wrap=section?.querySelector('.cur');
@@ -1624,9 +1624,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{
    ctx=g.context(()=>{
     const clamp=v=>Math.max(0,Math.min(1,v));
-    // Fashion-illustration workflow: light gesture, figure, garment silhouette,
-    // drape, then graphite rendering and embroidery. Each pen lift is a path.
-    const phases={gesture:[0,.065],figure:[.065,.23],silhouette:[.23,.39],drape:[.39,.50],outline:[.48,.56],details:[.54,.68],lace:[.64,.86],finish:[.83,.925]};
+    // Animate only the approved graphite artwork, without a separate rough draft.
+    const phases={outline:[0,.28],details:[.12,.57],lace:[.36,.86],finish:[.76,.94]};
     const groups=[...svg.querySelectorAll('[data-draw-group]')].map(group=>{
      const name=group.dataset.drawGroup,pencil=group.hasAttribute('data-pencil');
      let cursor=0;
@@ -1640,7 +1639,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       });
       return {el,paths,start,end:cursor,status:-1};
      });
-     return {name,el:group,batches,total:cursor,window:pencil?0:cursor*(name==='lace'?.009:.012)};
+     return {name,el:group,batches,total:cursor,window:cursor*(name==='outline'?.025:name==='lace'?.009:.012)};
     });
     function setStroke(entry,v){
      if(entry.last===v)return;entry.last=v;
@@ -1668,11 +1667,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      const p=clamp(state.p);if(p===last)return;last=p;
      for(const group of groups){
       const [a,b]=phases[group.name];renderGroup(group,clamp((p-a)/(b-a)));
-      // Erase most light construction guidelines as the fashion sketch
-      // gains its definitive contours, without removing garment detail.
-      if(group.name==='gesture')group.el.style.opacity=String(1-.88*clamp((p-.42)/.18));
-      if(group.name==='figure')group.el.style.opacity=String(1-.38*clamp((p-.56)/.22));
-      if(group.name==='silhouette'||group.name==='drape')group.el.style.opacity=String(1-.24*clamp((p-.61)/.21));
+
      }
      const reveal=clamp((p-.94)/.06),mix=reveal*reveal*(3-2*reveal);
      photo.style.opacity=String(mix);drawing.style.opacity=String(1-mix);
@@ -1693,7 +1688,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  async function load(){
   if(loading||svg||reduced.matches)return;loading=true;
   try{
-   const response=await fetch('assets/curadoria-croqui.svg?v=47');if(!response.ok)throw Error('Croqui '+response.status);
+   const response=await fetch('assets/curadoria-croqui.svg?v=48');if(!response.ok)throw Error('Croqui '+response.status);
    const parsed=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
    if(parsed.documentElement.localName!=='svg'||!parsed.querySelector('[data-draw-group]'))throw Error('Invalid SVG');
    svg=document.importNode(parsed.documentElement,true);svg.removeAttribute('role');svg.setAttribute('aria-hidden','true');drawing.replaceChildren(svg);
