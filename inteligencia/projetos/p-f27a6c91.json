@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "p-f27a6c91",
-  "status": "concluido",
+  "status": "publicado",
   "nivel": "imersivo",
   "stack": [
     "html",
@@ -27,6 +27,10 @@
     {
       "id": "stel-energia",
       "uso": "hero"
+    },
+    {
+      "id": "vertice-motors",
+      "uso": "layout"
     }
   ],
   "padroes": [
@@ -65,6 +69,18 @@
     {
       "id": "transicao-dia-noite",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hierarquia-tipografica-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-mobile-fluxo-natural",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cards-mobile-lista",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -85,6 +101,15 @@
     {
       "data": "2026-12-08",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "refinamento-visual"
     }
-  ]
+  ],
+  "publicadoEm": "2026-12-08"
 }

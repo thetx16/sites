@@ -327,7 +327,7 @@
     },
     {
       "id": "ouze",
-      "title": "OUZE Comunicação Visual — V4 apresentação",
+      "title": "OUZE Comunicação Visual — V5 apresentação",
       "category": "sites-completos",
       "path": "sites-completos/ouze",
       "preview": "/sites-completos/ouze/",
@@ -346,7 +346,7 @@
         "transicao-cromatica",
         "webp"
       ],
-      "notes": "Recriação de fachada baseada nas referências do cliente, logo vetorizada a partir da captura, transições de scroll, comparação e portfólio vinculados aos arquivos públicos oficiais com fallback. Formulário demonstrativo, noindex."
+      "notes": "Recriação de fachada baseada nas referências do cliente, logo vetorizada a partir da captura, transições de scroll, comparação e portfólio vinculados aos arquivos públicos oficiais com fallback. Formulário demonstrativo, noindex. V5: refinamento tipográfico editorial e hero mobile em fluxo natural."
     }
   ],
   "categories": [

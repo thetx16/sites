@@ -17,3 +17,9 @@ Arquivos relativos, sem build. Destino previsto: thetx16/sites/sites-completos/o
 
 ## Referências
 triwailer: compositor de superfície por scroll; new-moblly-cta: brilho diagonal; cards-holofote: spotlight; stel-energia: abertura cinematográfica.
+
+## V5 — refinamento tipográfico e mobile
+- Referências: STEL Energia (ritmo visual da hero), Trier Wailer (hierarquia e respiro), Vértice Motors (separação editorial de imagem e texto).
+- Headline reagrupada por sentença, copy preservada; subheadline destacada em duas unidades de leitura.
+- Hero mobile em fluxo natural, fotografia panorâmica acima do texto, CTA sem sobreposição da navegação. Cards de serviços e etapas em linhas verticais; WhatsApp ao lado do menu fixo.
+- Teste local: 1440×900, 393×873 e 360×640, sem overflow horizontal ou erros JS; comparador, modo de cor e máscara de telefone funcionaram. Fotos externas continuam sujeitas à disponibilidade da origem; formulário permanece demonstrativo.
