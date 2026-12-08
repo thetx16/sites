@@ -1,17 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 1350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Croqui em grafite alinhado à fotografia da curadoria">
-<g data-draw-group="construction" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round">
+<g data-draw-group="gesture" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round" data-pencil="true">
 <g data-draw-batch="">
-<path pathLength="1" data-weight="880" stroke-width="2.3" opacity=".78" d="M495 159 C481 169 477 192 480 211 Q475 226 483 241 Q491 269 510 286 Q528 299 549 291 Q568 284 580 261 Q589 241 591 216"/>
-<path pathLength="1" data-weight="986" stroke-width="2.3" opacity=".78" d="M479 208 Q472 179 490 154 Q503 141 519 138 Q495 124 519 115 Q546 108 563 127 Q578 131 585 154 Q596 179 591 216 M494 210 Q498 179 522 163 Q546 155 565 168 Q582 183 586 205"/>
-<path pathLength="1" data-weight="1133" stroke-width="2.3" opacity=".78" d="M491 278 Q494 303 479 318 Q451 331 417 333 Q395 337 383 359 C369 406 355 447 340 477 Q330 499 343 519 L367 559"/>
-<path pathLength="1" data-weight="1333" stroke-width="2.3" opacity=".78" d="M571 282 Q567 301 581 311 Q615 307 637 335 Q653 359 671 414 L710 484 Q727 510 702 528 Q663 558 616 571 Q590 578 566 561"/>
-<path pathLength="1" data-weight="1045" stroke-width="2.3" opacity=".78" d="M414 378 Q421 359 444 365 Q467 368 486 389 Q496 400 510 386 Q542 360 568 366 Q590 363 604 375 Q594 430 583 471 L568 515"/>
-<path pathLength="1" data-weight="1075" stroke-width="2.3" opacity=".78" d="M414 378 Q409 411 425 452 Q435 477 418 510 M383 521 Q394 507 425 515 Q442 517 434 528 L402 537 Q423 531 434 536 M567 516 Q539 509 512 522 Q503 528 517 531 L544 536 Q512 534 506 546 Q516 553 548 546"/>
-<path pathLength="1" data-weight="2451" stroke-width="2.3" opacity=".78" d="M398 550 Q372 588 350 650 Q324 728 302 824 C275 930 236 1045 199 1140 Q174 1185 162 1218 Q169 1241 190 1254 Q223 1277 264 1264"/>
-<path pathLength="1" data-weight="2303" stroke-width="2.3" opacity=".78" d="M568 551 Q596 573 616 628 Q638 702 663 773 C695 850 729 936 748 1016 Q764 1090 754 1137 Q782 1194 789 1256 Q783 1285 754 1298"/>
-<path pathLength="1" data-weight="1660" stroke-width="2.3" opacity=".78" d="M264 1264 L265 1329 Q299 1340 343 1335 Q388 1348 431 1344 Q475 1350 517 1345 Q570 1350 621 1345 L628 1324 Q663 1335 690 1310 Q728 1320 754 1298"/>
-<path pathLength="1" data-weight="5505" stroke-width="2.3" opacity=".78" d="M432 560 C413 713 395 882 364 1062 Q345 1179 337 1334 M460 562 C468 749 472 944 482 1151 L486 1342 M541 559 Q535 721 527 888 Q518 1100 519 1344 M585 570 Q622 746 641 936 Q667 1135 690 1310"/>
-<path pathLength="1" data-weight="1001" stroke-width="2.3" opacity=".78" d="M374 400 Q392 424 375 453 L360 485 Q354 500 377 521 M647 407 L686 486 Q659 512 608 537 L575 538"/>
+<path pathLength="1" data-weight="1" stroke-width="1.2" opacity="0.36" d="M519 139 Q501 147 490 165 Q480 185 482 207"/>
+<path pathLength="1" data-weight="1" stroke-width="1.2" opacity="0.34" d="M491 278 Q490 305 476 322 Q454 330 417 333"/>
+<path pathLength="1" data-weight="1" stroke-width="1.15" opacity="0.25" d="M417 333 Q485 330 529 323 Q581 311 611 316"/>
+<path pathLength="1" data-weight="1" stroke-width="1.2" opacity="0.28" d="M433 387 Q482 404 527 385 Q563 369 588 378"/>
+<path pathLength="1" data-weight="1" stroke-width="1.2" opacity="0.25" d="M507 394 Q499 452 486 508 Q484 533 486 552"/>
+<path pathLength="1" data-weight="1" stroke-width="1.25" opacity="0.3" d="M402 550 Q476 567 567 551"/>
+</g>
+</g>
+<g data-draw-group="figure" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round" data-pencil="true">
+<g data-draw-batch="">
+<path pathLength="1" data-weight="1" stroke-width="1.9" opacity="0.68" d="M495 159 C481 169 477 192 480 211 Q475 226 483 241 Q491 269 510 286 Q528 299 549 291 Q568 284 580 261 Q589 241 591 216"/>
+<path pathLength="1" data-weight="1" stroke-width="1.5" opacity="0.66" d="M479 208 Q472 179 490 154 Q503 141 519 138 Q495 124 519 115 Q546 108 563 127 Q578 131 585 154 Q596 179 591 216"/>
+<path pathLength="1" data-weight="1" stroke-width="1.5" opacity="0.66" d="M494 210 Q498 179 522 163 Q546 155 565 168 Q582 183 586 205"/>
+<path pathLength="1" data-weight="1" stroke-width="1.75" opacity="0.65" d="M491 278 Q494 303 479 318 Q451 331 417 333 Q395 337 383 359 C369 406 355 447 340 477 Q330 499 343 519 L367 559"/>
+<path pathLength="1" data-weight="1" stroke-width="1.8" opacity="0.65" d="M571 282 Q567 301 581 311 Q615 307 637 335 Q653 359 671 414 L710 484 Q727 510 702 528 Q663 558 616 571 Q590 578 566 561"/>
+<path pathLength="1" data-weight="1" stroke-width="1.35" opacity="0.52" d="M374 400 Q392 424 375 453 L360 485 Q354 500 377 521"/>
+<path pathLength="1" data-weight="1" stroke-width="1.35" opacity="0.52" d="M647 407 L686 486 Q659 512 608 537 L575 538"/>
+<path pathLength="1" data-weight="1" stroke-width="1.25" opacity="0.65" d="M383 521 Q394 507 425 515 Q442 517 434 528 L402 537 Q423 531 434 536"/>
+<path pathLength="1" data-weight="1" stroke-width="1.25" opacity="0.65" d="M567 516 Q539 509 512 522 Q503 528 517 531 L544 536 Q512 534 506 546 Q516 553 548 546"/>
+</g>
+</g>
+<g data-draw-group="silhouette" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round" data-pencil="true">
+<g data-draw-batch="">
+<path pathLength="1" data-weight="1" stroke-width="1.95" opacity="0.78" d="M414 378 Q421 359 444 365 Q467 368 486 389 Q496 400 510 386 Q542 360 568 366 Q590 363 604 375 Q594 430 583 471 L568 515"/>
+<path pathLength="1" data-weight="1" stroke-width="1.7" opacity="0.72" d="M414 378 Q409 411 425 452 Q435 477 418 510"/>
+<path pathLength="1" data-weight="1" stroke-width="1.95" opacity="0.76" d="M398 550 Q372 588 350 650 Q324 728 302 824 C275 930 236 1045 199 1140 Q174 1185 162 1218 Q169 1241 190 1254 Q223 1277 264 1264"/>
+<path pathLength="1" data-weight="1" stroke-width="1.95" opacity="0.76" d="M568 551 Q596 573 616 628 Q638 702 663 773 C695 850 729 936 748 1016 Q764 1090 754 1137 Q782 1194 789 1256 Q783 1285 754 1298"/>
+<path pathLength="1" data-weight="1" stroke-width="1.8" opacity="0.7" d="M264 1264 L265 1329 Q299 1340 343 1335 Q388 1348 431 1344 Q475 1350 517 1345 Q570 1350 621 1345 L628 1324 Q663 1335 690 1310 Q728 1320 754 1298"/>
+</g>
+</g>
+<g data-draw-group="drape" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round" data-pencil="true">
+<g data-draw-batch="">
+<path pathLength="1" data-weight="1" stroke-width="1.45" opacity="0.61" d="M432 560 C413 713 395 882 364 1062 Q345 1179 337 1334"/>
+<path pathLength="1" data-weight="1" stroke-width="1.45" opacity="0.61" d="M460 562 C468 749 472 944 482 1151 L486 1342"/>
+<path pathLength="1" data-weight="1" stroke-width="1.45" opacity="0.61" d="M541 559 Q535 721 527 888 Q518 1100 519 1344"/>
+<path pathLength="1" data-weight="1" stroke-width="1.45" opacity="0.61" d="M585 570 Q622 746 641 936 Q667 1135 690 1310"/>
+<path pathLength="1" data-weight="1" stroke-width="0.95" opacity="0.36" d="M421 578 Q401 663 382 744 Q355 850 319 955"/>
+<path pathLength="1" data-weight="1" stroke-width="1.05" opacity="0.37" d="M587 593 Q608 686 638 765 Q664 848 683 936"/>
+<path pathLength="1" data-weight="1" stroke-width="0.95" opacity="0.33" d="M468 599 Q469 683 475 759"/>
+<path pathLength="1" data-weight="1" stroke-width="1.05" opacity="0.35" d="M536 580 Q531 656 529 713"/>
 </g>
 </g>
 <g data-draw-group="outline" fill="none" stroke="#554b41" stroke-linecap="round" stroke-linejoin="round">
