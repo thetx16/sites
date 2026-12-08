@@ -300,6 +300,26 @@
       "notes": "Implementação própria extraída do efeito aplicado à interface da biblioteca. Iluminação compartilhada, movimento ambiente e alternativa estática para toque ou movimento reduzido.",
       "updatedAt": "2026-12-08T17:44:37Z",
       "updatedTree": "19db35f5388318882a5795da1701db8fc2305757"
+    },
+    {
+      "id": "grade-holofote",
+      "title": "Fundo Grade com Holofote — Roxo",
+      "category": "efeitos/fundos",
+      "path": "efeitos/fundos/grade-holofote",
+      "preview": "/efeitos/fundos/grade-holofote/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "fundo",
+        "grade",
+        "holofote",
+        "spotlight",
+        "grid",
+        "roxo",
+        "hover"
+      ],
+      "notes": "Implementação própria TF inspirada no comportamento visual da referência. Grade fixa, luz localizada e movimento ambiente limitado para preservar desempenho."
     }
   ],
   "categories": [
@@ -422,6 +442,11 @@
       "id": "layouts/responsividade",
       "path": "layouts/responsividade",
       "status": "a-alimentar"
+    },
+    {
+      "id": "efeitos/fundos",
+      "path": "efeitos/fundos",
+      "status": "existente"
     }
   ]
 }

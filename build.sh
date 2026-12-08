@@ -67,4 +67,6 @@ cp "sites-completos/new-moblly/assets/models-v30/canelado.webp" "portfolio/minia
 cp "sites-completos/new-moblly/assets/models-v30/horizontal.webp" "portfolio/miniaturas/new-moblly-3d.webp"
 cp "sites-completos/stel-energia/assets/obra-hero-640-d9cc707578.webp" "portfolio/miniaturas/stel-energia.webp"
 cp "sites-completos/fastnet/assets/fastnet-hero.webp" "portfolio/miniaturas/fastnet.webp"
+mkdir -p portfolio/efeitos/fundos/grade-holofote
+cp efeitos/fundos/grade-holofote/index.html efeitos/fundos/grade-holofote/grade.css efeitos/fundos/grade-holofote/grade.js portfolio/efeitos/fundos/grade-holofote/
 node biblioteca/update-dates.cjs
