@@ -48,3 +48,7 @@ for d in componentes/botoes/*/; do
   mkdir -p "portfolio/componentes/botoes/$name"
   cp "$d/index.html" "$d/button.css" "portfolio/componentes/botoes/$name/"
 done
+
+# Visual catalog at root, generated from the same reference manifest.
+cp biblioteca/index.html portfolio/index.html
+cp biblioteca/biblioteca.css biblioteca/biblioteca.js catalogo.json portfolio/
