@@ -9,3 +9,5 @@
 7. Não altere os caminhos públicos antigos dos sites. Os arquivos-fonte estão em sites-completos/, e build.sh publica tanto as URLs legadas quanto as organizadas. Use `/sites-completos/<id>/` para novos compartilhamentos; preserve `/<id>/` e os assets/subpáginas legados. Teste mudanças no Vercel antes de promover à produção.
 
 8. A data de atualização exibida na biblioteca vem do último commit que alterou a pasta de cada referência, no horário de Brasília. O build gera esses metadados em portfolio/catalogo.json; não substitua as datas pela data do deploy ou por alterações globais da interface.
+
+9. Para criação ou refação a partir de copy e referências, use `skills/tf-web-builder/SKILL.md`. Consulte `inteligencia/` antes de recomendar padrões recorrentes. Após entrega efetiva ou publicação confirmada, registre somente metadados técnicos não sensíveis em `inteligencia/projetos/` conforme o esquema. Essa autorização não permite alterar referências originais nem publicar dados de clientes.

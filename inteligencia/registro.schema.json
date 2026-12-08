@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TF — Registro público de uso técnico",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^p-[a-z0-9]{8,32}$"
+    },
+    "status": {
+      "enum": [
+        "concluido",
+        "publicado"
+      ]
+    },
+    "nivel": {
+      "enum": [
+        "estrutural",
+        "dinamico",
+        "imersivo"
+      ]
+    },
+    "stack": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "html",
+          "css",
+          "javascript",
+          "vite",
+          "react",
+          "nextjs",
+          "wordpress",
+          "elementor",
+          "gsap",
+          "scrolltrigger",
+          "threejs",
+          "webgl",
+          "svg",
+          "outro"
+        ]
+      }
+    },
+    "concluidoEm": {
+      "type": "string",
+      "format": "date"
+    },
+    "atualizadoEm": {
+      "type": "string",
+      "format": "date"
+    },
+    "publicadoEm": {
+      "type": "string",
+      "format": "date"
+    },
+    "referencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "uso": {
+            "enum": [
+              "layout",
+              "hero",
+              "secao",
+              "botao",
+              "card",
+              "galeria",
+              "formulario",
+              "menu",
+              "rodape",
+              "animacao",
+              "fundo",
+              "transicao",
+              "3d",
+              "outro"
+            ]
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          }
+        },
+        "required": [
+          "id",
+          "uso"
+        ]
+      }
+    },
+    "padroes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "aprovacao": {
+            "enum": [
+              "explicita",
+              "nao-confirmada"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "aprovacao"
+        ]
+      }
+    },
+    "assetsTipos": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "logo",
+          "foto",
+          "webp",
+          "avif",
+          "png-transparente",
+          "svg",
+          "video",
+          "poster",
+          "camadas",
+          "modelo-3d",
+          "textura",
+          "vistas-2d",
+          "icones",
+          "fonte"
+        ]
+      }
+    },
+    "revisoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "tipo": {
+            "enum": [
+              "entrega",
+              "publicacao",
+              "refinamento-visual",
+              "performance",
+              "responsividade",
+              "animacao",
+              "estrutura",
+              "assets",
+              "correcao",
+              "integracao"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "tipo"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "status",
+    "nivel",
+    "stack",
+    "concluidoEm",
+    "atualizadoEm",
+    "referencias",
+    "padroes",
+    "assetsTipos",
+    "revisoes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "publicado"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "publicadoEm"
+        ]
+      }
+    }
+  ]
+}

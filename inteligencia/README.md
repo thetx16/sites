@@ -1,0 +1,14 @@
+# Inteligência de produção TF
+Registro público mínimo de decisões técnicas efetivamente utilizadas.
+- Um JSON por projeto concluído ou publicado, com ID opaco não relacionado ao cliente (p-xxxxxxxx).
+- Use registro.schema.json e templates/registro.json. O exemplo é fictício e não entra nas estatísticas.
+- Uma referência/padrão conta uma vez por projeto. Refação atualiza o mesmo arquivo; acrescente uma revisão de tipo padronizado. Só marque publicado se confirmado.
+- Use identificadores técnicos em kebab-case (hero-multicamadas, cta-pill, parallax-suave, tipografia-editorial, mobile-first), sem nomes de clientes.
+- Aprovação explícita exige manifestação do usuário; caso contrário, nao-confirmada. Não conte sugestões ou elementos rejeitados.
+- Não inclua copy, marcas, nomes, URLs privadas, dados pessoais, credenciais, webhooks, imagens ou informações comerciais. O histórico Git é público; na dúvida, omita.
+- Registre IDs reais do catálogo e commit quando conhecido; não deduza uso pela mera existência de um site no acervo.
+- Execute node inteligencia/scripts/relatorio.cjs (opcional: data YYYY-MM-DD) para resumo de frequência, recência e aprovações.
+- Use o resumo como sinal de preferência, não obrigação nem prova de conversão.
+
+## Estado inicial
+Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não prova reutilização. Novos registros serão feitos no encerramento das entregas conforme a skill. O repositório não executa sozinho a IA nem registra automaticamente uma publicação sem agente/pipeline autorizado.

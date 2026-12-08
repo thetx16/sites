@@ -18,3 +18,6 @@ Crie uma pasta com identificador único dentro da categoria. Inclua README.md co
 
 ## Publicação
 O Vercel executa build.sh, que publica os sites em dois endereços simultâneos: `/sites-completos/<id>/` (preferencial para novos compartilhamentos) e `/<id>/` (legado, preservado para portfólios já enviados). Ambos são gerados a partir do mesmo código-fonte e incluem os assets e subpáginas publicados. Para novos sites completos, inclua o projeto no build; a URL organizada será gerada automaticamente para cada saída com index.html. Não remova rotas legadas existentes. Novas referências isoladas precisam de uma estratégia de preview apropriada à stack; o cadastro no catálogo não implica publicação automática. O repositório é público: não envie dados confidenciais, chaves ou arquivos sem direitos de uso.
+
+## Construção guiada e inteligência de uso
+Use a [skill TF Web Builder](skills/tf-web-builder/SKILL.md) para interpretar copy, selecionar referências, orientar assets, construir e validar. O [registro de inteligência](inteligencia/README.md) mantém metadados públicos mínimos, um arquivo por projeto. Consulte `node inteligencia/scripts/relatorio.cjs` para frequência, recência e aprovações.
