@@ -10,5 +10,71 @@ $('#dialog').addEventListener('close',pumpCovers);document.addEventListener('vis
 function render(){const q=$('#search').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let list=refs.filter(r=>match(r,active)&&[title(r),r.id,r.category,...(r.tags||[])].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));if($('#sort').value==='az')list.sort((a,b)=>title(a).localeCompare(title(b),'pt-BR'));if($('#sort').value==='recent')list.sort((a,b)=>(Date.parse(b.updatedAt)||0)-(Date.parse(a.updatedAt)||0));$('#heading').textContent=active==='all'?'Todas as referências':label(active);$('#count').textContent=list.length+' referências';const g=$('#grid');g.replaceChildren();if(!list.length){const e=node('div','empty');e.append(node('h3','','Nenhuma referência disponível'),node('p','',q?'Tente outro termo de busca.':'Esta categoria está pronta para receber novos componentes.'));g.append(e)}else for(const r of list)g.append(card(r));setupCovers()}function open(r){current=r;$('#dialog-title').textContent=title(r);$('#dialog-id').textContent=r.id;$('#dialog-date').textContent=dateLabel(r);const p=$('#dialog-preview');p.replaceChildren();const path=safePath(r.preview);if(path){const f=frame(r,path);p.append(f)}else p.append(node('p','empty','Sem prévia publicada'));$('#dialog-open').href=path||git(r);$('#dialog-code').href=git(r);$('#dialog').showModal()}$('#close').onclick=()=>$('#dialog').close();$('#dialog-copy').onclick=()=>copy(current);$('#dialog').addEventListener('close',()=>$('#dialog-preview').replaceChildren());let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,120)});$('#sort').addEventListener('change',render);fetch('/catalogo.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(c=>{catalog=c;refs=c.references.filter(r=>r.status==='existente');$('#total').textContent=refs.length+' referências cadastradas';nav();render()}).catch(()=>{$('#grid').textContent='Não foi possível carregar o catálogo. Recarregue a página.'});
 
 
-// Spotlight responds only to input, without a perpetual animation loop.
-(()=>{const grid=$('#grid'),dialog=$('#dialog'),motion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');let frameId=0,point=null,lit=new Set();function clear(){if(frameId)cancelAnimationFrame(frameId);frameId=0;point=null;for(const el of lit){el.style.removeProperty('--mx');el.style.removeProperty('--my')}lit.clear()}function paint(){frameId=0;if(!point||!motion.matches||document.hidden||dialog.open){clear();return}const {x,y}=point;const near=[];for(const el of grid.querySelectorAll('.item')){const r=el.getBoundingClientRect();if(x>=r.left-250&&x<=r.right+250&&y>=r.top-250&&y<=r.bottom+250)near.push([el,r])}const next=new Set(near.map(([el])=>el));for(const el of lit)if(!next.has(el)){el.style.removeProperty('--mx');el.style.removeProperty('--my')}for(const [el,r] of near){el.style.setProperty('--mx',Math.round(x-r.left)+'px');el.style.setProperty('--my',Math.round(y-r.top)+'px')}lit=next}grid.addEventListener('pointermove',e=>{if(!motion.matches||e.pointerType==='touch'||dialog.open)return;point={x:e.clientX,y:e.clientY};if(!frameId)frameId=requestAnimationFrame(paint)},{passive:true});grid.addEventListener('pointerleave',clear,{passive:true});addEventListener('scroll',clear,{passive:true});addEventListener('resize',clear,{passive:true});motion.addEventListener('change',clear);document.addEventListener('visibilitychange',clear);grid.addEventListener('click',clear);new MutationObserver(clear).observe(grid,{childList:true});})();
+// Shared violet spotlight: immediate pointer response, then a slow ambient sweep.
+// Only nearby cards are repainted; geometry is cached until the grid moves or changes.
+(()=>{
+  const grid=$('#grid'),dialog=$('#dialog');
+  const motion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const radius=250,idleDelay=2500,interval=40;
+  let raf=0,dirty=true,geometry=[],bounds=null,lit=new Set(),pointer=null,lastInput=-Infinity,lastPaint=-Infinity,origin=performance.now();
+  const enabled=()=>motion.matches&&!document.hidden&&!dialog.open;
+  function clearLight(){for(const el of lit){el.style.removeProperty('--mx');el.style.removeProperty('--my')}lit.clear()}
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+  function measure(){
+    dirty=false;
+    const r=grid.getBoundingClientRect();
+    bounds={left:Math.max(0,r.left),right:Math.min(innerWidth,r.right),top:Math.max(65,r.top),bottom:Math.min(innerHeight,r.bottom)};
+    geometry=[...grid.querySelectorAll('.item')].map(el=>({el,r:el.getBoundingClientRect()})).filter(({r})=>r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth);
+  }
+  function paint(x,y){
+    const next=new Set();
+    for(const {el,r} of geometry){
+      if(x<r.left-radius||x>r.right+radius||y<r.top-radius||y>r.bottom+radius)continue;
+      next.add(el);
+      const mx=Math.round(x-r.left)+'px',my=Math.round(y-r.top)+'px';
+      if(el.style.getPropertyValue('--mx')!==mx)el.style.setProperty('--mx',mx);
+      if(el.style.getPropertyValue('--my')!==my)el.style.setProperty('--my',my);
+    }
+    for(const el of lit)if(!next.has(el)){el.style.removeProperty('--mx');el.style.removeProperty('--my')}
+    lit=next;
+  }
+  function tick(now){
+    raf=0;
+    if(!enabled()){clearLight();return}
+    if(dirty)measure();
+    if(!geometry.length||bounds.right<=bounds.left||bounds.bottom<=bounds.top){clearLight();return}
+    if(now-lastPaint>=interval){
+      lastPaint=now;
+      const age=now-lastInput;
+      if(pointer&&age<idleDelay)paint(pointer.x,pointer.y);
+      else{
+        const t=(now-origin)/1000;
+        const x=bounds.left+(bounds.right-bounds.left)*(.5+.46*Math.sin(t*.48));
+        const y=bounds.top+(bounds.bottom-bounds.top)*(.5+.43*Math.sin(t*.73+1));
+        const blend=pointer?Math.min(1,Math.max(0,(age-idleDelay)/1000)):1;
+        const ease=blend*blend*(3-2*blend);
+        paint(pointer?pointer.x+(x-pointer.x)*ease:x,pointer?pointer.y+(y-pointer.y)*ease:y);
+      }
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){if(!raf&&enabled())raf=requestAnimationFrame(tick)}
+  function invalidate(){dirty=true;start()}
+  function pause(){stop();clearLight()}
+  grid.addEventListener('pointermove',e=>{
+    if(!enabled()||e.pointerType==='touch')return;
+    pointer={x:e.clientX,y:e.clientY};lastInput=performance.now();
+    if(dirty)measure();
+    paint(pointer.x,pointer.y);lastPaint=lastInput;start();
+  },{passive:true});
+  grid.addEventListener('pointerleave',()=>{lastInput=Math.min(lastInput,performance.now()-idleDelay);start()},{passive:true});
+  addEventListener('scroll',invalidate,{passive:true});
+  addEventListener('resize',invalidate,{passive:true});
+  motion.addEventListener('change',()=>{pause();pointer=null;invalidate()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{pointer=null;invalidate()}});
+  dialog.addEventListener('close',()=>{pointer=null;invalidate()});
+  new MutationObserver(()=>{if(dialog.open)pause();else invalidate()}).observe(dialog,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(()=>{clearLight();invalidate()}).observe(grid,{childList:true});
+  if('ResizeObserver' in window)new ResizeObserver(invalidate).observe(grid);
+  start();
+})();
