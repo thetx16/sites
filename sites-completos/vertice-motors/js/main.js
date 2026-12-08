@@ -19,11 +19,7 @@
   }));
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   $('#copy-message').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='Mensagem copiada.';}catch{message.focus();message.select();status.textContent='Selecione e copie a mensagem.';}});
-  // Reveal content progressively, with visible fallback if JavaScript is unavailable.
-  let revealObserver;
-  function setupReveal(){revealObserver?.disconnect();document.documentElement.classList.toggle('motion',!media.matches&&'IntersectionObserver'in window);if(media.matches||!('IntersectionObserver'in window))return;
-    revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');revealObserver.unobserve(e.target);}}),{rootMargin:'0px 0px -5% 0px',threshold:.06});$$('.reveal:not(.shown)').forEach((el)=>revealObserver.observe(el));}
-  setupReveal();media.addEventListener('change',setupReveal);
+  // V3: card entrances and reversible text are owned by black-motion.js.
   // Independently loaded background and subject; approved composite stays as fallback.
   let heroVisible=true, gridVisible=false, raf=0, last=0, pointer={x:0,y:0}, current={x:0,y:0}, spot=null;
   const grid=$('.spotlight-grid'), cards=$$('.spot-card'), stage=$('.performance-stage'), timeline=$('.timeline'), steps=$$('.step');
@@ -37,16 +33,17 @@
   grid.addEventListener('pointerleave',()=>{spot=null;request();});
   if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===hero)heroVisible=e.isIntersecting;else gridVisible=e.isIntersecting;}request();},{rootMargin:'40px'});io.observe(hero);io.observe(grid);}
   const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n));
-  function draw(now){raf=0;if(document.hidden)return;const h=innerHeight;
-    if(!media.matches){const tb=timeline.getBoundingClientRect();let p=clamp((h*.83-tb.top)/(tb.height+(desktop.matches?h*.12:0)));timeline.style.setProperty('--line',`${p*100}%`);steps.forEach((el,i)=>el.classList.toggle('active',p>=i/4));
+  let lastScroll=-Infinity,lastHeight=0;
+  function draw(now){raf=0;if(document.hidden)return;const h=innerHeight,y=scrollY,scrollChanged=y!==lastScroll||h!==lastHeight;lastScroll=y;lastHeight=h;
+    if(!media.matches&&scrollChanged){const tb=timeline.getBoundingClientRect();let p=clamp((h*.83-tb.top)/(tb.height+(desktop.matches?h*.12:0)));timeline.style.setProperty('--line',`${p*100}%`);steps.forEach((el,i)=>el.classList.toggle('active',p>=i/4));
       if(desktop.matches){const b=stage.getBoundingClientRect();if(b.bottom>0&&b.top<h)stage.style.setProperty('--perf-y',`${clamp((h/2-(b.top+b.height/2))/h,-1,1)*18}px`);}
-    }else{timeline.style.setProperty('--line','100%');steps.forEach(el=>el.classList.add('active'));}
+    }else if(media.matches&&scrollChanged){timeline.style.setProperty('--line','100%');steps.forEach(el=>el.classList.add('active'));}
     if(!canAnimate())return;
     if(heroVisible&&hero.classList.contains('layers-ready')){current.x+=(pointer.x-current.x)*.075;current.y+=(pointer.y-current.y)*.075;for(const [key,v] of Object.entries({bgx:-current.x*7,bgy:-current.y*5,carx:current.x*15,cary:current.y*8,tx:-current.x*11,lx:current.x*12}))planes.style.setProperty('--'+key,`${v.toFixed(2)}px`);}
     if(gridVisible&&now-last>30){last=now;const b=grid.getBoundingClientRect();const x=spot?.x??(b.left+b.width*(.5+.4*Math.cos(now/2500)));const y=spot?.y??(b.top+b.height*.35);const rects=cards.map(c=>c.getBoundingClientRect());cards.forEach((c,i)=>{c.style.setProperty('--mx',`${x-rects[i].left}px`);c.style.setProperty('--my',`${y-rects[i].top}px`);});}
     if(gridVisible||(heroVisible&&(Math.abs(pointer.x-current.x)+Math.abs(pointer.y-current.y)>.005)))request();
   }
   function request(){if(!raf&&!document.hidden)raf=requestAnimationFrame(draw);}
-  addEventListener('scroll',request,{passive:true});addEventListener('resize',request,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else request();});
-  function change(){configureLayers();cards.forEach(c=>{c.style.removeProperty('--mx');c.style.removeProperty('--my');});request();}desktop.addEventListener('change',change);media.addEventListener('change',change);configureLayers();request();
+  addEventListener('scroll',request,{passive:true});addEventListener('resize',()=>{lastScroll=-Infinity;request();},{passive:true});document.fonts?.ready.then(()=>{lastScroll=-Infinity;request();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else request();});
+  function change(){lastScroll=-Infinity;configureLayers();cards.forEach(c=>{c.style.removeProperty('--mx');c.style.removeProperty('--my');});request();}desktop.addEventListener('change',change);media.addEventListener('change',change);configureLayers();request();
 })();
