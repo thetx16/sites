@@ -7,3 +7,6 @@
 - `new-moblly-cta` — brilho diagonal e deslocamento da seta no hover; `componentes/botoes/new-moblly-cta/button.css`.
 
 Nenhum logo, webhook, rastreamento ou credencial comercial de terceiros foi importado. Todos os assets fotográficos são conceituais.
+
+## V2 — transição cromática sincronizada
+- `triwailer` — `sites-completos/triwailer/index.html`, blob `89861e69489c9d2d9904c30af96b9dd99d37f68b`, scripts `tw-immersive-motion-v8` e estilos `tw-desktop-canvas-v49`, `tw-mobile-scroll-v32`, `tw-mobile-performance-v30`. Adaptação a duas superfícies fixas #000/#fff, opacidade composta, geometria em cache, easing smoothstep, amortecimento independente de FPS de 65 ms no desktop, scroll nativo e altura estável no mobile, contraste com histerese e parada em repouso/aba oculta. Sem dependência GSAP porque esta LP usa scroll nativo. Mantidas as faixas como espaçamento transparente e bordas fotográficas com máscaras estáticas. Fallback estático com movimento reduzido ou sem JS.

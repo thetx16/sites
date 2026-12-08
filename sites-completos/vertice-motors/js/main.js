@@ -26,7 +26,7 @@
   setupReveal();media.addEventListener('change',setupReveal);
   // Independently loaded background and subject; approved composite stays as fallback.
   let heroVisible=true, gridVisible=false, raf=0, last=0, pointer={x:0,y:0}, current={x:0,y:0}, spot=null;
-  const grid=$('.spotlight-grid'), cards=$$('.spot-card'), stage=$('.performance-stage'), timeline=$('.timeline'), steps=$$('.step'), transitions=$$('.theme-transition');
+  const grid=$('.spotlight-grid'), cards=$$('.spot-card'), stage=$('.performance-stage'), timeline=$('.timeline'), steps=$$('.step');
   function canAnimate(){return desktop.matches&&!media.matches&&!navigator.connection?.saveData;}
   const sceneImage=new Image();let layerToken=0;
   async function configureLayers(){const token=++layerToken;if(!canAnimate()){hero.classList.remove('layers-ready');pointer={x:0,y:0};current={x:0,y:0};return;}
@@ -40,8 +40,6 @@
   function draw(now){raf=0;if(document.hidden)return;const h=innerHeight;
     if(!media.matches){const tb=timeline.getBoundingClientRect();let p=clamp((h*.83-tb.top)/(tb.height+(desktop.matches?h*.12:0)));timeline.style.setProperty('--line',`${p*100}%`);steps.forEach((el,i)=>el.classList.toggle('active',p>=i/4));
       if(desktop.matches){const b=stage.getBoundingClientRect();if(b.bottom>0&&b.top<h)stage.style.setProperty('--perf-y',`${clamp((h/2-(b.top+b.height/2))/h,-1,1)*18}px`);}
-      // A soft scroll-synchronized lighting sweep across the static gradient band.
-      for(const t of transitions){const b=t.getBoundingClientRect();if(b.bottom>0&&b.top<h){const p=clamp((h-b.top)/(h+b.height));t.style.setProperty('--glint',`${p*100}%`);}}
     }else{timeline.style.setProperty('--line','100%');steps.forEach(el=>el.classList.add('active'));}
     if(!canAnimate())return;
     if(heroVisible&&hero.classList.contains('layers-ready')){current.x+=(pointer.x-current.x)*.075;current.y+=(pointer.y-current.y)*.075;for(const [key,v] of Object.entries({bgx:-current.x*7,bgy:-current.y*5,carx:current.x*15,cary:current.y*8,tx:-current.x*11,lx:current.x*12}))planes.style.setProperty('--'+key,`${v.toFixed(2)}px`);}

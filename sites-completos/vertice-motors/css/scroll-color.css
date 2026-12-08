@@ -1,0 +1,26 @@
+/* Shared compositor: two permanent opaque surfaces, as in Trier Wailer v49. */
+.vm-scroll-canvas{display:none}
+html.vm-canvas-active{background:#000}
+html.vm-canvas-active body{background:transparent}
+html.vm-canvas-active .vm-scroll-canvas{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;background:#000}
+.vm-scroll-canvas>span{position:absolute;inset:0;background:#fff;opacity:0;will-change:opacity;transform:translateZ(0)}
+html.vm-canvas-active #conteudo,html.vm-canvas-active footer{position:relative;z-index:1}
+html.vm-canvas-active #conteudo{--vm-fg:#fff;--vm-muted:#fff;--vm-accent:#ff6673}
+html.vm-canvas-active.vm-light-ink #conteudo{--vm-fg:#000;--vm-muted:#000;--vm-accent:#850b1b}
+html.vm-canvas-active :is(.benefits,.inventory,.experience,.journey,.about){background:transparent;color:var(--vm-fg)}
+html.vm-canvas-active .theme-transition{background:none;overflow:visible}
+html.vm-canvas-active .theme-transition::after{content:none}
+html.vm-canvas-active :is(.benefits,.inventory,.journey,.about) :is(.eyebrow,.section-aside,.inventory-note),html.vm-canvas-active .about-copy>p:not(.eyebrow){color:var(--vm-muted)}
+html.vm-canvas-active :is(.benefits,.inventory,.journey,.about) h2 em{color:var(--vm-accent)}
+html.vm-canvas-active .spot-card,html.vm-canvas-active .detail,html.vm-canvas-active .performance-stage{color:#fff}
+html.vm-canvas-active .vehicle{color:#101012}
+html.vm-canvas-active .performance-stage .eyebrow{color:#fff}
+html.vm-canvas-active .hero::after{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(transparent,#000);pointer-events:none;z-index:0}
+html.vm-canvas-active .performance-photo{mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 88%,transparent)}
+html.vm-canvas-active .performance-shade{background:linear-gradient(90deg,#08080aeb 0%,#08080aa0 34%,transparent 74%);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 88%,transparent)}
+html.vm-canvas-active .journey .step-no{color:var(--vm-fg)}
+html.vm-canvas-active .journey .step.active .step-no{color:var(--vm-accent)}
+html.vm-canvas-active .final-cta{background:radial-gradient(ellipse at 50% 110%,#51111b,transparent 62%),#000;border-top:0}
+html.vm-canvas-active footer{background:#000}
+@media(max-width:819px) and (pointer:coarse){html.vm-canvas-active .performance-photo{mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 90%,transparent)}html.vm-canvas-active .performance-shade{background:linear-gradient(180deg,#101012db 0%,#101012b0 17%,#10101232 48%,transparent 65%);mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 90%,transparent)}html.vm-canvas-active .performance-photo img{transform:none}}
+@media(prefers-reduced-motion:reduce){.vm-scroll-canvas{display:none!important}}
