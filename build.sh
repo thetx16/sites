@@ -29,5 +29,5 @@ for d in portfolio/*/; do
   [ -f "$d/index.html" ] || continue
   mkdir -p "portfolio/sites-completos/$name"
   cp -R "$d/." "portfolio/sites-completos/$name/"
-  cmp "$d/index.html" "portfolio/sites-completos/$name/index.html"
+  node -e 'const fs=require("node:fs"); if(!fs.readFileSync(process.argv[1]).equals(fs.readFileSync(process.argv[2]))) process.exit(1)' "$d/index.html" "portfolio/sites-completos/$name/index.html"
 done
