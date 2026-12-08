@@ -56,17 +56,7 @@ cp biblioteca/biblioteca.css biblioteca/biblioteca.js biblioteca/logo-tf.svg por
 mkdir -p portfolio/efeitos/hover/cards-holofote
 cp efeitos/hover/cards-holofote/index.html efeitos/hover/cards-holofote/spotlight.css efeitos/hover/cards-holofote/spotlight.js portfolio/efeitos/hover/cards-holofote/
 mkdir -p portfolio/miniaturas
-cp "sites-completos/arquitetura-moura/src/assets/img/fachada-800.webp" "portfolio/miniaturas/arquitetura-moura.webp"
-cp "sites-completos/buffet-confete/img/hero-800.webp" "portfolio/miniaturas/buffet-confete.webp"
-cp "sites-completos/pousada-serra-clara/img/serra-800.webp" "portfolio/miniaturas/pousada-serra-clara.webp"
-cp "sites-completos/renascenca-wifi/assets/leonardo-capa-800-CPSycEU5.webp" "portfolio/miniaturas/renascenca-wifi.webp"
-cp "sites-completos/serena-estetica/images/serena/clara-640.webp" "portfolio/miniaturas/serena-estetica.webp"
-cp "sites-completos/triwailer/assets/hero.webp" "portfolio/miniaturas/triwailer.webp"
-cp "sites-completos/yellow-box/logo-restaurada.svg" "portfolio/miniaturas/yellow-box.svg"
-cp "sites-completos/new-moblly/assets/models-v30/canelado.webp" "portfolio/miniaturas/new-moblly.webp"
-cp "sites-completos/new-moblly/assets/models-v30/horizontal.webp" "portfolio/miniaturas/new-moblly-3d.webp"
-cp "sites-completos/stel-energia/assets/obra-hero-640-d9cc707578.webp" "portfolio/miniaturas/stel-energia.webp"
-cp "sites-completos/fastnet/assets/fastnet-hero.webp" "portfolio/miniaturas/fastnet.webp"
+cp biblioteca/miniaturas/*.webp portfolio/miniaturas/
 mkdir -p portfolio/efeitos/fundos/grade-holofote
 cp efeitos/fundos/grade-holofote/index.html efeitos/fundos/grade-holofote/grade.css efeitos/fundos/grade-holofote/grade.js portfolio/efeitos/fundos/grade-holofote/
 node biblioteca/update-dates.cjs
