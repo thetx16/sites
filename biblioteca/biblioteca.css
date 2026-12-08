@@ -45,3 +45,25 @@ h1{font-size:clamp(28px,3vw,38px);line-height:1.2}
 .meta h3{font-size:17px;line-height:1.3;font-weight:500}
 .dialog-top h2{font-size:22px;font-weight:500;line-height:1.3}
 .side-label,.eyebrow{font-family:var(--font-body);font-weight:600}
+
+/* Lightweight covers; live documents are mounted only inside the opened modal. */
+body{background-attachment:scroll}
+header{background:rgba(23,20,29,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+dialog{backdrop-filter:none;-webkit-backdrop-filter:none}
+.cover-art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#30223f,#17131e)}
+.cover-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover-img.contain{object-fit:contain;padding:13px;background:#ece4dd}
+.cover-title{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 9px;background:linear-gradient(transparent,#100c19d9);font:500 16px/1.2 var(--font-title);color:white;text-shadow:0 1px 3px #000;text-align:left}
+.cover-art.fallback .cover-title{bottom:auto;background:none;text-align:center}
+.cover-art.solar{background:#000914}.cover-art.moblly{background:#f9efe6}
+.sample-button{display:flex;align-items:center;gap:9px;max-width:93%;padding:7px 9px;border-radius:999px;font-size:10px;font-weight:700;color:#000914;background:#d7fa5a}
+.sample-arrow{border-radius:50%;background:#000914;color:#d7fa5a;display:grid;place-items:center;width:23px;height:23px;flex:none}
+.moblly .sample-button{border-radius:7px;background:linear-gradient(110deg,#bf2422,#ef4138,#b92b27);color:#fff;font-size:9px;padding:10px 13px}.moblly .sample-arrow{background:transparent;color:white}
+.spot-demo{display:flex;justify-content:center;align-items:center;gap:5px;padding:10px}
+.mini-card{display:grid;gap:5px;padding:9px 5px;flex:1;min-width:0;min-height:74px;border:1px solid #a442ff9c;border-radius:7px;background:radial-gradient(circle at top right,#9032f45e,transparent 80%),#241b30;color:#fff;font-size:9px}
+.mini-icon{font-size:17px;color:#d6a4ff}
+.item{content-visibility:auto;contain-intrinsic-size:auto 265px}
+.preview::after{display:none}
+.item:hover{box-shadow:0 7px 22px #0003}
+#dialog-preview iframe{display:block;min-height:300px}
+@media(hover:none),(pointer:coarse){.overlay span{opacity:1}}
