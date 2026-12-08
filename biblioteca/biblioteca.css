@@ -83,3 +83,10 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 
 /* Render the actual page/component at its reference viewport, scaled to the card. */
 .live-cover{background:#1b1723;display:grid;place-items:center}.live-cover .live-thumb{display:block;width:1440px;height:810px;background:#1b1723}.live-cover.compact-cover .live-thumb{width:680px;height:382.5px}.cover-loading{pointer-events:none}.preview .overlay{z-index:2}
+
+/* Frosted search and sort controls: local blur, stronger contrast, no global effects. */
+.toolbar .search,.toolbar #sort{background:rgba(30,25,42,.86);border-color:rgba(187,152,255,.23);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.toolbar .search:focus-within,.toolbar #sort:focus-visible{border-color:#aa83ec}
+.toolbar .search input::placeholder{color:#a19aaa;opacity:1}
+.toolbar #sort option{background:#211b2b;color:#eee9f5}
+@supports not ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){.toolbar .search,.toolbar #sort{background:#211b2b}}
