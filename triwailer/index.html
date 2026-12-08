@@ -587,6 +587,7 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  body.editorial-v7 #lp #manifesto h2 em{text-shadow:0 2px 12px #171210c4}
  /* Editorial text retains its final layout while letters become visible. */
  .tw-reading-char,.tw-film-char{transition:none!important}
+ .tw-eyebrow-reading{display:inline;min-width:0}
 }
 </style>
 </head>
@@ -848,7 +849,8 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const compact=matchMedia('(max-width:819px) and (pointer:coarse)');
 const entries=new Map(),margin=160;
-let frame=0,lastPosition='',scrollSample=scrollY,refreshing=false,settle=0,travel=0;
+let frame=0,lastPosition='',scrollSample=scrollY,refreshing=false,settle=0,travel=0,revealWidth=0,revealHeight=0;
+function revealViewport(){const w=document.documentElement.clientWidth;if(w!==revealWidth||!revealHeight){revealWidth=w;revealHeight=innerHeight;}return revealHeight;}
 const clamp=v=>Math.max(0,Math.min(1,v));
 const rings=new WeakMap();
 function drawRing(path,p,threshold=.78){
@@ -912,7 +914,7 @@ function add(anchor,targets,options={}){
  const position=compact.matches&&isTitle&&rect.top>=innerHeight*.86?'below':side(rect);
  const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
  entries.set(anchor,e);
- if(e.title){const p=reduced.matches?1:compact.matches?mobileProgress(rect,innerHeight):!position?1:0;paint(e,p);if(options.initial&&!position&&!reduced.matches&&!compact.matches){e.finished=false;paint(e,0);playOpening(e);}}
+ if(e.title){const p=reduced.matches?1:compact.matches?mobileProgress(rect,revealViewport()):!position?1:0;paint(e,p);if(options.initial&&!position&&!reduced.matches&&!compact.matches){e.finished=false;paint(e,0);playOpening(e);}}
  schedule();
  return ()=>{complete(e);if(entries.get(anchor)===e)entries.delete(anchor);};
 }
@@ -928,7 +930,9 @@ function registerText(anchor){
    if(/^\s+$/.test(word)){frag.append(document.createTextNode(word));continue;}
    const w=document.createElement('span');w.className='tw-word';w.setAttribute('aria-hidden','true');w.textContent=word;frag.append(w);words.push(w);
   }
-  node.replaceWith(frag);
+  if(anchor.matches('.eyebrow')&&node.parentElement===anchor){
+   const group=document.createElement('span');group.className='tw-eyebrow-reading';group.append(frag);node.replaceWith(group);
+  }else node.replaceWith(frag);
  }
  if(!words.length)return;
  anchor.setAttribute('aria-label',anchor.textContent);
@@ -941,7 +945,7 @@ function update(){
  const mobile=compact.matches,measurements=[];
  if(mobile&&!reduced.matches){
   // Read all rectangles first. A scroll delta, not a timer, determines each letter.
-  const h=innerHeight;
+  const h=revealViewport();
   for(const [anchor,e] of entries){
    if(!anchor.isConnected||!e.title||e.raf)continue;
    const r=anchor.getBoundingClientRect();if(!r.width||!r.height)continue;
