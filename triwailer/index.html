@@ -929,6 +929,7 @@ function playOpening(e){
 function charsFor(targets){
  const chars=[];
  for(const el of targets){
+  if(el.matches('.tw-reading-char,.tw-film-char')){chars.push(el);continue;}
   const current=[...el.querySelectorAll('.tw-reading-char,.tw-film-char')];
   if(current.length){chars.push(...current);continue;}
   if(el.children.length)continue;
@@ -1280,22 +1281,15 @@ function setup(){
       t.to(stage,{borderRadius:cardRadius,duration:1,ease:'none'},0);
      }
      else{
-      const letters=data.chars,type={p:0};let shown=0;
-      for(const ch of letters)ch.style.setProperty('visibility','hidden','important');
-      function reveal(){
-       const count=Math.floor(Math.max(0,Math.min(1,type.p))*letters.length+1e-6);
-       if(count===shown)return;
-       for(let j=Math.min(shown,count);j<Math.max(shown,count);j++){
-        if(j<count)letters[j].style.removeProperty('visibility');else letters[j].style.setProperty('visibility','hidden','important');
-       }
-       shown=count;
-      }
+      // Trigger the lettering from the heading itself, not from the top of
+      // the tall photographic section (which previously finished typing offscreen).
+      const heading=stage.querySelector('h2');
+      if(window.trierMotion)entry.unregister=window.trierMotion.add(heading,data.chars,{title:true,typed:true});
       // Keep scale on the same promoted frame and clip on the opaque stage,
       // just like the hero. Eased geometry remains directly tied to scroll.
       g.set(frame,{scale:cardScale,force3D:true});g.set(stage,{borderRadius:cardRadius});
       t.to(frame,{scale:1,force3D:true,duration:.30,ease:'sine.inOut'},0);
       t.to(stage,{borderRadius:0,duration:.30,ease:'sine.inOut'},0);
-      t.to(type,{p:1,duration:.26,ease:'power1.out',onUpdate:reveal,onComplete:reveal,onReverseComplete:reveal},.17);
       t.to(frame,{scale:cardScale,force3D:true,duration:.32,ease:'sine.inOut'},.68);
       t.to(stage,{borderRadius:cardRadius,duration:.32,ease:'sine.inOut'},.68);
      }
