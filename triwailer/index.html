@@ -1605,7 +1605,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  addEventListener('resize',()=>{if(mode.matches){measure();queue();}},{passive:true});
 });
 </script>
-<script id="tw-curadoria-croqui-v44-js">
+<script id="tw-curadoria-croqui-v45-js">
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const section=document.getElementById('curadoria'),track=section?.querySelector('.tw-croqui-track'),stage=track?.querySelector('.tw-croqui-stage'),photo=stage?.querySelector('.tw-croqui-photo'),drawing=stage?.querySelector('.tw-croqui-drawing'),wrap=section?.querySelector('.cur');
@@ -1623,24 +1623,57 @@ document.addEventListener('DOMContentLoaded',()=>{
   section.classList.add('tw-croqui-enabled');
   try{
    ctx=g.context(()=>{
-    const paths=[...svg.querySelectorAll('[data-draw-group] path')];
-    const group=name=>svg.querySelectorAll('[data-draw-group="'+name+'"] path');
-    g.set(paths,{strokeDasharray:'1 1',strokeDashoffset:1});
-    g.set(photo,{opacity:0});g.set(drawing,{opacity:1});
-    stage.classList.add('is-drawing');
+    const clamp=v=>Math.max(0,Math.min(1,v));
+    const phases=[[0,.24],[.18,.45],[.32,.69],[.59,.80]];
+    const groups=[...svg.querySelectorAll('[data-draw-group]')].map(group=>{
+     let index=0;
+     const batches=[...group.querySelectorAll('[data-draw-batch]')].map(el=>{
+      const paths=[...el.querySelectorAll('path')],start=index;index+=paths.length;
+      return {el,paths,start,end:index,status:-1,cursor:-1};
+     });
+     return {batches,total:index};
+    });
+    // Draw only the active stroke window. Completed groups remain ordinary
+    // vector paths; future groups are hidden together, rather than animated
+    // by thousands of independent timelines.
+    function renderGroup(group,p){
+     const cursor=p*(group.total+10);
+     for(const b of group.batches){
+      const status=cursor<=b.start?0:cursor>=b.end+9?2:1;
+      if(status===1){
+       if(b.status!==1)b.el.style.visibility='visible';
+       if(b.cursor!==cursor){
+        for(let i=0;i<b.paths.length;i++){
+         const path=b.paths[i],v=clamp((cursor-b.start-i)/10);
+         if(v===0){path.style.visibility='hidden';path.style.removeProperty('stroke-dasharray');path.style.removeProperty('stroke-dashoffset');}
+         else if(v===1){path.style.visibility='visible';path.style.removeProperty('stroke-dasharray');path.style.removeProperty('stroke-dashoffset');}
+         else{path.style.visibility='visible';path.style.strokeDasharray='1 1';path.style.strokeDashoffset=String(1-v);}
+        }
+        b.cursor=cursor;
+       }
+      }else if(b.status!==status){
+       b.el.style.visibility=status===2?'visible':'hidden';
+       for(const path of b.paths){path.style.removeProperty('visibility');path.style.removeProperty('stroke-dasharray');path.style.removeProperty('stroke-dashoffset');}
+      }
+      b.status=status;
+     }
+    }
+    const state={p:0};let last=-1;
+    function render(){
+     const p=clamp(state.p);if(p===last)return;last=p;
+     for(let i=0;i<groups.length;i++){const [a,b]=phases[i];renderGroup(groups[i],clamp((p-a)/(b-a)));}
+     const reveal=clamp((p-.83)/.17),mix=reveal*reveal*(3-2*reveal);
+     photo.style.opacity=String(mix);drawing.style.opacity=String(1-mix);
+    }
+    render();stage.classList.add('is-drawing');
     const target=mobile.matches?stage:wrap;
     const timeline=g.timeline({scrollTrigger:{
      id:'tw-curadoria-croqui',trigger:target,start:'center center',
-     end:()=>'+='+Math.round(Math.max(480,Math.min(1000,innerHeight*(mobile.matches?1.05:1.15)))),
+     end:()=>'+='+Math.round(Math.max(750,Math.min(1500,innerHeight*(mobile.matches?1.55:1.7)))),
      pin:target,pinSpacing:true,scrub:true,anticipatePin:1,invalidateOnRefresh:false,refreshPriority:0
     }});
-    timeline.to(group('outline'),{strokeDashoffset:0,duration:.55,stagger:{amount:.15},ease:'none'},0);
-    timeline.to(group('details'),{strokeDashoffset:0,duration:.45,stagger:{amount:.22},ease:'none'},.52);
-    timeline.to(group('lace'),{strokeDashoffset:0,duration:.38,stagger:{amount:.62},ease:'none'},1.01);
-    timeline.to(group('finish'),{strokeDashoffset:0,duration:.24,stagger:{amount:.16},ease:'none'},1.71);
-    timeline.to({}, {duration:.18},2.12);
-    timeline.to(photo,{opacity:1,duration:.45,ease:'none'},2.3);
-    timeline.to(drawing,{opacity:0,duration:.30,ease:'none'},2.45);
+    timeline.to(state,{p:1,duration:1,ease:'none',onUpdate:render,onComplete:render,onReverseComplete:render});
+
    },section);
    st.sort();st.refresh();
   }catch(e){cleanup();console.warn('Trier croqui fallback',e);}
@@ -1648,7 +1681,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  async function load(){
   if(loading||svg||reduced.matches)return;loading=true;
   try{
-   const response=await fetch('assets/curadoria-croqui.svg');if(!response.ok)throw Error('Croqui '+response.status);
+   const response=await fetch('assets/curadoria-croqui.svg?v=45');if(!response.ok)throw Error('Croqui '+response.status);
    const parsed=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
    if(parsed.documentElement.localName!=='svg'||!parsed.querySelector('[data-draw-group]'))throw Error('Invalid SVG');
    svg=document.importNode(parsed.documentElement,true);svg.removeAttribute('role');svg.setAttribute('aria-hidden','true');drawing.replaceChildren(svg);
