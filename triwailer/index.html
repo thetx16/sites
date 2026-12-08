@@ -567,6 +567,28 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  }
 }
 </style>
+<style id="tw-mobile-manifesto-v35">
+@media(max-width:819px) and (pointer:coarse){
+ html.tw-film-enabled body.editorial-v7 #manifesto.tw-film .tw-film-frame{
+  overflow:visible;background:transparent!important;contain:none;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  will-change:transform;transform:translate3d(0,0,0);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ }
+ html.tw-film-enabled body.editorial-v7 #manifesto.tw-film .tw-film-stage{
+  min-height:100svh;overflow:hidden;contain:none;isolation:isolate;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  backface-visibility:visible;-webkit-backface-visibility:visible;
+  padding:24px clamp(18px,5vw,36px) clamp(100px,23svh,208px);
+  background-image:linear-gradient(180deg,rgba(23,18,16,.04) 10%,transparent 36%,rgba(23,18,16,.13) 48%,rgba(23,18,16,.43) 68%,rgba(23,18,16,.83) 100%),url("assets/manifesto-mobile-hd.webp");
+ }
+ html.tw-film-enabled body.editorial-v7 #manifesto.tw-film .tw-film-stage>.wrap{width:100%;max-width:100%;padding:0}
+ body.editorial-v7 #manifesto h2{font-size:clamp(32px,8.7vw,47px);line-height:1.10;letter-spacing:-.036em;text-shadow:0 2px 14px #171210d1,0 1px 3px #17121080}
+ body.editorial-v7 #lp #manifesto h2 em{text-shadow:0 2px 12px #171210c4}
+ /* Editorial text retains its final layout while letters become visible. */
+ .tw-reading-char,.tw-film-char{transition:none!important}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -890,7 +912,7 @@ function add(anchor,targets,options={}){
  const position=compact.matches&&isTitle&&rect.top>=innerHeight*.86?'below':side(rect);
  const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
  entries.set(anchor,e);
- if(e.title){paint(e,reduced.matches||!position?1:0);if(options.initial&&!position&&!reduced.matches){e.finished=false;paint(e,0);playOpening(e);}}
+ if(e.title){const p=reduced.matches?1:compact.matches?mobileProgress(rect,innerHeight):!position?1:0;paint(e,p);if(options.initial&&!position&&!reduced.matches&&!compact.matches){e.finished=false;paint(e,0);playOpening(e);}}
  schedule();
  return ()=>{complete(e);if(entries.get(anchor)===e)entries.delete(anchor);};
 }
@@ -908,16 +930,30 @@ function registerText(anchor){
   }
   node.replaceWith(frag);
  }
+ if(!words.length)return;
  anchor.setAttribute('aria-label',anchor.textContent);
  return add(anchor,words,{title:true,typed:true});
 }
+function mobileProgress(r,h){const start=h*.98,end=Math.min(h*.43,Math.max(h*.12,h*.83-r.height));return clamp((start-r.top)/Math.max(1,start-end));}
 function update(){
  frame=0;if(document.hidden||refreshing)return;
  const now=scrollY;travel+=Math.abs(now-scrollSample);scrollSample=now;
+ const mobile=compact.matches,measurements=[];
+ if(mobile&&!reduced.matches){
+  // Read all rectangles first. A scroll delta, not a timer, determines each letter.
+  const h=innerHeight;
+  for(const [anchor,e] of entries){
+   if(!anchor.isConnected||!e.title||e.raf)continue;
+   const r=anchor.getBoundingClientRect();if(!r.width||!r.height)continue;
+   const p=anchor.contains(document.activeElement)?1:mobileProgress(r,h);
+   measurements.push([e,p]);
+  }
+  for(const [e,p] of measurements){if(p!==e.last)paint(e,p);e.finished=p>=1;}
+ }
  for(const [anchor,e] of entries){
   if(!anchor.isConnected){stop(e);entries.delete(anchor);continue;}
   if(reduced.matches){complete(e);continue;}
-  if(e.raf||(compact.matches&&e.finished))continue;
+  if(e.raf||(mobile&&(e.title||e.finished)))continue;
   const r=anchor.getBoundingClientRect();if(!r.height||!r.width)continue;
   const outside=side(r);
   if(outside){
@@ -1090,7 +1126,7 @@ function start(){
  }
  // Secondary headings, excluding form prompts (their own navigation animation).
  for(const h of main.querySelectorAll('h3:not(.tw-flow-question)')){
-  if(h.closest('form')||(compact.matches&&h.closest('.tw-benefit-card,.tw-step,.tw-review-stack')))continue;
+  if(h.closest('form'))continue;
   const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[],words=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
   h.setAttribute('aria-label',h.textContent);
@@ -1105,8 +1141,9 @@ function start(){
   }
   window.trierMotion?.add(h,words,{title:true,typed:true});
  }
- for(const p of main.querySelectorAll('p.lead,p.sub,#experiencia .tw-step p,#diferencial .tw-benefit-card p')){
-  if(!p.closest('#manifesto,#hero')&&(!compact.matches||p.matches('.lead,.sub')))window.trierMotion?.registerText(p);
+ const editorial=compact.matches?'#lp section p,#lp section .eyebrow,footer h2,footer p':'p.lead,p.sub,#experiencia .tw-step p,#diferencial .tw-benefit-card p';
+ for(const p of document.querySelectorAll(editorial)){
+  if(!p.closest('#manifesto,#hero,form,details,.tw-steps-finale,.tw-steps-meta,.tw-ribbon-enhancement')&&!p.matches('.demo-message,.small'))window.trierMotion?.registerText(p);
  }
  schedule();
 }
@@ -1179,8 +1216,8 @@ function setup(){
     const distance=()=>Math.round(innerHeight*(i===0?(mobile?.43:.72):(canPin?(mobile?1.45:2.05):.70)));
     const t=g.timeline({defaults:{ease:'none'},scrollTrigger:{
      id:i===0?'tw-hero-film':'tw-manifesto-film',trigger:section,
-     start:touch?(i===0?'top top':'top 85%'):(canPin?'top top':i===0?'top top':'top 70%'),
-     end:touch?(i===0?'bottom 25%':'bottom 15%'):()=>'+='+distance(),pin:canPin,pinSpacing:canPin,scrub:touch?true:mobile?.35:.65,
+     start:touch?(i===0?'top top':'top bottom'):(canPin?'top top':i===0?'top top':'top 70%'),
+     end:touch?(i===0?'bottom 25%':'bottom top'):()=>'+='+distance(),pin:canPin,pinSpacing:canPin,scrub:touch?true:mobile?.35:.65,
      anticipatePin:canPin?1:0,invalidateOnRefresh:true,refreshPriority:i===0?10:5
     }});
     if(touch){
@@ -1193,13 +1230,25 @@ function setup(){
       t.to(frame,{scale:cardScale,force3D:true,duration:1,ease:'none'},0);
       t.to(stage,{borderRadius:cardRadius,duration:1,ease:'none'},0);
      }
-     else{const letters=data.chars;const type={p:0};let shown=0;
-      for(const ch of letters)ch.style.visibility='hidden';
-      function reveal(){const count=Math.max(shown,Math.floor(type.p*letters.length+1e-6));for(let j=shown;j<count;j++)letters[j].style.removeProperty('visibility');shown=count;}
-      t.fromTo(frame,{scale:cardScale,borderRadius:cardRadius},{scale:1,borderRadius:0,force3D:true,duration:.22,ease:'none'},0);
-      t.to(type,{p:1,duration:.38,ease:'none',onUpdate:reveal,onComplete:reveal},.10);
-      t.to(frame,{scale:cardScale,borderRadius:cardRadius,force3D:true,duration:.25,ease:'none'},.75);
-      t.eventCallback('onComplete',()=>{type.p=1;reveal();});
+     else{
+      const letters=data.chars,type={p:0};let shown=0;
+      for(const ch of letters)ch.style.setProperty('visibility','hidden','important');
+      function reveal(){
+       const count=Math.floor(Math.max(0,Math.min(1,type.p))*letters.length+1e-6);
+       if(count===shown)return;
+       for(let j=Math.min(shown,count);j<Math.max(shown,count);j++){
+        if(j<count)letters[j].style.removeProperty('visibility');else letters[j].style.setProperty('visibility','hidden','important');
+       }
+       shown=count;
+      }
+      // Keep scale on the same promoted frame and clip on the opaque stage,
+      // just like the hero. Eased geometry remains directly tied to scroll.
+      g.set(frame,{scale:cardScale,force3D:true});g.set(stage,{borderRadius:cardRadius});
+      t.to(frame,{scale:1,force3D:true,duration:.30,ease:'sine.inOut'},0);
+      t.to(stage,{borderRadius:0,duration:.30,ease:'sine.inOut'},0);
+      t.to(type,{p:1,duration:.42,ease:'none',onUpdate:reveal,onComplete:reveal,onReverseComplete:reveal},.22);
+      t.to(frame,{scale:cardScale,force3D:true,duration:.32,ease:'sine.inOut'},.68);
+      t.to(stage,{borderRadius:cardRadius,duration:.32,ease:'sine.inOut'},.68);
      }
     }else if(i===0){
      t.to(frame,{clipPath:'inset('+cardInset+'% round '+cardRadius+'px)',duration:1,ease:'sine.inOut'},0);
