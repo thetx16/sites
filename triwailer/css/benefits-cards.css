@@ -172,3 +172,41 @@
 @media(max-width:1000px){#diferencial .tw-bride-guide{right:4px;padding:4px;gap:3px;}#diferencial .tw-bride-dots{gap:3px;}}
 @media(max-width:700px){#diferencial .tw-bride-guide{right:3px;}#diferencial .tw-bride-dots button{width:44px;height:44px;min-height:44px;}#diferencial .tw-bride-keyboard-pause{min-height:30px;height:30px;}}
 @media(prefers-reduced-motion:reduce){#diferencial .tw-bride-dots button{transition:none;}}
+
+/* V40: pseudo-3D turntable, using the original transparent photographs.
+   The portrait anchor and dimensions stay fixed; only the image plane turns. */
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride{
+ --bride-turn-angle:0deg;
+ transform-origin:50% 100%;
+ transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(var(--bride-turn-angle)) scale(var(--bride-scale,1.14));
+ transition:none;
+}
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-current:not(.is-entering){
+ opacity:1;visibility:visible;
+}
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-leaving,
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-entering{
+ visibility:visible;will-change:transform,opacity;filter:none;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-leaving{
+ animation:tw-bride-turn-out 1050ms linear both;
+}
+body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-entering{
+ animation:tw-bride-turn-in 1050ms linear both;
+}
+@keyframes tw-bride-turn-out{
+ 0%{opacity:1;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(0deg) scale(var(--bride-scale,1.14));animation-timing-function:cubic-bezier(.45,0,.7,.7)}
+ 38%{opacity:1;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(64deg) scale(var(--bride-scale,1.14))}
+ 50%,100%{opacity:0;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(87deg) scale(var(--bride-scale,1.14))}
+}
+@keyframes tw-bride-turn-in{
+ 0%,46%{opacity:0;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(-87deg) scale(var(--bride-scale,1.14))}
+ 58%{opacity:1;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(-65deg) scale(var(--bride-scale,1.14));animation-timing-function:cubic-bezier(.22,.65,.25,1)}
+ 100%{opacity:1;transform:translate3d(calc(-50% + var(--bride-x,0px)),var(--bride-y,0px),0) perspective(1100px) rotateY(0deg) scale(var(--bride-scale,1.14))}
+}
+@media(prefers-reduced-motion:reduce){
+ body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride{animation:none!important;transition:none!important;will-change:auto}
+ body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-current{opacity:1!important}
+ body.editorial-v7 #diferencial .tw-benefit-scene.tw-bride-turn .tw-benefit-bride.is-leaving{opacity:0!important}
+}
