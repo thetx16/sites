@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "p-f27a6c91",
+  "status": "concluido",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-08",
+  "atualizadoEm": "2026-12-08",
+  "referencias": [
+    {
+      "id": "triwailer",
+      "uso": "transicao"
+    },
+    {
+      "id": "new-moblly-cta",
+      "uso": "botao"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "card"
+    },
+    {
+      "id": "stel-energia",
+      "uso": "hero"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "hero-cinematografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "compositor-cromatico-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-brilho-diagonal",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-localizado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "comparador-interativo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "desenho-tecnico-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-nativo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "transicao-dia-noite",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "svg",
+    "icones",
+    "logo"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-08",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "refinamento-visual"
+    }
+  ]
+}

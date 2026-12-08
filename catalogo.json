@@ -327,7 +327,7 @@
     },
     {
       "id": "ouze",
-      "title": "OUZE Comunicação Visual — V2 demonstração",
+      "title": "OUZE Comunicação Visual — V4 apresentação",
       "category": "sites-completos",
       "path": "sites-completos/ouze",
       "preview": "/sites-completos/ouze/",
@@ -341,9 +341,12 @@
         "hero",
         "scroll",
         "spotlight",
-        "3d"
+        "3d",
+        "dia-noite",
+        "transicao-cromatica",
+        "webp"
       ],
-      "notes": "Demonstração V2: ilustrações conceituais e logotipo textual provisórios, formulário sem envio, noindex. Referências e pendências em LEIA-ME.md."
+      "notes": "Recriação de fachada baseada nas referências do cliente, logo vetorizada a partir da captura, transições de scroll, comparação e portfólio vinculados aos arquivos públicos oficiais com fallback. Formulário demonstrativo, noindex."
     }
   ],
   "categories": [
