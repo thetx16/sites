@@ -1,0 +1,11 @@
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:radial-gradient(ellipse at 50% 5%,#25163b,transparent 70%),#111015;color:#faf7ff;font:14px/1.5 Inter,system-ui,sans-serif}
+.grid{width:min(100%,900px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;--spot-radius:245px;--spot-core:#d6a4ff;--spot-violet:#a442ff;--spot-deep:#6420ff}
+.item{--mx:-2000px;--my:-2000px;position:relative;isolation:isolate;min-width:0;padding:22px 18px;min-height:180px;border-radius:16px;border:1px solid transparent;background:linear-gradient(145deg,rgba(34,27,45,.90),rgba(20,19,25,.92)) padding-box,linear-gradient(135deg,#b48df53d,#ffffff0f 50%,#7e42e62e) border-box;box-shadow:inset 0 1px 0 #ffffff0d,0 7px 22px #0003;transition:transform .25s,box-shadow .25s}
+.item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle var(--spot-radius) at var(--mx) var(--my),#9939ff5c 0%,#6f22ff2e 36%,#631dea0a 65%,transparent 100%)}
+.item::after{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle calc(var(--spot-radius)*.9) at var(--mx) var(--my),var(--spot-core) 0%,var(--spot-violet) 22%,var(--spot-deep) 53%,transparent 90%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.symbol{display:grid;place-items:center;width:38px;height:38px;margin-bottom:14px;border:1px solid #a442ff55;border-radius:10px;background:linear-gradient(145deg,#9b44ff44,#6420ff19);font-size:24px;color:#e1baff}
+h2{font-size:17px;line-height:1.2;margin:0 0 6px}p{font-size:12px;color:#b9b1c5;margin:0}
+@media(hover:hover) and (pointer:fine){.item:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0006,0 0 20px #7e2cff1f}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.item{--mx:50%;--my:0%;transition:none}.item::before,.item::after{opacity:.6}.item:hover{transform:none}}

@@ -253,6 +253,29 @@
       "notes": "Importação do ZIP fornecido; rastreamento e links comerciais desativados na cópia de demonstração.",
       "updatedAt": "2026-12-08T17:32:09Z",
       "updatedTree": "2ddae4a4023de66635d358665eb6c7988fb167ec"
+    },
+    {
+      "id": "cards-holofote",
+      "title": "Cards com holofote — Roxo elétrico",
+      "category": "efeitos/hover",
+      "path": "efeitos/hover/cards-holofote",
+      "preview": "/efeitos/hover/cards-holofote/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "cards",
+        "holofote",
+        "spotlight",
+        "hover",
+        "glassmorphism",
+        "roxo",
+        "bordas",
+        "animacao"
+      ],
+      "sourcePath": "biblioteca/biblioteca.css + biblioteca/biblioteca.js",
+      "sourceCommit": "ea0d99120d0c014f670f6f7ac76ac61f73119364",
+      "notes": "Implementação própria extraída do efeito aplicado à interface da biblioteca. Iluminação compartilhada, movimento ambiente e alternativa estática para toque ou movimento reduzido."
     }
   ],
   "categories": [
@@ -339,7 +362,7 @@
     {
       "id": "efeitos/hover",
       "path": "efeitos/hover",
-      "status": "a-alimentar"
+      "status": "existente"
     },
     {
       "id": "efeitos/transicoes",

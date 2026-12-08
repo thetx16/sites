@@ -52,4 +52,7 @@ done
 # Visual catalog at root, generated from the same reference manifest.
 cp biblioteca/index.html portfolio/index.html
 cp biblioteca/biblioteca.css biblioteca/biblioteca.js biblioteca/logo-tf.svg portfolio/
+# Publish the standalone spotlight reference.
+mkdir -p portfolio/efeitos/hover/cards-holofote
+cp efeitos/hover/cards-holofote/index.html efeitos/hover/cards-holofote/spotlight.css efeitos/hover/cards-holofote/spotlight.js portfolio/efeitos/hover/cards-holofote/
 node biblioteca/update-dates.cjs
