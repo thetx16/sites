@@ -3,14 +3,15 @@
 const c=window.HERO_CONFIG, hero=document.querySelector('.hero'), bg=hero.querySelector('.plane--background'), bride=hero.querySelector('.plane--bride'), foreground=hero.querySelector('.plane--foreground');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)'), narrow=matchMedia('(max-width:819px)');
 const compact=matchMedia('(max-width:819px) and (pointer:coarse)');let scrolling=false,scrollTimer=0;
+const photo=hero.querySelector('.scene-entry');
 const params=new URLSearchParams(location.search);
 if(params.has('preview')||params.get('clean')==='1'||location.hash==='#clean')document.body.classList.add('hero-preview-only');
 let w=0,h=0,visible=true,frame=0,last=0,clock=0,hasPointer=false,targetX=0,targetY=0,x=0,y=0,layoutKey='';
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function layout(){
-  w=hero.clientWidth;h=narrow.matches?(hero.querySelector('.hero-scene')?.clientHeight||hero.clientHeight):hero.clientHeight;
+  w=hero.clientWidth;h=narrow.matches?((compact.matches?photo?.clientHeight:hero.querySelector('.hero-scene')?.clientHeight)||hero.clientHeight):hero.clientHeight;
   if(!w||!h)return;
-  const key=w+'|'+h+'|'+narrow.matches;if(key===layoutKey)return;layoutKey=key;
+  const key=w+'|'+h+'|'+narrow.matches+'|'+compact.matches;if(key===layoutKey)return;layoutKey=key;
   const bw=Math.max(w,h*c.aspect)*c.background.overscan,bh=bw/c.aspect;
   Object.assign(bg.style,{width:`${bw}px`,height:`${bh}px`,left:`${(w-bw)/2}px`,top:`${(h-bh)/2}px`});
   const mobile=narrow.matches, sh=h*(mobile?.98:c.bride.height), sw=sh*c.aspect;
@@ -24,7 +25,7 @@ function layout(){
 }
 function draw(){
   const mobile=narrow.matches, factor=clamp(w/1440,.65,1.25), fx=factor*(mobile?c.mobile.x:1), fy=factor*(mobile?c.mobile.y:1);
-  const shift=(el,plane)=>{el.style.transform=`translate3d(${(-x*plane.x*fx).toFixed(3)}px,${(-y*plane.y*fy).toFixed(3)}px,0)`};
+  const shift=(el,plane)=>{const dx=(-x*plane.x*fx).toFixed(3),dy=(-y*plane.y*fy).toFixed(3);el.style.transform=compact.matches?`translate(${dx}px,${dy}px)`:`translate3d(${dx}px,${dy}px,0)`};
   shift(bg,c.background);shift(bride,c.bride);shift(foreground,c.foreground);
   hero.style.setProperty('--hero-px',`${x*9}px`);hero.style.setProperty('--hero-py',`${y*5}px`);
 }
@@ -41,10 +42,10 @@ hero.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.poi
 hero.addEventListener('pointerleave',reset);hero.addEventListener('pointercancel',reset);window.addEventListener('blur',reset);
 const sync=()=>{if(reduced.matches){stop();hasPointer=false;targetX=targetY=x=y=0;draw()}else start()};
 reduced.addEventListener('change',sync);fine.addEventListener('change',()=>{reset();sync()});narrow.addEventListener('change',layout);
-if('ResizeObserver'in window){const ro=new ResizeObserver(layout);ro.observe(hero);ro.observe(hero.querySelector('.hero-scene'));}else window.addEventListener('resize',layout);
+if('ResizeObserver'in window){const ro=new ResizeObserver(layout);ro.observe(hero);ro.observe(hero.querySelector('.hero-scene'));if(photo)ro.observe(photo);}else window.addEventListener('resize',layout);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;hero.classList.toggle('is-offscreen',!visible);if(visible)start();else{reset();stop()}}).observe(hero);
 addEventListener('scroll',()=>{if(!compact.matches||!visible)return;scrolling=true;stop();document.documentElement.classList.add('tw-touch-scrolling');clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;document.documentElement.classList.remove('tw-touch-scrolling');start();},140);},{passive:true});
-compact.addEventListener('change',()=>{if(!compact.matches){clearTimeout(scrollTimer);scrolling=false;document.documentElement.classList.remove('tw-touch-scrolling');start();}});
+compact.addEventListener('change',()=>{layout();if(!compact.matches){clearTimeout(scrollTimer);scrolling=false;document.documentElement.classList.remove('tw-touch-scrolling');start();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 document.addEventListener('trier:intro-layout',layout);
 document.addEventListener('trier:intro-end',()=>{hasPointer=false;targetX=targetY=x=y=0;last=0;draw();start();});

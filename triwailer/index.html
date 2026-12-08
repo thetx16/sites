@@ -522,10 +522,10 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
 }
 </style>
 <style>.tw-mobile-canvas{display:none}@media(max-width:819px) and (pointer:coarse){html.tw-immersive .tw-mobile-canvas{display:block}}</style>
-<style id="tw-mobile-hero-edge-v33">
+<style id="tw-mobile-hero-edge-v34">
 @media(max-width:819px) and (pointer:coarse){
- /* One persistent transform surface and one opaque rounded clipping surface.
-    No competing transparent clip/background at fractional device pixels. */
+ /* The hero is a continuous opaque surface: the photo scene now fills the
+    full card, with its original image geometry reserved in scene-entry. */
  html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-frame{
   overflow:visible;contain:none;background:transparent!important;
   border:0!important;outline:0!important;box-shadow:none!important;
@@ -533,16 +533,37 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
   will-change:transform;transform:translate3d(0,0,0);
  }
  html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-stage{
-  overflow:hidden;contain:paint;isolation:isolate;
+  overflow:hidden;contain:none;isolation:isolate;
   background:#171210!important;background-clip:border-box;
   border:0!important;outline:0!important;box-shadow:none!important;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  backface-visibility:visible;-webkit-backface-visibility:visible;
  }
- /* Two pixels of photo overscan put its lateral raster edges outside the
-    visible card; its bottom still blends to the exact opaque stage colour. */
- html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-stage .hero-scene{
-  left:-2px;right:-2px;background:#171210;
-  border:0!important;outline:0!important;box-shadow:none!important;
+ html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-stage .hero-scene,
+ body.editorial-v7 #hero:not(.tw-film) .hero-scene{
+  inset:0;height:100%;overflow:visible;isolation:auto;contain:none;
+  background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;
+ }
+ body.editorial-v7 #hero .hero-scene .scene-entry{
+  inset:0 0 auto;height:var(--tw-hero-photo);overflow:visible;isolation:auto;
+ }
+ body.editorial-v7 #hero .hero-scene .optics{
+  inset:0 0 auto;height:var(--tw-hero-photo);
+  background:radial-gradient(ellipse at 71% 42%,transparent 44%,rgba(14,10,7,.22) 100%);
+ }
+ /* The gradient extends to the very bottom of the card, rather than ending
+    on the fractional-pixel boundary of the photo rectangle. */
+ body.editorial-v7 #hero .hero-scene .readability{
+  inset:0;
+  background:linear-gradient(180deg,
+    rgba(23,18,16,.23) 0px,transparent calc(var(--tw-hero-photo)*.18),
+    transparent calc(var(--tw-hero-photo)*.40),
+    rgba(23,18,16,.18) calc(var(--tw-hero-photo)*.54),
+    rgba(23,18,16,.51) calc(var(--tw-hero-photo)*.69),
+    rgba(23,18,16,.86) calc(var(--tw-hero-photo)*.81),
+    #171210 calc(var(--tw-hero-photo)*.90),#171210 100%);
+ }
+ body.editorial-v7 #hero .hero-scene .plane,body.editorial-v7 #hero .hero-scene .plane img{
+  will-change:auto;backface-visibility:visible;-webkit-backface-visibility:visible;
  }
 }
 </style>
@@ -798,7 +819,7 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  </div>
 </footer></div></div>
 <div class="sticky off" id="sticky"><a class="btn tw-magnetic" href="#agendar"><span class="tw-magnetic-label">Agendar minha experiência</span><span class="tw-magnetic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=31"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=31"></script><script defer src="js/gallery-ribbon.js?v=30"></script><script defer src="js/experience-steps.js?v=28"></script><script defer src="js/review-stack.js?v=28"></script><script defer src="js/benefits-cards.js?v=28"></script><script defer src="js/experience-flow.js?v=25"></script>
+<script defer="True" src="js/main.js?v=25"></script><script defer="" src="js/config.js"></script><script defer="" src="js/hero-3d.js?v=34"></script><script defer src="js/vendor/ScrollTrigger.min.js"></script><script defer src="js/vendor/ScrollSmoother.min.js"></script><script defer src="js/editorial-v7.js?v=31"></script><script defer src="js/gallery-ribbon.js?v=30"></script><script defer src="js/experience-steps.js?v=28"></script><script defer src="js/review-stack.js?v=28"></script><script defer src="js/benefits-cards.js?v=28"></script><script defer src="js/experience-flow.js?v=25"></script>
 <script id="tw-safe-reveals-v11">
 (()=>{
 'use strict';
@@ -865,8 +886,9 @@ function charsFor(targets){
 function add(anchor,targets,options={}){
  if(!anchor||(!targets?.length&&!options.path&&!options.render))return;
  const prior=entries.get(anchor);if(prior){complete(prior);entries.delete(anchor);}
- const rect=anchor.getBoundingClientRect(),position=side(rect),isTitle=!!options.title;
- const e={anchor,targets:[...targets],chars:isTitle?(compact.matches?[...targets]:charsFor(targets)):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
+ const rect=anchor.getBoundingClientRect(),isTitle=!!options.title;
+ const position=compact.matches&&isTitle&&rect.top>=innerHeight*.86?'below':side(rect);
+ const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
  entries.set(anchor,e);
  if(e.title){paint(e,reduced.matches||!position?1:0);if(options.initial&&!position&&!reduced.matches){e.finished=false;paint(e,0);playOpening(e);}}
  schedule();
@@ -899,6 +921,7 @@ function update(){
   const r=anchor.getBoundingClientRect();if(!r.height||!r.width)continue;
   const outside=side(r);
   if(outside){
+   if(compact.matches&&e.title&&outside==='above'&&e.side==='below'){complete(e);continue;}
    if(e.outside!==outside){e.outside=outside;e.outsideAt=travel;}
    if((e.side!==outside||e.finished)&&travel-e.outsideAt>=40&&(!compact.matches||!e.finished)){
     stop(e);e.side=outside;e.finished=false;if(e.title)paint(e,0);
@@ -911,7 +934,7 @@ function update(){
   // One cursor through the entire text, in DOM/reading order. Once fully shown,
   // never hide it again while it is still visible, even inside a sticky column.
   const h=innerHeight;
-  const p=e.side==='below'?clamp((h*.96-r.top)/(h*.48)):clamp((r.bottom+h*.02)/(h*.48));
+  const p=e.side==='below'?clamp((h*.96-r.top)/(h*(compact.matches?.57:.48))):clamp((r.bottom+h*.02)/(h*.48));
   if(e.title){const stable=Math.max(e.last,p);paint(e,stable);if(stable>=1)complete(e);}
   else if(p>0){e.finished=true;for(const el of e.targets){try{e.animations.push(el.animate([{opacity:.35,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out',fill:'none'}));}catch{}}}
  }
@@ -925,7 +948,7 @@ function tick(){
 }
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
 addEventListener('pageshow',schedule);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const e of entries.values())complete(e);}else schedule();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!compact.matches)for(const e of entries.values())complete(e);}else schedule();});
 reduced.addEventListener('change',()=>{for(const e of entries.values())complete(e);schedule();});
 document.addEventListener('focusin',ev=>{for(const e of entries.values())if(e.anchor.contains(ev.target))complete(e);});
 window.gsap?.ticker.add(tick);
@@ -1067,7 +1090,7 @@ function start(){
  }
  // Secondary headings, excluding form prompts (their own navigation animation).
  for(const h of main.querySelectorAll('h3:not(.tw-flow-question)')){
-  if(h.closest('form')||compact.matches)continue;
+  if(h.closest('form')||(compact.matches&&h.closest('.tw-benefit-card,.tw-step,.tw-review-stack')))continue;
   const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[],words=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
   h.setAttribute('aria-label',h.textContent);
@@ -1083,7 +1106,7 @@ function start(){
   window.trierMotion?.add(h,words,{title:true,typed:true});
  }
  for(const p of main.querySelectorAll('p.lead,p.sub,#experiencia .tw-step p,#diferencial .tw-benefit-card p')){
-  if(!compact.matches&&!p.closest('#manifesto,#hero'))window.trierMotion?.registerText(p);
+  if(!p.closest('#manifesto,#hero')&&(!compact.matches||p.matches('.lead,.sub')))window.trierMotion?.registerText(p);
  }
  schedule();
 }
