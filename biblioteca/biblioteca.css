@@ -22,3 +22,5 @@ dialog{background:rgba(29,26,36,.95);border-color:rgba(200,165,255,.28);box-shad
 .item:focus-within{box-shadow:0 0 0 1px var(--accent),0 12px 28px #0005}
 @media(hover:hover) and (pointer:fine){.item:hover{transform:translateY(-3px);box-shadow:0 14px 35px #0007,0 0 22px rgba(154,111,226,.13)}.item:hover::before,.item:hover::after{opacity:1}.item:hover .preview::after{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.item:hover{transform:none}.item::after,.item::before,.preview::after{transition:none}}
+
+.updated-at{font-size:11px;color:#aaa0b6;font-variant-numeric:tabular-nums;margin-top:6px;padding-inline:3px}.dialog-top .updated-at{padding:0;margin-top:5px;color:#bcb2c9}

@@ -14,7 +14,9 @@
       "tags": [
         "arquitetura"
       ],
-      "legacyPreview": "/arquitetura-moura/"
+      "legacyPreview": "/arquitetura-moura/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "9e867a96bd4244263518b1dff001008e24bfb92c"
     },
     {
       "id": "buffet-confete",
@@ -28,7 +30,9 @@
         "buffet",
         "eventos"
       ],
-      "legacyPreview": "/buffet-confete/"
+      "legacyPreview": "/buffet-confete/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "7216e3d971693c51c6dac536911638dd538a0730"
     },
     {
       "id": "pousada-serra-clara",
@@ -41,7 +45,9 @@
       "tags": [
         "hotelaria"
       ],
-      "legacyPreview": "/pousada-serra-clara/"
+      "legacyPreview": "/pousada-serra-clara/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "7a329641024a2b77da06d60c94cd37621ea247e1"
     },
     {
       "id": "renascenca-wifi",
@@ -54,7 +60,9 @@
       "tags": [
         "internet"
       ],
-      "legacyPreview": "/renascenca-wifi/"
+      "legacyPreview": "/renascenca-wifi/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "a5c2a8711819ed51c18b332b7e9a440267b5d1fd"
     },
     {
       "id": "serena-estetica",
@@ -67,7 +75,9 @@
       "tags": [
         "estetica"
       ],
-      "legacyPreview": "/serena-estetica/"
+      "legacyPreview": "/serena-estetica/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "4a4790895257834f703487c93dc80b34c5b63491"
     },
     {
       "id": "triwailer",
@@ -81,7 +91,9 @@
         "noivas",
         "atelier"
       ],
-      "legacyPreview": "/triwailer/"
+      "legacyPreview": "/triwailer/",
+      "updatedAt": "2026-12-08T17:28:51Z",
+      "updatedTree": "cea13d3df3b1b3951b18aac79b54d3369ff90063"
     },
     {
       "id": "yellow-box",
@@ -94,7 +106,9 @@
       "tags": [
         "yellow-box"
       ],
-      "legacyPreview": "/yellow-box/"
+      "legacyPreview": "/yellow-box/",
+      "updatedAt": "2026-12-08T13:34:07Z",
+      "updatedTree": "4b634554de028613f16e68909ee03a72ef5e571f"
     },
     {
       "id": "new-moblly",
@@ -118,7 +132,9 @@
       "legacyPreview": "/new-moblly/",
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
-      "status": "existente"
+      "status": "existente",
+      "updatedAt": "2026-12-08T13:52:34Z",
+      "updatedTree": "d470bfefeea9b50b91bbaf9b154982380762676b"
     },
     {
       "id": "new-moblly-3d",
@@ -140,7 +156,9 @@
       "legacyPreview": "/new-moblly-3d/",
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
-      "status": "existente"
+      "status": "existente",
+      "updatedAt": "2026-12-08T13:52:34Z",
+      "updatedTree": "3304dc1ca557a8e5652222248fd067d519f81085"
     },
     {
       "id": "stel-energia",
@@ -166,7 +184,9 @@
       "legacyPreview": "/stel-energia/",
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
-      "status": "existente"
+      "status": "existente",
+      "updatedAt": "2026-12-08T13:52:34Z",
+      "updatedTree": "40758779d0bef7f404cedafefcdffca1da529550"
     },
     {
       "id": "new-moblly-cta",
@@ -184,7 +204,9 @@
         "svg",
         "brilho"
       ],
-      "sourcePath": "sites-completos/new-moblly/index.html"
+      "sourcePath": "sites-completos/new-moblly/index.html",
+      "updatedAt": "2026-12-08T15:38:53Z",
+      "updatedTree": "0fa597616656b97a2171b197635aa48f44be4813"
     },
     {
       "id": "stel-energia-pill",
@@ -202,7 +224,9 @@
         "hover",
         "glassmorphism"
       ],
-      "sourcePath": "sites-completos/stel-energia/style.css"
+      "sourcePath": "sites-completos/stel-energia/style.css",
+      "updatedAt": "2026-12-08T15:38:53Z",
+      "updatedTree": "ca205f93968db5e778ed1f417aff0035a4b21ff5"
     },
     {
       "id": "fastnet",
@@ -226,7 +250,9 @@
       ],
       "origin": "gefersongilas-debug/fastnet",
       "sourceCommit": "d18c911c30f8573a8ad3c52f7fdc65506ff2876f",
-      "notes": "Importação do ZIP fornecido; rastreamento e links comerciais desativados na cópia de demonstração."
+      "notes": "Importação do ZIP fornecido; rastreamento e links comerciais desativados na cópia de demonstração.",
+      "updatedAt": "2026-12-08T17:32:09Z",
+      "updatedTree": "2ddae4a4023de66635d358665eb6c7988fb167ec"
     }
   ],
   "categories": [

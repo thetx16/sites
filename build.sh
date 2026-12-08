@@ -51,4 +51,5 @@ done
 
 # Visual catalog at root, generated from the same reference manifest.
 cp biblioteca/index.html portfolio/index.html
-cp biblioteca/biblioteca.css biblioteca/biblioteca.js biblioteca/logo-tf.svg catalogo.json portfolio/
+cp biblioteca/biblioteca.css biblioteca/biblioteca.js biblioteca/logo-tf.svg portfolio/
+node biblioteca/update-dates.cjs
