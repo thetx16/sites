@@ -73,3 +73,9 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 /* Quiet background and actual page thumbnails. */
 .tf-grid-field{--tf-cell:56px;--tf-line:rgba(180,145,220,.045);--tf-lit:rgba(199,153,255,.19);--tf-glow:rgba(128,35,255,.19)}
 .cover-img{object-fit:cover;padding:0}.cover-loading{font-size:12px;color:#9d8cb7}.live-cover .live-thumb{width:1440px;height:810px;position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none;border:0}.live-cover{overflow:hidden}.cover-title{display:none}
+
+/* Local contrast veil: attenuate the grid and spotlight only behind catalog text. */
+.catalog-intro{position:relative;isolation:isolate;display:flow-root;padding-bottom:17px}
+.catalog-intro .section-head{margin-bottom:0}
+.catalog-intro::before{content:"";position:absolute;inset:-32px -28px 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(20,17,26,.85) 0%,rgba(20,17,26,.85) calc(100% - 17px),rgba(20,17,26,0) 100%)}
+@media(max-width:760px){.catalog-intro::before{inset:-24px -16px 0}}
