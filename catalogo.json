@@ -1,93 +1,100 @@
 {
-  "version": 1,
+  "version": 2,
   "repository": "thetx16/sites",
-  "description": "Biblioteca de referências web para consulta por IA. URLs de preview dos sites são relativas ao domínio Vercel.",
+  "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
       "id": "arquitetura-moura",
       "category": "sites-completos",
       "path": "sites-completos/arquitetura-moura",
-      "preview": "/arquitetura-moura/",
+      "preview": "/sites-completos/arquitetura-moura/",
       "entry": "index.html",
       "stack": "Vite",
       "status": "existente",
       "tags": [
         "arquitetura"
-      ]
+      ],
+      "legacyPreview": "/arquitetura-moura/"
     },
     {
       "id": "buffet-confete",
       "category": "sites-completos",
       "path": "sites-completos/buffet-confete",
-      "preview": "/buffet-confete/",
+      "preview": "/sites-completos/buffet-confete/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "buffet",
         "eventos"
-      ]
+      ],
+      "legacyPreview": "/buffet-confete/"
     },
     {
       "id": "pousada-serra-clara",
       "category": "sites-completos",
       "path": "sites-completos/pousada-serra-clara",
-      "preview": "/pousada-serra-clara/",
+      "preview": "/sites-completos/pousada-serra-clara/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "hotelaria"
-      ]
+      ],
+      "legacyPreview": "/pousada-serra-clara/"
     },
     {
       "id": "renascenca-wifi",
       "category": "sites-completos",
       "path": "sites-completos/renascenca-wifi",
-      "preview": "/renascenca-wifi/",
+      "preview": "/sites-completos/renascenca-wifi/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "internet"
-      ]
+      ],
+      "legacyPreview": "/renascenca-wifi/"
     },
     {
       "id": "serena-estetica",
       "category": "sites-completos",
       "path": "sites-completos/serena-estetica",
-      "preview": "/serena-estetica/",
+      "preview": "/sites-completos/serena-estetica/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "estetica"
-      ]
+      ],
+      "legacyPreview": "/serena-estetica/"
     },
     {
       "id": "triwailer",
       "category": "sites-completos",
       "path": "sites-completos/triwailer",
-      "preview": "/triwailer/",
+      "preview": "/sites-completos/triwailer/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "noivas",
         "atelier"
-      ]
+      ],
+      "legacyPreview": "/triwailer/"
     },
     {
       "id": "yellow-box",
       "category": "sites-completos",
       "path": "sites-completos/yellow-box",
-      "preview": "/yellow-box/",
+      "preview": "/sites-completos/yellow-box/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
       "status": "existente",
       "tags": [
         "yellow-box"
-      ]
+      ],
+      "legacyPreview": "/yellow-box/"
     }
   ],
   "categories": [

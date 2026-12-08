@@ -18,3 +18,16 @@ cp -R "$src/triwailer/privacidade/." portfolio/triwailer/privacidade/
 node "$src/triwailer/optimize-images.cjs"
 mkdir -p portfolio/arquitetura-moura
 cp -R "$src/arquitetura-moura/dist/." portfolio/arquitetura-moura/
+
+# Publish the organized URLs from the same finished output as the legacy URLs.
+# No duplicate source files are kept in Git. Keep this after image optimization.
+mkdir -p portfolio/sites-completos
+for d in portfolio/*/; do
+  name=${d%/}
+  name=${name##*/}
+  [ "$name" = sites-completos ] && continue
+  [ -f "$d/index.html" ] || continue
+  mkdir -p "portfolio/sites-completos/$name"
+  cp -R "$d/." "portfolio/sites-completos/$name/"
+  cmp "$d/index.html" "portfolio/sites-completos/$name/index.html"
+done

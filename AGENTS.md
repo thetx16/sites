@@ -6,4 +6,4 @@
 4. Preserve acessibilidade, prefers-reduced-motion, desempenho e SEO quando pertinente. Não copie credenciais, webhooks, dados de clientes, IDs de rastreamento, formulários ativos, logos ou ativos sem autorização. Respeite licenças.
 5. Não altere a biblioteca ao criar um site novo, exceto se solicitado. Registre no projeto de destino os IDs e caminhos das referências usadas.
 6. Ao adicionar uma referência, use nome único em kebab-case, uma pasta própria, README.md (descrição, uso, dependências, origem/licença), código e assets necessários. Atualize catalogo.json com id, category, path, entry, tags, stack e preview quando publicado.
-7. Não altere os caminhos públicos antigos dos sites. Os arquivos-fonte estão em sites-completos/, e build.sh publica as URLs legadas. Teste mudanças no Vercel antes de promover à produção.
+7. Não altere os caminhos públicos antigos dos sites. Os arquivos-fonte estão em sites-completos/, e build.sh publica tanto as URLs legadas quanto as organizadas. Use `/sites-completos/<id>/` para novos compartilhamentos; preserve `/<id>/` e os assets/subpáginas legados. Teste mudanças no Vercel antes de promover à produção.
