@@ -656,6 +656,18 @@ body.editorial-v7 #curadoria.tw-croqui-enabled{overflow:visible}
 @media(max-width:600px){body.editorial-v7 #curadoria .tw-croqui-stage{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){#curadoria .tw-croqui-drawing{display:none!important}#curadoria .tw-croqui-photo{opacity:1!important}}
 </style>
+<style id="tw-desktop-canvas-v49">
+.tw-desktop-canvas{display:none}
+@media (min-width:820px),(hover:hover),(pointer:fine){
+ html.tw-immersive.tw-desktop-canvas-active{background:#171210}
+ html.tw-immersive.tw-desktop-canvas-active .tw-desktop-canvas{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;background:#171210}
+ .tw-desktop-canvas>span{position:absolute;inset:0;opacity:0;will-change:opacity;transform:translateZ(0)}
+ .tw-desktop-paper{background:#f7f0e6}
+ .tw-desktop-ivory{background:#eee4d7}
+ /* Retain the editorial grain without blending the entire viewport on every frame. */
+ html.tw-immersive.tw-desktop-canvas-active body::after{mix-blend-mode:normal;opacity:.035}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -1131,34 +1143,75 @@ function mobilePaint(){
 }
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const rgb=a=>'rgb('+a.join(',')+')';
-function paint(){
+// Desktop: the background is composited from three permanent opaque colors.
+// Cache section geometry in the coordinate system of the smooth content.
+let desktopLayer=null,desktopPaper=null,desktopIvory=null,desktopGeometry=null;
+let desktopWeights=null,desktopTime=0,desktopLastPaper=-1,desktopLastIvory=-1;
+let desktopWidth=0,desktopHeight=0,desktopRoot=null,desktopSmoother=false;
+const content=document.getElementById('smooth-content');
+function ensureDesktopCanvas(){
+ if(desktopLayer)return;
+ desktopLayer=document.createElement('div');desktopLayer.className='tw-desktop-canvas';desktopLayer.setAttribute('aria-hidden','true');
+ desktopPaper=document.createElement('span');desktopPaper.className='tw-desktop-paper';
+ desktopIvory=document.createElement('span');desktopIvory.className='tw-desktop-ivory';
+ desktopLayer.append(desktopPaper,desktopIvory);document.body.prepend(desktopLayer);
+}
+function desktopPaint(now){
+ ensureDesktopCanvas();
+ const w=root.clientWidth,h=innerHeight,smoother=!!window.ScrollSmoother?.get(),origin=content?.getBoundingClientRect().top??-scrollY;
+ if(!desktopGeometry||dirty||desktopWidth!==w||desktopHeight!==h||desktopSmoother!==smoother){
+  const starts=sections.map(s=>{const el=s.parentElement?.classList.contains('pin-spacer')?s.parentElement:s;return el.getBoundingClientRect().top-origin;});
+  const range=Math.min(h*.66,660);
+  desktopGeometry=starts.map((top,i)=>({top,theme:theme(sections[i]),span:i===0?range:Math.min(range,Math.max(80,(top-starts[i-1])*.48),i+1<starts.length?Math.max(80,(starts[i+1]-top)*.48):range)}));
+  desktopWidth=w;desktopHeight=h;desktopSmoother=smoother;dirty=false;
+ }
+ const mid=h*.5-origin,target={dark:0,paper:0,ivory:0};target[desktopGeometry[0].theme]=1;
+ let idx=0;
+ for(let i=1;i<desktopGeometry.length;i++){
+  const {top,theme:next,span}=desktopGeometry[i];
+  if(mid>=top)idx=i;
+  if(mid<top-span)break;
+  let t=Math.max(0,Math.min(1,(mid-top+span)/(2*span)));t=t*t*(3-2*t);
+  if(t>=1){target.dark=target.paper=target.ivory=0;target[next]=1;continue;}
+  target.dark*=1-t;target.paper*=1-t;target.ivory*=1-t;target[next]+=t;
+ }
+ // A short frame-rate independent settling filter removes wheel and refresh jitter
+ // without adding another long scroll animation on top of ScrollSmoother.
+ if(!desktopWeights||!desktopTime||now-desktopTime>300){desktopWeights={...target};}
+ else{const factor=1-Math.exp(-Math.max(1,now-desktopTime)/65);
+  for(const k of ['dark','paper','ivory'])desktopWeights[k]+=(target[k]-desktopWeights[k])*factor;}
+ desktopTime=now;
+ let pending=false;
+ for(const k of ['dark','paper','ivory']){
+  if(Math.abs(target[k]-desktopWeights[k])<.0008)desktopWeights[k]=target[k];else pending=true;
+ }
+ const total=desktopWeights.dark+desktopWeights.paper+desktopWeights.ivory||1;
+ const ivory=Math.round(desktopWeights.ivory/total*1000)/1000;
+ const paper=ivory>=1?0:Math.min(1,Math.round(desktopWeights.paper/total/(1-ivory)*1000)/1000);
+ if(paper!==desktopLastPaper){desktopPaper.style.opacity=String(paper);desktopLastPaper=paper;}
+ if(ivory!==desktopLastIvory){desktopIvory.style.opacity=String(ivory);desktopLastIvory=ivory;}
+ const color=colors.dark.map((v,i)=>(v*(1-paper)+colors.paper[i]*paper)*(1-ivory)+colors.ivory[i]*ivory);
+ const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
+ const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
+ const prev=lightTheme;
+ if(lightTheme===null)lightTheme=lum<.18;
+ if(lightTheme&&lum>.22)lightTheme=false;else if(!lightTheme&&lum<.14)lightTheme=true;
+ // Update text colors only when contrast actually changes.
+ if(prev!==lightTheme){main.style.setProperty('--tw-fg',lightTheme?'#fff8ed':'#171210');main.style.setProperty('--tw-accent',lightTheme?'#f8e7c6':'#4b3518');}
+ if(current!==idx){current=idx;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=rgb(colors[theme(sections[idx])]);}
+ root.classList.add('tw-desktop-canvas-active');
+ if(pending)schedule();
+}
+function paint(now){
  frame=0;
  if(reduce.matches||document.hidden)return;
  if(compact.matches){mobilePaint();return;}
- const mid=innerHeight*.5;
- const starts=sections.map(s=>(s.parentElement?.classList.contains('pin-spacer')?s.parentElement:s).getBoundingClientRect().top);
- let idx=0;for(let i=1;i<starts.length;i++){if(starts[i]<=mid)idx=i;}
- let color=colors[theme(sections[0])];
- const range=Math.min(innerHeight*.58,520);
- for(let i=1;i<sections.length;i++){
-  const d=starts[i]-mid;
-  const span=Math.min(range,Math.max(80,(starts[i]-starts[i-1])*.48),i+1<starts.length?Math.max(80,(starts[i+1]-starts[i])*.48):range);
-  let t=Math.max(0,Math.min(1,(span-d)/(2*span)));t=t*t*(3-2*t);
-  color=mix(color,colors[theme(sections[i])],t);
- }
- const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
- const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
- if(lightTheme===null)lightTheme=lum<.18;
- if(lightTheme&&lum>.22)lightTheme=false;else if(!lightTheme&&lum<.14)lightTheme=true;
- const light=lightTheme;
- const fg=light?'#fff8ed':'#171210',accent=light?'#f8e7c6':'#4b3518';
- const key=color.join(',')+fg;
- if(key!==last){root.style.setProperty('--tw-canvas',rgb(color));main.style.setProperty('--tw-fg',fg);main.style.setProperty('--tw-accent',accent);last=key;}
- if(current!==idx){current=idx;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=rgb(colors[theme(sections[idx])]);}
+ desktopPaint(now);
 }
 function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(paint)}
 function canvasMode(){
  cancelAnimationFrame(frame);frame=0;last='';current=null;lightTheme=null;dirty=true;stableWidth=0;
+ root.classList.remove('tw-desktop-canvas-active');desktopGeometry=null;desktopWeights=null;desktopTime=0;
  if(compact.matches){root.style.removeProperty('--tw-canvas');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#171210';}
  schedule();
 }
@@ -1169,7 +1222,7 @@ addEventListener('orientationchange',()=>{stableWidth=0;invalidateCanvas();},{pa
 addEventListener('pageshow',invalidateCanvas);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidateCanvas();});
 document.fonts?.ready.then(invalidateCanvas);
-if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(compact.matches)invalidateCanvas();});for(const section of sections)ro.observe(section);ro.observe(main);}
+if('ResizeObserver'in window){const ro=new ResizeObserver(invalidateCanvas);for(const section of sections)ro.observe(section);ro.observe(main);}
 
 let started=false;
 function start(){
@@ -1232,7 +1285,7 @@ function start(){
  }
  schedule();
 }
-reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('tw-immersive');root.style.removeProperty('--tw-canvas');}else{root.classList.add('tw-immersive');canvasMode();}});
+reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('tw-immersive','tw-desktop-canvas-active');root.style.removeProperty('--tw-canvas');}else{root.classList.add('tw-immersive');canvasMode();}});
 function initText(){
  if(root.classList.contains('tw-intro-running')){
   document.addEventListener('trier:intro-layout',start,{once:true});
