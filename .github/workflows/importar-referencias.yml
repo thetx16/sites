@@ -25,3 +25,5 @@ jobs:
           git add sites-completos/new-moblly sites-completos/new-moblly-3d sites-completos/stel-energia
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import pinned New Moblly and STEL Energia source snapshots"
           git push origin HEAD:importar-referencias
+
+# Run on staging push only.
