@@ -78,7 +78,7 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 /* Local contrast veil: attenuate the grid and spotlight only behind catalog text. */
 .catalog-intro{position:relative;isolation:isolate;display:flow-root;padding-bottom:17px}
 .catalog-intro .section-head{margin-bottom:0}
-.catalog-intro::before{content:"";position:absolute;inset:-32px -28px 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(20,17,26,.85) 0%,rgba(20,17,26,.85) calc(100% - 17px),rgba(20,17,26,0) 100%)}
+.catalog-intro::before{content:"";position:absolute;inset:-32px -28px 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(20,17,26,.85) 0%,rgba(20,17,26,.83) 24%,rgba(20,17,26,.72) 42%,rgba(20,17,26,.52) 60%,rgba(20,17,26,.28) 76%,rgba(20,17,26,.09) 90%,rgba(20,17,26,0) 100%)}
 @media(max-width:760px){.catalog-intro::before{inset:-24px -16px 0}}
 
 /* Render the actual page/component at its reference viewport, scaled to the card. */
