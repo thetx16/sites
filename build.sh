@@ -31,6 +31,11 @@ mkdir -p portfolio/vertice-motors
 cp "$src/vertice-motors/index.html" portfolio/vertice-motors/
 for item in assets css js; do cp -R "$src/vertice-motors/$item" portfolio/vertice-motors/; done
 
+# Publish OUZE V2 demonstration (only runtime files).
+mkdir -p portfolio/ouze
+cp "$src/ouze/index.html" portfolio/ouze/
+cp -R "$src/ouze/assets" portfolio/ouze/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

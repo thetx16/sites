@@ -324,6 +324,26 @@
         "whatsapp"
       ],
       "notes": "Projeto fictício TFBuilder, imagens ilustrativas e WhatsApp demonstrativo."
+    },
+    {
+      "id": "ouze",
+      "title": "OUZE Comunicação Visual — V2 demonstração",
+      "category": "sites-completos",
+      "path": "sites-completos/ouze",
+      "preview": "/sites-completos/ouze/",
+      "legacyPreview": "/ouze/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "fachadas",
+        "arquitetura",
+        "hero",
+        "scroll",
+        "spotlight",
+        "3d"
+      ],
+      "notes": "Demonstração V2: ilustrações conceituais e logotipo textual provisórios, formulário sem envio, noindex. Referências e pendências em LEIA-ME.md."
     }
   ],
   "categories": [
