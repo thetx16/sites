@@ -71,7 +71,8 @@ dialog{backdrop-filter:none;-webkit-backdrop-filter:none}
 body{position:relative;background:#14111a}.shell{position:relative;z-index:1}aside{background:rgba(20,17,26,.86)}header{background:rgba(23,19,31,.96)}.cover-art.grade-demo{background-color:#14111a;background-image:radial-gradient(circle at 52% 40%,#8b2cff65,transparent 58%),linear-gradient(90deg,#b98aff35 1px,transparent 1px),linear-gradient(#b98aff35 1px,transparent 1px);background-size:auto,16px 16px,16px 16px}.cover-art.fallback{background:radial-gradient(circle at 50% 45%,#6a328c55,transparent 70%),#21182d}.cover-art.fallback::before{content:"◇";font-size:36px;color:#b895e8}
 
 /* Quiet background and actual page thumbnails. */
-.tf-grid-field{--tf-cell:56px;--tf-line:rgba(180,145,220,.045);--tf-lit:rgba(199,153,255,.19);--tf-glow:rgba(128,35,255,.19)}
+.tf-grid-field{--tf-cell:56px;--tf-line:#b189ff16;--tf-lit:#cca4ff8c;--tf-glow:#8023ff3d;background-image:linear-gradient(90deg,var(--tf-line) 1px,transparent 1px),linear-gradient(var(--tf-line) 1px,transparent 1px)}
+.tf-grid-field .tf-grid-beam::after{background-image:linear-gradient(90deg,var(--tf-lit) 1px,transparent 1px),linear-gradient(var(--tf-lit) 1px,transparent 1px)}
 .cover-img{object-fit:cover;padding:0}.cover-loading{font-size:12px;color:#9d8cb7}.live-cover .live-thumb{width:1440px;height:810px;position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none;border:0}.live-cover{overflow:hidden}.cover-title{display:none}
 
 /* Local contrast veil: attenuate the grid and spotlight only behind catalog text. */
