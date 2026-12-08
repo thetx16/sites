@@ -639,6 +639,23 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  }
 }
 </style>
+<style id="tw-curadoria-croqui-v44">
+body.editorial-v7 #curadoria .tw-croqui-track{grid-column:1;grid-row:1;width:min(100%,420px);margin:0;justify-self:center;align-self:center;min-width:0}
+body.editorial-v7 #curadoria .tw-croqui-stage{width:100%;aspect-ratio:1012/1350;position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:#f6eee1}
+body.editorial-v7 #curadoria .tw-croqui-stage .tw-croqui-photo{display:block;position:absolute;inset:0;width:100%;height:100%!important;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0;margin:0;z-index:2}
+#curadoria .tw-croqui-paper,#curadoria .tw-croqui-drawing{position:absolute;inset:0;pointer-events:none}
+#curadoria .tw-croqui-paper{background:radial-gradient(ellipse at 48% 38%,#fffaf0,#f2e6d3);z-index:0}
+#curadoria .tw-croqui-drawing{z-index:3;visibility:hidden}
+#curadoria .tw-croqui-drawing svg{display:block;width:100%;height:100%;overflow:hidden}
+#curadoria .tw-croqui-stage.is-drawing .tw-croqui-drawing{visibility:visible}
+body.editorial-v7 #curadoria.tw-croqui-enabled{overflow:visible}
+@media(max-width:900px){
+ body.editorial-v7 #curadoria .tw-croqui-track{grid-column:1;grid-row:2;width:min(100%,380px)}
+ body.editorial-v7 #curadoria.tw-croqui-enabled .tw-croqui-track{align-self:start;width:min(100%,380px,calc((100svh - 104px)*1012/1350))}
+}
+@media(max-width:600px){body.editorial-v7 #curadoria .tw-croqui-stage{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){#curadoria .tw-croqui-drawing{display:none!important}#curadoria .tw-croqui-photo{opacity:1!important}}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -821,8 +838,8 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
 </div>
 </div></section>
 <section id="curadoria"><div class="wrap cur" style="max-width:900px">
-<img alt="Noiva em vestido tomara que caia" class="v7-reveal" decoding="async" loading="lazy" onerror="this.classList.add('asset-missing')" src="assets/curadoria.webp" width="1012" height="1350"/>
-<div class="v7-reveal" style="text-align:center">
+<figure class="tw-croqui-track"><div class="tw-croqui-stage"><div class="tw-croqui-paper" aria-hidden="true"></div><img alt="Noiva em vestido tomara que caia" class="tw-croqui-photo" decoding="async" loading="lazy" onerror="this.classList.add('asset-missing')" src="assets/curadoria.webp" width="1012" height="1350"/><div class="tw-croqui-drawing" aria-hidden="true"></div></div></figure>
+<div class="v7-reveal tw-croqui-copy" style="text-align:center">
 <div class="eyebrow">Curadoria de aluguel</div>
 <h2>Está com o prazo apertado? <em>Temos uma curadoria incrível para você.</em></h2>
 <p class="lead">Uma seleção de vestidos de noiva para aluguel, com o mesmo olhar do ateliê. Você escolhe com orientação, prova com calma e ajusta ao seu corpo, sem abrir mão de se sentir única.</p>
@@ -1586,6 +1603,67 @@ document.addEventListener('DOMContentLoaded',()=>{
  mode.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
  document.addEventListener('trier:intro-layout',sync);
  addEventListener('resize',()=>{if(mode.matches){measure();queue();}},{passive:true});
+});
+</script>
+<script id="tw-curadoria-croqui-v44-js">
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const section=document.getElementById('curadoria'),track=section?.querySelector('.tw-croqui-track'),stage=track?.querySelector('.tw-croqui-stage'),photo=stage?.querySelector('.tw-croqui-photo'),drawing=stage?.querySelector('.tw-croqui-drawing'),wrap=section?.querySelector('.cur');
+ const g=window.gsap,st=window.ScrollTrigger;
+ if(!section||!track||!stage||!photo||!drawing||!wrap||!g||!st)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:900px)');
+ let svg=null,loading=false,ctx=null,observer=null,rebuild=0;
+ function cleanup(){
+  if(ctx){ctx.revert();ctx=null;}
+  stage.classList.remove('is-drawing');section.classList.remove('tw-croqui-enabled');
+  photo.style.removeProperty('opacity');drawing.style.removeProperty('opacity');
+ }
+ function setup(){
+  cleanup();if(reduced.matches||!svg)return;
+  section.classList.add('tw-croqui-enabled');
+  try{
+   ctx=g.context(()=>{
+    const paths=[...svg.querySelectorAll('[data-draw-group] path')];
+    const group=name=>svg.querySelectorAll('[data-draw-group="'+name+'"] path');
+    g.set(paths,{strokeDasharray:'1 1',strokeDashoffset:1});
+    g.set(photo,{opacity:0});g.set(drawing,{opacity:1});
+    stage.classList.add('is-drawing');
+    const target=mobile.matches?stage:wrap;
+    const timeline=g.timeline({scrollTrigger:{
+     id:'tw-curadoria-croqui',trigger:target,start:'center center',
+     end:()=>'+='+Math.round(Math.max(480,Math.min(1000,innerHeight*(mobile.matches?1.05:1.15)))),
+     pin:target,pinSpacing:true,scrub:true,anticipatePin:1,invalidateOnRefresh:false,refreshPriority:0
+    }});
+    timeline.to(group('outline'),{strokeDashoffset:0,duration:.55,stagger:{amount:.15},ease:'none'},0);
+    timeline.to(group('details'),{strokeDashoffset:0,duration:.45,stagger:{amount:.22},ease:'none'},.52);
+    timeline.to(group('lace'),{strokeDashoffset:0,duration:.38,stagger:{amount:.62},ease:'none'},1.01);
+    timeline.to(group('finish'),{strokeDashoffset:0,duration:.24,stagger:{amount:.16},ease:'none'},1.71);
+    timeline.to({}, {duration:.18},2.12);
+    timeline.to(photo,{opacity:1,duration:.45,ease:'none'},2.3);
+    timeline.to(drawing,{opacity:0,duration:.30,ease:'none'},2.45);
+   },section);
+   st.sort();st.refresh();
+  }catch(e){cleanup();console.warn('Trier croqui fallback',e);}
+ }
+ async function load(){
+  if(loading||svg||reduced.matches)return;loading=true;
+  try{
+   const response=await fetch('assets/curadoria-croqui.svg');if(!response.ok)throw Error('Croqui '+response.status);
+   const parsed=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+   if(parsed.documentElement.localName!=='svg'||!parsed.querySelector('[data-draw-group]'))throw Error('Invalid SVG');
+   svg=document.importNode(parsed.documentElement,true);svg.removeAttribute('role');svg.setAttribute('aria-hidden','true');drawing.replaceChildren(svg);
+   // Keep a visible original as the fallback if the image cannot decode.
+   if(!photo.complete){photo.loading='eager';}
+   if(photo.decode)await photo.decode();
+   if(!photo.naturalWidth)throw Error('Missing original photograph');
+   setup();
+  }catch(e){svg=null;drawing.replaceChildren();cleanup();console.warn('Trier croqui asset fallback',e);}
+  finally{loading=false;}
+ }
+ function sync(){cancelAnimationFrame(rebuild);rebuild=requestAnimationFrame(()=>{if(reduced.matches){cleanup();st.refresh();}else if(svg)setup();else load();});}
+ reduced.addEventListener('change',sync);mobile.addEventListener('change',sync);
+ if('IntersectionObserver'in window){observer=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!reduced.matches){observer.disconnect();load();}},{rootMargin:'1400px 0px'});observer.observe(section);}
+ else load();
 });
 </script>
 </body></html>
