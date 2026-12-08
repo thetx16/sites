@@ -95,6 +95,78 @@
         "yellow-box"
       ],
       "legacyPreview": "/yellow-box/"
+    },
+    {
+      "id": "new-moblly",
+      "title": "New Moblly — LP imersiva",
+      "origin": "thetx16/new-moblly-configurador",
+      "sourceCommit": "3bcb996052fbbf37ec686b6d4408d5c872566ed7",
+      "sourcePath": "lp-imersiva/",
+      "tags": [
+        "mobiliario",
+        "booths",
+        "hero",
+        "poltrona",
+        "transicoes",
+        "interatividade",
+        "carrossel"
+      ],
+      "notes": "LP imersiva com modelos de estofados, seletor de modelos e portfólio visual. Inclui formulário e página de obrigado.",
+      "category": "sites-completos",
+      "path": "sites-completos/new-moblly",
+      "preview": "/sites-completos/new-moblly/",
+      "legacyPreview": "/new-moblly/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente"
+    },
+    {
+      "id": "new-moblly-3d",
+      "title": "New Moblly — Studio 3D",
+      "origin": "thetx16/new-moblly-configurador",
+      "sourceCommit": "3bcb996052fbbf37ec686b6d4408d5c872566ed7",
+      "sourcePath": "configurador.html",
+      "tags": [
+        "3d",
+        "configurador",
+        "mobiliario",
+        "ambientes",
+        "interatividade"
+      ],
+      "notes": "Somente o configurador Studio 3D, sem a apresentação comercial.",
+      "category": "sites-completos",
+      "path": "sites-completos/new-moblly-3d",
+      "preview": "/sites-completos/new-moblly-3d/",
+      "legacyPreview": "/new-moblly-3d/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente"
+    },
+    {
+      "id": "stel-energia",
+      "title": "STEL Energia Solar",
+      "origin": "thetx16/stel-energia",
+      "sourceCommit": "8cea866dad1f00d12ee9dc021fce688f7072935b",
+      "sourcePath": "/",
+      "tags": [
+        "energia-solar",
+        "video",
+        "hero",
+        "scroll",
+        "gsap",
+        "scrolltrigger",
+        "transicoes",
+        "comparativo",
+        "calculadora"
+      ],
+      "notes": "Hero com vídeos desktop e mobile, transições no scroll e demais seções interativas.",
+      "category": "sites-completos",
+      "path": "sites-completos/stel-energia",
+      "preview": "/sites-completos/stel-energia/",
+      "legacyPreview": "/stel-energia/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente"
     }
   ],
   "categories": [

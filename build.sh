@@ -19,6 +19,13 @@ node "$src/triwailer/optimize-images.cjs"
 mkdir -p portfolio/arquitetura-moura
 cp -R "$src/arquitetura-moura/dist/." portfolio/arquitetura-moura/
 
+# Import self-contained static portfolio projects (without publishing documentation or configs).
+for d in new-moblly new-moblly-3d stel-energia; do
+  mkdir -p "portfolio/$d"
+  cp -R "$src/$d/." "portfolio/$d/"
+  rm -f "portfolio/$d/vercel.json" "portfolio/$d/README-referencia.md"
+done
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

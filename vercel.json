@@ -130,6 +130,40 @@
           "value": "public, s-maxage=3600"
         }
       ]
+    },
+    {
+      "source": "/sites-completos/new-moblly-3d/visualizacao-3d/:slug/:token",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    },
+    {
+      "source": "/new-moblly-3d/visualizacao-3d/:slug/:token",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -162,6 +196,16 @@
       "source": "/sites-completos/triwailer/privacidade/index.html",
       "destination": "/sites-completos/triwailer/privacidade/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sites-completos/new-moblly-3d/visualizacao-3d/:slug/:token",
+      "destination": "/sites-completos/new-moblly-3d/index.html"
+    },
+    {
+      "source": "/new-moblly-3d/visualizacao-3d/:slug/:token",
+      "destination": "/new-moblly-3d/index.html"
     }
   ]
 }
