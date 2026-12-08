@@ -497,24 +497,17 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  body.editorial-v7 #lp section.tw-mobile-offscreen *,body.editorial-v7 #lp section.tw-mobile-offscreen *::before,body.editorial-v7 #lp section.tw-mobile-offscreen *::after{animation-play-state:paused!important}
 }
 </style>
-<style id="tw-mobile-scroll-v31">
+<style id="tw-mobile-scroll-v32">
 @media(max-width:819px) and (pointer:coarse){
- /* Each section is a static painted surface. Its top edge blends into the previous surface in document flow. */
+ /* Keep the original viewport-wide color animation on dedicated compositing layers. */
  html.tw-immersive{background:#171210!important;overscroll-behavior-y:none}
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section{
-  --tw-local:#f7f0e6;--tw-prev:#f7f0e6;--tw-fg:#171210;--tw-accent:#4b3518;
-  background-color:var(--tw-local)!important;
-  background-image:linear-gradient(to bottom,var(--tw-prev) 0,var(--tw-local) 76px)!important;
-  background-size:100% 100%!important;background-repeat:no-repeat!important;
-  color:var(--tw-fg)!important;
- }
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section.dark{--tw-local:#171210;--tw-fg:#fff8ed;--tw-accent:#f8e7c6}
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section.ivory{--tw-local:#eee4d7}
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section:is(#para-quem,#diferencial,#historia,#tranquilidade){--tw-prev:#171210}
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section:is(#curadoria,#agendar){--tw-prev:#eee4d7}
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section .eyebrow,
- html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section h2 em{color:var(--tw-accent)}
- html.tw-immersive body.editorial-v7 #hero.tw-film,html.tw-immersive body.editorial-v7 #manifesto.tw-film{background:#171210!important}
+ html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section{background:transparent!important}
+ .tw-mobile-canvas{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;background:#171210}
+ .tw-mobile-canvas>span{position:absolute;inset:0;opacity:0;will-change:opacity;transform:translateZ(0)}
+ .tw-mobile-canvas>.tw-canvas-paper{background:#f7f0e6}
+ .tw-mobile-canvas>.tw-canvas-ivory{background:#eee4d7}
+ html:not(.tw-immersive) .tw-mobile-canvas{display:none}
+ html.tw-immersive body.editorial-v7 #hero.tw-film,html.tw-immersive body.editorial-v7 #manifesto.tw-film{background:transparent!important}
  body.editorial-v7 #hero .tw-film-frame,body.editorial-v7 #manifesto .tw-film-frame{clip-path:none!important;-webkit-clip-path:none!important;overflow:hidden;background:#171210;transform-origin:center center}
  body.editorial-v7 #hero .tw-film-stage,body.editorial-v7 #manifesto .tw-film-stage{transform:none!important}
  /* The readability gradient already reaches the exact stage colour before its edge. */
@@ -528,6 +521,7 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  html.tw-immersive body.editorial-v7 #lp>section.tw-canvas-section#agenda h2 em{color:#76551b}
 }
 </style>
+<style>.tw-mobile-canvas{display:none}@media(max-width:819px) and (pointer:coarse){html.tw-immersive .tw-mobile-canvas{display:block}}</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -930,11 +924,49 @@ const canvas=sections.filter(s=>!s.matches('.hero,.band'));
 canvas.forEach(s=>s.classList.add('tw-canvas-section'));
 root.classList.add('tw-immersive');
 let frame=0,last='',current=null,canvasPosition='',lightTheme=null;
+let mobileLayer=null,paperLayer=null,ivoryLayer=null,geometry=null,dirty=true,stableHeight=0,stableWidth=0,lastPaper=-1,lastIvory=-1;
+function invalidateCanvas(){dirty=true;schedule();}
+function ensureMobileCanvas(){
+ if(mobileLayer)return;
+ mobileLayer=document.createElement('div');mobileLayer.className='tw-mobile-canvas';mobileLayer.setAttribute('aria-hidden','true');
+ paperLayer=document.createElement('span');paperLayer.className='tw-canvas-paper';
+ ivoryLayer=document.createElement('span');ivoryLayer.className='tw-canvas-ivory';
+ mobileLayer.append(paperLayer,ivoryLayer);document.body.prepend(mobileLayer);
+}
+function mobilePaint(){
+ ensureMobileCanvas();
+ const y=Math.max(0,scrollY),w=root.clientWidth;
+ if(stableWidth!==w||!stableHeight){stableWidth=w;stableHeight=innerHeight;dirty=true;}
+ if(dirty||!geometry){
+  const starts=sections.map(s=>{const el=s.parentElement?.classList.contains('pin-spacer')?s.parentElement:s;return el.getBoundingClientRect().top+scrollY;});
+  const range=Math.min(stableHeight*.58,520);
+  geometry=starts.map((top,i)=>({top,theme:theme(sections[i]),span:i===0?range:Math.min(range,Math.max(80,(top-starts[i-1])*.48),i+1<starts.length?Math.max(80,(starts[i+1]-top)*.48):range)}));
+  dirty=false;
+ }
+ const mid=y+stableHeight*.5,weights={dark:0,paper:0,ivory:0};weights[geometry[0].theme]=1;
+ for(let i=1;i<geometry.length;i++){
+  const {top,theme:next,span}=geometry[i];if(mid<top-span)break;
+  let t=Math.max(0,Math.min(1,(mid-top+span)/(2*span)));t=t*t*(3-2*t);
+  if(t>=1){weights.dark=weights.paper=weights.ivory=0;weights[next]=1;continue;}
+  weights.dark*=1-t;weights.paper*=1-t;weights.ivory*=1-t;weights[next]+=t;
+ }
+ const ivory=Math.round(weights.ivory*1000)/1000,paper=ivory>=1?0:Math.min(1,Math.round(weights.paper/(1-weights.ivory)*1000)/1000);
+ if(paper!==lastPaper){paperLayer.style.opacity=String(paper);lastPaper=paper;}
+ if(ivory!==lastIvory){ivoryLayer.style.opacity=String(ivory);lastIvory=ivory;}
+ const color=colors.dark.map((v,i)=>v*weights.dark+colors.paper[i]*weights.paper+colors.ivory[i]*weights.ivory);
+ const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
+ const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
+ const old=lightTheme;
+ if(lightTheme===null)lightTheme=lum<.18;
+ if(lightTheme&&lum>.22)lightTheme=false;else if(!lightTheme&&lum<.14)lightTheme=true;
+ if(old!==lightTheme){main.style.setProperty('--tw-fg',lightTheme?'#fff8ed':'#171210');main.style.setProperty('--tw-accent',lightTheme?'#f8e7c6':'#4b3518');}
+}
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const rgb=a=>'rgb('+a.join(',')+')';
 function paint(){
  frame=0;
- if(reduce.matches||compact.matches)return;
+ if(reduce.matches||document.hidden)return;
+ if(compact.matches){mobilePaint();return;}
  const mid=innerHeight*.5;
  const starts=sections.map(s=>(s.parentElement?.classList.contains('pin-spacer')?s.parentElement:s).getBoundingClientRect().top);
  let idx=0;for(let i=1;i<starts.length;i++){if(starts[i]<=mid)idx=i;}
@@ -956,18 +988,26 @@ function paint(){
  if(key!==last){root.style.setProperty('--tw-canvas',rgb(color));main.style.setProperty('--tw-fg',fg);main.style.setProperty('--tw-accent',accent);last=key;}
  if(current!==idx){current=idx;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=rgb(colors[theme(sections[idx])]);}
 }
-function schedule(){if(!compact.matches&&!frame)frame=requestAnimationFrame(paint)}
+function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(paint)}
 function canvasMode(){
- if(compact.matches){cancelAnimationFrame(frame);frame=0;root.style.removeProperty('--tw-canvas');main.style.removeProperty('--tw-fg');main.style.removeProperty('--tw-accent');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#171210';last='';current=null;lightTheme=null;}
- else schedule();
+ cancelAnimationFrame(frame);frame=0;last='';current=null;lightTheme=null;dirty=true;stableWidth=0;
+ if(compact.matches){root.style.removeProperty('--tw-canvas');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content='#171210';}
+ schedule();
 }
 compact.addEventListener('change',canvasMode);canvasMode();
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',()=>{if(!compact.matches||stableWidth!==root.clientWidth)invalidateCanvas();},{passive:true});
+addEventListener('orientationchange',()=>{stableWidth=0;invalidateCanvas();},{passive:true});
+addEventListener('pageshow',invalidateCanvas);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidateCanvas();});
+document.fonts?.ready.then(invalidateCanvas);
+if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(compact.matches)invalidateCanvas();});for(const section of sections)ro.observe(section);ro.observe(main);}
+
 let started=false;
 function start(){
  if(started||reduce.matches)return;started=true;
  const g=window.gsap,st=window.ScrollTrigger;
- if(st&&!compact.matches){st.create({start:0,end:'max',onUpdate:schedule,onRefresh:schedule});}
+ if(st){st.addEventListener('refresh',invalidateCanvas);if(!compact.matches)st.create({start:0,end:'max',onUpdate:schedule,onRefresh:schedule});}
  // ScrollSmoother can move its content after native scroll events.
  if(g)g.ticker.add(()=>{if(compact.matches||!window.ScrollSmoother?.get()||document.hidden)return;
   const content=document.getElementById('smooth-content');
@@ -1023,7 +1063,7 @@ function start(){
  }
  schedule();
 }
-reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('tw-immersive');root.style.removeProperty('--tw-canvas');}else{root.classList.add('tw-immersive');schedule();}});
+reduce.addEventListener('change',()=>{if(reduce.matches){root.classList.remove('tw-immersive');root.style.removeProperty('--tw-canvas');}else{root.classList.add('tw-immersive');canvasMode();}});
 function initText(){
  if(root.classList.contains('tw-intro-running')){
   document.addEventListener('trier:intro-layout',start,{once:true});
