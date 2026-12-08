@@ -621,6 +621,17 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  html.tw-immersive body.editorial-v7 #lp>section#diferencial{padding-top:clamp(28px,8vw,40px)}
 }
 </style>
+<style id="tw-manifesto-auto-lens-v42">
+@media(max-width:819px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ #manifesto .tw-manifesto-lens.tw-auto-lens{
+  display:block!important;width:clamp(86px,27vw,132px);height:auto;aspect-ratio:1;
+  border:1px solid #f3dfb9de;box-shadow:0 0 0 3px #17121020,0 5px 16px #17121045;
+  opacity:0;transition:opacity .24s ease;pointer-events:none;
+  will-change:transform,opacity;z-index:2;
+ }
+ #manifesto .tw-manifesto-lens.tw-auto-lens.is-active{opacity:1}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -1488,4 +1499,86 @@ document.addEventListener('DOMContentLoaded',()=>{
 <!-- NPS central — Trier Wailer (already delivered for the client V29) -->
 <kloh-nps-popup site-id="triwailer" site-name="Trier Wailer" button-label="Responder NPS" auto-open="true" exit-intent="true"></kloh-nps-popup>
 <script src="https://nps-lps.vercel.app/widget.js" async></script>
+<script id="tw-manifesto-auto-lens-v42-js">
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const section=document.getElementById('manifesto');
+ if(!section)return;
+ const mode=matchMedia('(max-width:819px) and (pointer:coarse) and (prefers-reduced-motion:no-preference)');
+ const source=new Image();source.decoding='async';
+ // Deliberate editorial route, calibrated against the approved mobile portrait:
+ // veil, bouquet, bodice, skirt folds, then back to veil.
+ const route=[
+  {x:.30,y:.405},{x:.595,y:.495},{x:.51,y:.375},{x:.43,y:.605}
+ ];
+ const hold=650,move=1850,leg=hold+move,cycle=leg*route.length,zoom=1.65;
+ let visible=false,stage=null,lens=null,ctx=null,frame=0,last=0,elapsed=0,lastDraw='',activeIndex=0;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const ease=t=>t*t*(3-2*t);
+ function hide(){lens?.classList.remove('is-active');lastDraw='';}
+ function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;hide();}
+ function queue(){if(mode.matches&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(tick);}
+ function ensure(){
+  const next=section.querySelector('.tw-film-stage');
+  if(!next||!next.isConnected)return false;
+  if(next!==stage){
+   lens?.remove();stage=next;lens=document.createElement('canvas');
+   lens.className='tw-manifesto-lens tw-auto-lens';lens.setAttribute('aria-hidden','true');
+   stage.append(lens);ctx=lens.getContext('2d');lastDraw='';
+  }
+  return !!ctx;
+ }
+ function tick(now){
+  frame=0;if(!mode.matches||!visible||document.hidden){stop();return;}
+  // At most 30 draws per second, with no ongoing work outside this section.
+  if(last&&now-last<32){queue();return;}
+  const dt=last?Math.min(now-last,80):0;last=now;
+  if(!ensure()){queue();return;}
+  if(!source.getAttribute('src'))source.src='assets/manifesto-mobile-hd.webp';
+  if(!source.complete||!source.naturalWidth){hide();queue();return;}
+  const r=stage.getBoundingClientRect(),w=stage.clientWidth,h=stage.clientHeight;
+  if(!r.width||!r.height||!w||!h){hide();queue();return;}
+  const size=lens.offsetWidth||104,rad=size/2;
+  const top=Math.max(rad,(0-r.top)*h/r.height+rad);
+  const bottom=Math.min(h-rad,(innerHeight-r.top)*h/r.height-rad);
+  const minX=Math.max(rad,(0-r.left)*w/r.width+rad),maxX=Math.min(w-rad,(innerWidth-r.left)*w/r.width-rad);
+  if(bottom<=top||maxX<=minX){hide();queue();return;}
+  const available=route.map((p,i)=>({i,x:p.x*w,y:p.y*h})).filter(p=>p.y>=top&&p.y<=bottom&&p.x>=minX&&p.x<=maxX);
+  if(!available.length){hide();queue();return;}
+  // If a scroll moves the current detail offscreen, resume at the next
+  // visible detail rather than dragging the lens through the page edge.
+  let index=Math.floor(elapsed/leg)%route.length;
+  if(!available.some(p=>p.i===index)){
+   index=available.find(p=>p.i>=index)?.i??available[0].i;
+   elapsed=index*leg;lastDraw='';
+  }
+  const a=route[index],b=route[(index+1)%route.length];
+  const phase=elapsed%leg,t=ease(clamp((phase-hold)/move,0,1));
+  let x=(a.x+(b.x-a.x)*t)*w,y=(a.y+(b.y-a.y)*t)*h;
+  // Keep the optical circle on the photograph and inside the viewport.
+  if(x<minX||x>maxX||y<top||y>bottom){hide();elapsed=(elapsed+dt)%cycle;queue();return;}
+  const px=Math.round(size*Math.min(devicePixelRatio||1,1.5)),dpr=px/size;
+  const signature=[x.toFixed(1),y.toFixed(1),w,h,px].join('|');
+  if(signature!==lastDraw){
+   if(lens.width!==px||lens.height!==px){lens.width=px;lens.height=px;}
+   const cover=Math.max(w/source.naturalWidth,h/source.naturalHeight);
+   const sw=source.naturalWidth*cover,sh=source.naturalHeight*cover;
+   const ox=(w-sw)*.58,oy=(h-sh)*.5;
+   const ratio=cover*zoom*dpr;
+   ctx.clearRect(0,0,px,px);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   ctx.drawImage(source,px/2-(x-ox)*zoom*dpr,px/2-(y-oy)*zoom*dpr,source.naturalWidth*ratio,source.naturalHeight*ratio);
+   lens.style.transform='translate3d('+(x-rad).toFixed(2)+'px,'+(y-rad).toFixed(2)+'px,0)';
+   lastDraw=signature;
+  }
+  lens.classList.add('is-active');
+  elapsed=(elapsed+dt)%cycle;queue();
+ }
+ function sync(){if(mode.matches&&visible&&!document.hidden)queue();else stop();}
+ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible){elapsed=0;}sync();},{threshold:0}).observe(section);
+ else{visible=true;sync();}
+ mode.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+ document.addEventListener('trier:intro-layout',sync);
+ source.addEventListener('load',queue);source.addEventListener('error',stop);
+});
+</script>
 </body></html>
