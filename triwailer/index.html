@@ -914,7 +914,7 @@ function add(anchor,targets,options={}){
  const position=compact.matches&&isTitle&&rect.top>=innerHeight*.86?'below':side(rect);
  const e={anchor,targets:[...targets],chars:isTitle?charsFor(targets):[],path:options.path||null,custom:options.render||null,side:position,finished:!position,last:-1,count:-1,animations:[],raf:0,title:isTitle||!!options.render,outside:null,outsideAt:travel};
  entries.set(anchor,e);
- if(e.title){const p=reduced.matches?1:compact.matches?mobileProgress(rect,revealViewport()):!position?1:0;paint(e,p);if(options.initial&&!position&&!reduced.matches&&!compact.matches){e.finished=false;paint(e,0);playOpening(e);}}
+ if(e.title){const p=reduced.matches?1:compact.matches?(e.custom?mobileCustomProgress(rect,revealViewport()):mobileProgress(rect,revealViewport())):!position?1:0;paint(e,p);if(options.initial&&!position&&!reduced.matches&&!compact.matches){e.finished=false;paint(e,0);playOpening(e);}}
  schedule();
  return ()=>{complete(e);if(entries.get(anchor)===e)entries.delete(anchor);};
 }
@@ -938,7 +938,14 @@ function registerText(anchor){
  anchor.setAttribute('aria-label',anchor.textContent);
  return add(anchor,words,{title:true,typed:true});
 }
-function mobileProgress(r,h){const start=h*.98,end=Math.min(h*.43,Math.max(h*.12,h*.83-r.height));return clamp((start-r.top)/Math.max(1,start-end));}
+function mobileProgress(r,h){
+ // Reveal within the lower portion of the viewport, before reading reaches its center.
+ // Shorter scroll distance, gently front-loaded; no time-driven completion.
+ const start=h*.98,end=h*.71;
+ const p=clamp((start-r.top)/Math.max(1,start-end));
+ return 1-(1-p)*(1-p);
+}
+function mobileCustomProgress(r,h){const start=h*.98,end=Math.min(h*.43,Math.max(h*.12,h*.83-r.height));return clamp((start-r.top)/Math.max(1,start-end));}
 function update(){
  frame=0;if(document.hidden||refreshing)return;
  const now=scrollY;travel+=Math.abs(now-scrollSample);scrollSample=now;
@@ -949,7 +956,7 @@ function update(){
   for(const [anchor,e] of entries){
    if(!anchor.isConnected||!e.title||e.raf)continue;
    const r=anchor.getBoundingClientRect();if(!r.width||!r.height)continue;
-   const p=anchor.contains(document.activeElement)?1:mobileProgress(r,h);
+   const p=anchor.contains(document.activeElement)?1:e.custom?mobileCustomProgress(r,h):mobileProgress(r,h);
    measurements.push([e,p]);
   }
   for(const [e,p] of measurements){if(p!==e.last)paint(e,p);e.finished=p>=1;}
@@ -974,7 +981,9 @@ function update(){
   // One cursor through the entire text, in DOM/reading order. Once fully shown,
   // never hide it again while it is still visible, even inside a sticky column.
   const h=innerHeight;
-  const p=e.side==='below'?clamp((h*.96-r.top)/(h*(compact.matches?.57:.48))):clamp((r.bottom+h*.02)/(h*.48));
+  const textEntry=e.title&&!e.custom;
+  const raw=e.side==='below'?clamp((h*.96-r.top)/(h*(textEntry?.28:.48))):clamp((r.bottom+h*.02)/(h*(textEntry?.28:.48)));
+  const p=textEntry?1-(1-raw)*(1-raw):raw;
   if(e.title){const stable=Math.max(e.last,p);paint(e,stable);if(stable>=1)complete(e);}
   else if(p>0){e.finished=true;for(const el of e.targets){try{e.animations.push(el.animate([{opacity:.35,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out',fill:'none'}));}catch{}}}
  }
@@ -1250,7 +1259,7 @@ function setup(){
       g.set(frame,{scale:cardScale,force3D:true});g.set(stage,{borderRadius:cardRadius});
       t.to(frame,{scale:1,force3D:true,duration:.30,ease:'sine.inOut'},0);
       t.to(stage,{borderRadius:0,duration:.30,ease:'sine.inOut'},0);
-      t.to(type,{p:1,duration:.42,ease:'none',onUpdate:reveal,onComplete:reveal,onReverseComplete:reveal},.22);
+      t.to(type,{p:1,duration:.26,ease:'power1.out',onUpdate:reveal,onComplete:reveal,onReverseComplete:reveal},.17);
       t.to(frame,{scale:cardScale,force3D:true,duration:.32,ease:'sine.inOut'},.68);
       t.to(stage,{borderRadius:cardRadius,duration:.32,ease:'sine.inOut'},.68);
      }
@@ -1274,7 +1283,7 @@ function setup(){
      // a tiny overscan in the stage to prevent exposed pixel seams during scaling.
      t.fromTo(frame,{clipPath:clip(initialInset,initialRadius)},{clipPath:clip(0,0),duration:.30,ease:'sine.inOut'},0);
      t.fromTo(stage,{scale:1-2*initialInset/100+.002},{scale:1.002,force3D:true,duration:.30,ease:'sine.inOut'},0);
-     t.to(typing,{p:1,duration:.62,ease:'none',onUpdate:renderLetters,onComplete:renderLetters,onReverseComplete:renderLetters},.30);
+     t.to(typing,{p:1,duration:.38,ease:'power1.out',onUpdate:renderLetters,onComplete:renderLetters,onReverseComplete:renderLetters},.30);
      // One subtle cinematic push while the text types, then settle before receding.
      t.to(stage,{scale:mobile?1.012:1.026,duration:.62,ease:'sine.inOut'},.30);
      t.to(stage,{scale:1.002,duration:.22,ease:'sine.inOut'},.92);
