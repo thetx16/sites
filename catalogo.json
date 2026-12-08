@@ -275,7 +275,9 @@
       ],
       "sourcePath": "biblioteca/biblioteca.css + biblioteca/biblioteca.js",
       "sourceCommit": "ea0d99120d0c014f670f6f7ac76ac61f73119364",
-      "notes": "Implementação própria extraída do efeito aplicado à interface da biblioteca. Iluminação compartilhada, movimento ambiente e alternativa estática para toque ou movimento reduzido."
+      "notes": "Implementação própria extraída do efeito aplicado à interface da biblioteca. Iluminação compartilhada, movimento ambiente e alternativa estática para toque ou movimento reduzido.",
+      "updatedAt": "2026-12-08T17:44:37Z",
+      "updatedTree": "19db35f5388318882a5795da1701db8fc2305757"
     }
   ],
   "categories": [
