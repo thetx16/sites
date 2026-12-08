@@ -20,7 +20,7 @@ mkdir -p portfolio/arquitetura-moura
 cp -R "$src/arquitetura-moura/dist/." portfolio/arquitetura-moura/
 
 # Import self-contained static portfolio projects (without publishing documentation or configs).
-for d in new-moblly new-moblly-3d stel-energia; do
+for d in new-moblly new-moblly-3d stel-energia fastnet; do
   mkdir -p "portfolio/$d"
   cp -R "$src/$d/." "portfolio/$d/"
   rm -f "portfolio/$d/vercel.json" "portfolio/$d/README-referencia.md"

@@ -2,7 +2,7 @@
 
 Repositório central para modelar novos sites a partir de referências de código real.
 
-- `sites-completos/`: dez projetos existentes.
+- `sites-completos/`: onze projetos existentes.
 - `secoes/`: blocos de páginas.
 - `componentes/`: botões, cards, FAQ, depoimentos, formulários e outros.
 - `efeitos/`: animações e interações.

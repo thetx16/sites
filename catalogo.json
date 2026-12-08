@@ -203,6 +203,30 @@
         "glassmorphism"
       ],
       "sourcePath": "sites-completos/stel-energia/style.css"
+    },
+    {
+      "id": "fastnet",
+      "title": "Fastnet Telecom — Internet Fibra",
+      "category": "sites-completos",
+      "path": "sites-completos/fastnet",
+      "preview": "/sites-completos/fastnet/",
+      "legacyPreview": "/fastnet/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript (GSAP)",
+      "status": "existente",
+      "tags": [
+        "internet",
+        "fibra-optica",
+        "planos",
+        "hero",
+        "scroll",
+        "gsap",
+        "scrolltrigger",
+        "faq"
+      ],
+      "origin": "gefersongilas-debug/fastnet",
+      "sourceCommit": "d18c911c30f8573a8ad3c52f7fdc65506ff2876f",
+      "notes": "Importação do ZIP fornecido; rastreamento e links comerciais desativados na cópia de demonstração."
     }
   ],
   "categories": [
