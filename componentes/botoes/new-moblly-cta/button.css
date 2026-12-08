@@ -29,3 +29,4 @@
 .hero .hero-quote-cta{animation:none;max-width:100%;text-align:center;font-family:Montserrat,Arial,sans-serif;cursor:pointer}
 @media(max-width:600px){.hero .hero-quote-cta{min-height:59px;padding:14px 17px;gap:9px;font-size:12px}.hero-quote-cta .quote-cta-icon{width:21px;height:21px}.hero-quote-cta .quote-cta-arrow{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-quote-cta,.hero-quote-cta::before,.hero-quote-cta::after,.hero-quote-cta *{animation:none!important;transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:no-preference){.hero-quote-cta:active::before{animation:quote-cta-sweep .85s ease both}.hero-quote-cta:active .quote-write-line{animation:quote-write-line .32s cubic-bezier(.22,1,.36,1) var(--write-delay) both}}
