@@ -21,10 +21,6 @@
       "uso": "hero"
     },
     {
-      "id": "renascenca-wifi",
-      "uso": "transicao"
-    },
-    {
       "id": "cards-holofote",
       "uso": "card",
       "commit": "ea0d99120d0c014f670f6f7ac76ac61f73119364"
@@ -39,7 +35,7 @@
     },
     {
       "id": "triwailer",
-      "uso": "transicao"
+      "uso": "animacao"
     }
   ],
   "padroes": [
@@ -53,10 +49,6 @@
     },
     {
       "id": "card-spotlight",
-      "aprovacao": "explicita"
-    },
-    {
-      "id": "transicao-cromatica-gradiente",
       "aprovacao": "explicita"
     },
     {
@@ -88,19 +80,23 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "scroll-canvas-compositor-opacidade",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "scroll-desktop-amortecimento-65ms",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "scroll-mobile-viewport-estavel",
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "scroll-contraste-adaptativo",
+      "id": "tema-black-continuo",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "digitacao-scroll-reversivel",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "cards-entrada-stagger",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "digitacao-visibilidade-sem-reflow",
       "aprovacao": "nao-confirmada"
     }
   ],
@@ -121,6 +117,18 @@
     {
       "data": "2026-12-08",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "refinamento-visual"
     },
     {
       "data": "2026-12-08",
