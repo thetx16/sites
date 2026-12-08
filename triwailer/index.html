@@ -590,6 +590,37 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
  .tw-eyebrow-reading{display:inline;min-width:0}
 }
 </style>
+<style id="tw-mobile-experience-v38">
+@media(max-width:819px) and (pointer:coarse){
+ html.tw-immersive body.editorial-v7 #lp>section#experiencia.tw-steps{
+  --steps-accent:var(--tw-accent,#d7b978);
+  --steps-line:color-mix(in srgb,var(--tw-fg,#fff8ed) 22%,transparent);
+  padding-bottom:clamp(24px,7vw,36px);
+ }
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-visual-column{
+  background:var(--tw-steps-surface,#171210);
+  border-bottom:0;box-shadow:none;
+ }
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-visual{
+  background:transparent;
+ }
+ html.tw-immersive body.editorial-v7 #experiencia :is(.tw-steps-meta,.tw-steps-phase,.tw-steps-photo-note,.tw-steps-dots button,.tw-step,.tw-step h3,.tw-step p,.tw-finale-copy){
+  color:var(--tw-fg,#fff8ed);
+ }
+ html.tw-immersive body.editorial-v7 #experiencia :is(.tw-step-index,.tw-step-index span,.tw-step-index[aria-current],.tw-finale-label,.tw-finale-ink,.tw-finale-ink svg,.tw-static-ink svg){
+  color:var(--tw-accent,#f8e7c6);
+ }
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-dots span{
+  background:color-mix(in srgb,var(--tw-fg,#fff8ed) 38%,transparent);
+ }
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-dots button[aria-current] span{
+  background:var(--tw-accent,#f8e7c6);
+ }
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-photo-note{margin-top:0}
+ html.tw-immersive body.editorial-v7 #experiencia .tw-steps-mobile-cta{margin-top:16px}
+ html.tw-immersive body.editorial-v7 #lp>section#diferencial{padding-top:clamp(28px,8vw,40px)}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -1021,6 +1052,7 @@ canvas.forEach(s=>s.classList.add('tw-canvas-section'));
 root.classList.add('tw-immersive');
 let frame=0,last='',current=null,canvasPosition='',lightTheme=null;
 let mobileLayer=null,paperLayer=null,ivoryLayer=null,geometry=null,dirty=true,stableHeight=0,stableWidth=0,lastPaper=-1,lastIvory=-1;
+const stepsSection=document.getElementById('experiencia');let lastStepsSurface='';
 function invalidateCanvas(){dirty=true;schedule();}
 function ensureMobileCanvas(){
  if(mobileLayer)return;
@@ -1050,6 +1082,10 @@ function mobilePaint(){
  if(paper!==lastPaper){paperLayer.style.opacity=String(paper);lastPaper=paper;}
  if(ivory!==lastIvory){ivoryLayer.style.opacity=String(ivory);lastIvory=ivory;}
  const color=colors.dark.map((v,i)=>v*weights.dark+colors.paper[i]*weights.paper+colors.ivory[i]*weights.ivory);
+ // Match the same quantized alpha values used by the viewport compositor.
+ const stepsColor=colors.dark.map((v,i)=>Math.round((v*(1-paper)+colors.paper[i]*paper)*(1-ivory)+colors.ivory[i]*ivory));
+ const surface=rgb(stepsColor);
+ if(surface!==lastStepsSurface){stepsSection?.style.setProperty('--tw-steps-surface',surface);lastStepsSurface=surface;}
  const linear=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);};
  const lum=linear(color[0])*.2126+linear(color[1])*.7152+linear(color[2])*.0722;
  const old=lightTheme;
