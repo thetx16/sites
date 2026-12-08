@@ -38,3 +38,13 @@ for d in portfolio/*/; do
   cp -R "$d/." "portfolio/sites-completos/$name/"
   node -e 'const fs=require("node:fs"); if(!fs.readFileSync(process.argv[1]).equals(fs.readFileSync(process.argv[2]))) process.exit(1)' "$d/index.html" "portfolio/sites-completos/$name/index.html"
 done
+
+# Publish independent button demos after legacy site copies.
+mkdir -p portfolio/componentes/botoes
+cp componentes/botoes/index.html portfolio/componentes/botoes/
+for d in componentes/botoes/*/; do
+  [ -f "$d/index.html" ] || continue
+  name=${d%/}; name=${name##*/}
+  mkdir -p "portfolio/componentes/botoes/$name"
+  cp "$d/index.html" "$d/button.css" "portfolio/componentes/botoes/$name/"
+done

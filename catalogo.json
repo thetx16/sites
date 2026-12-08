@@ -167,6 +167,42 @@
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
       "status": "existente"
+    },
+    {
+      "id": "new-moblly-cta",
+      "title": "New Moblly — CTA animado",
+      "category": "componentes/botoes",
+      "path": "componentes/botoes/new-moblly-cta",
+      "preview": "/componentes/botoes/new-moblly-cta/",
+      "entry": "index.html",
+      "stack": "HTML e CSS",
+      "status": "existente",
+      "tags": [
+        "cta",
+        "gradiente",
+        "hover",
+        "svg",
+        "brilho"
+      ],
+      "sourcePath": "sites-completos/new-moblly/index.html"
+    },
+    {
+      "id": "stel-energia-pill",
+      "title": "STEL Energia — Pill",
+      "category": "componentes/botoes",
+      "path": "componentes/botoes/stel-energia-pill",
+      "preview": "/componentes/botoes/stel-energia-pill/",
+      "entry": "index.html",
+      "stack": "HTML e CSS",
+      "status": "existente",
+      "tags": [
+        "cta",
+        "pill",
+        "seta",
+        "hover",
+        "glassmorphism"
+      ],
+      "sourcePath": "sites-completos/stel-energia/style.css"
     }
   ],
   "categories": [
@@ -198,7 +234,7 @@
     {
       "id": "componentes/botoes",
       "path": "componentes/botoes",
-      "status": "a-alimentar"
+      "status": "existente"
     },
     {
       "id": "componentes/cards",
