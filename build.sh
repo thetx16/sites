@@ -26,6 +26,11 @@ for d in new-moblly new-moblly-3d stel-energia fastnet; do
   rm -f "portfolio/$d/vercel.json" "portfolio/$d/README-referencia.md"
 done
 
+# Publish Vértice Motors without project documentation or standalone config.
+mkdir -p portfolio/vertice-motors
+cp "$src/vertice-motors/index.html" portfolio/vertice-motors/
+for item in assets css js; do cp -R "$src/vertice-motors/$item" portfolio/vertice-motors/; done
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

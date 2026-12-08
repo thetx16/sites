@@ -304,6 +304,26 @@
         "hover"
       ],
       "notes": "Implementação própria TF inspirada no comportamento visual da referência. Grade fixa, luz localizada e movimento ambiente limitado para preservar desempenho."
+    },
+    {
+      "id": "vertice-motors",
+      "title": "Vértice Motors — Automotive Editorial",
+      "category": "sites-completos",
+      "path": "sites-completos/vertice-motors",
+      "preview": "/sites-completos/vertice-motors/",
+      "legacyPreview": "/vertice-motors/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "automotivo",
+        "cinematografico",
+        "hero-multicamadas",
+        "parallax",
+        "spotlight",
+        "whatsapp"
+      ],
+      "notes": "Projeto fictício TFBuilder, imagens ilustrativas e WhatsApp demonstrativo."
     }
   ],
   "categories": [

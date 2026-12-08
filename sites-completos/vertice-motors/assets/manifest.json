@@ -1,0 +1,100 @@
+[
+  {
+    "path": "assets/hero/desktop.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 110162,
+    "alpha": false
+  },
+  {
+    "path": "assets/hero/mobile.webp",
+    "width": 900,
+    "height": 1200,
+    "bytes": 89796,
+    "alpha": false
+  },
+  {
+    "path": "assets/hero/scene.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 65550,
+    "alpha": false
+  },
+  {
+    "path": "assets/hero/porsche.webp",
+    "width": 1375,
+    "height": 944,
+    "bytes": 121608,
+    "alpha": true
+  },
+  {
+    "path": "assets/vehicles/porsche.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 49562,
+    "alpha": false
+  },
+  {
+    "path": "assets/vehicles/bmw.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 53080,
+    "alpha": false
+  },
+  {
+    "path": "assets/vehicles/audi.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 56944,
+    "alpha": false
+  },
+  {
+    "path": "assets/vehicles/mercedes.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 55802,
+    "alpha": false
+  },
+  {
+    "path": "assets/performance/hero.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 86136,
+    "alpha": false
+  },
+  {
+    "path": "assets/performance/hero-mobile.webp",
+    "width": 800,
+    "height": 1000,
+    "bytes": 49608,
+    "alpha": false
+  },
+  {
+    "path": "assets/performance/interior.webp",
+    "width": 1000,
+    "height": 750,
+    "bytes": 53752,
+    "alpha": false
+  },
+  {
+    "path": "assets/performance/wheel.webp",
+    "width": 1000,
+    "height": 750,
+    "bytes": 76566,
+    "alpha": false
+  },
+  {
+    "path": "assets/performance/finish.webp",
+    "width": 1000,
+    "height": 750,
+    "bytes": 50630,
+    "alpha": false
+  },
+  {
+    "path": "assets/institutional/showroom.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 134704,
+    "alpha": false
+  }
+]
