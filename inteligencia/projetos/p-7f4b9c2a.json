@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "p-7f4b9c2a",
-  "status": "concluido",
+  "status": "publicado",
   "nivel": "dinamico",
   "stack": [
     "html",
@@ -97,6 +97,11 @@
     {
       "data": "2026-12-08",
       "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-08",
+      "tipo": "publicacao"
     }
-  ]
+  ],
+  "publicadoEm": "2026-12-08"
 }
