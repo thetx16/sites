@@ -3,7 +3,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const sharp=require('../arquitetura-moura/node_modules/sharp');
 const source=path.join(__dirname,'assets');
-const target=path.join(__dirname,'../portfolio/triwailer/assets');
+const target=path.join(__dirname,'../../portfolio/triwailer/assets');
 const jobs=[
  ['obrigado-retrato-aprovado.png','obrigado-retrato-aprovado.webp',1600,85],
  ...['background','bride','foreground'].flatMap(n=>[['hero/'+n+'.webp','hero/'+n+'.webp',1672,84],['hero/'+n+'.webp','hero/'+n+'-mobile-hd.webp',1672,92]]),

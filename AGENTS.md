@@ -1,0 +1,9 @@
+# Instruções para agentes de IA — biblioteca sites
+
+1. Quando o usuário citar esta biblioteca ou solicitar uma referência, leia catalogo.json e localize por id, categoria ou tags. Se não houver correspondência, explore as pastas pertinentes e informe a limitação.
+2. Leia o código-fonte real da referência (HTML, CSS, JS, assets e dependências relevantes), e não apenas o preview. Para sites completos, examine também a estrutura interna e a documentação. Não invente referências.
+3. Identifique comportamento, layout responsivo, tipografia, estados, animações e dependências. Reaproveite somente o que foi solicitado, adaptando à marca, conteúdo e stack do projeto de destino.
+4. Preserve acessibilidade, prefers-reduced-motion, desempenho e SEO quando pertinente. Não copie credenciais, webhooks, dados de clientes, IDs de rastreamento, formulários ativos, logos ou ativos sem autorização. Respeite licenças.
+5. Não altere a biblioteca ao criar um site novo, exceto se solicitado. Registre no projeto de destino os IDs e caminhos das referências usadas.
+6. Ao adicionar uma referência, use nome único em kebab-case, uma pasta própria, README.md (descrição, uso, dependências, origem/licença), código e assets necessários. Atualize catalogo.json com id, category, path, entry, tags, stack e preview quando publicado.
+7. Não altere os caminhos públicos antigos dos sites. Os arquivos-fonte estão em sites-completos/, e build.sh publica as URLs legadas. Teste mudanças no Vercel antes de promover à produção.
