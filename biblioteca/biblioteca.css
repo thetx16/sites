@@ -24,3 +24,12 @@ dialog{background:rgba(29,26,36,.95);border-color:rgba(200,165,255,.28);box-shad
 @media(prefers-reduced-motion:reduce){.item:hover{transform:none}.item::after,.item::before,.preview::after{transition:none}}
 
 .updated-at{font-size:11px;color:#aaa0b6;font-variant-numeric:tabular-nums;margin-top:6px;padding-inline:3px}.dialog-top .updated-at{padding:0;margin-top:5px;color:#bcb2c9}
+
+/* Vibrant violet spotlight — shared light field across the library grid. */
+.grid{--spot-radius:245px;--spot-core:#d6a4ff;--spot-violet:#a442ff;--spot-deep:#6420ff}
+.item{--mx:-2000px;--my:-2000px;background:linear-gradient(145deg,rgba(34,27,45,.9),rgba(20,19,25,.92)) padding-box,linear-gradient(135deg,rgba(180,141,245,.24),rgba(255,255,255,.06) 50%,rgba(126,66,230,.18)) border-box}
+.item::before{background:radial-gradient(circle var(--spot-radius) at var(--mx) var(--my),rgba(153,57,255,.36) 0%,rgba(111,34,255,.18) 36%,rgba(99,29,234,.04) 65%,transparent 100%);opacity:1;transition:none}
+.item::after{padding:1.5px;background:radial-gradient(circle calc(var(--spot-radius) * .9) at var(--mx) var(--my),var(--spot-core) 0%,var(--spot-violet) 22%,var(--spot-deep) 53%,transparent 90%);opacity:1;transition:none}
+.preview::after{background:radial-gradient(circle 170px at var(--mx) var(--my),rgba(167,77,255,.10),transparent 85%);opacity:1}
+@media(hover:hover) and (pointer:fine){.item:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0006,0 0 20px rgba(126,44,255,.12)}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.item{--mx:50%;--my:0%;background:linear-gradient(145deg,rgba(40,27,53,.9),rgba(20,19,25,.92)) padding-box,linear-gradient(135deg,rgba(165,82,255,.42),rgba(255,255,255,.07) 50%,rgba(118,48,220,.16)) border-box}.item::before,.item::after{opacity:.55}.item:hover{transform:none}}
