@@ -1,0 +1,27 @@
+name: Import portfolio references
+on:
+  push:
+    branches: [importar-referencias]
+    paths: ['.github/workflows/importar-referencias.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Copy pinned public source snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/thetx16/new-moblly-configurador.git "$RUNNER_TEMP/moblly"
+          git -C "$RUNNER_TEMP/moblly" checkout --quiet 3bcb996052fbbf37ec686b6d4408d5c872566ed7
+          git clone --quiet https://github.com/thetx16/stel-energia.git "$RUNNER_TEMP/stel"
+          git -C "$RUNNER_TEMP/stel" checkout --quiet 8cea866dad1f00d12ee9dc021fce688f7072935b
+          mkdir -p sites-completos/new-moblly sites-completos/new-moblly-3d sites-completos/stel-energia
+          cp -a "$RUNNER_TEMP/moblly/lp-imersiva/." sites-completos/new-moblly/
+          cp "$RUNNER_TEMP/moblly/configurador.html" sites-completos/new-moblly-3d/index.html
+          git -C "$RUNNER_TEMP/stel" archive HEAD | tar -x -C sites-completos/stel-energia
+          git add sites-completos/new-moblly sites-completos/new-moblly-3d sites-completos/stel-energia
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import pinned New Moblly and STEL Energia source snapshots"
+          git push origin HEAD:importar-referencias
