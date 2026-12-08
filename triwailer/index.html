@@ -522,6 +522,30 @@ body.editorial-v7 #agenda .tw-agenda-map iframe{display:block;width:100%;height:
 }
 </style>
 <style>.tw-mobile-canvas{display:none}@media(max-width:819px) and (pointer:coarse){html.tw-immersive .tw-mobile-canvas{display:block}}</style>
+<style id="tw-mobile-hero-edge-v33">
+@media(max-width:819px) and (pointer:coarse){
+ /* One persistent transform surface and one opaque rounded clipping surface.
+    No competing transparent clip/background at fractional device pixels. */
+ html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-frame{
+  overflow:visible;contain:none;background:transparent!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  will-change:transform;transform:translate3d(0,0,0);
+ }
+ html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-stage{
+  overflow:hidden;contain:paint;isolation:isolate;
+  background:#171210!important;background-clip:border-box;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ }
+ /* Two pixels of photo overscan put its lateral raster edges outside the
+    visible card; its bottom still blends to the exact opaque stage colour. */
+ html.tw-film-enabled body.editorial-v7 #hero.tw-film .tw-film-stage .hero-scene{
+  left:-2px;right:-2px;background:#171210;
+  border:0!important;outline:0!important;box-shadow:none!important;
+ }
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
@@ -1138,7 +1162,14 @@ function setup(){
     }});
     if(touch){
      // Single transformed, rounded surface; no nested clip-path or fixed scroll pin on touch.
-     if(i===0){t.to(frame,{scale:cardScale,borderRadius:cardRadius,force3D:true,duration:1,ease:'none'},0);}
+     if(i===0){
+      // The parent only scales; the opaque inner stage owns the single rounded clip.
+      // Keep the parent promoted from the first frame to avoid a raster handoff.
+      g.set(frame,{scale:1,force3D:true});
+      g.set(stage,{borderRadius:0});
+      t.to(frame,{scale:cardScale,force3D:true,duration:1,ease:'none'},0);
+      t.to(stage,{borderRadius:cardRadius,duration:1,ease:'none'},0);
+     }
      else{const letters=data.chars;const type={p:0};let shown=0;
       for(const ch of letters)ch.style.visibility='hidden';
       function reveal(){const count=Math.max(shown,Math.floor(type.p*letters.length+1e-6));for(let j=shown;j<count;j++)letters[j].style.removeProperty('visibility');shown=count;}
