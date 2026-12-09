@@ -29,3 +29,19 @@ Usar pôster prioritário, vídeo horizontal e vertical da mesma narrativa, pare
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #inicio | 2 filmes × 2 codecs + 2 posters | hero-desktop/mobile.webm e .mp4; hero-poster 1920×1080 e hero-poster-mobile ≤800px | Filme horizontal e vertical reenquadrado (9:16 sugerido se hero full-screen), poster do quadro inicial. Duração/resolução a medir/definir. |
+| Ofertas/calculadora | Dados e ícones | HTML/CSS/range | Tilt não exige imagem. |
+| #solucoes | 3 pares (6 fotos) | residencial/empresarial/rural sem/com solar 1440×750; variantes noite existentes opcionais | Mesmo cenário e perspectiva em cada par. |
+| #projetos | 3 fotos | obra-commercial/rural/gotardo 1440×1080 + 768w | Obras reais 4:3. |
+| #sobre | 2 fotos | estrutura 900×1200 + 480w; obra-hero 1550×1163 + 640/1024w | Uma vertical, uma horizontal. |
+| FAQ/cadastro/rodapé | Marca e dados | logo 196×240 | Sem foto obrigatória adicional. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

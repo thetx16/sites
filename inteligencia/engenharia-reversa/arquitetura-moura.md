@@ -42,3 +42,21 @@ Abrir src/partials/<dobra>.html + src/styles/sections/<dobra>.css + src/js/secti
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #topo | 1 filme desktop + 1 mobile, 2 posters | topo-1280.mp4, topo-retrato.mp4; posters 1280×720 e 540×960; mobile ≤767px | Mesma composição, espaço para título; poster do quadro inicial, medir duração/codec do vídeo. |
+| #manifesto | 1 foto horizontal reutilizável | sala-1200.webp 1200×670; 800/1200w | Fallback do quadro de vídeo. |
+| #projetos | 5 fotos | fachada/praia 1600×1073; apartamento/escada/banho 1600×1986; 480–1600w | 2 horizontais e 3 verticais, casos reais. |
+| #croqui | 1 par, reutiliza sala | sala/croqui-1600.webp, HTML 2400×1340 | Mesmo ângulo, perspectiva e recorte; desenho sobre master aprovado. |
+| #materiais | 6 fotos reaproveitadas + 6 amostras | banho, escada, fachada, praia, sala, apartamento; travertino/concreto/cumaru/freijo/terracota/linho-oliva 240×240 e 480w | Amostras quadradas, escala/luz coerentes. |
+| #processo | 1 foto | mesa-800.webp 800×537, 480/800/1200w | Processo real. |
+| #estudio | 2 fotos | cecilia-1200.webp 1200×1490; materiais-800.webp 800×537 | Retrato autorizado e detalhe. |
+| FAQ, contato, rodapé | Marca, ícones, dados | HTML/SVG | Sem foto adicional obrigatória. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

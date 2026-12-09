@@ -24,3 +24,19 @@ assets/fastnet-hero.webp e fastnet-hero-mobile.webp são composições específi
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| Header/rodapé | Logo e favicon | fastnet-logo-white.webp 640×139; fastsimbol.png | Logo autorizado, versão clara e símbolo. |
+| Hero | 2 composições | fastnet-hero.webp 1672×941; fastnet-hero-mobile.webp ≤600px | Desktop 16:9; mobile reenquadrado, proporção a medir/definir (4:5 ou 9:16 como opção). Área livre de texto. |
+| Planos/cobertura | Dados e ícones | HTML/CSS | Não rasterizar ofertas. |
+| #streaming | 1 foto contextual | streaming-familia.webp 1585×1220 | Representar público. |
+| #beneficios | 1 render ilustrativo | fastnet-conexao-3d.webp 1300×650 | 2:1, imagem 2D, não GLB. |
+| Diferenciais, FAQ, CTA | Ícones e texto | HTML/CSS | Sem imagem obrigatória adicional. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

@@ -28,3 +28,21 @@ assets/hero/desktop.webp, mobile.webp, scene.webp, porsche.webp; veículos recor
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| Header/rodapé | Logo e variantes | logo-on-dark.svg 420×100, on-light, mono, favicon | Identidade autorizada. |
+| Hero | 4 arquivos | desktop.webp 1672×941, mobile.webp ≤767px, scene.webp, porsche.webp 1375×944 | Poster desktop/mobile + fundo limpo e produto recortado alpha, mesma câmera/luz. Mobile reenquadrado; 4:5 sugerido se slot permitir. |
+| Benefícios | Ícones/texto | CSS/SVG | Holofote não exige fotos. |
+| #veiculos | 4 fotos | porsche/bmw/audi/mercedes 1200×900 | Mesmo ângulo/escala; estoque real exige fotos reais. |
+| #experiencia | 2 banners + 3 detalhes | hero 1672×941, hero-mobile ≤767px; interior/wheel/finish 1000×750 | Reenquadrar mobile; detalhes 4:3. |
+| Jornada | Números/ícones | CSS --line | Sem imagem. |
+| #sobre | 1 foto | showroom.webp 1536×1024 | Ambiente autorizado. |
+| Contato | Logo/mensagem | Reutilizar | Sem master novo. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

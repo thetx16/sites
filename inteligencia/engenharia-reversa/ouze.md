@@ -28,3 +28,20 @@ assets/img/hero-dia.webp, hero-noite.webp, hero-mobile.webp, estudo-tecnico.svg,
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #topo | 1 foto noturna | hero-noite.webp 1672×941, inclusive source ≤700px no HTML atual | Fachada real, área de texto à esquerda desktop; mobile imagem acima do texto, novo crop só se necessário. |
+| #rua | 2 estados + 2 crops mobile | hero-noite, hero-dia 1440×810, hero-mobile, dia-mobile.webp | Mesma câmera, lente e geometria; mudar apenas iluminação. Mobile dimensões a conferir. |
+| #projeto3d | Fachada reutilizada + desenho | estudo-tecnico.svg e fachada-conceito.svg | Traçado sobre perspectiva aprovada, não exige modelo 3D real. |
+| #comparador | 1 par | HTML hero-noite e estudo-tecnico 1672×941; JS tenta par oficial externo | Solicitar projeto/obra real alinhados e locais. |
+| #obras | 1 foto por case | Rail usa arquivos oficiais externos com fallback | Solicitar portfólio autorizado; quantidade pelo briefing. |
+| #servicos | 3 fotos + ícones | detalhe-acm 820×443, iluminacao 820×380, vidro 820×354 | Close por material. |
+| Diferenciais, processo, prova, orçamento, FAQ, final | Marca e dados | logo SVG 334×67 e favicon | Sem foto adicional obrigatória. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

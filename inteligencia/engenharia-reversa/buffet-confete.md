@@ -27,3 +27,18 @@ Recriar a moldura, hierarquia de títulos, cards de categorias com fotos proporc
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #inicio | 1 banner | hero.webp 1600×1066 + 800w | Foto com área central de leitura; crop mobile ou variante dedicada se necessário. |
+| #festas | 4 fotos | infantil/quinze 1600×1066; casamento 1600×2400; corporativo 1600×2397; 800/1600w | 2 horizontais e 2 verticais; cenas por categoria. |
+| #espaco | 1 foto | jardim.webp 1600×2400 + 800w | Espaço real vertical. |
+| #decoracao | 1 foto | decoracao.webp 1600×2400 + 800w | Detalhe vertical. |
+| Cardápios, passos, prova, FAQ, agendamento, endereço | Marca, texto, ícones | HTML/CSS | Sem imagem adicional obrigatória; dados reais. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.
