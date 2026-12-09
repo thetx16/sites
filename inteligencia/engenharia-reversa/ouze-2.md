@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `04666e5777b0b4868ef933f78518ae2a215190fb`
-- Árvore: `8aa41e2f798e3e80192d24f09af3b8d6efb32389`
+- Commit de origem: `0b05ba6904f82a1f98ceedcfbe51fd02f31727ba`
+- Árvore: `f85fc29d36df4112bb70ec7254bf3c7b298d0259`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.quote-v18.css e js/ouze.quote-v18.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.closing-v19.css e js/ouze.closing-v19.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -54,3 +54,6 @@ Seis imagens geradas e aprovadas para aplicação: servico-acm.webp, servico-let
 
 ## Refação V18 — formulário imersivo multi-etapas
 Referências consultadas: triwailer/js/experience-flow.js (progresso 100% após validação, foco e navegação), new-moblly/formulario/index.html (renderização de uma pergunta por etapa e máscara). Adaptação nativa sem importar integrações. Apresentação e fatos comerciais centralizados acima de formulário de largura máxima 680px, fundo estático e leve halo CSS; uma pergunta por vez, seis campos originais nome, whatsapp, empresa, cidade, interesse, investimento, opções e obrigatoriedade preservadas. Progresso inicia 0%, botão Continuar largura integral, Voltar discreto, Enter em inputs, preservação de dados e validação por etapa; DDI +55 tratado, 100% somente após validação final. Sem envio de dados; botão inativo sem JS. Teste simulado das seis etapas, bloqueio vazio/telefone inválido, máscara, retorno e submissão local aprovado. Demais seções e scripts de animação preservados. Conferência visual no navegador pendente.
+
+## Refação V19 — divisória neon no fechamento
+Faixa verde #8bf000 de largura integral entre FAQ e seção final, 12px desktop e 8px mobile. Revelação lateral única com transform scaleX em 750ms acionada por IntersectionObserver, sem scroll locking ou loop. Fallback estático para reduced-motion, ausência de JS e acesso direto à seção. Mantém foto, copy, CTA, footer e demais animações. Sintaxe JS e escopo das mudanças verificados; validação visual em navegador pendente.
