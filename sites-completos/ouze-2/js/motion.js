@@ -8,13 +8,30 @@ let currentScene=-1,currentStage=-1,sceneToken=0,stageToken=0,sceneManual=null,s
 root.classList.add('motion-controls');
 
 function layer(host,name,cls){const im=new Image();im.className=cls;im.alt='';im.setAttribute('aria-hidden','true');im.decoding='async';im.fetchPriority='low';host.append(im);let promise=null;return {el:im,load(){if(!promise){promise=new Promise(resolve=>{im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=base+name;if(im.complete&&im.naturalWidth)resolve(true)})}return promise}}}
-const scenes=['hero-dia.webp','fachada-desbotada.webp','fachada-apagada.webp','hero-noite.webp'].map(n=>layer(scene,n,'scene-layer'));
-
+const scenes=["rua-dia-v21.webp","rua-desbotada-v21.webp","rua-apagada-v21.webp","rua-acesa-v21.webp"].map(n=>layer(scene,n,'scene-layer'));
 const sceneLabels=['A rua · Dia','Menor do que é · Desbotada','Apagada · Noite','Acesa · Noite'];
-let sceneCleanup=0;
-function setScene(i){if(i===currentScene)return;currentScene=i;const token=++sceneToken;scenes[i].load().then(async ok=>{if(!ok||token!==sceneToken)return;const incoming=scenes[i].el;try{await incoming.decode()}catch{}if(token!==sceneToken)return;clearTimeout(sceneCleanup);scene.append(incoming);incoming.classList.add('is-active');sceneBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#scene-index').textContent=`0${i+1} / 04`;$('#scene-label').textContent=sceneLabels[i];scene.style.setProperty('--progress',(i+1)/4);sceneCleanup=setTimeout(()=>{if(token!==sceneToken)return;scenes.forEach((l,j)=>l.el.classList.toggle('is-active',j===i))},reduce.matches?0:380)});}
-sceneBtns.forEach((b,i)=>b.addEventListener('click',()=>{sceneManual={y:scrollY,i};setScene(i)}));
-if(!('IntersectionObserver'in window))setScene(0);else{currentScene=0;sceneBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===0)));scene.style.setProperty('--progress',.25);const pre=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const active=currentScene;scenes[active].load().then(ok=>{if(ok&&active===currentScene)scenes[active].el.classList.add('is-active')});scenes.forEach(l=>l.load());pre.unobserve(e.target)}},{rootMargin:'400px'});pre.observe(scene);}
+let shownScene=0,sceneBusy=false,sceneRequested=0;
+function syncScene(i){sceneBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('#scene-index').textContent=`0${i+1} / 04`;$('#scene-label').textContent=sceneLabels[i];scene.style.setProperty('--progress',(i+1)/4);}
+async function advanceScene(){
+ if(sceneBusy||sceneRequested===shownScene)return;
+ sceneBusy=true;const i=sceneRequested,incoming=scenes[i].el;
+ const ok=await scenes[i].load();if(ok){try{await incoming.decode()}catch{}}
+ if(!ok||sceneRequested!==i){sceneBusy=false;if(sceneRequested!==i)advanceScene();return;}
+ const outgoing=scenes[shownScene].el;
+ // Keep the old image opaque while the newly decoded frame fades above it.
+ scenes.forEach(l=>{if(l.el!==outgoing&&l.el!==incoming){l.el.classList.remove('is-active');l.el.style.zIndex='1';}});
+ outgoing.style.zIndex='1';incoming.style.zIndex='2';scene.append(incoming);
+ incoming.classList.remove('is-active');void incoming.offsetWidth;
+ syncScene(i);incoming.classList.add('is-active');
+ if(!reduce.matches)await new Promise(resolve=>setTimeout(resolve,690));
+ shownScene=i;scenes.forEach((l,j)=>{l.el.classList.toggle('is-active',j===i);l.el.style.zIndex='1';});
+ sceneBusy=false;advanceScene();
+}
+function setScene(i){if(i===currentScene)return;currentScene=i;sceneRequested=i;advanceScene();}
+sceneBtns.forEach((b,i)=>b.addEventListener('click',()=>{sceneManual={y:scrollY,i};setScene(i);}));
+currentScene=0;syncScene(0);
+function preloadScenes(){scenes.forEach(l=>l.load());}
+if(!('IntersectionObserver'in window))preloadScenes();else{const pre=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){preloadScenes();pre.disconnect();}},{rootMargin:'550px'});pre.observe(scene);}
 const steps=$$('.process-step');
 function layout(){const box=e=>{const r=e.getBoundingClientRect();return {top:r.top+scrollY,height:r.height,bottom:r.bottom+scrollY}};geometry={project:box(project),scene:box(scene),cards:cards.map(box),steps:steps.map(box),vh:innerHeight,vw:root.clientWidth,total:Math.max(1,root.scrollHeight-innerHeight)};}
 const styleCache=new WeakMap();function write(el,key,value){let values=styleCache.get(el);if(!values){values=new Map();styleCache.set(el,values)}if(values.get(key)===value)return;values.set(key,value);el.style.setProperty(key,value)}
