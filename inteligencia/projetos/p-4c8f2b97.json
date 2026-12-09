@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "p-4c8f2b97",
+  "status": "concluido",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "concluidoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-09",
+  "referencias": [
+    {
+      "id": "fastnet",
+      "uso": "layout",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "hero-fotografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-duplo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "header-sticky",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faixa-de-prova",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cards-responsivos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-progress-raf",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-intersection-observer",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-snap",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "foto",
+    "webp",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-09",
+      "tipo": "entrega"
+    }
+  ]
+}
