@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `4714c7e5aba3e3fc34a8b30d435573d25ba950fe`
-- Árvore: `9aaeb0c0ee3dc8d7b3fca94730e9ee6717f6dfee`
+- Commit de origem: `bb848d4f4a04c674aef47f5be6f5adb82791ee39`
+- Árvore: `4d20a6028b6f8999a3aec1fdfbbb56be1853cb12`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v16.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.services-v17.css e js/ouze.stable-v16.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -48,3 +48,6 @@ Substitui 22 contornos irregulares de COMUNICAÇÃO VISUAL por texto SVG em Aria
 
 ## Refação V16 — finalização automática após gatilho de scroll
 Desenho permanece progressivo com scroll até 74% do percurso. Gatilho inicia timeline temporal de 1950ms: preenchimento verde 0–240ms, expansão 1→1,24 e neon localizado 240–770ms, retorno suave 770–1300ms, revelação da foto 1300–1950ms. Neon com duas camadas de drop-shadow, cor verde e intensidade limitada à marca. Sem scroll locking; timeline não é acelerada por rolagem nem reiniciada durante reprodução. Rearme após conclusão e retrocesso abaixo de 54%. RAF somente durante reprodução ou scroll; respeita reduced motion. Testes simulados de scroll parado/rápido e mobile confirmam mesma duração, ordem, finalização, rearme e reduced motion. SVG aprovado preservado. Revisão visual no navegador pendente.
+
+## Refação V17 — cards fotográficos de serviços
+Seis imagens geradas e aprovadas para aplicação: servico-acm.webp, servico-letra-caixa.webp, servico-led.webp, servico-totens.webp, servico-sinalizacao.webp, servico-franquias.webp. 1000×800 cada, 379.950 bytes no total, hashes verificados na transferência. Cards full-bleed em proporção 5:4 com altura mínima responsiva; gradiente CSS inferior contínuo, texto HTML e ícones sobrepostos, contraste estável em ambos os temas, lazy loading e alt descritivo. Imagens ilustrativas, com nota de transparência na seção. Identidade dos letreiros gerados não equivale a logo oficial certificada. Outros blocos, JS e V16 preservados. Validação de estrutura e integridade concluída; conferir visual em produção.
