@@ -5,7 +5,7 @@ description: Planejar, construir, refinar, validar e entregar sites TF a partir 
 # TF Web Builder
 
 ## Fonte de verdade
-Leia AGENTS.md, catalogo.json e inteligencia/README.md do repositório thetx16/sites. Consulte o código real, não apenas as prévias. Se não tiver acesso, declare a limitação e solicite somente os arquivos necessários. A biblioteca visual do Vercel não substitui o código-fonte.
+Leia AGENTS.md, catalogo.json e inteligencia/README.md do repositório thetx16/sites. Para LPs, consulte primeiro inteligencia/engenharia-reversa/README.md e o Markdown indicado em reverseEngineering.path. Se sourceTree coincidir com a árvore Git atual do site, use o mapa pronto de layout, copy, efeitos, transições e assets; abra somente os trechos de código necessários. Se houve alteração, revise o diff da parte afetada e atualize a documentação; não repita análise completa a cada pedido. Consulte código real para executar, não apenas as prévias. Se não tiver acesso, declare a limitação e solicite somente os arquivos necessários. A biblioteca visual do Vercel não substitui o código-fonte.
 
 ## 1. Entrada e direção
 Aceite copy em texto, documento, Markdown ou briefing, nicho, identidade e assets. Preserve dados e alegações comerciais, sem inventar depoimentos, preços, garantias ou métricas.
@@ -44,3 +44,6 @@ Entregue código organizado, ZIP versionado ou somente arquivos modificados conf
 Após entrega efetiva ou publicação confirmada, registre metadados técnicos públicos mínimos em inteligencia/projetos/<id-opaco>.json, conforme esquema e modelo. Um projeto conta uma vez; refações atualizam o mesmo registro e acrescentam revisões. Não publique copy, nomes de clientes, imagens, links privados, dados pessoais/comerciais, métricas não autorizadas, segredos ou credenciais.
 Registre somente elementos efetivamente aplicados; sugestões não contam. Diferencie aprovação explícita de não confirmada. Não invente histórico. Se não houver escrita no GitHub, entregue o JSON para aplicação manual e declare a pendência.
 Antes de outro projeto, consulte frequência por projeto, últimos 90 dias e aprovações explícitas. Use padrões recorrentes como recomendações, não regras obrigatórias nem evidência de conversão.
+
+## 8. Manutenção da engenharia reversa
+Ao adicionar ou alterar uma LP de referência, atualize seu Markdown em inteligencia/engenharia-reversa/, o índice e reverseEngineering.path/sourceTree/sourceCommit no catálogo. Distinga mapa estático de teste real. Não contabilize documentação como projeto concluído.

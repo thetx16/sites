@@ -1,0 +1,29 @@
+# Engenharia reversa — índice de implementação TF
+
+13 referências completas documentadas a partir do commit `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+
+| ID e guia | Perfil | Onde reutilizar |
+|---|---|---|
+| [`arquitetura-moura`](arquitetura-moura.md) | Imersivo | Editorial premium; vídeo que vira quadro, galeria horizontal pinada, comparador e processo contínuo. |
+| [`buffet-confete`](buffet-confete.md) | Estrutural com motion leve | LP comercial de eventos, hero central fotográfica, tipografia híbrida e narrativa de visita. |
+| [`pousada-serra-clara`](pousada-serra-clara.md) | Estrutural com motion leve | Hospitalidade, hero editorial com cartão de oferta, catálogo de acomodações e reserva simples. |
+| [`renascenca-wifi`](renascenca-wifi.md) | Imersivo editorial | Scrollytelling em oito cenas, HUD narrativo, pin/scrub, temas e contraste histórico/contemporâneo. |
+| [`serena-estetica`](serena-estetica.md) | Estrutural/dinâmico leve | Editorial clean, carrossel de prova, serviços e preços por grupos, modal de mensagem. |
+| [`triwailer`](triwailer.md) | Imersivo | Hero óptica multicamadas, abertura cinematográfica de logo, digitação por scroll, transição cromática e carrossel em arco. |
+| [`yellow-box`](yellow-box.md) | Estrutural/impresso | Diagramação de cardápio impresso, tríptico e layout editorial gastronômico; não usar como funil de LP. |
+| [`new-moblly`](new-moblly.md) | Imersivo | Produto isolado flutuante, seletor de modelo/cor, portfólio filtrável, CTA animado e formulário. |
+| [`new-moblly-3d`](new-moblly-3d.md) | Aplicação interativa (não LP convencional) | Configurador real WebGL procedural, câmera ortográfica, edição de ambientes e fallback CPU. |
+| [`stel-energia`](stel-energia.md) | Imersivo | Campanha comercial cinematográfica, vídeo adaptativo, calculadora tilt, comparador radial e scroll reversível. |
+| [`fastnet`](fastnet.md) | Dinâmico | LP comercial focada em planos, faixa de cobertura, benefícios e FAQ pinado. |
+| [`vertice-motors`](vertice-motors.md) | Dinâmico/imersivo | Hero multicamadas, catálogo automotivo escuro, digitação reversível e cards com holofote. |
+| [`ouze`](ouze.md) | Imersivo | Fachada editorial, storytelling por capítulos, comparação dia/noite e projeto versus obra. |
+
+## Fluxo rápido de consulta
+1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.
+2. Compare reverseEngineering.sourceTree com a árvore Git atual da pasta path. A data de um deploy não indica mudança na referência. Se igual, não refaça a engenharia reversa; se diferente, examine somente o diff da referência e atualize o mapa afetado antes de usar. Se não puder consultar a árvore, sinalize versão não confirmada.
+3. Selecione a seção/efeito solicitado, use os caminhos e seletores descritos e leia somente o código real indispensável para implementação. O guia orienta o planejamento; não substitui código, autorização de uso nem verificação técnica.
+4. Adapte identidade, copy, ativos e integrações. Use fallback e regras de performance do TFBuilder. Registre uso real após entrega. Não registre análise de uma referência como reutilização em projeto.
+5. Ao adicionar nova LP ou alterar código relevante, mantenha seu guia, sourceTree, sourceCommit e índice atualizados. O guia fica fora de sites-completos para não alterar data de atualização do site por edição documental.
+
+## Limites
+Análise estática, não testes de navegador. Renascença possui bundle compilado; alguns arquivos acumulam versões; priorize imports ativos e seletores finais. Não foram reproduzidas copies completas, dados privados ou integrações. Não copie código de templates restritos sem licença.

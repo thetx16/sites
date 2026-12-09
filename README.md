@@ -21,3 +21,6 @@ O Vercel executa build.sh, que publica os sites em dois endereços simultâneos:
 
 ## Construção guiada e inteligência de uso
 Use a [skill TF Web Builder](skills/tf-web-builder/SKILL.md) para interpretar copy, selecionar referências, orientar assets, construir e validar. O [registro de inteligência](inteligencia/README.md) mantém metadados públicos mínimos, um arquivo por projeto. Consulte `node inteligencia/scripts/relatorio.cjs` para frequência, recência e aprovações.
+
+## Engenharia reversa das LPs
+Consulte [o índice de guias](inteligencia/engenharia-reversa/README.md) antes de analisar novamente uma referência completa. O campo reverseEngineering de cada entrada aponta para o Markdown e a árvore de código analisada. Guias são documentação; o código original continua sendo a fonte de verdade.

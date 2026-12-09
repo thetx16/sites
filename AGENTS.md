@@ -1,7 +1,7 @@
 # Instruções para agentes de IA — biblioteca sites
 
 1. Quando o usuário citar esta biblioteca ou solicitar uma referência, leia catalogo.json e localize por id, categoria ou tags. Se não houver correspondência, explore as pastas pertinentes e informe a limitação.
-2. Leia o código-fonte real da referência (HTML, CSS, JS, assets e dependências relevantes), e não apenas o preview. Para sites completos, examine também a estrutura interna e a documentação. Não invente referências.
+2. Para sites completos, consulte primeiro o guia indicado por reverseEngineering.path em catalogo.json ou inteligencia/engenharia-reversa/README.md. Compare sourceTree com a árvore atual da pasta da referência. Se igual, não refaça a análise global: abra apenas código real e dependências do trecho necessário. Se mudou, analise o diff e atualize somente o guia afetado; sem guia, documente a análise. Não invente referências nem trate o preview como código-fonte.
 3. Identifique comportamento, layout responsivo, tipografia, estados, animações e dependências. Reaproveite somente o que foi solicitado, adaptando à marca, conteúdo e stack do projeto de destino.
 4. Preserve acessibilidade, prefers-reduced-motion, desempenho e SEO quando pertinente. Não copie credenciais, webhooks, dados de clientes, IDs de rastreamento, formulários ativos, logos ou ativos sem autorização. Respeite licenças.
 5. Não altere a biblioteca ao criar um site novo, exceto se solicitado. Registre no projeto de destino os IDs e caminhos das referências usadas.
@@ -11,3 +11,5 @@
 8. A data de atualização exibida na biblioteca vem do último commit que alterou a pasta de cada referência, no horário de Brasília. O build gera esses metadados em portfolio/catalogo.json; não substitua as datas pela data do deploy ou por alterações globais da interface.
 
 9. Para criação ou refação a partir de copy e referências, use `skills/tf-web-builder/SKILL.md`. Consulte `inteligencia/` antes de recomendar padrões recorrentes. Após entrega efetiva ou publicação confirmada, registre somente metadados técnicos não sensíveis em `inteligencia/projetos/` conforme o esquema. Essa autorização não permite alterar referências originais nem publicar dados de clientes.
+
+10. Mantenha o índice e guias de engenharia reversa em `inteligencia/engenharia-reversa/` atualizados quando uma LP for cadastrada ou alterada. Registre sourceTree e sourceCommit no catálogo; documentação não conta como alteração do site original.
