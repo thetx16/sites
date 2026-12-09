@@ -80,3 +80,8 @@ cp biblioteca/miniaturas/*.webp portfolio/miniaturas/
 mkdir -p portfolio/efeitos/fundos/grade-holofote
 cp efeitos/fundos/grade-holofote/index.html efeitos/fundos/grade-holofote/grade.css efeitos/fundos/grade-holofote/grade.js portfolio/efeitos/fundos/grade-holofote/
 node biblioteca/update-dates.cjs
+
+# Preview standalone campaign landing page, only its runtime.
+mkdir -p portfolio/lp-trasfouse
+cp lp-trasfouse/index.html portfolio/lp-trasfouse/
+for item in assets css js; do cp -R "lp-trasfouse/$item" portfolio/lp-trasfouse/; done
