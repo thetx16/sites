@@ -338,3 +338,21 @@ html{scroll-behavior:auto}
  #comparador .facade-track.is-enhanced .facade-sticky{top:8px;max-width:calc((100svh - 95px)*1.7768)}
 }
 @media(prefers-reduced-motion:reduce){#projeto3d .stage{touch-action:auto;cursor:default}}
+
+/* V28 — exact TFBuilder catalog chevron, no circular guide frame. */
+.tf-guide-arrow{display:inline-block;flex:none;width:18px;height:18px;vertical-align:middle;transform-origin:center}
+.tf-arrow-down{transform:rotate(90deg)}
+.tf-arrow-left{transform:rotate(180deg)}
+.tf-arrow-diagonal{transform:rotate(-45deg)}
+.hero-scroll-icon{border:0;border-radius:0;background:none;width:22px;height:24px;color:#8bf000}
+html[data-mode=day] .hero-scroll-icon{color:#397000}
+.hero-scroll-icon .tf-guide-arrow{width:16px;height:16px}
+#projeto3d .stage .wire-hint{display:inline-flex;align-items:center;gap:5px}
+#projeto3d .wire-hint .tf-guide-arrow{width:11px;height:11px;color:#8bf000}
+.rail-actions button{display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:var(--accent);width:48px;height:48px}
+.rail-actions .tf-guide-arrow{width:21px;height:21px}
+.rail-actions button:disabled{opacity:.35}
+.chapter-card .scene-btn .tf-guide-arrow{width:14px;height:14px}
+.portfolio-card .case-link .tf-guide-arrow{width:12px;height:12px;margin-left:3px}
+@media(max-width:700px){.rail-actions button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#projeto3d .stage .wire-hint{display:none}}
