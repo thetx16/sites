@@ -2,19 +2,19 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `d6b8e7bc3d630058f3af2dd904833632340ef089`
-- Árvore: `b856d00bd5d3d3bb127dcab87fb60fc7d6d419fa`
+- Commit de origem: `3fa48f57e42840c3f758cec5d7d45e32f2235ad3`
+- Árvore: `287f3a41d65fcf56a309dbfa9d8d6c12a327de5c`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v13.js. Hero responsiva, abertura SVG, zoom desktop, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v14.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
 |---|---|---|
 | Hero | hero-noite.webp, hero-dia.webp, hero-mobile.webp, dia-mobile.webp | Masters diurno/noturno e recortes mobile; preservar área de copy |
-| Marca | logo-ouze.webp, logo-ouze-oficial.svg, favicon.svg | WebP na navegação; SVG na abertura e zoom |
+| Marca | logo-ouze.webp, logo-ouze-oficial.svg, favicon.svg | WebP na navegação; SVG na abertura |
 | Capítulos | hero-dia.webp, hero-noite.webp, fachada-desbotada.webp, fachada-apagada.webp | Estados alinhados e reversíveis |
 | Projeto técnico | SVG estático inline + modelScene() no bundle | Maquete conceitual XYZ sem medidas levantadas; nenhuma foto neste quadro |
 | Desenho e revelação | SVG inline de 68 paths e hero-noite.webp | Mesmo enquadramento 1672×941, traços sequenciais; asset ilustrativo, par oficial pendente |
@@ -39,3 +39,6 @@ Substitui o slider em #comparador. Vetor em coordenadas da imagem hero-noite.web
 
 ## Refação V13 — refinamento editorial do desenho
 Reconstrução de contornos fechados da fachada, marquise, painéis e vidro sobre o master integral. 68 caminhos organizados por estrutura, acabamento e comunicação visual. Remove vegetação, mobiliário e piso; mantém os contornos extraídos das letras reais (6 caminhos da marca). Traço principal 1.75, secundário 1.0, verde da marca 1.8 em coordenadas do SVG. Remove vector-effect não escalável da animação e explicita os estados oculto, parcial e completo (dasharray none), garantindo conclusão integral. Desenho até 72%, pausa visual até 84%, revelação reversível até 100%. Teste simulado confirmou 68/68 traços completos antes de mostrar a foto e retrocesso. Validação visual no navegador pendente. Foto e demais seções preservadas.
+
+## Refação V14 — hero sem sobreposição de marca
+Removido o SVG hero-scroll-mark e as escritas de --mark-alpha e --mark-scale durante o scroll, incluindo a medição de geometria exclusiva para o efeito. A abertura SVG, fotografia, copy e demais seções foram preservadas. Sintaxe JS validada; conferência visual no navegador pendente.
