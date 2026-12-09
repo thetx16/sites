@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-# UPW-SERRACLARA-H6M2 · licença __UPW_LICENCA__
