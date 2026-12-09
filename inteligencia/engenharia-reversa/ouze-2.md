@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `6c043d1bc6e2726cb4dcf43afe8d62cab8d45f5a`
-- Árvore: `0346a683c049dfdfbce2c7d6b335cecbb5bde833`
+- Commit de origem: `2bb07ebef7a99c58f8f9127714a6d85ac74bca70`
+- Árvore: `53358c488a9b141712f302a9b46b12ffe6114da0`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v11.js. Hero responsiva, abertura SVG, zoom desktop, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v12.js. Hero responsiva, abertura SVG, zoom desktop, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -17,7 +17,7 @@ HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouz
 | Marca | logo-ouze.webp, logo-ouze-oficial.svg, favicon.svg | WebP na navegação; SVG na abertura e zoom |
 | Capítulos | hero-dia.webp, hero-noite.webp, fachada-desbotada.webp, fachada-apagada.webp | Estados alinhados e reversíveis |
 | Projeto técnico | SVG estático inline + modelScene() no bundle | Maquete conceitual XYZ sem medidas levantadas; nenhuma foto neste quadro |
-| Comparador | estudo-tecnico.svg e hero-noite.webp | Par ilustrativo identificado, originais pendentes |
+| Desenho e revelação | SVG inline de 113 paths e hero-noite.webp | Mesmo enquadramento 1672×941, traços sequenciais; asset ilustrativo, par oficial pendente |
 | Portfólio | Dados dos casos no HTML | Fotografias oficiais pendentes |
 | Serviços | detalhe-acm.webp, detalhe-iluminacao.webp, detalhe-vidro.webp | WebP local |
 | FAQ e processo | HTML/CSS/JS | Sem mídia obrigatória |
@@ -33,3 +33,6 @@ Substitui integralmente a sequência de imagens e o traçado V9 no quadro #proje
 
 ## Refação V11 — estabilidade cromática
 Desativa a camada de fundo fixa e remove a escrita de --paper durante o scroll; restaura fundos próprios por seção, com tema Dia/Noite manual preservado. Entrada por deslocamento de 8px sem alterar opacidade, excluindo o contêiner sticky do 3D. Capítulos: decodifica a imagem de destino, mantém a imagem anterior opaca sob a nova durante crossfade de 320ms, usa token contra corridas e finaliza a limpeza em 380ms. Mantém textos, assets e geometria V10. Nenhum asset substituído; revisão de imagens permanece em planejamento. Sintaxe JS validada, teste visual em navegador pendente.
+
+## Refação V12 — traçado fiel e revelação por scroll
+Substitui o slider em #comparador. Vetor em coordenadas da imagem hero-noite.webp (master 1672×941), contornos arquitetônicos traçados manualmente sobre o master e contornos das letras extraídos por segmentação de cor e aproximação vetorial. 113 paths individuais com comprimento ponderado e stroke-dashoffset normalizado. Imagem e SVG compartilham proporção e enquadramento integral (contain); sem crop do topo. Sticky limitado à seção, com dimensionamento por viewport, scroll reversível: até 76% desenha, 76–81% mantém o vetor completo, 81–100% revela a imagem e remove as linhas. Fallback foto estática sem JS ou com reduced-motion. Só inicia após decode da foto. Bundle versionado e controle manual antigo removido do runtime e fonte. Testes de sintaxe e estado simulado desktop/mobile (avanço, retrocesso, reduced motion) aprovados; renderização visual no browser ainda pendente. Outros blocos e imagens permanecem intactos.
