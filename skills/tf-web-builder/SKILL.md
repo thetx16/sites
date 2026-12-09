@@ -25,6 +25,7 @@ Em efeitos avançados, leia HTML/CSS/JS, SVGs, assets e dependências reais. Con
 Respeite licenças. Não transfira marcas, credenciais, webhooks, rastreamento ou integrações comerciais sem autorização. Não redistribua templates restritos.
 
 ## 4. Direção de assets
+Antes de solicitar ou gerar imagens, leia o mapa de decomposição visual e produção de assets V2 nos guias das referências escolhidas. Cruze cada seção/slot e efeito com a copy nova e inventário já entregue; deduplique masters, especifique variantes desktop/mobile (art direction versus mero resize), dimensões/formatos, alpha, composição, área de texto, prioridade e fallback. Distinga medidas declaradas na origem de medidas reais verificadas e recomendações para o destino; não presuma que toda URL referenciada existe. Use `templates/ASSETS.md` para manter ASSETS.md no projeto de destino. Solicite assets reais/autorizados primeiro; gere arte ilustrativa necessária somente quando apropriado e ferramenta disponível. Apresente prompts guiados por slot, aproveite masters aprovados para derivar recortes/miniaturas e camadas. Não solicite materiais de seções não selecionadas nem refaça assets disponíveis. Se o usuário pedir execução direta, avance com assets disponíveis e registre pendências sem afirmar que foram produzidos. A estrutura pode avançar com fallback identificado, mas validação final exige assets integrados ou fallback aprovado.
 Somente após definir efeito e layout, liste assets necessários por seção: função, nome, dimensões/proporção, formato, transparência, enquadramento, estado (disponível/gerar/pendente), fallback e impacto mobile.
 - Camadas: fundo, personagem/produto recortado e primeiro plano separados e alinhados.
 - Vídeo: desktop/mobile, enquadramento, duração, movimento, poster, fallback e compressão.
@@ -47,3 +48,5 @@ Antes de outro projeto, consulte frequência por projeto, últimos 90 dias e apr
 
 ## 8. Manutenção da engenharia reversa
 Ao adicionar ou alterar uma LP de referência, atualize seu Markdown em inteligencia/engenharia-reversa/, o índice e reverseEngineering.path/sourceTree/sourceCommit no catálogo. Distinga mapa estático de teste real. Não contabilize documentação como projeto concluído.
+
+Em cada atualização dos guias, mantenha o mapa de slots e variantes mobile, arquivos presentes/ausentes e distinção entre dimensões declaradas, medidas e propostas.

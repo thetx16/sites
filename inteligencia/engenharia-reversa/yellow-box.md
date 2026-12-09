@@ -22,3 +22,16 @@ Para cardápio: organizar fonte de dados (itens, descrição, preço), montar gr
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #flat / #fold | Logo e fotografias gastronômicas | logo-restaurada.svg; imagens externas CSS e data URI embutidos | Solicitar logo e fotos de produtos, isolar recortes se necessário; identificar URL/data URI do painel escolhido antes de gerar. |
+| .sheet/.panel | 2 modos de imposição, não banners | 297×210 mm, três painéis, @page A4 paisagem | Saída raster 300dpi ~3508×2480 px como recomendação de impressão; sangria conforme gráfica. |
+| Artigos e preços | Texto editável | HTML/CSS | Não embutir copy em foto; web mobile exige layout próprio. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

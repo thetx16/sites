@@ -28,3 +28,18 @@ assets/models-v30/canelado.webp e demais modelos coerentes em escala, ângulo, l
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #inicio / #modelos | 5 masters de produto, hero reutiliza um | assets/models-v30/canelado.webp (HTML 1400×933), capitone, liso, horizontal, cadeira | Recorte alpha, escala, ângulo e luz consistentes; máscaras de estofamento/assento; não gerar cada cor separadamente sem necessidade. Mobile adapta produto por CSS, sem banner dedicado identificado. |
+| #projetos | 11 fotos | portfolio-hq/ragazzo,tendal,la-brasa,ventana,super-pizza,restaurante,sorveteria,acaiteria,sodie,doceria,cafeteria.webp; HTML 1600×1600 | Fotos reais, classificação por segmento; master HQ para zoom. |
+| #avaliacoes | Texto/ícones | HTML | Provas autorizadas, sem avaliações fictícias. |
+| #orcamento | 1 foto | portfolio-hq/cta.webp 1000×690 | Contexto de uso horizontal. |
+| Header, footer, formulário, obrigado | Logo e marca | logo-vetorial.svg 2434×1556; conferir subpáginas | Solicitar identidade; imagens adicionais somente se houver slot ativo. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

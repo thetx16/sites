@@ -24,3 +24,17 @@ Separar dados de serviços dos componentes para atualização, adaptar marca e c
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| Hero / About | 1 retrato reutilizado | clara.webp 1024×1024 e clara-640.webp 640w; sizes responsivo | Retrato quadrado, crop flexível; cliente real requer foto autorizada. |
+| ResultsCarousel | 3 retratos | marina/beatriz/luiza.webp 320×320 declarado | Relato verdadeiro autorizado ou demonstração explicitamente fictícia. |
+| Treatments/FeaturedPackage/Prices | Conteúdo e ícones | content.js e componentes React | Sem imagem adicional identificada; serviços/valores reais. |
+| FAQ/Contact/Header | Marca, ícones, mensagem | favicon.svg e componentes | Sem banner mobile dedicado; adaptação do retrato por CSS. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

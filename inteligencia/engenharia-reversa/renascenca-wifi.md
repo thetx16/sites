@@ -28,3 +28,22 @@ Limitação: fonte de autoria não separada no acervo; análise baseada em HTML,
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #abertura | 1 panorama | adao, HTML 3524×1599; variantes 480–3200w | Margem para zoom/pan; não confundir atributo com resolução real. |
+| #florenca | 1 panorama | florenca-1470 2000×865; 480–2000w | Espaço para pins. |
+| #leonardo | 5 famílias | capa 2934×734, rosto 1024×1024, codice 3047×4214, maquina-voadora 1122×604, vitruviano 2122×2960 | Banner largo, retrato, documento vertical e detalhes legíveis em zoom. |
+| #venus | 1 par | venus-1486 3840×2412, venus-2026 2752×1536; variantes até 3200/2752w | Alinhar composição para transição; direitos e créditos. |
+| #monalisa | Retrato + variante disponível | monalisa-1503 1696×2528; monalisa-2026 existe, verificar uso ativo | Retrato vertical, recorte compatível. |
+| #michelangelo | 1 documento | soneto-1509 1018×1400 | Legível em zoom. |
+| #atenas | 1 panorama | atenas 3820×2964 declarado, source ≥1024px 3200w, fallback 2400w | Enquadramento para pin e pan. |
+| #final | 1 imagem | anjos-2026 2752×1536; variantes 480–2752w | Horizontal, créditos em HTML. |
+| HUD | Ícones/tipografia/dados | CSS/SVG/HTML | Não rasterizar interface. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

@@ -29,3 +29,21 @@ Separar fundo/noiva/primeiro plano no mesmo enquadramento, logo SVG, fotos verti
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #hero | 3 camadas desktop + 3 variantes mobile + logo | background/bride/foreground.webp 1672×941; os 3 *-mobile-hd.webp referenciados não estão na árvore analisada; logo-intro-dark.svg 509×220 | Aprovar composição-mãe, separar fundo opaco, sujeito e primeiro plano com alpha, mesma escala e posição. Reenquadrar camadas juntas no mobile; 1080×1440 é proposta, não medida original. Prever fallback. |
+| #para-quem / #manifesto | Foto editorial/lente | manifesto.webp existe; conferir associação ao seletor | Foto com detalhe, espaço de leitura; lente reutiliza master. |
+| #experiencia | 5 fotos verticais | ombro 857×1150, mangas 766×1150, renda 862×1150, brilho 957×1150, volume 875×1150 | Uma por etapa, estética consistente. |
+| #diferencial | 5 sujeitos isolados + 5 thumbs | vestidos/01–05.webp; ativo 950×1267; thumbs 112×149 referenciados, mas ausentes na árvore | Recortes alpha, corpo inteiro e bordas preservados; derivar thumbs dos masters. |
+| #galeria | 5 slots reutilizados | renda, volume, mangas, brilho, ombro | Não gerar novamente; altura e recorte coerentes no arco. |
+| #tranquilidade / #historia | Prova + 1 foto | historia.webp 1600×1067 | Depoimentos reais e foto institucional horizontal. |
+| #agenda / #curadoria | 1 foto + SVG | curadoria.webp 1012×1350; curadoria-croqui.svg | Desenho vetorial do produto, mapa/dados autorizados. |
+| FAQ/agendamento/rodapé/obrigado | Marca, retrato de confirmação | logo.webp 509×220; obrigado.webp e obrigado-retrato-aprovado.png existem | Logo vetorial para intro; verificar asset ativo na subpágina e adaptar confirmação. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

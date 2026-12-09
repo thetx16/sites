@@ -23,8 +23,9 @@
         "path": "inteligencia/engenharia-reversa/arquitetura-moura.md",
         "sourceTree": "9e867a96bd4244263518b1dff001008e24bfb92c",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -48,8 +49,9 @@
         "path": "inteligencia/engenharia-reversa/buffet-confete.md",
         "sourceTree": "7216e3d971693c51c6dac536911638dd538a0730",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -70,8 +72,9 @@
         "path": "inteligencia/engenharia-reversa/pousada-serra-clara.md",
         "sourceTree": "7a329641024a2b77da06d60c94cd37621ea247e1",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -92,8 +95,9 @@
         "path": "inteligencia/engenharia-reversa/renascenca-wifi.md",
         "sourceTree": "a5c2a8711819ed51c18b332b7e9a440267b5d1fd",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -114,8 +118,9 @@
         "path": "inteligencia/engenharia-reversa/serena-estetica.md",
         "sourceTree": "4a4790895257834f703487c93dc80b34c5b63491",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -137,8 +142,9 @@
         "path": "inteligencia/engenharia-reversa/triwailer.md",
         "sourceTree": "cea13d3df3b1b3951b18aac79b54d3369ff90063",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -159,8 +165,9 @@
         "path": "inteligencia/engenharia-reversa/yellow-box.md",
         "sourceTree": "4b634554de028613f16e68909ee03a72ef5e571f",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -192,8 +199,9 @@
         "path": "inteligencia/engenharia-reversa/new-moblly.md",
         "sourceTree": "d470bfefeea9b50b91bbaf9b154982380762676b",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -223,8 +231,9 @@
         "path": "inteligencia/engenharia-reversa/new-moblly-3d.md",
         "sourceTree": "3304dc1ca557a8e5652222248fd067d519f81085",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -258,8 +267,9 @@
         "path": "inteligencia/engenharia-reversa/stel-energia.md",
         "sourceTree": "40758779d0bef7f404cedafefcdffca1da529550",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -333,8 +343,9 @@
         "path": "inteligencia/engenharia-reversa/fastnet.md",
         "sourceTree": "2ddae4a4023de66635d358665eb6c7988fb167ec",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -405,8 +416,9 @@
         "path": "inteligencia/engenharia-reversa/vertice-motors.md",
         "sourceTree": "e9230420d6352d0a299130a1c918db442440c469",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     },
     {
@@ -435,8 +447,9 @@
         "path": "inteligencia/engenharia-reversa/ouze.md",
         "sourceTree": "401eb79ed3eb9bc546723f802e007b24abe4ab1c",
         "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets",
-        "version": 1
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
       }
     }
   ],

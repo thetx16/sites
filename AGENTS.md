@@ -13,3 +13,5 @@
 9. Para criação ou refação a partir de copy e referências, use `skills/tf-web-builder/SKILL.md`. Consulte `inteligencia/` antes de recomendar padrões recorrentes. Após entrega efetiva ou publicação confirmada, registre somente metadados técnicos não sensíveis em `inteligencia/projetos/` conforme o esquema. Essa autorização não permite alterar referências originais nem publicar dados de clientes.
 
 10. Mantenha o índice e guias de engenharia reversa em `inteligencia/engenharia-reversa/` atualizados quando uma LP for cadastrada ou alterada. Registre sourceTree e sourceCommit no catálogo; documentação não conta como alteração do site original.
+
+11. Antes de produzir assets, consulte o mapa V2 de cada guia selecionado e o modelo `skills/tf-web-builder/templates/ASSETS.md`. Derive a lista por slot e efeito, reaproveite masters autorizados, distinga variantes desktop/mobile, confirme arquivos existentes e declare lacunas. Solicite material real ou gere ilustração conforme necessário; sem inventar provas e sem geração redundante.

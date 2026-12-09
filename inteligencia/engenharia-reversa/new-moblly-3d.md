@@ -29,3 +29,17 @@ Não solicitar GLB por padrão: a versão atual modela formas proceduralmente. P
 - Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
 - Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
 - Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+
+## Mapa de decomposição visual e produção de assets — V2
+
+Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+
+| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
+|---|---|---|---|
+| #viewport | Geometria procedural e câmera | index.html, canvas #gl; nenhum raster/GLB externo listado | Solicitar dimensões, volumes, espessuras, referências de produto e materiais; modelar malhas. Não exigir GLB por padrão. |
+| Catálogo/presets | Fichas técnicas | makeItem, presetItems, funções de geometria | Dados de cada objeto, cores, restrições; vistas 2D opcionais. |
+| Painéis/compartilhamento | Ícones, parâmetros e estado | HTML/CSS/JS | Sem banner desktop/mobile; controles responsivos. |
+| Fallback | Renderer CPU | renderSoftware | Testar WebGL desabilitado; texturas opcionais só se o novo projeto exigir. |
+
+### Aplicação guiada
+Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.

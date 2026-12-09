@@ -27,3 +27,6 @@
 
 ## Limites
 Análise estática, não testes de navegador. Renascença possui bundle compilado; alguns arquivos acumulam versões; priorize imports ativos e seletores finais. Não foram reproduzidas copies completas, dados privados ou integrações. Não copie código de templates restritos sem licença.
+
+## V2 — Decomposição visual e mapa de produção
+Todos os 13 guias incluem uma matriz por seção: slots, quantidade de masters, referências de arquivos, dimensões declaradas quando disponíveis, variantes responsivas, camadas/pares, direção de produção e dependências. A matriz distingue medidas declaradas, arquivos existentes e recomendações, e sinaliza lacunas (ex.: variantes mobile HD e thumbs do Trier referenciadas mas ausentes na árvore). Use [ASSETS.md](../../skills/tf-web-builder/templates/ASSETS.md) como modelo no novo projeto. Análise estática, não medição binária de todas as mídias nem validação visual.

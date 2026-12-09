@@ -8,3 +8,5 @@
 - Base funcional → assets → efeitos → validação → entrega
 - Verificações executadas e pendentes; status de publicação
 - Registro público de uso após entrega
+
+- Consulte o mapa de slots dos guias V2; mantenha ASSETS.md pelo modelo da skill, com ação, prioridade, variantes, status e fallback por slot.
