@@ -10,7 +10,7 @@
     "svg"
   ],
   "concluidoEm": "2026-12-08",
-  "atualizadoEm": "2026-12-08",
+  "atualizadoEm": "2026-12-09",
   "referencias": [
     {
       "id": "triwailer",
@@ -31,6 +31,11 @@
     {
       "id": "vertice-motors",
       "uso": "layout"
+    },
+    {
+      "id": "fastnet",
+      "uso": "layout",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
     }
   ],
   "padroes": [
@@ -81,6 +86,26 @@
     {
       "id": "cards-mobile-lista",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "intro-svg-cinematografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "capitulos-scroll-reversiveis",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "bundles-versionados",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-sticky-desktop",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "preload-responsivo",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -109,6 +134,26 @@
     {
       "data": "2026-12-08",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "estrutura"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "publicacao"
     }
   ],
   "publicadoEm": "2026-12-08"
