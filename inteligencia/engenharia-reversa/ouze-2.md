@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `92dbe2748a58411d003465d6ff66fc6b65a0bf77`
-- Árvore: `8854dfd1c15ecb3274f16c8c1c3908cdb1379d50`
+- Commit de origem: `4714c7e5aba3e3fc34a8b30d435573d25ba950fe`
+- Árvore: `9aaeb0c0ee3dc8d7b3fca94730e9ee6717f6dfee`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v15.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v16.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -45,3 +45,6 @@ Removido o SVG hero-scroll-mark e as escritas de --mark-alpha e --mark-scale dur
 
 ## Refação V15 — tipografia e ativação da marca
 Substitui 22 contornos irregulares de COMUNICAÇÃO VISUAL por texto SVG em Arial/Helvetica bold, duas linhas, inclinação de -0,15 e revelação por máscara. Preserva os seis contornos aprovados OUZE e aplica preenchimento composto evenodd (vazados preservados). Sequência reversível: arquitetura 0–49%, comunicação 49–56%, marca 56–69%, preenchimento 69–74%, brilho localizado 74–82%, escala 1→1,24→1 em 82–91%, foto 91–100%. Traços concluídos explicitamente antes do preenchimento. Testes simulados de estados, retorno e reduced motion aprovados. Aparência final ainda requer revisão visual em navegador. Sem alterações na hero ou demais seções.
+
+## Refação V16 — finalização automática após gatilho de scroll
+Desenho permanece progressivo com scroll até 74% do percurso. Gatilho inicia timeline temporal de 1950ms: preenchimento verde 0–240ms, expansão 1→1,24 e neon localizado 240–770ms, retorno suave 770–1300ms, revelação da foto 1300–1950ms. Neon com duas camadas de drop-shadow, cor verde e intensidade limitada à marca. Sem scroll locking; timeline não é acelerada por rolagem nem reiniciada durante reprodução. Rearme após conclusão e retrocesso abaixo de 54%. RAF somente durante reprodução ou scroll; respeita reduced motion. Testes simulados de scroll parado/rápido e mobile confirmam mesma duração, ordem, finalização, rearme e reduced motion. SVG aprovado preservado. Revisão visual no navegador pendente.
