@@ -102,3 +102,6 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 @media(hover:hover) and (pointer:fine){.meta .open:hover{background:linear-gradient(145deg,#a05cff,#7835df);border-color:#bd91ff;box-shadow:inset 0 1px 0 #ffffff29,0 3px 11px #8a39ed55}}
 .meta .open:focus-visible{outline:2px solid #d6b9ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.meta .open{transition:none}}
+
+/* Retain live preview contexts; only skip offscreen painting via existing content-visibility. */
+.item[hidden]{display:none!important}.live-cover.preview-loaded .cover-loading{visibility:hidden}.live-cover .live-thumb{z-index:1}.live-cover .cover-loading{z-index:0}
