@@ -1,12 +1,7 @@
-# OUZE — lp-trasfouse — V26
+# OUZE V27 — lp-trasfouse
 
-Extraia o ZIP e copie somente a pasta **lp-trasfouse/** para a raiz pública do repositório/site do cliente. Não substitua o index.html da página inicial. A URL ficará /lp-trasfouse/. Não precisa npm ou build para esta página estática.
+Copie somente a pasta lp-trasfouse/ para a raiz pública do site do cliente, preservando as demais páginas. HTML estático, sem npm/build. Base: V26, com SVG de WhatsApp reaproveitado da Fastnet, único link wa.me, WebP e GSAP locais.
 
-## Conteúdo
-Base V25: e3280573c629920bb2891ecfd65f8f2ca3a898ec. Inclui todas as animações, GSAP local, fotos WebP originais da V24, seis campos, SEO e holofote. Somente arquivos necessários; SVG do WhatsApp retirado do símbolo i-whatsapp da referência Fastnet (o arquivo exato da LP de carros não foi localizado), sem chamadas externas para o ícone. Apenas um link wa.me, no botão flutuante.
+V27: giro SVG 360° sincronizado ao scroll, sticky em retrato a partir de 480px de altura, gesto horizontal com touch-action:pan-y, limite de aproximadamente 30 atualizações/s no mobile, geometria estável, desenho vetorial com finalização automática de 1,95s, faixa neon e demais efeitos preservados. Sem loop 3D ocioso. Respeita reduced motion. Testes simulados em 360×600, 393×852, 768×1024, 667×375 e 1440×900; testes de desenho e faixa aprovados. Não é medição de FPS ou validação visual em navegador real.
 
-## Antes de investir em tráfego
-- O formulário continua em demonstração e não envia leads. O WhatsApp flutuante abre o número 555122210268. Não foram adicionados webhooks ou pixels. Se o formulário for utilizado para conversão, configure e valide o envio antes da campanha.
-- Indexação liberada na cópia de entrega. Confirme URL final e acrescente canonical, og:url, og:image e twitter:image absolutos. Removidos endereços de prévia da biblioteca. Confirme autorização comercial das fotos e alegações da página, política de privacidade e rastreamento.
-- PageSpeed: não foi realizada medição na hospedagem do cliente; metas LCP <=2,5s, INP <=200ms, CLS <=0,1. Imagens WebP, hero priorizada, lazy loading secundário, scripts defer e locais, sem fontes externas. Verificar performance e renderização após upload.
-- Não há alterações na main nem publicação no cliente. Esta branch contém somente o pacote de entrega.
+Antes de tráfego: formulário continua demonstrativo e não transmite leads; WhatsApp flutuante permanece operacional como link. Confirmar envio, domínio definitivo/canonical/OG, política de privacidade, autorização de fotos, métricas comerciais e tags de rastreamento. Executar PSI mobile e desktop no domínio final. Nenhuma pontuação medida nesta entrega. A prévia da biblioteca permanece noindex; a cópia para o cliente usa index,follow.
