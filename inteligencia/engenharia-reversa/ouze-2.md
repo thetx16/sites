@@ -2,8 +2,8 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `cdc8cb99e44df8386c25a68c2e2763abde581c0a`
-- Árvore: `228b07d161669a73df5f05136ffc34de29a94c85`
+- Commit de origem: `36511d5bf4e6257403d3b0ef68ea041c942e8ad0`
+- Árvore: `585808de5b66b855a8e0dc76366825c7dddba720`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
@@ -77,3 +77,6 @@ V27: giro SVG 360° sincronizado ao scroll, sticky em retrato a partir de 480px 
 Antes de tráfego: formulário continua demonstrativo e não transmite leads; WhatsApp flutuante permanece operacional como link. Confirmar envio, domínio definitivo/canonical/OG, política de privacidade, autorização de fotos, métricas comerciais e tags de rastreamento. Executar PSI mobile e desktop no domínio final. Nenhuma pontuação medida nesta entrega. A prévia da biblioteca permanece noindex; a cópia para o cliente usa index,follow.
 
 As duas rotas da biblioteca utilizam exatamente a mesma árvore de execução, sem modificar a OUZE original. O guia histórico acima descreve versões anteriores; a abertura em tela cheia foi removida no pacote V23.
+
+## V28 — indicadores de movimentação
+Reutilizado o chevron SVG de biblioteca/biblioteca.js (função card, viewBox 115 110 282 292, commit 2b488d5990950e99e4f2eb61de4596fb12a6a88b), sem círculos nos guias e controles do portfólio; direção adaptada por rotação CSS. Hero, maquete, quatro capítulos e sete links de portfólio recebem o mesmo vetor. Mantidos aria-label, áreas de toque, estado disabled e lógica JavaScript. Revisão estática concluída; conferência visual pendente.
