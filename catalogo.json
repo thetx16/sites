@@ -474,13 +474,16 @@
         "transicao-cromatica",
         "webp",
         "fastnet",
-        "svg-intro"
+        "svg-intro",
+        "wireframe",
+        "3d-procedural",
+        "scroll-orbit"
       ],
-      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente. V9: traçado vetorial da imagem da fachada, com revelação diurna somente após conclusão do desenho; sequência automática ao entrar na seção e replay manual.",
+      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente. V10: maquete conceitual de fachada com geometria procedural XYZ e projeção ortográfica SVG, rotação de 360° sincronizada ao scroll, controles de vistas e fallback estático.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ouze-2.md",
-        "sourceTree": "a6aaf4398a341e8b026aade5b436080b0a8dc4e0",
-        "sourceCommit": "8dc1eae6cb020bfe0a826091d5259a9e4eec0dd4",
+        "sourceTree": "ef3b63b1da0df8b9bae3f75e6bca74c7414ea889",
+        "sourceCommit": "206010da5b677e74451af6f241d47ca0747cec77",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
