@@ -93,3 +93,6 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 
 /* Minimal card metadata: title and compact update date. */
 .item .updated-at,.dialog-top .updated-at{font-size:13px;line-height:1.4;font-weight:400;color:#fff;margin-top:6px;letter-spacing:.01em}
+
+/* Card open button: supplied chevron, without outer circle. */
+.meta .open{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;padding:0;color:#fff;box-sizing:border-box}.meta .open svg{display:block;width:15px;height:15px;pointer-events:none}
