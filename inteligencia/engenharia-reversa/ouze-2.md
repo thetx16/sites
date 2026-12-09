@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `3fa48f57e42840c3f758cec5d7d45e32f2235ad3`
-- Árvore: `287f3a41d65fcf56a309dbfa9d8d6c12a327de5c`
+- Commit de origem: `92dbe2748a58411d003465d6ff66fc6b65a0bf77`
+- Árvore: `8854dfd1c15ecb3274f16c8c1c3908cdb1379d50`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v14.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v15.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -42,3 +42,6 @@ Reconstrução de contornos fechados da fachada, marquise, painéis e vidro sobr
 
 ## Refação V14 — hero sem sobreposição de marca
 Removido o SVG hero-scroll-mark e as escritas de --mark-alpha e --mark-scale durante o scroll, incluindo a medição de geometria exclusiva para o efeito. A abertura SVG, fotografia, copy e demais seções foram preservadas. Sintaxe JS validada; conferência visual no navegador pendente.
+
+## Refação V15 — tipografia e ativação da marca
+Substitui 22 contornos irregulares de COMUNICAÇÃO VISUAL por texto SVG em Arial/Helvetica bold, duas linhas, inclinação de -0,15 e revelação por máscara. Preserva os seis contornos aprovados OUZE e aplica preenchimento composto evenodd (vazados preservados). Sequência reversível: arquitetura 0–49%, comunicação 49–56%, marca 56–69%, preenchimento 69–74%, brilho localizado 74–82%, escala 1→1,24→1 em 82–91%, foto 91–100%. Traços concluídos explicitamente antes do preenchimento. Testes simulados de estados, retorno e reduced motion aprovados. Aparência final ainda requer revisão visual em navegador. Sem alterações na hero ou demais seções.
