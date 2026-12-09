@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `5bfed138418f5ae0ed972392f56e41ddae0c48b1`
-- Árvore: `57dea259db6cdfbbb589bdb36be610c8298019b0`
+- Commit de origem: `4b40552d1c67d1114ae60d84ca00dd076c1b5d62`
+- Árvore: `a2de26d4ffeb2e312b90a3a252c8f1613ed1821c`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.scenes-v21.css e js/ouze.scenes-v21.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.services-v22.css e js/ouze.scenes-v21.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -63,3 +63,6 @@ Referência técnica consultada: sites-completos/fastnet/js/site.js (entradas GS
 
 ## Refação V21 — continuidade dos capítulos da fachada
 Quatro imagens ilustrativas geradas com composição frontal próxima, exportadas 1280×720 WebP: dia, desbotada, apagada (exposição local reduzida, letreiro sem brilho; iluminação residual ambiental), acesa. 314966 bytes em conjunto. As imagens têm pequenas diferenças inerentes à geração, não são fotografias documentais. Quadro 16:9 com contain e sem filtros, deslocamento ou zoom. Transição CSS de 640ms: imagem anterior permanece opaca até a próxima decodificada entrar; fila mantém apenas último destino durante a transição, evita camadas vazias e piscadas, suporta retorno e reduced motion. Preload por proximidade e fallback estático. GSAP V20 e demais seções preservados. Testes simulados de troca, fila, retrocesso e rótulos aprovados; revisão visual em navegador real pendente.
+
+## Refação V22 — fotos fornecidas de serviços
+Cinco WebP do ZIP OUZE-IMAGENS-SERVICOS(1), hashes conferidos; Maranatha (ACM), Pompéia detalhe (letra-caixa) e noturna (luminosos), Oral Sin (totens/rede, recortes distintos) e Vitrine do Mar (sinalização externa). 193.616 bytes sem upscale. Proveniência e limitações em FONTES-SERVICOS-V22.md. Foto de Oral Sin não comprova base independente nem padronização de várias unidades; manter ressalva. Gradiente CSS contínuo fixo, sem filtro, enquadramentos individualizados e largura explícita dos cards para evitar invasão do gap. Grid 3/2/1, sem alterações nas demais seções ou JS. Autorização comercial pendente de confirmação; teste visual em navegador pendente.
