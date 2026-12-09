@@ -1,4 +1,4 @@
-# OUZE V28 — lp02
+# OUZE V29 — lp02
 
 Copie somente a pasta lp02/ para a raiz pública do site do cliente, preservando as demais páginas. HTML estático, sem npm/build. Base: V26, com SVG de WhatsApp reaproveitado da Fastnet, único link wa.me, WebP e GSAP locais.
 
@@ -9,4 +9,8 @@ Antes de tráfego: formulário continua demonstrativo e não transmite leads; Wh
 V28: indicadores de movimentação com SVG chevron da biblioteca TFBuilder, sem fundo circular; navegação do portfólio, áreas de toque e demais efeitos preservados. Prévia e entrega compartilham o runtime, exceto robots da página. Conferência visual em navegador e PSI real permanecem pendentes.
 
 ## Rota interna /lp02/
-Copie a pasta lp02 inteira para a raiz pública do site (ou para a pasta de publicação configurada, por exemplo docs/). Não copie o index.html da LP para a raiz. O servidor precisa servir lp02/index.html em /lp02/ e redirecionar /lp02 para /lp02/ caso necessário. Caminhos de assets, CSS e JS são relativos, compatíveis também com GitHub Pages de projeto. Não foi adicionada configuração global do servidor para não modificar o site existente. Verificados todos os caminhos locais e referências locais a imagens; os 27 arquivos de execução são idênticos ao pacote V28 original. Domínio e regras do servidor do cliente ainda não foram verificados. Três links de fotos do portfólio apontam para o site externo da OUZE, preservados.
+Copie a pasta lp02 inteira para a raiz pública do site (ou para a pasta de publicação configurada, por exemplo docs/). Não copie o index.html da LP para a raiz. O Vercel do cliente usa cleanUrls: true e trailingSlash: false. V29 corrige todos os caminhos HTML de assets, CSS e JS para /lp02/ e os dois prefixos de imagens dinâmicas no JavaScript. Ambos os formatos de URL resolvem os recursos para /lp02/..., sem alteração do vercel.json, âncoras internas ou página principal. A validação do código foi concluída; o deploy do cliente deve ser testado após a substituição.
+
+
+## Correção V29
+Se a V28 já estiver publicada, basta substituir lp02/index.html e adicionar lp02/js/site-v29.js. O antigo site-v27.js pode ser excluído depois. O pacote completo contém somente a versão nova. Não substitua o vercel.json nem o index.html da raiz.
