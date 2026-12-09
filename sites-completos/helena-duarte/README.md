@@ -1,0 +1,2 @@
+# Helena Duarte — fotografia documental
+Projeto conceitual V2, desenvolvido nesta conversa e aprovado quanto aos dois novos retratos. HTML, CSS e JavaScript sem dependências externas. O formulário gera um briefing local e não transmite dados. Assets derivados da referência fornecida e retratos gerados para o projeto; não são provas de trabalhos reais. Uso como referência conceitual autorizada pelo solicitante; não há licença de terceiros adicional declarada.
