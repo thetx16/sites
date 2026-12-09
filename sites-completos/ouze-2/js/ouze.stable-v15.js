@@ -114,7 +114,7 @@ const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);let raf=0,geometry=
 const weights=paths.map(el=>{let length=1;try{length=el.getTotalLength()}catch{}const w=Math.max(10,Math.min(550,length));const isBrand=!!el.closest('[data-part="marca"]');const start=isBrand?brandTotal:archTotal;if(isBrand)brandTotal+=w;else archTotal+=w;return {el,w,start,isBrand,last:null}});
 function visual(p){
  p=clamp(p);if(p===lastP)return;lastP=p;
- const arch=clamp(p/.49),type=clamp((p-.49)/.07),logo=clamp((p-.56)/.13),fill=ease(clamp((p-.69)/.05)),glow=p<.74||p>.82?0:Math.sin(Math.PI*clamp((p-.74)/.08)),scale=1+.24*(p<.82||p>.91?0:Math.sin(Math.PI*clamp((p-.82)/.09))),reveal=ease(clamp((p-.91)/.09));
+ const arch=p>=.49?1:clamp(p/.49),type=p>=.56?1:clamp((p-.49)/.07),logo=p>=.69?1:clamp((p-.56)/.13),fill=p>=.74?1:ease(clamp((p-.69)/.05)),glow=p<.74||p>.82?0:Math.sin(Math.PI*clamp((p-.74)/.08)),scale=1+.24*(p<.82||p>.91?0:Math.sin(Math.PI*clamp((p-.82)/.09))),reveal=ease(clamp((p-.91)/.09));
  for(const item of weights){const q=item.isBrand?logo:arch,progress=q*(item.isBrand?brandTotal:archTotal);const f=q>=1?1:clamp((progress-item.start)/item.w);const z=(1-f).toFixed(5),key=f<=0?'hidden':f>=1?'complete':z;if(key!==item.last){item.last=key;item.el.style.visibility=f<=0?'hidden':'visible';item.el.style.strokeDasharray=f>=1?'none':'1 1';item.el.style.strokeDashoffset=f>=1?'0':z}}
  typeMask.setAttribute('width',(141*type).toFixed(3));
  track.style.setProperty('--brand-fill',fill.toFixed(4));track.style.setProperty('--brand-glow',(glow*.65).toFixed(4));track.style.setProperty('--brand-glow-radius',(glow*5).toFixed(2)+'px');brand.classList.toggle('brand-lit',glow>0.001);
