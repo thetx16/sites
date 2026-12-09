@@ -90,3 +90,6 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 .toolbar .search input::placeholder{color:#a19aaa;opacity:1}
 .toolbar #sort option{background:#211b2b;color:#eee9f5}
 @supports not ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){.toolbar .search,.toolbar #sort{background:#211b2b}}
+
+/* Minimal card metadata: title and compact update date. */
+.item .updated-at,.dialog-top .updated-at{font-size:13px;line-height:1.4;font-weight:400;color:#fff;margin-top:6px;letter-spacing:.01em}
