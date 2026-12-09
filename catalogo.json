@@ -476,11 +476,11 @@
         "fastnet",
         "svg-intro"
       ],
-      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente.",
+      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente. V9: traçado vetorial da imagem da fachada, com revelação diurna somente após conclusão do desenho; sequência automática ao entrar na seção e replay manual.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ouze-2.md",
-        "sourceTree": "9c256f5dec908027492d7ae2d345ac9d3a0ee8ea",
-        "sourceCommit": "b41b94d6c86a0630e31801a08707fbb8218a2ea0",
+        "sourceTree": "a6aaf4398a341e8b026aade5b436080b0a8dc4e0",
+        "sourceCommit": "8dc1eae6cb020bfe0a826091d5259a9e4eec0dd4",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
