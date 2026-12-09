@@ -36,6 +36,11 @@
       "id": "fastnet",
       "uso": "layout",
       "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "new-moblly-3d",
+      "uso": "3d",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
     }
   ],
   "padroes": [
@@ -106,6 +111,22 @@
     {
       "id": "preload-responsivo",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "modelo-3d-procedural-xyz",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "projecao-ortografica-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "orbita-scroll-reversivel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fallback-svg-estatico",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -154,6 +175,10 @@
     {
       "data": "2026-12-09",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-09",
+      "tipo": "correcao"
     }
   ],
   "publicadoEm": "2026-12-08"
