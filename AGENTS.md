@@ -15,3 +15,5 @@
 10. Mantenha o índice e guias de engenharia reversa em `inteligencia/engenharia-reversa/` atualizados quando uma LP for cadastrada ou alterada. Registre sourceTree e sourceCommit no catálogo; documentação não conta como alteração do site original.
 
 11. Antes de produzir assets, consulte o mapa V2 de cada guia selecionado e o modelo `skills/tf-web-builder/templates/ASSETS.md`. Derive a lista por slot e efeito, reaproveite masters autorizados, distinga variantes desktop/mobile, confirme arquivos existentes e declare lacunas. Solicite material real ou gere ilustração conforme necessário; sem inventar provas e sem geração redundante.
+
+12. Ao modelar novo negócio sobre LP escolhida, siga o fluxo 3.1 do TFBuilder: briefing → engenharia reversa → correspondência estrutural e copy adaptada/criada → diagnóstico de aderência técnica → inventário e lacunas de assets → construção. Não reescreva copy imutável, não invente fatos comerciais, não solicite arquivos já disponíveis. Se o usuário pediu alterar o próprio site, respeite escopo e preserve conteúdo aprovado.

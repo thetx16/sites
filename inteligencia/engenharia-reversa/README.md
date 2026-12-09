@@ -30,3 +30,6 @@ Análise estática, não testes de navegador. Renascença possui bundle compilad
 
 ## V2 — Decomposição visual e mapa de produção
 Todos os 13 guias incluem uma matriz por seção: slots, quantidade de masters, referências de arquivos, dimensões declaradas quando disponíveis, variantes responsivas, camadas/pares, direção de produção e dependências. A matriz distingue medidas declaradas, arquivos existentes e recomendações, e sinaliza lacunas (ex.: variantes mobile HD e thumbs do Trier referenciadas mas ausentes na árvore). Use [ASSETS.md](../../skills/tf-web-builder/templates/ASSETS.md) como modelo no novo projeto. Análise estática, não medição binária de todas as mídias nem validação visual.
+
+## Modelagem por briefing
+Quando uma LP for escolhida como base de outro negócio, use o [modelo de modelagem](../../skills/tf-web-builder/templates/modelagem-lp.md) e o fluxo 3.1 da skill. Os guias descrevem a função narrativa de cada seção: converta essa função em copy nova ou ajustada ao briefing antes de calcular os assets faltantes. Compare os recursos existentes com as exigências dos efeitos e preserve apenas os elementos compatíveis.

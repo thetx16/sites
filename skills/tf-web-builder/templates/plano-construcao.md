@@ -10,3 +10,5 @@
 - Registro público de uso após entrega
 
 - Consulte o mapa de slots dos guias V2; mantenha ASSETS.md pelo modelo da skill, com ação, prioridade, variantes, status e fallback por slot.
+
+- Quando houver LP escolhida como base, usar também `templates/modelagem-lp.md`: primeiro correspondência estrutural e copy adaptada/criada, depois diagnóstico técnico e lacunas de assets. Não solicitar assets antes de identificar sua função.
