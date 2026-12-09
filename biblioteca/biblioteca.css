@@ -105,3 +105,6 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 
 /* Retain live preview contexts; only skip offscreen painting via existing content-visibility. */
 .item[hidden]{display:none!important}.live-cover.preview-loaded .cover-loading{visibility:hidden}.live-cover .live-thumb{z-index:1}.live-cover .cover-loading{z-index:0}
+
+/* Empty/error messages span the grid; no loading placeholder occupies a card slot. */
+#grid>.empty{grid-column:1/-1}
