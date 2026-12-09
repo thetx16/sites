@@ -479,11 +479,11 @@
         "3d-procedural",
         "scroll-orbit"
       ],
-      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente. V10: maquete conceitual de fachada com geometria procedural XYZ e projeção ortográfica SVG, rotação de 360° sincronizada ao scroll, controles de vistas e fallback estático.",
+      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente. V10: maquete conceitual de fachada com geometria procedural XYZ e projeção ortográfica SVG, rotação de 360° sincronizada ao scroll, controles de vistas e fallback estático. V11: fundos estáticos, entrada por deslocamento sem opacidade, troca de capítulos com imagem anterior mantida até nova imagem decodificada e transição concluída.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ouze-2.md",
-        "sourceTree": "ef3b63b1da0df8b9bae3f75e6bca74c7414ea889",
-        "sourceCommit": "206010da5b677e74451af6f241d47ca0747cec77",
+        "sourceTree": "0346a683c049dfdfbce2c7d6b335cecbb5bde833",
+        "sourceCommit": "6c043d1bc6e2726cb4dcf43afe8d62cab8d45f5a",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"

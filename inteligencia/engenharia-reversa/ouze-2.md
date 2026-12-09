@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `206010da5b677e74451af6f241d47ca0747cec77`
-- Árvore: `ef3b63b1da0df8b9bae3f75e6bca74c7414ea889`
+- Commit de origem: `6c043d1bc6e2726cb4dcf43afe8d62cab8d45f5a`
+- Árvore: `0346a683c049dfdfbce2c7d6b335cecbb5bde833`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.1939e6f1d2.css e js/ouze.wire-v10.js. Hero responsiva, abertura SVG, zoom desktop, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.stable-v11.css e js/ouze.stable-v11.js. Hero responsiva, abertura SVG, zoom desktop, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -30,3 +30,6 @@ Na seção #projeto3d, 15 grupos de traços vetoriais alinhados à fotografia di
 
 ## Refação V10 — maquete 3D procedural
 Substitui integralmente a sequência de imagens e o traçado V9 no quadro #projeto3d. A câmera usa projeção ortográfica com base em eixos right/up/eye, adaptando o princípio de camera() e box() da referência new-moblly-3d (commit ae67e47805ee6c5a848a5f62afd22bd88b7761fa); não importa seu código comercial, WebGL ou dependências. O volume do prédio, base, painel de comunicação, marquise, revestimento, esquadrias e juntas são definidos em XYZ: 75 faces e 32 linhas de detalhe. Faces visíveis são ordenadas pela profundidade. O desenho conserva aspecto de projeto técnico, com grade e linhas de acento verde. Profundidade e fundos estimados, sem planta executiva. Scroll reversível de 360°, sticky em telas adequadas, fallback estático inline sem JS e controles frontal/perspectiva/lateral. Respeita reduced-motion. Render sob demanda em RAF, sem loop ocioso. Validação executada: sintaxe JS e projeção em 25 ângulos (0°–360°); teste visual em navegador e aparelhos físicos pendente.
+
+## Refação V11 — estabilidade cromática
+Desativa a camada de fundo fixa e remove a escrita de --paper durante o scroll; restaura fundos próprios por seção, com tema Dia/Noite manual preservado. Entrada por deslocamento de 8px sem alterar opacidade, excluindo o contêiner sticky do 3D. Capítulos: decodifica a imagem de destino, mantém a imagem anterior opaca sob a nova durante crossfade de 320ms, usa token contra corridas e finaliza a limpeza em 380ms. Mantém textos, assets e geometria V10. Nenhum asset substituído; revisão de imagens permanece em planejamento. Sintaxe JS validada, teste visual em navegador pendente.
