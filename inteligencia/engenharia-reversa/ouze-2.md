@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `f375c2d057b4dbde0bae696986ebde017f15205c`
-- Árvore: `1e2183ca731347774cef019b63928aaf45b5de8a`
+- Commit de origem: `5bfed138418f5ae0ed972392f56e41ddae0c48b1`
+- Árvore: `57dea259db6cdfbbb589bdb36be610c8298019b0`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.motion-v20.css e js/ouze.motion-v20.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.scenes-v21.css e js/ouze.scenes-v21.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -60,3 +60,6 @@ Faixa verde #8bf000 de largura integral entre FAQ e seção final, 12px desktop 
 
 ## Refação V20 — GSAP e responsividade
 Referência técnica consultada: sites-completos/fastnet/js/site.js (entradas GSAP e acordeão semântico). Arquivos oficiais de greensock/GSAP tag 3.13.0 em js/vendor: gsap.min.js, ScrollTrigger.min.js, ScrollToPlugin.min.js, carregados localmente em defer, hashes idênticos à origem. Não aplicar ScrollSmoother por wrapper transformado: os capítulos sticky, a órbita 3D e o traçado dependem de scrollY e geometria nativos. ScrollToPlugin amortece passos grandes da roda do mouse no desktop e âncoras, preserva toque, pequenos deltas de trackpad, áreas roláveis, controles e movimento reduzido; cancelamento em interação. Entradas únicas por ScrollTrigger com deslocamento de 8px sem alterar opacidade global. FAQ mantém details/summary, altura animada 440/360ms, indicador +/−, reversão durante animação e limpeza de estilos. Revisões CSS para tablet <=900px, mobile <=700px, telas <=380px e paisagem baixa: colunas, tipografia, formulário, controles, cards, margens e sticky. Sem alteração de conteúdo, fotos, formulário ou lógica das animações especiais. Validação: sintaxe, hashes dos vendors e testes simulados de abertura/fechamento, reversão, scroll e reduced motion. Não constitui teste de renderização em navegador físico; conferência visual ainda pendente.
+
+## Refação V21 — continuidade dos capítulos da fachada
+Quatro imagens ilustrativas geradas com composição frontal próxima, exportadas 1280×720 WebP: dia, desbotada, apagada (exposição local reduzida, letreiro sem brilho; iluminação residual ambiental), acesa. 314966 bytes em conjunto. As imagens têm pequenas diferenças inerentes à geração, não são fotografias documentais. Quadro 16:9 com contain e sem filtros, deslocamento ou zoom. Transição CSS de 640ms: imagem anterior permanece opaca até a próxima decodificada entrar; fila mantém apenas último destino durante a transição, evita camadas vazias e piscadas, suporta retorno e reduced motion. Preload por proximidade e fallback estático. GSAP V20 e demais seções preservados. Testes simulados de troca, fila, retrocesso e rótulos aprovados; revisão visual em navegador real pendente.
