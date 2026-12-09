@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `bb848d4f4a04c674aef47f5be6f5adb82791ee39`
-- Árvore: `4d20a6028b6f8999a3aec1fdfbbb56be1853cb12`
+- Commit de origem: `04666e5777b0b4868ef933f78518ae2a215190fb`
+- Árvore: `8aa41e2f798e3e80192d24f09af3b8d6efb32389`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.services-v17.css e js/ouze.stable-v16.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.quote-v18.css e js/ouze.quote-v18.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -51,3 +51,6 @@ Desenho permanece progressivo com scroll até 74% do percurso. Gatilho inicia ti
 
 ## Refação V17 — cards fotográficos de serviços
 Seis imagens geradas e aprovadas para aplicação: servico-acm.webp, servico-letra-caixa.webp, servico-led.webp, servico-totens.webp, servico-sinalizacao.webp, servico-franquias.webp. 1000×800 cada, 379.950 bytes no total, hashes verificados na transferência. Cards full-bleed em proporção 5:4 com altura mínima responsiva; gradiente CSS inferior contínuo, texto HTML e ícones sobrepostos, contraste estável em ambos os temas, lazy loading e alt descritivo. Imagens ilustrativas, com nota de transparência na seção. Identidade dos letreiros gerados não equivale a logo oficial certificada. Outros blocos, JS e V16 preservados. Validação de estrutura e integridade concluída; conferir visual em produção.
+
+## Refação V18 — formulário imersivo multi-etapas
+Referências consultadas: triwailer/js/experience-flow.js (progresso 100% após validação, foco e navegação), new-moblly/formulario/index.html (renderização de uma pergunta por etapa e máscara). Adaptação nativa sem importar integrações. Apresentação e fatos comerciais centralizados acima de formulário de largura máxima 680px, fundo estático e leve halo CSS; uma pergunta por vez, seis campos originais nome, whatsapp, empresa, cidade, interesse, investimento, opções e obrigatoriedade preservadas. Progresso inicia 0%, botão Continuar largura integral, Voltar discreto, Enter em inputs, preservação de dados e validação por etapa; DDI +55 tratado, 100% somente após validação final. Sem envio de dados; botão inativo sem JS. Teste simulado das seis etapas, bloqueio vazio/telefone inválido, máscara, retorno e submissão local aprovado. Demais seções e scripts de animação preservados. Conferência visual no navegador pendente.
