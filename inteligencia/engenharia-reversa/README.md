@@ -17,6 +17,7 @@
 | [`fastnet`](fastnet.md) | Dinâmico | LP comercial focada em planos, faixa de cobertura, benefícios e FAQ pinado. |
 | [`vertice-motors`](vertice-motors.md) | Dinâmico/imersivo | Hero multicamadas, catálogo automotivo escuro, digitação reversível e cards com holofote. |
 | [`ouze`](ouze.md) | Imersivo | Fachada editorial, storytelling por capítulos, comparação dia/noite e projeto versus obra. |
+| [`ouze-2`](ouze-2.md) | Dinâmico/imersivo | Variação Fastnet, entrada SVG, capítulos reversíveis, comparador e bundles versionados. |
 | [`helena-duarte`](helena-duarte.md) | Imersivo editorial | Fotografia documental, viewfinder sticky, filme horizontal, parallax e revelação reversível. |
 
 ## Fluxo rápido de consulta

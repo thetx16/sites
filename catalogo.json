@@ -454,6 +454,40 @@
       "projectStatus": "em-construcao"
     },
     {
+      "id": "ouze-2",
+      "title": "OUZE-2 — LP11 · V2",
+      "category": "sites-completos",
+      "path": "sites-completos/ouze-2",
+      "preview": "/sites-completos/ouze-2/",
+      "legacyPreview": "/ouze-2/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "fachadas",
+        "arquitetura",
+        "hero",
+        "scroll",
+        "spotlight",
+        "3d",
+        "dia-noite",
+        "transicao-cromatica",
+        "webp",
+        "fastnet",
+        "svg-intro"
+      ],
+      "notes": "Variação independente da LP11, baseada na Fastnet. Pacote V8: hero responsiva, abertura SVG, capítulos reversíveis, transições cromáticas e bundles versionados. Comparador ilustrativo, formulário demonstrativo, noindex; portfólio oficial pendente.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/ouze-2.md",
+        "sourceTree": "9c256f5dec908027492d7ae2d345ac9d3a0ee8ea",
+        "sourceCommit": "b41b94d6c86a0630e31801a08707fbb8218a2ea0",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      },
+      "projectStatus": "em-construcao"
+    },
+    {
       "id": "helena-duarte",
       "title": "Helena Duarte — Fotografia documental",
       "category": "sites-completos",
