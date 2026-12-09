@@ -108,3 +108,6 @@ body{position:relative;background:#14111a}.shell{position:relative;z-index:1}asi
 
 /* Empty/error messages span the grid; no loading placeholder occupies a card slot. */
 #grid>.empty{grid-column:1/-1}
+
+/* Project maturity is independent of publication/availability. */
+.preview .project-status{position:absolute;top:8px;right:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #e8b76660;border-radius:6px;background:#241b12f2;color:#ffda97;font-size:10px;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none}.preview .project-status::before{content:'';width:5px;height:5px;border-radius:50%;background:#efb25e;flex:none}

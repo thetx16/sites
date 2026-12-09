@@ -423,7 +423,7 @@
     },
     {
       "id": "ouze",
-      "title": "OUZE Comunicação Visual — V5 apresentação",
+      "title": "OUZE Comunicação Visual — LP11",
       "category": "sites-completos",
       "path": "sites-completos/ouze",
       "preview": "/sites-completos/ouze/",
@@ -450,7 +450,8 @@
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
-      }
+      },
+      "projectStatus": "em-construcao"
     }
   ],
   "categories": [
