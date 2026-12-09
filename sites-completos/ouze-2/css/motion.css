@@ -1,9 +1,5 @@
 /* V6: opt-in enhancements; normal layout and controls remain readable without effects. */
 .motion-canvas,.hero-scroll-mark,.scene-progress,.stage-progress{display:none}
-.motion-ready .motion-canvas{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;background:var(--bg)}
-.motion-ready .motion-canvas span{position:absolute;inset:0;background:var(--panel);opacity:var(--paper,0);will-change:opacity}
-.motion-ready body{isolation:isolate;background:transparent}
-.motion-ready main>.plans-section,.motion-ready main>.streaming-section,.motion-ready main>.compare-section,.motion-ready main>.portfolio-section,.motion-ready main>.benefits-section,.motion-ready main>.process-section,.motion-ready main>.budget-section,.motion-ready main>.faq-section{background:transparent;border-color:transparent}
 /* Keep hero baseline geometry. Mark is a scroll-only overlay behind the caption. */
 .motion-ready .hero-scroll-mark{display:block;position:absolute;z-index:2;left:8%;width:84%;top:42%;color:#d3ffac;opacity:var(--mark-alpha,0);transform:scale(var(--mark-scale,1));transform-origin:center;pointer-events:none;will-change:transform,opacity}
 .motion-ready .hero-visual-caption{z-index:3}
@@ -55,3 +51,10 @@
 .motion-controls #rua .scene-caption{z-index:2}
 @keyframes ouze-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:no-preference){.stage-drawing.draw-enter path[pathLength]{animation:ouze-draw .95s cubic-bezier(.22,.78,.2,1) both}.stage-drawing.draw-enter path[pathLength]:nth-child(2n){animation-delay:.11s}}
+
+/* Stable section surfaces; do not modulate page opacity while scrolling. */
+.motion-ready .motion-canvas{display:none!important}
+.motion-ready body{background:var(--bg);isolation:isolate}
+#rua .scene-layer{z-index:0;transition:opacity .32s ease-out}
+#rua .scene-layer.is-active{opacity:1}
+@media(prefers-reduced-motion:reduce){#rua .scene-layer{transition:none!important}}
