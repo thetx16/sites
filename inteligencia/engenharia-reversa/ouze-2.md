@@ -2,13 +2,13 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `4b40552d1c67d1114ae60d84ca00dd076c1b5d62`
-- Árvore: `a2de26d4ffeb2e312b90a3a252c8f1613ed1821c`
+- Commit de origem: `cdc8cb99e44df8386c25a68c2e2763abde581c0a`
+- Árvore: `228b07d161669a73df5f05136ffc34de29a94c85`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
 ## Arquitetura e movimento
-HTML/CSS/JS nativo. Entrada index.html; runtime css/ouze.services-v22.css e js/ouze.scenes-v21.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
+HTML/CSS/JS nativo. Entrada index.html; runtime css/site-v27.min.css e js/site-v27.js. Hero responsiva, abertura SVG, quatro capítulos reversíveis, faixa comercial, projeto técnico em estados, comparador, portfólio, serviços, diferenciais, processo, formulário, FAQ e fechamento. Modo dia/noite, scroll nativo, holofote por cursor, brilho CTA, progresso e reduced motion. Projeto técnico ilustrativo com geometria 3D procedural e projeção SVG; sem motor WebGL. Formulário demonstrativo sem integração ativa. Noindex.
 
 ## Mapa de assets V2
 | Slot | Arquivos locais | Direção de reutilização |
@@ -66,3 +66,14 @@ Quatro imagens ilustrativas geradas com composição frontal próxima, exportada
 
 ## Refação V22 — fotos fornecidas de serviços
 Cinco WebP do ZIP OUZE-IMAGENS-SERVICOS(1), hashes conferidos; Maranatha (ACM), Pompéia detalhe (letra-caixa) e noturna (luminosos), Oral Sin (totens/rede, recortes distintos) e Vitrine do Mar (sinalização externa). 193.616 bytes sem upscale. Proveniência e limitações em FONTES-SERVICOS-V22.md. Foto de Oral Sin não comprova base independente nem padronização de várias unidades; manter ressalva. Gradiente CSS contínuo fixo, sem filtro, enquadramentos individualizados e largura explícita dos cards para evitar invasão do gap. Grid 3/2/1, sem alterações nas demais seções ou JS. Autorização comercial pendente de confirmação; teste visual em navegador pendente.
+
+## V23–V27 — entrega e sincronização
+# OUZE V27 — lp-trasfouse
+
+Copie somente a pasta lp-trasfouse/ para a raiz pública do site do cliente, preservando as demais páginas. HTML estático, sem npm/build. Base: V26, com SVG de WhatsApp reaproveitado da Fastnet, único link wa.me, WebP e GSAP locais.
+
+V27: giro SVG 360° sincronizado ao scroll, sticky em retrato a partir de 480px de altura, gesto horizontal com touch-action:pan-y, limite de aproximadamente 30 atualizações/s no mobile, geometria estável, desenho vetorial com finalização automática de 1,95s, faixa neon e demais efeitos preservados. Sem loop 3D ocioso. Respeita reduced motion. Testes simulados em 360×600, 393×852, 768×1024, 667×375 e 1440×900; testes de desenho e faixa aprovados. Não é medição de FPS ou validação visual em navegador real.
+
+Antes de tráfego: formulário continua demonstrativo e não transmite leads; WhatsApp flutuante permanece operacional como link. Confirmar envio, domínio definitivo/canonical/OG, política de privacidade, autorização de fotos, métricas comerciais e tags de rastreamento. Executar PSI mobile e desktop no domínio final. Nenhuma pontuação medida nesta entrega. A prévia da biblioteca permanece noindex; a cópia para o cliente usa index,follow.
+
+As duas rotas da biblioteca utilizam exatamente a mesma árvore de execução, sem modificar a OUZE original. O guia histórico acima descreve versões anteriores; a abertura em tela cheia foi removida no pacote V23.
