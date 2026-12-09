@@ -24,3 +24,6 @@ Origem: pacote OUZE-IMAGENS-SERVICOS(1).zip enviado pelo usuário; FONTES-E-VALI
 - fachada-totem-oral-sin-640.webp — https://lp.ouzecv.com.br/assets/img/fachada-totem-oral-sin-640.webp — Git blob 64214c3201238b614a1d59947cf46d0097f6b9a8
 - fachada-letra-caixa-vitrine-do-mar-640.webp — https://lp.ouzecv.com.br/assets/img/fachada-letra-caixa-vitrine-do-mar-640.webp — Git blob c95ba102aaa7d6d9fe0aa88695ff333c9b586acd
 
+
+## V24 — imagens dos cards
+Substituídas as seis imagens de baixa resolução pelas versões restauradas fornecidas pelo usuário (arquivos WebP do envio, não novas gerações). Redimensionamento proporcional para 1200×960, WebP qualidade 84, total 812010 bytes. Correspondência: acm = Maranatha; letra = Pompéia — detalhe; led = Pompéia — noturna; totens = Curtlimp; sinalizacao = Vitrine do Mar; franquias = Oral Sin. Curtlimp ilustra sinalização vertical; Oral Sin exemplifica uma unidade de rede, não várias unidades comprovadas. Raphaelli não usada porque há seis cards e sete fotos. Degradê inferior em CSS, alt, dimensões e lazy loading. Não alterados portfólio, hero, formulário, scripts, indexação ou versão da biblioteca. Integridade das imagens verificada por SHA. Conferência visual em navegador e PSI ainda pendentes; confirmar fidelidade das restaurações e autorização comercial.
