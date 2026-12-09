@@ -30,3 +30,12 @@ Substituídas as seis imagens de baixa resolução pelas versões restauradas fo
 
 ## V25 — Holofote compartilhado nos serviços
 Referência aplicada: `cards-holofote` (`efeitos/hover/cards-holofote/spotlight.css` e `spotlight.js`, consultados no commit 99d701fcd2a63b9dfd9e841fc6b2f6fe1ed4028d). Gradiente radial e contorno mascarado compartilhados entre cards vizinhos, em verde OUZE, movimento ambiente suave de 30fps. IntersectionObserver interrompe o loop fora da viewport, pausa em aba oculta, modo estático para toque e movimento reduzido. Exclui os seis cards do efeito individual anterior para não duplicar handlers. Fotos, textos, degradê de leitura, formulários, SEO e demais seções preservados. Sintaxe JS e escopo estático verificados. Conferência visual e PageSpeed pendentes.
+
+## V27 — sincronização da entrega e mobile
+# OUZE V27 — lp-trasfouse
+
+Copie somente a pasta lp-trasfouse/ para a raiz pública do site do cliente, preservando as demais páginas. HTML estático, sem npm/build. Base: V26, com SVG de WhatsApp reaproveitado da Fastnet, único link wa.me, WebP e GSAP locais.
+
+V27: giro SVG 360° sincronizado ao scroll, sticky em retrato a partir de 480px de altura, gesto horizontal com touch-action:pan-y, limite de aproximadamente 30 atualizações/s no mobile, geometria estável, desenho vetorial com finalização automática de 1,95s, faixa neon e demais efeitos preservados. Sem loop 3D ocioso. Respeita reduced motion. Testes simulados em 360×600, 393×852, 768×1024, 667×375 e 1440×900; testes de desenho e faixa aprovados. Não é medição de FPS ou validação visual em navegador real.
+
+Antes de tráfego: formulário continua demonstrativo e não transmite leads; WhatsApp flutuante permanece operacional como link. Confirmar envio, domínio definitivo/canonical/OG, política de privacidade, autorização de fotos, métricas comerciais e tags de rastreamento. Executar PSI mobile e desktop no domínio final. Nenhuma pontuação medida nesta entrega. A prévia da biblioteca permanece noindex; a cópia para o cliente usa index,follow.
