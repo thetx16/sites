@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-13 referências completas documentadas a partir do commit `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+13 referências anteriores documentadas a partir do commit `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -17,6 +17,7 @@
 | [`fastnet`](fastnet.md) | Dinâmico | LP comercial focada em planos, faixa de cobertura, benefícios e FAQ pinado. |
 | [`vertice-motors`](vertice-motors.md) | Dinâmico/imersivo | Hero multicamadas, catálogo automotivo escuro, digitação reversível e cards com holofote. |
 | [`ouze`](ouze.md) | Imersivo | Fachada editorial, storytelling por capítulos, comparação dia/noite e projeto versus obra. |
+| [`helena-duarte`](helena-duarte.md) | Imersivo editorial | Fotografia documental, viewfinder sticky, filme horizontal, parallax e revelação reversível. |
 
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.
@@ -29,7 +30,7 @@
 Análise estática, não testes de navegador. Renascença possui bundle compilado; alguns arquivos acumulam versões; priorize imports ativos e seletores finais. Não foram reproduzidas copies completas, dados privados ou integrações. Não copie código de templates restritos sem licença.
 
 ## V2 — Decomposição visual e mapa de produção
-Todos os 13 guias incluem uma matriz por seção: slots, quantidade de masters, referências de arquivos, dimensões declaradas quando disponíveis, variantes responsivas, camadas/pares, direção de produção e dependências. A matriz distingue medidas declaradas, arquivos existentes e recomendações, e sinaliza lacunas (ex.: variantes mobile HD e thumbs do Trier referenciadas mas ausentes na árvore). Use [ASSETS.md](../../skills/tf-web-builder/templates/ASSETS.md) como modelo no novo projeto. Análise estática, não medição binária de todas as mídias nem validação visual.
+Os guias anteriores incluem uma matriz por seção: slots, quantidade de masters, referências de arquivos, dimensões declaradas quando disponíveis, variantes responsivas, camadas/pares, direção de produção e dependências. A matriz distingue medidas declaradas, arquivos existentes e recomendações, e sinaliza lacunas (ex.: variantes mobile HD e thumbs do Trier referenciadas mas ausentes na árvore). Use [ASSETS.md](../../skills/tf-web-builder/templates/ASSETS.md) como modelo no novo projeto. Análise estática, não medição binária de todas as mídias nem validação visual.
 
 ## Modelagem por briefing
 Quando uma LP for escolhida como base de outro negócio, use o [modelo de modelagem](../../skills/tf-web-builder/templates/modelagem-lp.md) e o fluxo 3.1 da skill. Os guias descrevem a função narrativa de cada seção: converta essa função em copy nova ou ajustada ao briefing antes de calcular os assets faltantes. Compare os recursos existentes com as exigências dos efeitos e preserve apenas os elementos compatíveis.

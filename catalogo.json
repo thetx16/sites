@@ -452,6 +452,34 @@
         "assetMap": "inline-markdown-v2"
       },
       "projectStatus": "em-construcao"
+    },
+    {
+      "id": "helena-duarte",
+      "title": "Helena Duarte — Fotografia documental",
+      "category": "sites-completos",
+      "path": "sites-completos/helena-duarte",
+      "preview": "/sites-completos/helena-duarte/",
+      "legacyPreview": "/helena-duarte/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "fotografia",
+        "editorial",
+        "scroll",
+        "parallax",
+        "imersivo"
+      ],
+      "updatedAt": "2026-12-09T13:34:29Z",
+      "updatedTree": "800095d1f93b291eafe2054c0564b321a5706e1e",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/helena-duarte.md",
+        "sourceTree": "800095d1f93b291eafe2054c0564b321a5706e1e",
+        "sourceCommit": "15e8dd52f600c5aeebfbf01d9a774e942522299c",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
