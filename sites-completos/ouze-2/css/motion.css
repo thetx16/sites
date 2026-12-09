@@ -1,0 +1,57 @@
+/* V6: opt-in enhancements; normal layout and controls remain readable without effects. */
+.motion-canvas,.hero-scroll-mark,.scene-progress,.stage-progress{display:none}
+.motion-ready .motion-canvas{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;background:var(--bg)}
+.motion-ready .motion-canvas span{position:absolute;inset:0;background:var(--panel);opacity:var(--paper,0);will-change:opacity}
+.motion-ready body{isolation:isolate;background:transparent}
+.motion-ready main>.plans-section,.motion-ready main>.streaming-section,.motion-ready main>.compare-section,.motion-ready main>.portfolio-section,.motion-ready main>.benefits-section,.motion-ready main>.process-section,.motion-ready main>.budget-section,.motion-ready main>.faq-section{background:transparent;border-color:transparent}
+/* Keep hero baseline geometry. Mark is a scroll-only overlay behind the caption. */
+.motion-ready .hero-scroll-mark{display:block;position:absolute;z-index:2;left:8%;width:84%;top:42%;color:#d3ffac;opacity:var(--mark-alpha,0);transform:scale(var(--mark-scale,1));transform-origin:center;pointer-events:none;will-change:transform,opacity}
+.motion-ready .hero-visual-caption{z-index:3}
+.motion-ready .chapter-scroll{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.motion-ready .chapter-visual{position:sticky;top:max(18px,calc((100svh - 440px)/2));align-self:start;min-width:0}
+.motion-ready #rua .scene{aspect-ratio:1.55;margin:0;max-height:72svh}
+.motion-ready #chapter-grid{grid-template-columns:1fr}
+.motion-ready #chapter-grid .chapter-card{min-height:clamp(225px,43svh,345px);justify-content:center}
+.motion-ready #chapter-grid .chapter-card .scene-btn{margin-top:14px}
+.motion-ready .scene-progress,.motion-ready .stage-progress{display:block;position:absolute;z-index:4;inset:auto 0 0;height:3px;background:#ffffff32;pointer-events:none}
+.scene-progress i,.stage-progress i{display:block;width:100%;height:100%;background:#8bf000;transform:scaleX(var(--progress,0));transform-origin:left;transition:transform .18s ease-out}
+.scene-layer,.stage-layer,.stage-drawing{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease-out;pointer-events:none}
+.motion-ready .scene-layer{object-fit:cover}
+.motion-ready .scene-layer.is-active,.motion-ready .stage-layer.is-active,.motion-ready .stage-drawing.is-active{opacity:1}
+.motion-ready .scene-layer{background:#172236}
+.motion-ready .stage-layer,.motion-ready .stage-drawing{object-fit:contain;background:#0d1726}
+.motion-ready .stage-drawing{display:block}
+.motion-ready .stage-drawing path[pathLength]{stroke-dasharray:1;stroke-dashoffset:var(--draw-offset,0)}
+.motion-ready .stage span{z-index:3}
+.motion-ready .stage-enhanced #stage-img{opacity:0}
+.motion-ready .scene-enhanced #scene-img{opacity:0}
+/* No continuously moving spotlights. Local edge mask follows only the pointer. */
+.motion-spot{position:relative;isolation:isolate;--spot-x:-300px;--spot-y:-300px}
+.motion-spot::after{content:'';position:absolute;z-index:4;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(circle 165px at var(--spot-x) var(--spot-y),#caff8e,#8bf000a8 23%,#8bf00020 70%,transparent 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .18s}
+.motion-spot.spot-on::after{opacity:1}
+.motion-ready .button::after{content:'';position:absolute;inset:-30% -35%;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffff4a 50%,transparent 62%);transform:translateX(-110%)}
+@keyframes ouze-shine{to{transform:translateX(110%)}}
+.motion-ready .button:focus-visible::after,.motion-ready .button:active::after{animation:ouze-shine .7s ease both}
+@media(hover:hover) and (pointer:fine){.motion-ready .button:hover::after{animation:ouze-shine .7s ease both}}
+.motion-count{font-variant-numeric:tabular-nums;display:inline!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important;white-space:nowrap}
+.motion-ready .process-step:before{width:100%;transform:scaleX(var(--step-fill,.15));transform-origin:left;transition:transform .25s ease}
+@media(min-width:901px) and (min-height:680px){.motion-ready #projeto3d{min-height:155svh}.motion-ready #projeto3d .split{position:sticky;top:max(25px,calc((100svh - 590px)/2))}}
+@media(max-width:900px){.motion-ready .chapter-scroll{display:block}.motion-ready .chapter-visual{position:sticky;top:8px;z-index:4;margin-bottom:12px}.motion-ready #rua .scene{aspect-ratio:1.85;max-height:34svh}.motion-ready #chapter-grid{grid-template-columns:1fr}.motion-ready #chapter-grid .chapter-card{min-height:0;scroll-margin-top:calc(34svh + 20px)}.motion-ready #rua .scene-caption{inset:auto 12px 12px}.motion-ready #rua .scene-caption small{font-size:9px}.motion-ready .hero-scroll-mark{display:none}}
+@media(max-height:570px){.motion-ready .chapter-visual{position:static}.motion-ready .hero-scroll-mark{display:none}}
+@media(prefers-reduced-motion:reduce){.motion-ready .chapter-scroll{display:block}.motion-ready .chapter-visual,.motion-ready #projeto3d .split{position:static}.motion-ready #projeto3d{min-height:0}.motion-ready .hero-scroll-mark{display:none}.motion-ready .button::after{animation:none!important}.scene-layer,.stage-layer,.stage-drawing,.scene-progress i,.stage-progress i,.motion-spot::after{transition:none!important}}
+/* Independent manual controls are available with reduced motion. */
+.motion-controls .scene-layer.is-active,.motion-controls .stage-layer.is-active,.motion-controls .stage-drawing.is-active{opacity:1}
+.motion-controls .stage-drawing{display:block;object-fit:contain;background:#0d1726}
+.motion-controls .stage-drawing path[pathLength]{stroke-dasharray:1;stroke-dashoffset:var(--draw-offset,0)}
+.motion-controls .stage-layer{object-fit:contain;background:#0d1726}
+.motion-controls .scene-layer{object-fit:cover;background:#172236}
+.motion-controls .stage span{z-index:3}
+.motion-controls .stage-enhanced #stage-img{opacity:0}
+/* A stable fallback base remains beneath the crossfades. */
+.motion-ready .scene-enhanced #scene-img{opacity:1}
+.motion-ready #rua .scene:after{z-index:1}
+.motion-ready #rua .scene-caption{z-index:2}
+.motion-controls #rua .scene:after{z-index:1}
+.motion-controls #rua .scene-caption{z-index:2}
+@keyframes ouze-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.stage-drawing.draw-enter path[pathLength]{animation:ouze-draw .95s cubic-bezier(.22,.78,.2,1) both}.stage-drawing.draw-enter path[pathLength]:nth-child(2n){animation-delay:.11s}}

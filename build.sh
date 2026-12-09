@@ -36,6 +36,11 @@ mkdir -p portfolio/ouze
 cp "$src/ouze/index.html" portfolio/ouze/
 cp -R "$src/ouze/assets" portfolio/ouze/
 
+# Publish OUZE-2 independently (V8 runtime, preserving original LP11).
+mkdir -p portfolio/ouze-2
+cp "$src/ouze-2/index.html" portfolio/ouze-2/
+for item in assets css js; do cp -R "$src/ouze-2/$item" portfolio/ouze-2/; done
+
 # Publish Helena Duarte V2 (runtime only).
 mkdir -p portfolio/helena-duarte
 cp "$src/helena-duarte/index.html" "portfolio/helena-duarte/"

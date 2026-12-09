@@ -1,0 +1,16 @@
+/* V7 — validation and optional, non-blocking SVG intro. */
+.brand-intro[hidden]{display:none}
+.brand-intro{position:fixed;inset:0;z-index:150;display:grid;place-items:center;pointer-events:none;background:#080d15;color:#8bf000;contain:strict;animation:ouze-intro-exit 1.55s cubic-bezier(.45,0,.18,1) both}
+.brand-intro .intro-logo{width:min(55vw,460px);height:auto;overflow:visible;animation:ouze-intro-zoom 1.55s cubic-bezier(.45,0,.18,1) both}
+.brand-intro .intro-logo path{stroke-dasharray:1;stroke-dashoffset:0;animation:ouze-intro-trace .85s ease-out both}
+@keyframes ouze-intro-trace{0%{stroke-dashoffset:1;fill-opacity:0}55%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes ouze-intro-exit{0%,57%{opacity:1}100%{opacity:0}}
+@keyframes ouze-intro-zoom{0%{transform:scale(.92)}58%{transform:scale(1)}100%{transform:scale(2.5)}}
+@media(max-width:700px){.brand-intro .intro-logo{width:65vw}@keyframes ouze-intro-zoom{0%{transform:scale(.92)}58%{transform:scale(1)}100%{transform:scale(1.6)}}}
+@media(prefers-reduced-motion:reduce){.brand-intro{display:none!important;animation:none!important}}
+/* Make keyboard focus and anchor landing clear of the pinned scene and floating action. */
+@media(max-width:900px){.motion-ready #chapter-grid :is(a,button){scroll-margin-top:calc(34svh + 24px)}.menu-button,#mode{min-height:44px}.mobile-nav a{min-height:44px;display:flex;align-items:center}}
+@media(max-width:570px){.whatsapp{bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));min-height:44px}.form-card{scroll-margin-bottom:76px}.footer{padding-bottom:100px}}
+@media(max-width:355px){.header-row{gap:6px}.brand{width:100px}.announcement{line-height:1.45}}
+@media(max-height:570px){.motion-ready #chapter-grid :is(a,button){scroll-margin-top:16px}}
+.form-card button:disabled{opacity:.55;cursor:not-allowed}
