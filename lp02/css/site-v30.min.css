@@ -356,3 +356,20 @@ html[data-mode=day] .hero-scroll-icon{color:#397000}
 .portfolio-card .case-link .tf-guide-arrow{width:12px;height:12px;margin-left:3px}
 @media(max-width:700px){.rail-actions button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){#projeto3d .stage .wire-hint{display:none}}
+
+/* V30 — STEL Energia Pill, adapted to OUZE. Local vector, no new JS or fonts. */
+.button.ouze-stel-pill,.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{--pill-bg:#8bf000;--pill-hover:#a3ff33;--pill-ink:#080d15;min-height:56px;max-width:100%;gap:14px;padding:6px 7px 6px 24px;border:1px solid transparent;border-radius:999px;background:var(--pill-bg);color:var(--pill-ink);font-weight:750;text-align:center;line-height:1.3;transition:transform 250ms ease,background-color 250ms ease}
+.ouze-stel-pill .ouze-pill-label{min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:break-word}
+.ouze-stel-pill .ouze-arrow-disc{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:#8bf000;background:#080d15;transition:transform 350ms cubic-bezier(.22,.75,.25,1)}
+.ouze-stel-pill .ouze-arrow-disc svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.button.ouze-stel-pill.header-cta{min-height:44px;padding:4px 5px 4px 16px;gap:8px}
+.header-cta.ouze-stel-pill .ouze-arrow-disc{width:32px;height:32px}
+.header-cta.ouze-stel-pill .ouze-arrow-disc svg{width:15px;height:15px}
+.motion-ready .button.ouze-stel-pill::after{display:none;animation:none!important}
+.button.ouze-stel-pill:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.button.ouze-stel-pill:focus-visible .ouze-arrow-disc,.button.ouze-stel-pill:not(:disabled):active .ouze-arrow-disc{transform:rotate(45deg)}
+.button.ouze-stel-pill:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(hover:hover) and (pointer:fine){.button.ouze-stel-pill:not(:disabled):hover,.hero .hero-cta.ouze-stel-pill:hover,#orcamento .quote-actions .button.ouze-stel-pill:not(:disabled):hover{background:var(--pill-hover);transform:translateY(-2px)}.button.ouze-stel-pill:not(:disabled):hover .ouze-arrow-disc{transform:rotate(45deg)}}
+@media(hover:none),(pointer:coarse){.button.ouze-stel-pill:hover{transform:none;background:var(--pill-bg)}}
+@media(max-width:700px){.button.ouze-stel-pill:not(.header-cta),.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{min-height:56px;padding:6px 7px 6px 18px;gap:10px}.ouze-stel-pill .ouze-arrow-disc{width:38px;height:38px}.button.ouze-stel-pill.header-cta{gap:5px;padding:4px 5px 4px 10px}}
+@media(prefers-reduced-motion:reduce){.button.ouze-stel-pill,.button.ouze-stel-pill:hover,.ouze-stel-pill .ouze-arrow-disc,.button.ouze-stel-pill:hover .ouze-arrow-disc,.button.ouze-stel-pill:focus-visible .ouze-arrow-disc,.button.ouze-stel-pill:active .ouze-arrow-disc{transition:none!important;transform:none!important}}

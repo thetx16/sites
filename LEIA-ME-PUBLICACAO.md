@@ -14,3 +14,7 @@ Copie a pasta lp02 inteira para a raiz pública do site (ou para a pasta de publ
 
 ## Correção V29
 Se a V28 já estiver publicada, basta substituir lp02/index.html e adicionar lp02/js/site-v29.js. O antigo site-v27.js pode ser excluído depois. O pacote completo contém somente a versão nova. Não substitua o vercel.json nem o index.html da raiz.
+
+
+## V30
+Atualiza os 11 CTAs para o modelo Pill STEL Energia. Mantém a correção de caminhos da V29 (/lp02/ absoluto), sem modificar o vercel.json do cliente. Substituir a pasta lp02 completa ou atualizar index.html e adicionar css/site-v30.min.css se a V29 já estiver instalada. Formulário ainda demonstrativo.
