@@ -2,8 +2,8 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `36511d5bf4e6257403d3b0ef68ea041c942e8ad0`
-- Árvore: `585808de5b66b855a8e0dc76366825c7dddba720`
+- Commit de origem: `51c6d9f9b3e4d8fa1d8329f65dbf17bcc0e27660`
+- Árvore: `4bcfe6995510812eb854116ea11193a3959ff0ee`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
@@ -80,3 +80,6 @@ As duas rotas da biblioteca utilizam exatamente a mesma árvore de execução, s
 
 ## V28 — indicadores de movimentação
 Reutilizado o chevron SVG de biblioteca/biblioteca.js (função card, viewBox 115 110 282 292, commit 2b488d5990950e99e4f2eb61de4596fb12a6a88b), sem círculos nos guias e controles do portfólio; direção adaptada por rotação CSS. Hero, maquete, quatro capítulos e sete links de portfólio recebem o mesmo vetor. Mantidos aria-label, áreas de toque, estado disabled e lógica JavaScript. Revisão estática concluída; conferência visual pendente.
+
+## V30 — CTA Pill STEL Energia
+Reutilizado `stel-energia-pill` (componentes/botoes/stel-energia-pill/button.css e index.html, commit ef8068cfb1ff5cdda653df9389c05b778a7b3be0). Onze CTAs principais, inclusive continuar e enviar no formulário, adaptados com fundo verde OUZE, cápsula, disco escuro e seta diagonal SVG original rotacionando 45° no hover/foco/toque. Sem JS adicional, sem fonte externa; removido brilho duplicado nesses CTAs. Áreas de toque e larguras responsivas preservadas, reduced motion e estado disabled. WhatsApp, controles do carrossel, textos, links, assets e demais scripts preservados. Revisão estática concluída; validação visual pendente.
