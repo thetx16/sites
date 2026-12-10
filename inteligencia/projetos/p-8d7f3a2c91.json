@@ -6,7 +6,9 @@
   "stack": [
     "html",
     "css",
-    "javascript"
+    "javascript",
+    "gsap",
+    "scrolltrigger"
   ],
   "concluidoEm": "2026-12-10",
   "atualizadoEm": "2026-12-10",
@@ -35,6 +37,11 @@
       "id": "pousada-serra-clara",
       "uso": "animacao",
       "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "ouze-2",
+      "uso": "animacao",
+      "commit": "e04767d180223ccaf820f6df9c46215577fab3bc"
     }
   ],
   "padroes": [
@@ -77,6 +84,26 @@
     {
       "id": "faq-details",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "gsap-local",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "smooth-scroll-nativo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scrolltrigger-entradas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "accordion-altura-animada",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "feedback-cta",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -97,6 +124,10 @@
     {
       "data": "2026-12-10",
       "tipo": "estrutura"
+    },
+    {
+      "data": "2026-12-10",
+      "tipo": "animacao"
     }
   ],
   "publicadoEm": "2026-12-10"

@@ -496,7 +496,7 @@
       "preview": "/sites-completos/calma-chocolates/",
       "legacyPreview": "/calma-chocolates/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "HTML, CSS e JavaScript (GSAP)",
       "status": "existente",
       "projectStatus": "em-construcao",
       "tags": [
@@ -506,13 +506,17 @@
         "catalogo",
         "hero",
         "webp",
-        "scroll"
+        "scroll",
+        "gsap",
+        "scrolltrigger",
+        "smooth-scroll",
+        "faq"
       ],
-      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação. V2: copy reduzida em cerca de 40%, headline direta, descrições condensadas e CTAs de compra explícitos; preços, composição dos kits, links e layout preservados.",
+      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação. V2: copy reduzida em cerca de 40%, headline direta, descrições condensadas e CTAs de compra explícitos; preços, composição dos kits, links e layout preservados. V3: GSAP 3.13.0 local a partir da OUZE-2, ScrollTrigger para entradas, ScrollToPlugin para rolagem, FAQ e conteúdo dos kits com altura animada, feedback de CTA, reduced motion e fallback nativo. Copy e imagens V2 preservadas.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/calma-chocolates.md",
-        "sourceTree": "8419723b62d8edd6daa1fecf80a98370221b8e8b",
-        "sourceCommit": "680eb3ab635e5d1abaeafb46ced19fc2b0dc27ab",
+        "sourceTree": "c0950b91eb2238d0e906377badea42b5a609226b",
+        "sourceCommit": "75b2e24532d3e31a5d32115495e132fcdb970b0b",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
