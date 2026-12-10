@@ -1,9 +1,9 @@
 # C’Alma — Chocolates — Engenharia reversa V2
 
 - ID: `calma-chocolates`
-- Fonte: [código](https://github.com/thetx16/sites/tree/edcf35a97e870cc99703ccf41bad6621c9e3ee69/sites-completos/calma-chocolates)
-- Commit: `edcf35a97e870cc99703ccf41bad6621c9e3ee69`
-- Árvore: `d1610ec099379c141899fc79cbd690fce8941608`
+- Fonte: [código](https://github.com/thetx16/sites/tree/680eb3ab635e5d1abaeafb46ced19fc2b0dc27ab/sites-completos/calma-chocolates)
+- Commit: `680eb3ab635e5d1abaeafb46ced19fc2b0dc27ab`
+- Árvore: `8419723b62d8edd6daa1fecf80a98370221b8e8b`
 - Referência modelada: `pousada-serra-clara`; implementação própria, sem copiar código do template.
 - Perfil: estrutural com motion leve. HTML/CSS/JS; prévia em construção com noindex.
 
@@ -32,3 +32,6 @@ Medidas reais verificadas na entrega, nomes dos arquivos em assets/. Derivar var
 | Identidade | 2 | marca 271×146, marca-selo 163×164 | preservar proporção |
 
 Não gerar assets quando houver fotos reais autorizadas. Usar o inventário ASSETS.md local para confirmar os slots; adaptar copy e links ao negócio de destino. Sem novos assets obrigatórios; depoimentos reais pendentes.
+
+## Revisão de copy — V2
+Foco em compra direta: headline identifica kits de Natal, guia de escolha e descrições mais curtas, CTAs explícitos por produto, história e processo condensados, FAQ direto. Redução aproximada de 40% no texto (contagem estática do HTML, excluindo depoimentos ocultos); links, preços e listas de conteúdo dos kits comparados sem diferenças. CSS, JS e fotos não alterados. Revisão visual e validação de checkout externo não executadas nesta etapa.

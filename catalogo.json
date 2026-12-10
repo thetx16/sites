@@ -508,11 +508,11 @@
         "webp",
         "scroll"
       ],
-      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação.",
+      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação. V2: copy reduzida em cerca de 40%, headline direta, descrições condensadas e CTAs de compra explícitos; preços, composição dos kits, links e layout preservados.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/calma-chocolates.md",
-        "sourceTree": "d1610ec099379c141899fc79cbd690fce8941608",
-        "sourceCommit": "edcf35a97e870cc99703ccf41bad6621c9e3ee69",
+        "sourceTree": "8419723b62d8edd6daa1fecf80a98370221b8e8b",
+        "sourceCommit": "680eb3ab635e5d1abaeafb46ced19fc2b0dc27ab",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
