@@ -18,3 +18,8 @@ Se a V28 já estiver publicada, basta substituir lp02/index.html e adicionar lp0
 
 ## V30
 Atualiza os 11 CTAs para o modelo Pill STEL Energia. Mantém a correção de caminhos da V29 (/lp02/ absoluto), sem modificar o vercel.json do cliente. Substituir a pasta lp02 completa ou atualizar index.html e adicionar css/site-v30.min.css se a V29 já estiver instalada. Formulário ainda demonstrativo.
+
+## V31 — CTA tipografia e cabeçalho mobile
+CTA de orçamento do cabeçalho oculto até 900px, mantendo modo dia/noite, menu hambúrguer e link de orçamento no menu móvel. CTAs STEL com caixa alta, peso 800, 16px desktop, 15px mobile e 14px em telas até 380px; CTA compacto desktop 13px. Sem alterações de textos originais, links, JS ou assets. Validação estática de escopo; conferência visual pendente.
+
+Caminhos absolutos /lp02/ preservados.

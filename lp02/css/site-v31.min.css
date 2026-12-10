@@ -373,3 +373,11 @@ html[data-mode=day] .hero-scroll-icon{color:#397000}
 @media(hover:none),(pointer:coarse){.button.ouze-stel-pill:hover{transform:none;background:var(--pill-bg)}}
 @media(max-width:700px){.button.ouze-stel-pill:not(.header-cta),.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{min-height:56px;padding:6px 7px 6px 18px;gap:10px}.ouze-stel-pill .ouze-arrow-disc{width:38px;height:38px}.button.ouze-stel-pill.header-cta{gap:5px;padding:4px 5px 4px 10px}}
 @media(prefers-reduced-motion:reduce){.button.ouze-stel-pill,.button.ouze-stel-pill:hover,.ouze-stel-pill .ouze-arrow-disc,.button.ouze-stel-pill:hover .ouze-arrow-disc,.button.ouze-stel-pill:focus-visible .ouze-arrow-disc,.button.ouze-stel-pill:active .ouze-arrow-disc{transition:none!important;transform:none!important}}
+
+/* V31 — stronger CTA lettering, mobile header without budget pill. */
+.button.ouze-stel-pill,.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{font-size:16px;font-weight:800;line-height:1.25;letter-spacing:.015em;text-transform:uppercase}
+.button.ouze-stel-pill.header-cta{font-size:13px}
+.ouze-stel-pill .ouze-pill-label{font-weight:800}
+@media(max-width:900px){.site-header .button.header-cta{display:none!important}}
+@media(max-width:700px){.button.ouze-stel-pill:not(.header-cta),.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{font-size:15px;line-height:1.3;min-height:58px;letter-spacing:.005em;gap:8px;padding-left:17px}.ouze-stel-pill .ouze-arrow-disc{flex:0 0 38px}}
+@media(max-width:380px){.button.ouze-stel-pill:not(.header-cta),.hero .hero-cta.ouze-stel-pill,#orcamento .quote-actions .button.ouze-stel-pill{font-size:14px;padding-left:14px;gap:6px}}
