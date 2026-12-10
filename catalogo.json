@@ -487,6 +487,36 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "calma-chocolates",
+      "title": "C’Alma — Chocolates · Natal 2026",
+      "category": "sites-completos",
+      "path": "sites-completos/calma-chocolates",
+      "preview": "/sites-completos/calma-chocolates/",
+      "legacyPreview": "/calma-chocolates/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "chocolates",
+        "natal",
+        "editorial",
+        "catalogo",
+        "hero",
+        "webp",
+        "scroll"
+      ],
+      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/calma-chocolates.md",
+        "sourceTree": "d1610ec099379c141899fc79cbd690fce8941608",
+        "sourceCommit": "edcf35a97e870cc99703ccf41bad6621c9e3ee69",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
