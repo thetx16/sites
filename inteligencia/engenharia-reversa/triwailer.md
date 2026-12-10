@@ -1,10 +1,10 @@
 # Trier Wailer — Atelier — Engenharia reversa e implementação
 
 - ID: `triwailer`
-- Fonte: [`sites-completos/triwailer/`](https://github.com/thetx16/sites/tree/ae67e47805ee6c5a848a5f62afd22bd88b7761fa/sites-completos/triwailer)
+- Fonte: [`sites-completos/triwailer/`](https://github.com/thetx16/sites/tree/1e9653715b0d319273153d640c90071808aad3d7/sites-completos/triwailer)
 - [Prévia](https://sites-five-opal.vercel.app/sites-completos/triwailer/)
-- Commit analisado: `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`
-- Árvore da referência: `cea13d3df3b1b3951b18aac79b54d3369ff90063`
+- Commit analisado: `1e9653715b0d319273153d640c90071808aad3d7`
+- Árvore da referência: `d72b4f19f84f2e197f8101b834ae03355f60d4b4`
 - Perfil: Imersivo
 - Reutilizar para: Hero óptica multicamadas, abertura cinematográfica de logo, digitação por scroll, transição cromática e carrossel em arco.
 
@@ -23,6 +23,10 @@ index.html combina CSS/JS separados e muitos patches inline. Instrument Serif + 
 
 ## Assets e implementação
 Separar fundo/noiva/primeiro plano no mesmo enquadramento, logo SVG, fotos verticais recortadas para benefícios e fotos/miniaturas de vestidos para galeria. Recriar base editorial e estado estático; escolher um efeito por vez, importar dependências uma só vez; adaptar slots sem achatar camadas. Verificar mobile e scroll invertido, text split sem reflow, LCP/poster, restauração de foco e intro sem travar rolagem. Não transportar formulário ativo, NPS ou config.js. Este guia é mapa das implementações atuais, não auditoria de cada patch inline ou cálculo de performance.
+
+## Marco 02 — V50 (mobile)
+
+Base para o pacote de atualização do cliente: V49, blob `89861e69489c9d2d9904c30af96b9dd99d37f68b` de `index.html`. Primeiro ajuste: commit `1e9653715b0d319273153d640c90071808aad3d7`. Em `tw-mobile-spacing-v50`, a reserva inferior do finale passa de 170–310px para 20–32px, com ritmo de seções de 36–52px e intervalos menores na timeline. O seletor se limita a telas de até 819px; a composição sticky, o progresso do anel, as fotos, o pin do croqui, os efeitos da hero/manifesto e o desktop não foram modificados. O pacote futuro deve conter somente arquivos de runtime que diferem da base V49, preservando caminhos relativos; documentação da biblioteca não faz parte do pacote do cliente. Revisão estática de CSS/JS; validação visual em dispositivo permanece necessária.
 
 ## Checklist antes de entrega
 - Conferir conteúdo e dados do cliente, direitos de assets, destinos de CTA e licenças.
