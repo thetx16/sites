@@ -44,6 +44,11 @@ mkdir -p portfolio/helena-duarte
 cp "$src/helena-duarte/index.html" "portfolio/helena-duarte/"
 for item in assets css js; do cp -R "$src/helena-duarte/$item" "portfolio/helena-duarte/"; done
 
+# Publish C'Alma V1 (runtime only).
+mkdir -p portfolio/calma-chocolates
+cp "$src/calma-chocolates/index.html" "portfolio/calma-chocolates/"
+for item in assets css js; do cp -R "$src/calma-chocolates/$item" "portfolio/calma-chocolates/"; done
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos
