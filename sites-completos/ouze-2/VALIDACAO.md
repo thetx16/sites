@@ -42,3 +42,6 @@ Antes de tráfego: formulário continua demonstrativo e não transmite leads; Wh
 
 ## V28 — indicadores de movimentação
 Reutilizado o chevron SVG de biblioteca/biblioteca.js (função card, viewBox 115 110 282 292, commit 2b488d5990950e99e4f2eb61de4596fb12a6a88b), sem círculos nos guias e controles do portfólio; direção adaptada por rotação CSS. Hero, maquete, quatro capítulos e sete links de portfólio recebem o mesmo vetor. Mantidos aria-label, áreas de toque, estado disabled e lógica JavaScript. Revisão estática concluída; conferência visual pendente.
+
+## V30 — CTA Pill STEL Energia
+Reutilizado `stel-energia-pill` (componentes/botoes/stel-energia-pill/button.css e index.html, commit ef8068cfb1ff5cdda653df9389c05b778a7b3be0). Onze CTAs principais, inclusive continuar e enviar no formulário, adaptados com fundo verde OUZE, cápsula, disco escuro e seta diagonal SVG original rotacionando 45° no hover/foco/toque. Sem JS adicional, sem fonte externa; removido brilho duplicado nesses CTAs. Áreas de toque e larguras responsivas preservadas, reduced motion e estado disabled. WhatsApp, controles do carrossel, textos, links, assets e demais scripts preservados. Revisão estática concluída; validação visual pendente.
