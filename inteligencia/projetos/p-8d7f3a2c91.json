@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "p-8d7f3a2c91",
+  "status": "concluido",
+  "nivel": "estrutural",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "concluidoEm": "2026-12-10",
+  "atualizadoEm": "2026-12-10",
+  "referencias": [
+    {
+      "id": "pousada-serra-clara",
+      "uso": "layout",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "pousada-serra-clara",
+      "uso": "hero",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "pousada-serra-clara",
+      "uso": "card",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "pousada-serra-clara",
+      "uso": "menu",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "pousada-serra-clara",
+      "uso": "animacao",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "hero-fotografico-em-moldura",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cartao-de-oferta",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "navegacao-flutuante",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "catalogo-visual",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-pill",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-intersection-observer",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "assets-webp-deduplicados",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-details",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "foto",
+    "webp",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-10",
+      "tipo": "entrega"
+    }
+  ]
+}
