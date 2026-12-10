@@ -1,11 +1,11 @@
 # Creatine Interactive — Vitora | Engenharia reversa e implementação
 
-- ID reservado: `creatine-interactive`.
+- ID: `creatine-interactive`.
 - Origem: ZIP Creatine Interactive enviado pelo usuário; 7 arquivos, 3.729.848 bytes descompactados.
-- Estado: análise estática concluída; importação do runtime e publicação pendentes.
+- Estado: runtime original importado, sete arquivos verificados por hash Git; deploy a confirmar.
 - Perfil: imersivo, scrollytelling de produto em quatro cenas, transições discretas e reversíveis.
 - Stack: HTML, CSS e JavaScript nativos, fontes Google Outfit e Playfair Display. Sem GSAP, Three.js ou WebGL.
-- Fonte prevista: `sites-completos/creatine-interactive/`; validar existência e registrar árvore/commit após importar. Não indicar a rota como disponível antes da publicação.
+- Fonte: `sites-completos/creatine-interactive/`. Commit de origem: `a40640023c095ae5a84adc9683dd0e7a9d6a0cd6`. Árvore: `66feb8c9d01925735b7dd72f18d38807351a40f5`. Rota de publicação: https://sites-five-opal.vercel.app/sites-completos/creatine-interactive/.
 - Proveniência de código/ativos: material recebido; licença de terceiros não confirmada. Reutilizar padrões e assets autorizados; não transferir marca, claims ou depoimentos.
 
 ## Arquitetura, layout e copy
@@ -47,4 +47,4 @@ A copy original é de suplemento; as alegações de desempenho, composição e r
 4. Integrar CTA real, fatos aprovados, comportamento de navegação. Testar 1440×900, 1920×1080, 390×844, 360×640, tablet/paisagem, teclado, zoom, autoplay bloqueado, vídeos fora de vista e mudança de cena rápida. Medir desempenho e memory/GPU; não afirmar benchmark sem teste.
 
 ## Validação
-ZIP íntegro, dimensões/mídia inspecionadas, sintaxe JS com node --check aprovada. Não houve teste visual em navegador nem deploy confirmado. Não registrar este cadastro como projeto concluído/reutilização efetiva na estatística da inteligência.
+ZIP íntegro, dimensões/mídia inspecionadas, sintaxe JS com node --check aprovada. Os sete arquivos da origem estão no GitHub com hashes idênticos. Teste visual em navegador e validação do deploy ainda pendentes. Não registrar este cadastro como projeto concluído/reutilização efetiva na estatística da inteligência.

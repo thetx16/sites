@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-14 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+16 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -18,11 +18,8 @@
 | [`vertice-motors`](vertice-motors.md) | Dinâmico/imersivo | Hero multicamadas, catálogo automotivo escuro, digitação reversível e cards com holofote. |
 | [`ouze-2`](ouze-2.md) | Dinâmico/imersivo | Variação Fastnet, entrada SVG, capítulos reversíveis, comparador e bundles versionados. |
 | [`helena-duarte`](helena-duarte.md) | Imersivo editorial | Fotografia documental, viewfinder sticky, filme horizontal, parallax e revelação reversível. |
-
 | [`calma-chocolates`](calma-chocolates.md) | Estrutural com motion leve | Catálogo editorial, hero com oferta, storytelling de marca, FAQ e CTA mobile. |
-
-## Referência em preparação — importação pendente
-- [Creatine Interactive](creatine-interactive.md): quatro cenas com produto persistente, loop de vídeo crossfade, geometria responsiva e navegação discreta. Guia analisado a partir do ZIP; não é uma prévia publicada. Após importar a pasta e registrar sourceTree/sourceCommit, mover para a tabela e atualizar a contagem.
+| [`creatine-interactive`](creatine-interactive.md) | Imersivo | Produto persistente em quatro cenas, loop de vídeo com crossfade, geometria responsiva e navegação discreta. |
 
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.

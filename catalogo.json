@@ -521,6 +521,36 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "creatine-interactive",
+      "title": "Creatine Interactive — Vitora",
+      "category": "sites-completos",
+      "path": "sites-completos/creatine-interactive",
+      "preview": "/sites-completos/creatine-interactive/",
+      "legacyPreview": "/creatine-interactive/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "imersivo",
+        "produto-persistente",
+        "scrollytelling",
+        "video-crossfade",
+        "scroll",
+        "state-machine",
+        "responsividade",
+        "svg"
+      ],
+      "notes": "Demonstração de produto em quatro cenas; vídeo cinematográfico, produto recortado persistente e navegação discreta. CTA retorna à cena inicial; sem checkout. Runtime original com hashes conferidos.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/creatine-interactive.md",
+        "sourceTree": "66feb8c9d01925735b7dd72f18d38807351a40f5",
+        "sourceCommit": "a40640023c095ae5a84adc9683dd0e7a9d6a0cd6",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [

@@ -49,6 +49,11 @@ mkdir -p portfolio/calma-chocolates
 cp "$src/calma-chocolates/index.html" "portfolio/calma-chocolates/"
 for item in assets css js; do cp -R "$src/calma-chocolates/$item" "portfolio/calma-chocolates/"; done
 
+# Publish Creatine Interactive (runtime only).
+mkdir -p portfolio/creatine-interactive
+cp "$src/creatine-interactive/index.html" portfolio/creatine-interactive/
+cp -R "$src/creatine-interactive/assets" portfolio/creatine-interactive/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos
