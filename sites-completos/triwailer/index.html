@@ -668,6 +668,34 @@ body.editorial-v7 #curadoria.tw-croqui-enabled{overflow:visible}
  html.tw-immersive.tw-desktop-canvas-active body::after{mix-blend-mode:normal;opacity:.035}
 }
 </style>
+<style id="tw-mobile-spacing-v50">
+/* Marco 02: shorter editorial intervals on phones; keep desktop and pinned scenes intact. */
+@media(max-width:819px){
+ body.editorial-v7{--v7-space:clamp(36px,5.5svh,52px)}
+ /* Section paddings now share a compact rhythm instead of stacking 78px at both edges. */
+ body.editorial-v7 #lp>section:not(.hero):not(.band){padding-block:var(--v7-space)}
+ body.editorial-v7 #lp>section#experiencia.tw-steps{padding-top:var(--v7-space);padding-bottom:clamp(24px,4svh,34px)}
+ body.editorial-v7 #lp>section#diferencial{padding-top:clamp(28px,4svh,36px)}
+ /* Preserve the five photo milestones and their sticky visual, without a long empty tail. */
+ body.editorial-v7 #experiencia .tw-steps-heading{margin-bottom:clamp(18px,3svh,24px)}
+ body.editorial-v7 #experiencia .tw-steps-timeline{margin-top:18px}
+ body.editorial-v7 #experiencia .tw-steps-list{gap:clamp(48px,8svh,76px);padding-bottom:clamp(22px,4svh,32px)}
+ body.editorial-v7 #experiencia .tw-steps-rail{bottom:clamp(22px,4svh,32px)}
+ body.editorial-v7 #experiencia .tw-steps-finale{padding-top:clamp(18px,3svh,24px);padding-bottom:clamp(20px,4svh,32px)}
+ body.editorial-v7 #experiencia .tw-finale-label{margin-bottom:14px}
+ body.editorial-v7 #experiencia .tw-steps-mobile-cta{margin-top:18px}
+ /* Reduce the editorial separation around the carousel, not its frame or gestures. */
+ body.editorial-v7 #diferencial .tw-benefit-visual{margin-top:20px}
+ body.editorial-v7 #galeria .gal{padding-top:24px;padding-bottom:12px}
+ body.editorial-v7 #historia>.wrap,body.editorial-v7 #curadoria>.wrap{gap:22px}
+ /* Footer remains padded for the fixed mobile controls and safe area. */
+ body.editorial-v7 .tw-footer-inner{padding-top:30px}
+ body.editorial-v7 .tw-footer-grid{padding-bottom:28px}
+}
+@media(max-width:540px){
+ body.editorial-v7 .tw-footer-grid,body.editorial-v7 .tw-footer-bottom{gap:22px}
+}
+</style>
 </head>
 <body class="review editorial-v7"><script src="js/vendor/gsap.min.js"></script><script src="js/intro.js?v=27" data-theme="dark"></script>
 <a class="skip-link" href="#lp">Pular para o conteúdo</a>
