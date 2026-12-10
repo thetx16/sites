@@ -45,3 +45,6 @@ Reutilizado o chevron SVG de biblioteca/biblioteca.js (função card, viewBox 11
 
 ## V30 — CTA Pill STEL Energia
 Reutilizado `stel-energia-pill` (componentes/botoes/stel-energia-pill/button.css e index.html, commit ef8068cfb1ff5cdda653df9389c05b778a7b3be0). Onze CTAs principais, inclusive continuar e enviar no formulário, adaptados com fundo verde OUZE, cápsula, disco escuro e seta diagonal SVG original rotacionando 45° no hover/foco/toque. Sem JS adicional, sem fonte externa; removido brilho duplicado nesses CTAs. Áreas de toque e larguras responsivas preservadas, reduced motion e estado disabled. WhatsApp, controles do carrossel, textos, links, assets e demais scripts preservados. Revisão estática concluída; validação visual pendente.
+
+## V31 — CTA tipografia e cabeçalho mobile
+CTA de orçamento do cabeçalho oculto até 900px, mantendo modo dia/noite, menu hambúrguer e link de orçamento no menu móvel. CTAs STEL com caixa alta, peso 800, 16px desktop, 15px mobile e 14px em telas até 380px; CTA compacto desktop 13px. Sem alterações de textos originais, links, JS ou assets. Validação estática de escopo; conferência visual pendente.
