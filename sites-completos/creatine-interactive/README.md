@@ -1,0 +1,3 @@
+# Creatine Interactive — Vitora
+
+Referência imersiva fornecida em ZIP pelo usuário. Os sete arquivos de runtime foram importados sem alteração, com hashes Git conferidos contra os originais. HTML/CSS/JS nativos, Outfit e Playfair Display (Google Fonts); imagens WebP/PNG e vídeo WebM locais. Abrir index.html por servidor HTTP estático. A navegação usa quatro estados de tela; CTA demonstrativo retorna ao início, sem checkout. Licença de terceiros não confirmada: reutilizar apenas padrões e ativos autorizados, sem replicar marca ou alegações comerciais. Consulte [engenharia reversa](../../inteligencia/engenharia-reversa/creatine-interactive.md) para arquitetura, efeitos, mapa de produção de assets e limitações.
