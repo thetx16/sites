@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-13 referências anteriores documentadas a partir do commit `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+14 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -16,7 +16,6 @@
 | [`stel-energia`](stel-energia.md) | Imersivo | Campanha comercial cinematográfica, vídeo adaptativo, calculadora tilt, comparador radial e scroll reversível. |
 | [`fastnet`](fastnet.md) | Dinâmico | LP comercial focada em planos, faixa de cobertura, benefícios e FAQ pinado. |
 | [`vertice-motors`](vertice-motors.md) | Dinâmico/imersivo | Hero multicamadas, catálogo automotivo escuro, digitação reversível e cards com holofote. |
-| [`ouze`](ouze.md) | Imersivo | Fachada editorial, storytelling por capítulos, comparação dia/noite e projeto versus obra. |
 | [`ouze-2`](ouze-2.md) | Dinâmico/imersivo | Variação Fastnet, entrada SVG, capítulos reversíveis, comparador e bundles versionados. |
 | [`helena-duarte`](helena-duarte.md) | Imersivo editorial | Fotografia documental, viewfinder sticky, filme horizontal, parallax e revelação reversível. |
 

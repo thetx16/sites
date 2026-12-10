@@ -31,12 +31,10 @@ mkdir -p portfolio/vertice-motors
 cp "$src/vertice-motors/index.html" portfolio/vertice-motors/
 for item in assets css js; do cp -R "$src/vertice-motors/$item" portfolio/vertice-motors/; done
 
-# Publish OUZE V2 demonstration (only runtime files).
-mkdir -p portfolio/ouze
-cp "$src/ouze/index.html" portfolio/ouze/
-cp -R "$src/ouze/assets" portfolio/ouze/
+# Remove retired original OUZE output, including stale local build artifacts.
+rm -rf portfolio/ouze portfolio/sites-completos/ouze
 
-# Publish OUZE-2 independently (V8 runtime, preserving original LP11).
+# Publish OUZE-2 independently (V8 runtime, preserving the independent version).
 mkdir -p portfolio/ouze-2
 cp "$src/ouze-2/index.html" portfolio/ouze-2/
 for item in assets css js; do cp -R "$src/ouze-2/$item" portfolio/ouze-2/; done

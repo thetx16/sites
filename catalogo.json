@@ -422,38 +422,6 @@
       }
     },
     {
-      "id": "ouze",
-      "title": "OUZE Comunicação Visual — LP11",
-      "category": "sites-completos",
-      "path": "sites-completos/ouze",
-      "preview": "/sites-completos/ouze/",
-      "legacyPreview": "/ouze/",
-      "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
-      "status": "existente",
-      "tags": [
-        "fachadas",
-        "arquitetura",
-        "hero",
-        "scroll",
-        "spotlight",
-        "3d",
-        "dia-noite",
-        "transicao-cromatica",
-        "webp"
-      ],
-      "notes": "Recriação de fachada baseada nas referências do cliente, logo vetorizada a partir da captura, transições de scroll, comparação e portfólio vinculados aos arquivos públicos oficiais com fallback. Formulário demonstrativo, noindex. V5: refinamento tipográfico editorial e hero mobile em fluxo natural.",
-      "reverseEngineering": {
-        "path": "inteligencia/engenharia-reversa/ouze.md",
-        "sourceTree": "401eb79ed3eb9bc546723f802e007b24abe4ab1c",
-        "sourceCommit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa",
-        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
-        "version": 2,
-        "assetMap": "inline-markdown-v2"
-      },
-      "projectStatus": "em-construcao"
-    },
-    {
       "id": "ouze-2",
       "title": "OUZE-2 — LP11 · V2",
       "category": "sites-completos",
