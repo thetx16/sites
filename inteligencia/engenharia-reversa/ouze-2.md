@@ -1,6 +1,6 @@
 # OUZE-2 — Engenharia reversa e implementação
 
-- ID: `ouze-2` — LP11, variação V2 (pacote V8), em construção.
+- ID: `ouze-2` — LP11, variação V2 (pacote V8), finalizada conforme confirmação do usuário.
 - Fonte: `sites-completos/ouze-2/`
 - Commit de origem: `8a1e8f20c71fde816df5b407cf9774c17fd5ad16`
 - Árvore: `6e7a44ce8cfcc85abdf917a76c365fef77e1f3d2`
