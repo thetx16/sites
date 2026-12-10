@@ -21,6 +21,9 @@
 
 | [`calma-chocolates`](calma-chocolates.md) | Estrutural com motion leve | Catálogo editorial, hero com oferta, storytelling de marca, FAQ e CTA mobile. |
 
+## Referência em preparação — importação pendente
+- [Creatine Interactive](creatine-interactive.md): quatro cenas com produto persistente, loop de vídeo crossfade, geometria responsiva e navegação discreta. Guia analisado a partir do ZIP; não é uma prévia publicada. Após importar a pasta e registrar sourceTree/sourceCommit, mover para a tabela e atualizar a contagem.
+
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.
 2. Compare reverseEngineering.sourceTree com a árvore Git atual da pasta path. A data de um deploy não indica mudança na referência. Se igual, não refaça a engenharia reversa; se diferente, examine somente o diff da referência e atualize o mapa afetado antes de usar. Se não puder consultar a árvore, sinalize versão não confirmada.
