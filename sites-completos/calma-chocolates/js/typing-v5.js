@@ -26,14 +26,19 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
  });
  h.setAttribute('aria-label',original);
  const render=n=>{chars.forEach((ch,i)=>{ch.style.visibility=i<n?'visible':'hidden';});};
- const state={n:0};let tween;
  const hero=h.matches('.hero h1');
- if(hero){tween=gs.to(state,{n:chars.length,duration:Math.min(1.55,Math.max(.55,chars.length*.045)),delay:.18,ease:'none',onUpdate:()=>render(Math.floor(state.n)),onComplete:()=>render(chars.length)});}
- else {
-  const trigger=ST.create({trigger:h,start:'top 96%',end:'top 62%',onUpdate:self=>render(Math.ceil(self.progress*chars.length)),onRefresh:self=>render(Math.ceil(self.progress*chars.length))});
-  entries.push({trigger,render,chars});render(Math.ceil(trigger.progress*chars.length));
- }
- if(hero)entries.push({tween,render,chars});
+ const distance=()=>Math.max(120,Math.min(innerHeight*.42,chars.length*9));
+ const trigger=ST.create({
+  trigger:h,
+  start:hero?0:'top 96%',
+  end:hero?()=>distance():()=>'+='+distance(),
+  invalidateOnRefresh:true,
+  onUpdate:self=>render(Math.floor(self.progress*chars.length)),
+  onRefresh:self=>render(Math.floor(self.progress*chars.length))
+ });
+ entries.push({trigger,render,chars});
+ render(Math.floor(trigger.progress*chars.length));
+
 });
 function stop(){if(!reduced.matches)return;entries.forEach(e=>{e.trigger?.kill();e.tween?.kill();e.render(e.chars.length);});}
 if(reduced.addEventListener)reduced.addEventListener('change',stop);else reduced.addListener(stop);
