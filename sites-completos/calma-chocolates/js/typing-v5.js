@@ -19,8 +19,8 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
   const parts=node.textContent.match(/\s+|[^\s]+/gu)||[];
   parts.forEach(part=>{
    if(/^\s+$/u.test(part)){fragment.append(document.createTextNode(part));return;}
-   const word=document.createElement('span');word.style.display='inline-block';word.style.whiteSpace='nowrap';
-   Array.from(part).forEach(letter=>{const ch=document.createElement('span');ch.style.visibility='hidden';ch.textContent=letter;word.append(ch);chars.push(ch);});
+   const word=document.createElement('calma-word');word.style.display='inline';word.style.whiteSpace='nowrap';
+   Array.from(part).forEach(letter=>{const ch=document.createElement('calma-letter');ch.style.display='inline';ch.style.visibility='hidden';ch.textContent=letter;word.append(ch);chars.push(ch);});
    fragment.append(word);
   });node.replaceWith(fragment);
  });
@@ -30,7 +30,7 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
  const distance=()=>Math.max(120,Math.min(innerHeight*.42,chars.length*9));
  const trigger=ST.create({
   trigger:h,
-  start:hero?0:'top 96%',
+  start:hero?-100:'top 96%',
   end:hero?()=>distance():()=>'+='+distance(),
   invalidateOnRefresh:true,
   onUpdate:self=>render(Math.floor(self.progress*chars.length)),
