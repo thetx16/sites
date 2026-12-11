@@ -79,6 +79,42 @@
 .calma-micro-image{translate:var(--calma-px,0px) var(--calma-py,0px);scale:1.045;transition-property:opacity!important;transform-origin:center}
 @media(max-width:800px){.calma-micro-image{scale:1.035}}
 @media(prefers-reduced-motion:reduce){.calma-micro-image{translate:none;scale:none}}
+</style><style id="cinematic-refinement-v13">
+/* Inspired by Trier Wailer scene-entry. Clip the section rather than reflowing it. */
+.hero.hero-cinematic{--hero-gutter:0px;--hero-radius:0px;--hero-inset-y:0px;margin:0!important;width:100%;max-width:none;border:0!important;border-radius:0!important;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;clip-path:inset(var(--hero-inset-y) var(--hero-gutter) round var(--hero-radius));padding-inline:clamp(32px,6vw,104px);padding-top:clamp(120px,10vw,160px);padding-bottom:clamp(48px,5vw,84px)}
+.hero.hero-cinematic .hero-art{position:absolute;inset:0;margin:0;aspect-ratio:auto;max-height:none;height:100%;width:100%;z-index:-2;overflow:hidden}
+.hero.hero-cinematic .hero-art picture{display:block;width:100%;height:100%;transform-origin:65% 45%;animation:calma-scene-entry 1.55s cubic-bezier(.2,.65,.25,1) both}
+.hero.hero-cinematic .hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:61% 50%;transform:none!important;animation:none!important;border-radius:0!important}
+.hero.hero-cinematic::before{display:block}
+@keyframes calma-scene-entry{0%{opacity:.12;transform:scale(1.085);filter:blur(12px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@media(max-width:1050px){.hero.hero-cinematic{justify-content:flex-end;align-items:flex-start;padding:clamp(270px,40svh,420px) clamp(24px,5.5vw,48px) 44px;gap:18px}.hero.hero-cinematic .hero-art img{object-position:58% 35%}.hero.hero-cinematic::before{background:linear-gradient(0deg,#0b0a09 0%,#0b0a09ef 30%,#0b0a09b0 49%,transparent 82%),linear-gradient(90deg,#0b0a0926,transparent)}.hero.hero-cinematic .hero-art::after{display:none}.hero.hero-cinematic .hero-copy{width:100%;max-width:650px;align-self:flex-start}.hero.hero-cinematic .hero-offer{max-width:100%}}
+@media(max-width:800px){.hero.hero-cinematic{padding:clamp(235px,37svh,340px) 24px 36px}.hero.hero-cinematic .hero-art img{object-position:62% 25%}}
+@media(prefers-reduced-motion:reduce){.hero.hero-cinematic .hero-art picture{animation:none!important}}
+/* Shared photographic radius, excluding identity and the cinematic hero. */
+:root{--photo-radius:24px}
+@media(max-width:800px){:root{--photo-radius:20px}}
+.guide-photo,.photo-frame{border-radius:var(--photo-radius)!important;overflow:hidden!important;min-width:0}
+.guide-photo img,.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0!important}
+.kit-photo>.photo-frame{aspect-ratio:1024/684}
+.moment>.photo-frame{aspect-ratio:1024/610}
+.awards-photos figure>.photo-frame{aspect-ratio:688/1030}
+.story-main,.story-inset,.craft-photos img,.closing>img{border-radius:var(--photo-radius)!important}
+.calma-micro-frame:not(.photo-frame):not(.guide-photo){overflow:visible}
+.photo-frame.calma-micro-frame{overflow:hidden!important}
+/* Award badges: reserve their size before animation, independent from spotlight layers. */
+.medal-list{display:grid;gap:14px;list-style:none;padding:0;margin-top:26px}
+.medal-list>li.award-card{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:18px;padding:19px 20px;min-width:0;border:1px solid #e7c38e2b;border-radius:18px;background:linear-gradient(140deg,#262019,#181614);isolation:isolate}
+.award-badge{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:999px;padding:8px 12px;color:#24190f;box-shadow:inset 0 1px #ffffff75,0 4px 10px #0004;font-weight:800;line-height:1}
+.award-badge.medal-bronze{background:linear-gradient(135deg,#f1c38a,#c58c55 56%,#ad6f3a)}
+.award-badge.medal-silver{background:linear-gradient(135deg,#f1f1ef,#c9cbd0 58%,#a7a9af);color:#232226}
+.award-medal-icon{flex:none;width:26px;height:26px;overflow:visible;transform-origin:center}
+.award-medal-label{display:inline-flex;gap:.03em;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+.award-medal-label i{font-style:normal;display:inline-block}
+.award-copy{min-width:0}
+.medal-list .award-copy strong{font-size:clamp(15px,1.25vw,18px);line-height:1.3;overflow-wrap:anywhere}
+.medal-list .award-copy p{color:#d8c9b6;font-size:14px;line-height:1.5;margin:5px 0 0}
+@media(max-width:620px){.medal-list{gap:12px}.medal-list>li.award-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.award-badge{justify-self:start;min-height:38px;padding:6px 12px}.award-medal-icon{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.award-card *{animation:none!important}}
 </style></head>
 <body id="inicio">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -96,7 +132,7 @@
 </header>
 <main id="conteudo">
 <!-- 01 · Primeira dobra -->
-<section aria-labelledby="titulo" class="hero" id="natal">
+<section aria-labelledby="titulo" class="hero hero-cinematic" id="natal">
 <div class="hero-art">
 <picture><source media="(max-width: 1050px)" srcset="assets/hero-v4-mobile.webp" width="1000" height="736"/><img alt="Recriação ilustrativa do kit de Natal C’Alma sobre fundo dourado." fetchpriority="high" decoding="async" src="assets/hero-v4.webp" width="1672" height="941"/></picture>
 </div>
@@ -152,7 +188,7 @@
 <article aria-labelledby="pausa-titulo" class="kit kit-pausa" id="pausa">
 <div class="container kit-layout">
 <figure class="kit-photo">
-<img alt="Kit Natal com Pausa com caixa ilustrada, tabletes, barras recheadas e lata de praliné." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-pausa.webp" srcset="assets/kit-pausa-560w.webp 560w, assets/kit-pausa.webp 1024w" width="1024"/>
+<div class="photo-frame"><img alt="Kit Natal com Pausa com caixa ilustrada, tabletes, barras recheadas e lata de praliné." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-pausa.webp" srcset="assets/kit-pausa-560w.webp 560w, assets/kit-pausa.webp 1024w" width="1024"/></div>
 <figcaption>Cuidado e reciprocidade</figcaption>
 </figure>
 <div class="kit-copy">
@@ -192,7 +228,7 @@
 <article aria-labelledby="identidades-titulo" class="kit kit-identidades kit-reverse" id="identidades">
 <div class="container kit-layout">
 <figure class="kit-photo">
-<img alt="Kit Natal Identidades com caixa ilustrada à mão e a seleção de chocolates sobre tecido dourado." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-identidades.webp" srcset="assets/kit-identidades-560w.webp 560w, assets/kit-identidades.webp 1024w" width="1024"/>
+<div class="photo-frame"><img alt="Kit Natal Identidades com caixa ilustrada à mão e a seleção de chocolates sobre tecido dourado." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-identidades.webp" srcset="assets/kit-identidades-560w.webp 560w, assets/kit-identidades.webp 1024w" width="1024"/></div>
 <figcaption>Autenticidade, pertencimento e descoberta</figcaption>
 </figure>
 <div class="kit-copy">
@@ -232,7 +268,7 @@
 <article aria-labelledby="calma-titulo" class="kit kit-calma" id="calma">
 <div class="container kit-layout">
 <figure class="kit-photo">
-<img alt="Kit Natal com C’Alma com caixa ilustrada, tablete, barra recheada e chocolates em latas e embalagens para presente." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-calma.webp" srcset="assets/kit-calma-560w.webp 560w, assets/kit-calma.webp 1024w" width="1024"/>
+<div class="photo-frame"><img alt="Kit Natal com C’Alma com caixa ilustrada, tablete, barra recheada e chocolates em latas e embalagens para presente." decoding="async" height="684" loading="lazy" sizes="(max-width: 720px) 100vw, 53vw" src="assets/kit-calma.webp" srcset="assets/kit-calma-560w.webp 560w, assets/kit-calma.webp 1024w" width="1024"/></div>
 <figcaption>Gratidão, reconhecimento e presença</figcaption>
 </figure>
 <div class="kit-copy">
@@ -334,20 +370,20 @@
 <h2 id="premios-titulo">Chocolate brasileiro premiado.</h2>
 <p>Quatro medalhas em premiações de Londres e das Américas, conquistadas por três barras C’Alma.</p>
 <ul class="medal-list">
-<li><span class="medal medal-bronze">Bronze</span><span><strong>Academy of Chocolate 2022</strong>Barra Coco e Café</span></li>
-<li><span class="medal medal-bronze">Bronze</span><span><strong>Academy of Chocolate 2023</strong>Barra Pastelinho de Goiás</span></li>
-<li><span class="medal medal-silver">Prata</span><span><strong>International Chocolate Awards Americas 2024</strong>Barra Coco e Café</span></li>
-<li><span class="medal medal-silver">Prata</span><span><strong>International Chocolate Awards Americas 2024</strong>Barra Ao Leite 55%</span></li>
+<li class="award-card"><div class="award-badge medal-bronze"><svg class="award-medal-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 10M25 2h-7l-5 10M7 2l5 10m13-10-5 10"/><circle cx="16" cy="20" r="9"/><path d="m16 15 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg><span class="award-medal-label" aria-label="Bronze"><i aria-hidden="true">B</i><i aria-hidden="true">R</i><i aria-hidden="true">O</i><i aria-hidden="true">N</i><i aria-hidden="true">Z</i><i aria-hidden="true">E</i></span></div><div class="award-copy"><strong>Academy of Chocolate 2022</strong><p>Barra Coco e Café</p></div></li>
+<li class="award-card"><div class="award-badge medal-bronze"><svg class="award-medal-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 10M25 2h-7l-5 10M7 2l5 10m13-10-5 10"/><circle cx="16" cy="20" r="9"/><path d="m16 15 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg><span class="award-medal-label" aria-label="Bronze"><i aria-hidden="true">B</i><i aria-hidden="true">R</i><i aria-hidden="true">O</i><i aria-hidden="true">N</i><i aria-hidden="true">Z</i><i aria-hidden="true">E</i></span></div><div class="award-copy"><strong>Academy of Chocolate 2023</strong><p>Barra Pastelinho de Goiás</p></div></li>
+<li class="award-card"><div class="award-badge medal-silver"><svg class="award-medal-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 10M25 2h-7l-5 10M7 2l5 10m13-10-5 10"/><circle cx="16" cy="20" r="9"/><path d="m16 15 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg><span class="award-medal-label" aria-label="Prata"><i aria-hidden="true">P</i><i aria-hidden="true">R</i><i aria-hidden="true">A</i><i aria-hidden="true">T</i><i aria-hidden="true">A</i></span></div><div class="award-copy"><strong>International Chocolate Awards Americas 2024</strong><p>Barra Coco e Café</p></div></li>
+<li class="award-card"><div class="award-badge medal-silver"><svg class="award-medal-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 10M25 2h-7l-5 10M7 2l5 10m13-10-5 10"/><circle cx="16" cy="20" r="9"/><path d="m16 15 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg><span class="award-medal-label" aria-label="Prata"><i aria-hidden="true">P</i><i aria-hidden="true">R</i><i aria-hidden="true">A</i><i aria-hidden="true">T</i><i aria-hidden="true">A</i></span></div><div class="award-copy"><strong>International Chocolate Awards Americas 2024</strong><p>Barra Ao Leite 55%</p></div></li>
 </ul>
 <p class="fine-print">As medalhas foram conquistadas pelas barras indicadas.</p>
 </div>
 <div class="awards-photos">
 <figure>
-<img alt="Barras C’Alma Coco e Café em embalagem verde ilustrada, entre pedaços de coco." decoding="async" height="1030" loading="lazy" src="assets/coco-cafe.webp" width="688"/>
+<div class="photo-frame"><img alt="Barras C’Alma Coco e Café em embalagem verde ilustrada, entre pedaços de coco." decoding="async" height="1030" loading="lazy" src="assets/coco-cafe.webp" width="688"/></div>
 <figcaption>Coco e Café</figcaption>
 </figure>
 <figure>
-<img alt="Barra C’Alma Pastelinho de Goiás com embalagem ilustrada e pedaços crocantes." decoding="async" height="1030" loading="lazy" src="assets/pastelinho-goias.webp" width="688"/>
+<div class="photo-frame"><img alt="Barra C’Alma Pastelinho de Goiás com embalagem ilustrada e pedaços crocantes." decoding="async" height="1030" loading="lazy" src="assets/pastelinho-goias.webp" width="688"/></div>
 <figcaption>Pastelinho de Goiás</figcaption>
 </figure>
 </div>
@@ -366,7 +402,7 @@
 <h2 id="complementares">Mais opções de presentes</h2>
 <div class="moment-grid">
 <article class="moment">
-<img alt="Caixa Momentos aberta com os três tabletes do Kit Premiados." decoding="async" height="684" loading="lazy" src="assets/kit-premiados.webp" width="1024"/>
+<div class="photo-frame"><img alt="Caixa Momentos aberta com os três tabletes do Kit Premiados." decoding="async" height="684" loading="lazy" src="assets/kit-premiados.webp" width="1024"/></div>
 <div class="moment-copy">
 <p class="kit-name">Kit Premiados</p>
 <h3>Três barras premiadas.</h3>
@@ -387,7 +423,7 @@
 </div>
 </article>
 <article class="moment">
-<img alt="Caixa Momentos aberta com os tabletes do Kit Cerrado." decoding="async" height="684" loading="lazy" src="assets/kit-cerrado.webp" width="1024"/>
+<div class="photo-frame"><img alt="Caixa Momentos aberta com os tabletes do Kit Cerrado." decoding="async" height="684" loading="lazy" src="assets/kit-cerrado.webp" width="1024"/></div>
 <div class="moment-copy">
 <p class="kit-name">Kit Cerrado</p>
 <h3>O sabor do Cerrado.</h3>
@@ -512,4 +548,20 @@
  }
  setup();reduced.addEventListener('change',setup);
  if(!window.ScrollTrigger)window.addEventListener('resize',()=>{measure();render(1)},{passive:true});
-});</script><script defer src="js/micro-parallax-v12.js"></script></body></html>
+});</script><script defer src="js/micro-parallax-v13.js"></script><script>document.addEventListener('DOMContentLoaded',()=>{
+const hero=document.querySelector('.hero-cinematic'),g=window.gsap,ST=window.ScrollTrigger,reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(!g||!ST)return;
+g.registerPlugin(ST);
+let rail=null;
+function resetHero(){if(rail){rail.kill();rail=null;}if(!hero)return;hero.style.setProperty('--hero-gutter','0px');hero.style.setProperty('--hero-radius','0px');hero.style.setProperty('--hero-inset-y','0px');if(reduced.matches)return;
+const render=p=>{const narrow=innerWidth<=800;hero.style.setProperty('--hero-gutter',(p*(narrow?8:Math.min(28,innerWidth*.018))).toFixed(2)+'px');hero.style.setProperty('--hero-radius',(p*(narrow?20:30)).toFixed(2)+'px');hero.style.setProperty('--hero-inset-y',(p*(narrow?3:8)).toFixed(2)+'px');};
+rail=ST.create({trigger:hero,start:'top top',end:()=>'+='+Math.min(320,innerHeight*.35),invalidateOnRefresh:true,onUpdate:s=>render(s.progress),onRefresh:s=>render(s.progress)});render(rail.progress);}
+resetHero();if(reduced.addEventListener)reduced.addEventListener('change',resetHero);
+if(reduced.matches)return;
+document.querySelectorAll('.award-card').forEach(card=>{
+const icon=card.querySelector('.award-medal-icon'),letters=card.querySelectorAll('.award-medal-label i');
+ST.create({trigger:card,start:'top 88%',once:true,onEnter:()=>{
+const tl=g.timeline();tl.fromTo(icon,{scale:.35,opacity:.25},{scale:1,opacity:1,duration:.65,ease:'back.out(2.7)'},0);tl.fromTo(letters,{opacity:0},{opacity:1,duration:.09,stagger:.075,ease:'none'},.13);
+}});
+});
+});</script></body></html>
