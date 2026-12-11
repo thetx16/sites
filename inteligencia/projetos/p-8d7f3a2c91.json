@@ -11,7 +11,7 @@
     "scrolltrigger"
   ],
   "concluidoEm": "2026-12-10",
-  "atualizadoEm": "2026-12-10",
+  "atualizadoEm": "2026-12-11",
   "referencias": [
     {
       "id": "pousada-serra-clara",
@@ -42,6 +42,11 @@
       "id": "ouze-2",
       "uso": "animacao",
       "commit": "e04767d180223ccaf820f6df9c46215577fab3bc"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "card",
+      "commit": "ca0a2a111ec630e236b451f097ca8e61c2654af5"
     }
   ],
   "padroes": [
@@ -104,6 +109,26 @@
     {
       "id": "feedback-cta",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tema-black",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "glassmorphism",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "holofote-cards",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-panoramica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-art-direction-mobile",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -128,6 +153,14 @@
     {
       "data": "2026-12-10",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-11",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-11",
+      "tipo": "assets"
     }
   ],
   "publicadoEm": "2026-12-10"

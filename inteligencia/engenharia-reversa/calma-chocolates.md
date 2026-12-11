@@ -1,9 +1,9 @@
 # C’Alma — Chocolates — Engenharia reversa V2
 
 - ID: `calma-chocolates`
-- Fonte: [código](https://github.com/thetx16/sites/tree/75b2e24532d3e31a5d32115495e132fcdb970b0b/sites-completos/calma-chocolates)
-- Commit: `75b2e24532d3e31a5d32115495e132fcdb970b0b`
-- Árvore: `c0950b91eb2238d0e906377badea42b5a609226b`
+- Fonte: [código](https://github.com/thetx16/sites/tree/e8335244448e7371105998fd170cef23b024f6fa/sites-completos/calma-chocolates)
+- Commit: `e8335244448e7371105998fd170cef23b024f6fa`
+- Árvore: `268e3a0bc8b935b8c2288ad4431f2f89988c98bc`
 - Referência modelada: `pousada-serra-clara`; implementação própria, sem copiar código do template.
 - Perfil: estrutural com motion leve. HTML/CSS/JS; prévia em construção com noindex.
 
@@ -38,3 +38,6 @@ Foco em compra direta: headline identifica kits de Natal, guia de escolha e desc
 
 ## V3 — GSAP local e interações
 Origem: `ouze-2/js/site-v27.js` e `ouze-2/js/vendor/` no commit `e04767d180223ccaf820f6df9c46215577fab3bc`. Reutilizados os três blobs GSAP, ScrollTrigger e ScrollToPlugin 3.13.0, com avisos de licença preservados (120.651 bytes). `js/motion-v3.js` adapta rolagem de âncoras com offset do cabeçalho e cancelamento por gesto; roda suavizada apenas em mouse desktop, toque e deltas pequenos nativos. Entradas únicas sob demanda, deslocamento de 12–22px e opacidade inicial 0,78; hero com sequência breve. FAQ agrupado e detalhes de kits usam altura animada com tratamento de cliques sucessivos e limpeza de estilos. Feedback de pressão sem atrasar CTA. Respeita reduced motion, sem scroll container artificial, sem alterar fotos ou copy. `css/motion-v3.css` evita duplicar as animações CSS da hero e o smooth scroll nativo. Sintaxe do novo JS e identidade textual verificadas; teste real de interação em navegador ainda pendente.
+
+## V4 — Black glass e hero panorâmica
+`css/black-v4.css` aplica paleta black quente, superfícies translúcidas, blur seletivo no cabeçalho e oferta, CTA dourado e contraste tipográfico. `js/spotlight-v4.js` adapta `cards-holofote` (commit ca0a2a111ec630e236b451f097ca8e61c2654af5) com iluminação compartilhada, borda mascarada, IntersectionObserver, atualizações por evento a ~30 fps e estado estático para touch/reduced motion. Sem loop ambiente. Hero IA panorâmica `assets/hero-v4.webp` 1672×941 (188158 bytes); variante recortada `hero-v4-mobile.webp` 1000×736 (107810 bytes), ambas derivadas da imagem escolhida pelo usuário. Picture responsivo a 1050px. Desktop: fotografia integral e gradiente contínuo, copy e oferta à esquerda. Mobile: fotografia acima, fusão inferior com fundo escuro. Recriação ilustrativa; fidelidade dos rótulos não certificada. As fotos reais dos kits e demais seções foram preservadas. GSAP V3, preços e links intactos. Sintaxe e hashes verificados; validação visual em navegador pendente.

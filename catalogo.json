@@ -510,13 +510,17 @@
         "gsap",
         "scrolltrigger",
         "smooth-scroll",
-        "faq"
+        "faq",
+        "dark",
+        "glassmorphism",
+        "spotlight",
+        "hero-panoramica"
       ],
-      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação. V2: copy reduzida em cerca de 40%, headline direta, descrições condensadas e CTAs de compra explícitos; preços, composição dos kits, links e layout preservados. V3: GSAP 3.13.0 local a partir da OUZE-2, ScrollTrigger para entradas, ScrollToPlugin para rolagem, FAQ e conteúdo dos kits com altura animada, feedback de CTA, reduced motion e fallback nativo. Copy e imagens V2 preservadas.",
+      "notes": "Redesign V1 modelado com a referência pousada-serra-clara. Hero fotográfica, navegação flutuante, catálogo editorial, ofertas e FAQ; noindex e depoimentos ocultos até aprovação. V2: copy reduzida em cerca de 40%, headline direta, descrições condensadas e CTAs de compra explícitos; preços, composição dos kits, links e layout preservados. V3: GSAP 3.13.0 local a partir da OUZE-2, ScrollTrigger para entradas, ScrollToPlugin para rolagem, FAQ e conteúdo dos kits com altura animada, feedback de CTA, reduced motion e fallback nativo. Copy e imagens V2 preservadas. V4: hero panorâmica de recriação IA com variação mobile, tema black, superfícies de vidro e holofote dourado adaptado de cards-holofote. Copy, links comerciais, GSAP e fotografias de catálogo preservados.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/calma-chocolates.md",
-        "sourceTree": "c0950b91eb2238d0e906377badea42b5a609226b",
-        "sourceCommit": "75b2e24532d3e31a5d32115495e132fcdb970b0b",
+        "sourceTree": "268e3a0bc8b935b8c2288ad4431f2f89988c98bc",
+        "sourceCommit": "e8335244448e7371105998fd170cef23b024f6fa",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
