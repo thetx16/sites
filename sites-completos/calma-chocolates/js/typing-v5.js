@@ -27,11 +27,17 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
  h.setAttribute('aria-label',original);
  const render=n=>{chars.forEach((ch,i)=>{ch.style.visibility=i<n?'visible':'hidden';});};
  const hero=h.matches('.hero h1');
+ if(hero){
+  const state={n:0};
+  const tween=gs.to(state,{n:chars.length,duration:Math.max(.65,Math.min(1.35,chars.length*.045)),delay:.12,ease:'none',onUpdate:()=>render(Math.floor(state.n)),onComplete:()=>render(chars.length)});
+  entries.push({tween,render,chars});
+  return;
+ }
  const distance=()=>Math.max(120,Math.min(innerHeight*.42,chars.length*9));
  const trigger=ST.create({
   trigger:h,
-  start:hero?-100:'top 96%',
-  end:hero?()=>distance():()=>'+='+distance(),
+  start:'top 96%',
+  end:()=>'+='+distance(),
   invalidateOnRefresh:true,
   onUpdate:self=>render(Math.floor(self.progress*chars.length)),
   onRefresh:self=>render(Math.floor(self.progress*chars.length))
