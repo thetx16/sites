@@ -3,7 +3,7 @@
  */
 (()=>{
  const motion=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
- const selectors=['.hero-offer','.guide-links a','.authority-strip','.kit-layout','.kit-meaning > div','.kit-meaning blockquote','.customization','.craft','.craft-steps li','.awards','.medal-list li','.awards-photos figure','.press-item','.moment','.delivery','.delivery-steps li','.faq details','.closing'];
+ const selectors=['.conditions li','.hero-offer','.guide-links a','.authority-strip','.kit-layout','.kit-meaning > div','.kit-meaning blockquote','.customization','.craft','.craft-steps li','.awards','.medal-list li','.awards-photos figure','.press-item','.moment','.delivery','.delivery-steps li','.faq details','.closing'];
  const cards=[...new Set(document.querySelectorAll(selectors.join(',')))].filter(el=>!el.closest('[hidden]'));
  cards.forEach(el=>el.classList.add('tf-spot'));
  const visible=new Set();
