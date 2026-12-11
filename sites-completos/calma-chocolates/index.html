@@ -32,6 +32,26 @@
 .craft-steps > li > h3{grid-column:2;grid-row:1;min-width:0;width:auto;margin:0;font-size:clamp(22px,2.1vw,30px);line-height:1.13;overflow-wrap:break-word}
 .craft-steps > li > p{grid-column:2;grid-row:2;min-width:0;width:auto;margin:0;font-size:15px;line-height:1.55;overflow-wrap:break-word}
 @media(max-width:800px){.craft-steps > li,.craft-steps > li.tf-spot{grid-template-columns:36px minmax(0,1fr);gap:6px 12px;padding:15px}.craft-steps > li > .craft-step-number{width:34px;height:34px}.craft-steps > li > h3{font-size:23px}.craft-steps > li > p{font-size:14px}}
+</style><style id="delivery-timeline-v11">
+.delivery .delivery-timeline{position:relative;display:grid;gap:18px;padding:0 0 0 48px;list-style:none;--timeline-progress:1}
+.delivery-timeline::before,.delivery-timeline::after{content:"";position:absolute;left:17px;top:38px;bottom:38px;width:2px;border-radius:2px;pointer-events:none}
+.delivery-timeline::before{background:#e7c38e30}
+.delivery-timeline::after{background:linear-gradient(#ffe8bd,#bf8d4e);transform:scaleY(var(--timeline-progress));transform-origin:top;box-shadow:0 0 13px #e7c38e85}
+.delivery .delivery-timeline>li{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:18px;padding:20px;min-height:112px;border:1px solid #e7c38e35;border-radius:18px;background:linear-gradient(135deg,#272019,#171412);overflow:visible}
+.delivery-timeline .timeline-node{position:absolute;left:-48px;top:calc(50% - 18px);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#241b13;border:1px solid #e7c38e80;color:#ffe0ad;font-size:12px;font-weight:700;z-index:2}
+.delivery-timeline .timeline-icon{width:68px;height:68px;display:grid;place-items:center;border:1px solid #e7c38e38;background:radial-gradient(circle at 25% 10%,#e7c38e25,transparent 85%);border-radius:16px;color:#f5d49f}
+.timeline-icon svg{width:48px;height:48px;overflow:visible}
+.delivery .delivery-timeline p{margin:0;line-height:1.5;min-width:0}
+.delivery .delivery-timeline strong{display:block;font-size:19px;margin-bottom:4px;color:#ffe7c0}
+.timeline-step.timeline-active .timeline-node{background:#e7c38e;color:#24180f;box-shadow:0 0 20px #e7c38e55}
+.timeline-step.timeline-active .timeline-icon svg{animation:calma-tl-pop .65s cubic-bezier(.2,.8,.25,1.25) both}
+.timeline-step.timeline-active .tl-anim{transform-box:fill-box;transform-origin:center;animation:calma-tl-float 2.4s ease-in-out infinite}
+.timeline-step.timeline-active .tl-check{stroke-dasharray:25;animation:calma-tl-check 1.2s ease both}
+@keyframes calma-tl-pop{from{opacity:0;transform:scale(.55)}65%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes calma-tl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes calma-tl-check{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
+@media(max-width:800px){.delivery .delivery-timeline{padding-left:36px;gap:12px}.delivery-timeline::before,.delivery-timeline::after{left:12px}.delivery .delivery-timeline>li{grid-template-columns:48px minmax(0,1fr);padding:14px;gap:12px;min-height:92px}.delivery-timeline .timeline-node{left:-36px;width:26px;height:26px;top:calc(50% - 13px)}.delivery-timeline .timeline-icon{width:48px;height:48px;border-radius:12px}.timeline-icon svg{width:36px;height:36px}.delivery .delivery-timeline strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.delivery-timeline *{animation:none!important}}
 </style></head>
 <body id="inicio">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -381,11 +401,7 @@
 <h2 id="entrega-titulo">Seu presente em três passos.</h2>
 <p>Confira o prazo de entrega para sua região antes de comprar.</p>
 </div>
-<ol class="delivery-steps">
-<li><span>1</span><p><strong>Escolha o kit</strong> de sua preferência.</p></li>
-<li><span>2</span><p><strong>Informe o CEP</strong> para consultar frete e prazo.</p></li>
-<li><span>3</span><p><strong>Escolha os sabores</strong> dos tabletes de Natal nas observações do pedido.</p></li>
-</ol>
+<ol class="delivery-steps delivery-timeline"><li class="timeline-step"><div class="timeline-node" aria-hidden="true">01</div><div class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 23h48v30H8zM5 16h54v9H5zM32 16v37"/><g class="tl-anim"><path d="M32 16C15 16 13 4 22 5c6 0 10 11 10 11s4-11 10-11c9-1 7 11-10 11Z"/></g></svg></div><p><strong>Escolha o kit</strong> de sua preferência.</p></li><li class="timeline-step"><div class="timeline-node" aria-hidden="true">02</div><div class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="17" width="50" height="37" rx="5"/><path d="M14 43h36M14 49h22"/><g class="tl-anim"><path d="M32 35s-12-12-12-19a12 12 0 0 1 24 0c0 7-12 19-12 19Z" fill="#211a14"/><circle cx="32" cy="16" r="4"/></g></svg></div><p><strong>Informe o CEP</strong> para consultar frete e prazo.</p></li><li class="timeline-step"><div class="timeline-node" aria-hidden="true">03</div><div class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="tl-anim"><rect x="17" y="6" width="30" height="47" rx="4" transform="rotate(-12 32 32)"/><path d="M17 18h30M17 30h30M17 42h30M32 6v47" transform="rotate(-12 32 32)"/></g><path d="m45 48 5 5 9-12" class="tl-check"/></svg></div><p><strong>Escolha os sabores</strong> dos tabletes de Natal nas observações do pedido.</p></li></ol>
 </section>
 <!-- Perguntas frequentes -->
 <section aria-labelledby="faq-titulo" class="container section-space faq" id="faq">
@@ -439,4 +455,4 @@
 <script defer src="js/vendor/ScrollToPlugin.min.js"></script>
 <script defer src="js/main.js"></script>
 <script defer src="js/motion-v3.js"></script>
-<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script></body></html>
+<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{(()=>{const list=document.querySelector('.delivery-timeline');if(!list||!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=window.gsap,ST=window.ScrollTrigger;g.registerPlugin(ST);list.style.setProperty('--timeline-progress','0');ST.create({trigger:list,start:'top 85%',end:'bottom 55%',onUpdate:s=>list.style.setProperty('--timeline-progress',s.progress),onRefresh:s=>list.style.setProperty('--timeline-progress',s.progress)});list.querySelectorAll('.timeline-step').forEach(el=>{g.fromTo(el,{opacity:.25,y:18},{opacity:1,y:0,duration:1,ease:'none',scrollTrigger:{trigger:el,start:'top 92%',end:'top 72%',scrub:true,onEnter:()=>el.classList.add('timeline-active'),onEnterBack:()=>el.classList.add('timeline-active'),onLeave:()=>el.classList.remove('timeline-active'),onLeaveBack:()=>el.classList.remove('timeline-active')}})});})();});</script></body></html>
