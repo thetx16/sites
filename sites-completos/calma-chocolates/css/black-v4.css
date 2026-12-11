@@ -109,3 +109,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--g
 
 /* Transparent vector brand on dark theme */
 .masthead .brand,.masthead .brand img{background:transparent!important;box-shadow:none!important;border:0!important;mix-blend-mode:normal!important;filter:none!important}
+
+/* Benefit cards — compact glass surfaces with shared golden spotlight. */
+.conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(calc(100% - 2 * var(--gutter)),1280px);margin:24px auto 0;padding:0;border:0;text-align:left;list-style:none}
+.conditions li,.conditions li+li,.conditions li:first-child,.conditions li:nth-child(2){grid-column:auto;display:flex;align-items:center;gap:16px;min-width:0;min-height:104px;padding:20px 24px;border:1px solid #e7c38e38;border-radius:20px;background:linear-gradient(145deg,#292119b8,#171411e8);--spot-radius:240px;--mx:50%;--my:0%}
+.conditions li:first-child::before{content:"";margin:0}
+.conditions li .condition-icon{flex:none;width:46px;height:46px;padding:10px;border:1px solid #e7c38e38;border-radius:13px;background:#e7c38e0c;color:#efcea0}
+.conditions li strong,.conditions li span{display:block}
+.conditions li strong{font-size:clamp(15px,1.35vw,20px);font-weight:600;color:#f4e2c9;line-height:1.25}
+.conditions li span{font-size:13px;line-height:1.4;margin-top:5px;color:#c9bbaa}
+.conditions li:hover{border-color:#e7c38e70}
+@media(max-width:800px){.conditions{grid-template-columns:1fr;gap:10px;margin-top:16px}.conditions li,.conditions li+li,.conditions li:first-child,.conditions li:nth-child(2){min-height:76px;padding:14px 18px;gap:14px}.conditions li .condition-icon{width:42px;height:42px}.conditions li strong{font-size:16px}}
