@@ -52,6 +52,26 @@
 @keyframes calma-tl-check{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
 @media(max-width:800px){.delivery .delivery-timeline{padding-left:36px;gap:12px}.delivery-timeline::before,.delivery-timeline::after{left:12px}.delivery .delivery-timeline>li{grid-template-columns:48px minmax(0,1fr);padding:14px;gap:12px;min-height:92px}.delivery-timeline .timeline-node{left:-36px;width:26px;height:26px;top:calc(50% - 13px)}.delivery-timeline .timeline-icon{width:48px;height:48px;border-radius:12px}.timeline-icon svg{width:36px;height:36px}.delivery .delivery-timeline strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.delivery-timeline *{animation:none!important}}
+
+/* Opaque milestones above a single, geometry-aligned progress rail. */
+.delivery .delivery-timeline{isolation:isolate;--rail-top:56px;--rail-height:260px;--timeline-progress:1}
+.delivery .delivery-timeline::before,.delivery .delivery-timeline::after{top:var(--rail-top);bottom:auto;height:var(--rail-height);left:17px;z-index:0}
+.delivery .delivery-timeline::before{background:#92734b66}
+.delivery .delivery-timeline::after{background:linear-gradient(180deg,#ffedc8,#d6a35e 55%,#bb8646);box-shadow:0 0 12px #e7c38e85}
+.delivery .delivery-timeline>li{z-index:1;--step-fill:0%;--step-energy:0;opacity:1!important;transform:none!important;background:linear-gradient(105deg,#78552e 0%,#51371f 55%,#3d2a1b 100%) left center / var(--step-fill) 100% no-repeat,linear-gradient(135deg,#272019,#171412);border-color:#d2a36555;transition:border-color .2s}
+.delivery .delivery-timeline>li:first-child{--step-fill:100%;--step-energy:1}
+.delivery .delivery-timeline .timeline-node{z-index:4;isolation:isolate;left:-49px;background:#211a14;color:#f5d6a7;border:1px solid #c59c64;box-shadow:0 0 0 3px #1b1713;opacity:1}
+.delivery .delivery-timeline .timeline-node::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(145deg,#ffe8b9,#d7a35e 65%,#bc8341);opacity:0;transition:opacity .18s}
+.delivery .delivery-timeline>li:first-child .timeline-node::before,.delivery .delivery-timeline>li.timeline-complete .timeline-node::before{opacity:1}
+.delivery .delivery-timeline>li:first-child .timeline-node,.delivery .delivery-timeline>li.timeline-complete .timeline-node{color:#25190e;border-color:#ffe2a7;box-shadow:0 0 0 3px #1b1713,0 0 16px #dba45d65}
+.delivery .delivery-timeline>li.timeline-complete{border-color:#edc183a0}
+.delivery .delivery-timeline .timeline-icon,.delivery .delivery-timeline p{position:relative;z-index:1;opacity:calc(.78 + .22 * var(--step-energy));transition:opacity .15s}
+.delivery .delivery-timeline .timeline-icon{background:linear-gradient(145deg,#c89a5a26,#251b141a);border-color:#e7c38e66;color:#ffe2ab}
+.delivery .delivery-timeline p{color:#f2e6d6}
+.delivery .delivery-timeline strong{color:#fff1d7}
+.timeline-step.timeline-active .tl-anim{animation-iteration-count:2}
+@media(max-width:800px){.delivery .delivery-timeline::before,.delivery .delivery-timeline::after{left:12px}.delivery .delivery-timeline .timeline-node{left:-37px}}
+@media(prefers-reduced-motion:reduce){.delivery .delivery-timeline>li,.delivery .delivery-timeline .timeline-node::before{transition:none}}
 </style><style id="micro-parallax-v12">
 /* Only image surfaces move; cards, labels and sticky containers stay fixed. */
 .calma-micro-frame{overflow:clip}
@@ -462,4 +482,34 @@
 <script defer src="js/vendor/ScrollToPlugin.min.js"></script>
 <script defer src="js/main.js"></script>
 <script defer src="js/motion-v3.js"></script>
-<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{(()=>{const list=document.querySelector('.delivery-timeline');if(!list||!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=window.gsap,ST=window.ScrollTrigger;g.registerPlugin(ST);list.style.setProperty('--timeline-progress','0');ST.create({trigger:list,start:'top 85%',end:'bottom 55%',onUpdate:s=>list.style.setProperty('--timeline-progress',s.progress),onRefresh:s=>list.style.setProperty('--timeline-progress',s.progress)});list.querySelectorAll('.timeline-step').forEach(el=>{g.fromTo(el,{opacity:.25,y:18},{opacity:1,y:0,duration:1,ease:'none',scrollTrigger:{trigger:el,start:'top 92%',end:'top 72%',scrub:true,onEnter:()=>el.classList.add('timeline-active'),onEnterBack:()=>el.classList.add('timeline-active'),onLeave:()=>el.classList.remove('timeline-active'),onLeaveBack:()=>el.classList.remove('timeline-active')}})});})();});</script><script defer src="js/micro-parallax-v12.js"></script></body></html>
+<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{
+ const list=document.querySelector('.delivery-timeline');if(!list)return;
+ const steps=Array.from(list.querySelectorAll('.timeline-step'));if(!steps.length)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let centers=[],trigger=null;
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ function measure(){
+  centers=steps.map(el=>el.offsetTop+el.offsetHeight/2);
+  list.style.setProperty('--rail-top',centers[0]+'px');
+  list.style.setProperty('--rail-height',Math.max(1,centers[centers.length-1]-centers[0])+'px');
+ }
+ function render(progress){
+  const first=centers[0],last=centers[centers.length-1],head=first+(last-first)*clamp(progress);
+  list.style.setProperty('--timeline-progress',clamp(progress));
+  steps.forEach((el,i)=>{
+   const fill=i===0?1:clamp((head-centers[i-1])/Math.max(1,centers[i]-centers[i-1]));
+   el.style.setProperty('--step-fill',(fill*100).toFixed(2)+'%');
+   el.style.setProperty('--step-energy',fill.toFixed(3));
+   el.classList.toggle('timeline-complete',fill>=.999);
+   el.classList.toggle('timeline-active',fill>=.999&&!reduced.matches);
+  });
+ }
+ function setup(){
+  measure();if(trigger){trigger.kill();trigger=null;}
+  if(reduced.matches||!window.ScrollTrigger){render(1);return;}
+  trigger=window.ScrollTrigger.create({trigger:list,start:()=> 'top+='+centers[0]+' 76%',end:()=> 'top+='+centers[centers.length-1]+' 76%',invalidateOnRefresh:true,onRefreshInit:measure,onRefresh:s=>render(s.progress),onUpdate:s=>render(s.progress)});
+  render(trigger.progress);
+ }
+ setup();reduced.addEventListener('change',setup);
+ if(!window.ScrollTrigger)window.addEventListener('resize',()=>{measure();render(1)},{passive:true});
+});</script><script defer src="js/micro-parallax-v12.js"></script></body></html>
