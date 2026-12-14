@@ -1,1 +1,0 @@
-'use strict';try{const name=sessionStorage.getItem('trier_demo_first_name');sessionStorage.removeItem('trier_demo_first_name');if(name){const heading=document.getElementById('tyH');const em=heading.querySelector('em');heading.replaceChildren(document.createTextNode('Obrigada, '+name+'. '),em);}}catch{}
