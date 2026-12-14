@@ -38,7 +38,7 @@ function init(){
   const hash=a.getAttribute('href'),target=targetFor(hash);
   if(!target||!document.getElementById('smooth-content').contains(target))return;
   e.preventDefault();
-  if(hash!==location.hash)history.pushState(null,'',hash);
+  if(hash!==location.hash)history.pushState(null,'',location.pathname+location.search+hash);
   if(!target.matches('a,button,input,select,textarea,[tabindex]'))target.setAttribute('tabindex','-1');
   const before=smoother.scrollTop();target.focus({preventScroll:true});
   smoother.scrollTop(before);
