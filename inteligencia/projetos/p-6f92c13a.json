@@ -60,11 +60,16 @@
     {
       "id": "pitch-assimetrico",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tipografia-display-tematica",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
     "svg",
-    "vistas-2d"
+    "vistas-2d",
+    "fonte"
   ],
   "revisoes": [
     {
@@ -74,6 +79,10 @@
     {
       "data": "2026-12-15",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "refinamento-visual"
     }
   ]
 }
