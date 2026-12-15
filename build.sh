@@ -47,6 +47,8 @@ for item in assets css js; do cp -R "$src/helena-duarte/$item" "portfolio/helena
 # Publish C'Alma V1 (runtime only).
 mkdir -p portfolio/calma-chocolates
 cp "$src/calma-chocolates/index.html" "portfolio/calma-chocolates/"
+mkdir -p portfolio/calma-chocolates/ab
+cp "$src/calma-chocolates/ab/index.html" "portfolio/calma-chocolates/ab/"
 for item in assets css js; do cp -R "$src/calma-chocolates/$item" "portfolio/calma-chocolates/"; done
 
 # Publish Creatine Interactive (runtime only).
