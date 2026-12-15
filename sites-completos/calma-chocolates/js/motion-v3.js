@@ -71,6 +71,7 @@ function settle(d,open){
  const prev=active.get(d);
  if(prev){active.delete(d);prev.tween?.kill();}
  d.open=open;
+ d.removeAttribute('data-accordion-closing');
  d.classList.remove('is-accordion-moving');
  d.style.removeProperty('height');d.style.removeProperty('overflow');
  refresh();
@@ -80,6 +81,7 @@ function animateDetails(d,opening){
  const start=d.getBoundingClientRect().height;
  if(previous){active.delete(d);previous.tween?.kill();}
  if(reduced.matches){settle(d,opening);return;}
+ d.toggleAttribute('data-accordion-closing',!opening);
  d.classList.add('is-accordion-moving');
  d.style.height='auto';d.style.overflow='hidden';
  d.open=opening;
