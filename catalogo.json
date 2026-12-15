@@ -640,15 +640,20 @@
         "produto",
         "modelagem-procedural",
         "glb",
-        "fallback"
+        "fallback",
+        "rotacao-3-eixos",
+        "pan",
+        "zoom",
+        "amostragem-superficie",
+        "densidade-adaptativa"
       ],
-      "notes": "Piloto conceitual V1 inspirado em avatar-particulas. Geometria procedural de revolução e textura aproximada de quatro fotografias; 66 mil pontos XYZ/normais/RGB. Tracking, giro, iluminação, montagem e dispersão implementados; sem morph entre objetos. Dimensões estimadas, validação visual e WebGL em hardware real pendentes.",
+      "notes": "Piloto conceitual V1 inspirado em avatar-particulas. Geometria procedural de revolução e textura aproximada de quatro fotografias; 66 mil pontos XYZ/normais/RGB. Tracking, giro, iluminação, montagem e dispersão implementados; sem morph entre objetos. Dimensões estimadas, validação visual e WebGL em hardware real pendentes. V2: amostragem real do GLB em até 330 mil pontos, rotação livre horizontal/vertical/lateral, deslocamento e zoom, controle de densidade e pontos, presets de vistas, interação por mouse e toque. Ainda em validação.",
       "sourcePath": "secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md",
       "technicalStudy": {
         "path": "efeitos/efeitos-3d/baly-3d-particulas/README.md",
         "scope": "piloto-modelagem-procedural-textura-fotografica-point-cloud-webgl",
         "status": "em-validacao",
-        "version": 1
+        "version": 2
       }
     }
   ],

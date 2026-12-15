@@ -94,9 +94,9 @@ mkdir -p portfolio/secoes/hero/avatar-particulas
 cp "secoes/hero/avatar-particulas/index.html" "portfolio/secoes/hero/avatar-particulas/"
 cp -R "secoes/hero/avatar-particulas/assets" "portfolio/secoes/hero/avatar-particulas/"
 
-# Publish BALY particle pilot (standalone WebGL demo; model masters remain in source).
+# Publish BALY particle pilot V2 (runtime, GLB and fallback).
 mkdir -p portfolio/efeitos/efeitos-3d/baly-3d-particulas
-cp "efeitos/efeitos-3d/baly-3d-particulas/index.html" "portfolio/efeitos/efeitos-3d/baly-3d-particulas/"
+for file in index.html particle-viewer.js sample-glb.js baly-prototipo.glb preview-frente.webp; do cp "efeitos/efeitos-3d/baly-3d-particulas/$file" "portfolio/efeitos/efeitos-3d/baly-3d-particulas/"; done
 
 node biblioteca/update-dates.cjs
 
