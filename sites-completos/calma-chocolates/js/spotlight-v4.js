@@ -61,7 +61,7 @@
  .calma-hero-light rect{fill:none;stroke-linecap:round;stroke-linejoin:round}
  .calma-hero-light .hero-light-trail{animation:calma-perimeter-travel 8s linear infinite;animation-play-state:paused}
  .calma-hero-light.is-lit .hero-light-trail{animation-play-state:running}
- @keyframes calma-perimeter-travel{from{stroke-dashoffset:var(--dash-start)}to{stroke-dashoffset:calc(var(--dash-start) - 100)}}
+ @keyframes calma-perimeter-travel{from{stroke-dashoffset:var(--dash-start)}to{stroke-dashoffset:var(--dash-end)}}
  @media(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.calma-hero-light{display:none!important}.calma-hero-light .hero-light-trail{animation:none!important}}
  `;
  function make(){
@@ -70,7 +70,7 @@
   layer=document.createElement('div');layer.className='calma-hero-light';layer.setAttribute('aria-hidden','true');
   for(const name of ['hero-light-glow','hero-light-rim']){const el=document.createElement('div');el.className=name;layer.append(el)}
   svg=document.createElementNS(ns,'svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('preserveAspectRatio','none');
-  function path(color,width,opacity,length,start){const el=document.createElementNS(ns,'rect');el.setAttribute('pathLength','100');el.setAttribute('stroke',color);el.setAttribute('stroke-width',width);el.setAttribute('opacity',opacity);if(length){el.setAttribute('class','hero-light-trail');el.setAttribute('stroke-dasharray',length+' '+(100-length));el.style.setProperty('--dash-start',String(start));el.setAttribute('stroke-dashoffset',String(start))}svg.append(el);paths.push(el)}
+  function path(color,width,opacity,length,start){const el=document.createElementNS(ns,'rect');el.setAttribute('pathLength','100');el.setAttribute('stroke',color);el.setAttribute('stroke-width',width);el.setAttribute('opacity',opacity);if(length){el.setAttribute('class','hero-light-trail');el.setAttribute('stroke-dasharray',length+' '+(100-length));el.style.setProperty('--dash-start',start+'px');el.style.setProperty('--dash-end',(start-100)+'px');el.setAttribute('stroke-dashoffset',String(start))}svg.append(el);paths.push(el)}
   path('#e8bd7b',1,.32,0,0);
   path('#d69847',5,.12,18,0);
   path('#c58a45',2,.46,18,0);
