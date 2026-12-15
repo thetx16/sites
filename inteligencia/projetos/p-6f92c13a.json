@@ -26,10 +26,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "profundidade-2-5d",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "head-tracking-regional",
       "aprovacao": "nao-confirmada"
     },
@@ -64,6 +60,26 @@
     {
       "id": "tipografia-display-tematica",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "nuvem-volumetrica-procedural",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "interpolacao-poses-anatomicas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "sorriso-por-regiao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hit-regions-projetadas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "geometria-oral-volumetrica",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -83,6 +99,10 @@
     {
       "data": "2026-12-15",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "animacao"
     }
   ]
 }
