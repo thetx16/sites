@@ -102,6 +102,10 @@ for file in index.html particle-viewer.js sample-glb.js baly-prototipo.glb previ
 mkdir -p portfolio/secoes/hero/stitch-particulas
 cp secoes/hero/stitch-particulas/index.html portfolio/secoes/hero/stitch-particulas/
 
+# Publish independent ZIKI particle playground.
+mkdir -p portfolio/secoes/hero/ziki-particle-lab
+cp secoes/hero/ziki-particle-lab/index.html portfolio/secoes/hero/ziki-particle-lab/
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.
