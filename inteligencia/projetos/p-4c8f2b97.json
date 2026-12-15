@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "p-4c8f2b97",
-  "status": "concluido",
+  "status": "publicado",
   "nivel": "dinamico",
   "stack": [
     "html",
@@ -9,7 +9,7 @@
     "javascript"
   ],
   "concluidoEm": "2026-12-09",
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-15",
   "referencias": [
     {
       "id": "fastnet",
@@ -20,39 +20,75 @@
   "padroes": [
     {
       "id": "hero-fotografica",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "cta-duplo",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "header-sticky",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "faixa-de-prova",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "cards-responsivos",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "scroll-progress-raf",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "reveal-intersection-observer",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "scroll-snap",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "reduced-motion",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "hero-picture-responsivo",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "cta-sheen",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "timeline-progressiva",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "faq-sticky",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "faq-details-animado",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "menu-secao-ativa",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "mascara-telefone",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "validacao-formulario",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "webp",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "lazy-loading",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "fontes-locais",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "noindex-demonstracao",
+      "aprovacao": "explicita"
     }
   ],
   "assetsTipos": [
@@ -65,6 +101,23 @@
     {
       "data": "2026-12-09",
       "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "estrutura"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "publicacao"
     }
-  ]
+  ],
+  "publicadoEm": "2026-12-15"
 }
