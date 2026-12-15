@@ -39,7 +39,7 @@
  if(motion.addEventListener)motion.addEventListener('change',reset);else motion.addListener(reset);
 })();
 
-/* C'Alma — docked hero spotlight and traveling gold perimeter, A/B shared.
+/* C'Alma — docked hero spotlight with static rim, A/B shared.
  * Desktop only; native scroll and original hero pin/scale stay untouched. */
 (()=>{
  'use strict';
@@ -59,10 +59,7 @@
  .calma-hero-light .hero-light-rim{padding:2px;background:radial-gradient(circle 280px at var(--hx) var(--hy),#fff4d8,#e9ba72a6 33%,transparent 82%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
  .calma-hero-light svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
  .calma-hero-light rect{fill:none;stroke-linecap:round;stroke-linejoin:round}
- .calma-hero-light .hero-light-trail{animation:calma-perimeter-travel 8s linear infinite;animation-play-state:paused}
- .calma-hero-light.is-lit .hero-light-trail{animation-play-state:running}
- @keyframes calma-perimeter-travel{from{stroke-dashoffset:var(--dash-start)}to{stroke-dashoffset:var(--dash-end)}}
- @media(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.calma-hero-light{display:none!important}.calma-hero-light .hero-light-trail{animation:none!important}}
+ @media(max-width:900px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.calma-hero-light{display:none!important}}
  `;
  function make(){
   if(layer)return;
@@ -70,13 +67,8 @@
   layer=document.createElement('div');layer.className='calma-hero-light';layer.setAttribute('aria-hidden','true');
   for(const name of ['hero-light-glow','hero-light-rim']){const el=document.createElement('div');el.className=name;layer.append(el)}
   svg=document.createElementNS(ns,'svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('preserveAspectRatio','none');
-  function path(color,width,opacity,length,start){const el=document.createElementNS(ns,'rect');el.setAttribute('pathLength','100');el.setAttribute('stroke',color);el.setAttribute('stroke-width',width);el.setAttribute('opacity',opacity);if(length){el.setAttribute('class','hero-light-trail');el.setAttribute('stroke-dasharray',length+' '+(100-length));el.style.setProperty('--dash-start',start+'px');el.style.setProperty('--dash-end',(start-100)+'px');el.setAttribute('stroke-dashoffset',String(start))}svg.append(el);paths.push(el)}
-  path('#e8bd7b',1,.32,0,0);
-  path('#d69847',5,.12,18,0);
-  path('#c58a45',2,.46,18,0);
-  path('#e2ae61',2.4,.68,12,-6);
-  path('#ffd999',2.7,.88,7,-11);
-  path('#fff4d9',2.1,1,2,-16);
+  function path(color,width,opacity){const el=document.createElementNS(ns,'rect');el.setAttribute('stroke',color);el.setAttribute('stroke-width',width);el.setAttribute('opacity',opacity);svg.append(el);paths.push(el)}
+  path('#e8bd7b',1,.32);
   layer.append(svg);hero.append(layer);
  }
  function geometry(){const w=hero.clientWidth,h=hero.clientHeight;if(w<4||h<4)return;
