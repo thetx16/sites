@@ -708,9 +708,13 @@
         "skinning",
         "3d",
         "orbit-camera",
-        "skeletal-animation"
+        "skeletal-animation",
+        "motion-hub",
+        "storytelling",
+        "keyframe-curves",
+        "secondary-motion"
       ],
-      "notes": "V2: malha 3D fechada, 52.533 vértices, 17 articulações, skinning e partículas vinculadas à superfície, expressões geométricas aproximadas, câmera orbital e fallback Canvas. Teste WebGL2 real e fidelidade anatômica pendentes. V1 preservada em index-v1.html."
+      "notes": "V3: preserva a malha 3D rigada da V2, com movimentos em fases, antecipação, gestos, salto, movimentos secundários das orelhas, piscada temporária e storytelling opcional. Validação anatômica e WebGL2 real pendentes."
     }
   ],
   "categories": [
