@@ -555,6 +555,27 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "deslize-para-confirmar",
+      "title": "Deslize para confirmar — CTA interativo",
+      "category": "componentes/botoes",
+      "path": "componentes/botoes/deslize-para-confirmar",
+      "preview": "/componentes/botoes/deslize-para-confirmar/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "cta",
+        "slide-to-confirm",
+        "drag",
+        "pointer-events",
+        "gradiente",
+        "shimmer",
+        "feedback",
+        "acessibilidade"
+      ],
+      "notes": "Implementação independente do padrão de interação, sem inclusão do código de terceiros. Prévia sem destino comercial."
     }
   ],
   "categories": [
