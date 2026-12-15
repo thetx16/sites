@@ -9,3 +9,8 @@ WebGL 1 / GLSL, buffer de 160.000 pontos, 46.000 iniciais no mobile; redução a
 
 ## Validação
 Conferir carregamento WebGL, fidelidade do desenho, movimento da cabeça e junção no pescoço, toque, fallback, FPS e qualidade visual em aparelhos reais. Em construção até aprovação explícita; sem alegações de benchmark.
+
+## V2 — refinamento de tracking
+- Alvo relativo ao centro projetado do rosto, em vez do centro da viewport; iluminação continua respondendo à viewport.
+- Yaw ±33°, pitch assimétrico: até 19° para cima e 33° para baixo (V1: ±11°). Suavização exponencial mais responsiva (11 s⁻¹ para cabeça; 8 s⁻¹ para luz). Corpo e geometria preservados; centralização reinicia ambos os alvos.
+- Sintaxe JavaScript e valores-alvo em amostras verticais conferidos estaticamente. Validação visual do pescoço e movimento em navegador permanece pendente.
