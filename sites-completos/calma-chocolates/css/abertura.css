@@ -1,0 +1,15 @@
+/* CAlma - abertura cinematográfica */
+.calma-intro{display:none;position:fixed;inset:0;z-index:2147483000;pointer-events:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#32231a 0%,#17110e 43%,#0b0a09 80%);opacity:1;visibility:visible}
+html.calma-intro-pending .calma-intro,html.calma-intro-playing .calma-intro{display:grid}
+.calma-intro-logo{width:clamp(190px,36vw,440px);max-width:75vw;opacity:1;transform:scale(.96)}
+.calma-intro-logo svg{width:100%;height:auto;display:block;overflow:visible}
+.calma-intro-trace{stroke-dasharray:1;stroke-dashoffset:1;animation:calma-intro-draw var(--duration) cubic-bezier(.35,.1,.4,1) var(--delay) both}
+.calma-intro-fill{opacity:0;animation:calma-intro-ink .45s ease 1.32s both}
+html.calma-intro-playing .calma-intro{animation:calma-intro-reveal .72s cubic-bezier(.3,.1,.25,1) 1.8s both}
+html.calma-intro-playing .calma-intro-logo{animation:calma-intro-lift .72s ease 1.8s both}
+html.calma-intro-pending .hero.hero-cinematic .hero-art picture{animation-play-state:paused}
+@keyframes calma-intro-draw{to{stroke-dashoffset:0}}
+@keyframes calma-intro-ink{to{opacity:1}}
+@keyframes calma-intro-reveal{to{opacity:0;visibility:hidden}}
+@keyframes calma-intro-lift{to{opacity:0;transform:scale(1.08);filter:blur(3px)}}
+@media(prefers-reduced-motion:reduce){.calma-intro{display:none!important}html.calma-intro-pending .hero.hero-cinematic .hero-art picture{animation-play-state:running}}
