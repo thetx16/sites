@@ -25,31 +25,11 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "profundidade-2-5d",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "recortes-referencia-visual",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "morph-posicoes-cores",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "correspondencia-morton",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "tracking-regional",
       "aprovacao": "nao-confirmada"
     },
     {
       "id": "estados-personagem",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "vistas-discretas",
       "aprovacao": "nao-confirmada"
     },
     {
@@ -59,16 +39,53 @@
     {
       "id": "densidade-ajustavel",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "malha-volumetrica-conectada",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "rigging-hierarquico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "skinning-por-pesos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "amostragem-baricentrica-fixa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "animacao-articular",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "deformacao-facial-geometrica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "camera-orbital",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fallback-canvas-zbuffer",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
     "webp",
-    "vistas-2d"
+    "vistas-2d",
+    "modelo-3d"
   ],
   "revisoes": [
     {
       "data": "2026-12-15",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "animacao"
     }
   ]
 }
