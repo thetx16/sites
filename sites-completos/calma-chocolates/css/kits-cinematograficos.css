@@ -1,0 +1,18 @@
+
+/* CAlma — cena de produto, layout final estável. */
+.feature-kits .kit .kit-mini-lp,.feature-kits .kit-identidades .kit-mini-lp,.moment-grid>.kit-mini-lp{grid-template-areas:"scene scene" "contents contents" "purchase purchase"}
+.kit-mini-lp>.kit-scene-shell{grid-area:scene;min-width:0;position:relative;width:100%;align-self:start}
+.kit-scene-stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"photo copy";gap:clamp(22px,3.2vw,42px);align-items:center;position:relative;width:100%;min-width:0}
+.kit-identidades .kit-scene-stage{grid-template-areas:"copy photo"}
+.moment .kit-scene-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.kit-scene-stage>.kit-photo,.kit-scene-stage>.photo-frame{grid-area:photo;position:relative;top:auto;align-self:center;margin:0;min-width:0}
+.kit-scene-stage>.photo-frame{aspect-ratio:1024/684;border:1px solid #e7c38e22;box-shadow:0 12px 30px #0005}
+.kit-scene-stage>.kit-copy,.kit-scene-stage>.moment-copy{grid-area:copy;max-width:none;padding:0;min-width:0}
+.kit-scene-stage.is-scene-managed .photo-frame{transform-origin:50% 50%;position:relative;z-index:2;transform:translate3d(var(--kit-x,0px),0,0) scale(var(--kit-scale,1));opacity:var(--kit-photo-alpha,1)}
+.kit-scene-stage.is-scene-managed>.kit-copy,.kit-scene-stage.is-scene-managed>.moment-copy{opacity:var(--kit-copy-alpha,1);transform:translate3d(var(--kit-copy-x,0px),var(--kit-copy-y,0px),0)}
+.kit-scene-stage.is-scene-managed figcaption{opacity:var(--kit-copy-alpha,1)}
+.kit-scene-stage.is-scene-managed .photo-frame{overflow:hidden!important}
+.kit-scene-stage.is-scene-managed{isolation:isolate}
+@media(max-width:900px){.feature-kits .kit .kit-mini-lp,.feature-kits .kit-identidades .kit-mini-lp,.moment-grid>.kit-mini-lp{grid-template-areas:"scene" "contents" "purchase"}.kit-scene-stage,.kit-identidades .kit-scene-stage,.moment .kit-scene-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";gap:22px}}
+@media(max-width:600px){.kit-scene-stage{gap:18px}.kit-scene-stage>.kit-copy,.kit-scene-stage>.moment-copy{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){.kit-scene-stage.is-scene-managed .photo-frame,.kit-scene-stage.is-scene-managed>.kit-copy,.kit-scene-stage.is-scene-managed>.moment-copy{opacity:1!important;transform:none!important}.kit-scene-stage figcaption{opacity:1!important}}
