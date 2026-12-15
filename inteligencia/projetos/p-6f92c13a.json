@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "p-6f92c13a",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg",
+    "webgl"
+  ],
+  "concluidoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-15",
+  "publicadoEm": "2026-12-15",
+  "referencias": [
+    {
+      "id": "avatar-particulas",
+      "uso": "animacao",
+      "commit": "42211105e999b413ac840486675922516ab6688c"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "point-cloud",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "profundidade-2-5d",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "head-tracking-regional",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "iluminacao-cursor",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "montagem-particulas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "densidade-adaptativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fallback-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "svg",
+    "vistas-2d"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-15",
+      "tipo": "publicacao"
+    }
+  ]
+}
