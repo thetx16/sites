@@ -1,0 +1,25 @@
+/* C'Alma — slide-to-shop, inspired by the supplied interaction. */
+.kit-mini-lp .purchase .calma-slide.slide-ready{--slide-h:60px;--slide-x:0px;--slide-p:0;position:relative;isolation:isolate;display:block;flex:0 1 328px;width:328px;max-width:100%;min-width:0;height:var(--slide-h);padding:0;border:1px solid #e7c38e66;border-radius:999px;background:#171310;color:#f9e9d2;box-shadow:inset 0 2px 8px #0008,0 8px 24px #b98b5020;text-decoration:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.calma-slide .slide-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--slide-x) + var(--slide-h));max-width:100%;border-radius:inherit;background:linear-gradient(110deg,#9e6b37,#d5a76c 58%,#f7d6a1);pointer-events:none;transition:background .25s}
+.calma-slide .slide-label,.calma-slide .slide-confirm{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:inherit;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none}
+.calma-slide .slide-label{left:calc(var(--slide-h) + 6px);right:14px;opacity:clamp(0,calc(1 - var(--slide-p)*2.4),1);transform:translateX(calc(var(--slide-p)*18px))}
+.calma-slide .slide-shimmer{color:#e1c5a0;background:linear-gradient(105deg,#e1c5a0 35%,#fff8e9 49%,#e1c5a0 65%) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:calma-slide-shine 2.8s linear infinite}
+.calma-slide .slide-confirm{left:12px;right:calc(var(--slide-h) + 6px);opacity:0;transform:translateY(5px);color:#2d1b0c;transition:opacity .24s,transform .3s}
+.calma-slide .slide-knob{position:absolute;z-index:3;left:5px;top:5px;width:calc(var(--slide-h) - 12px);height:calc(var(--slide-h) - 12px);display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff0d1,#e7c38e 65%,#c99759);color:#382213;box-shadow:0 2px 5px #0006,0 6px 16px #0005;transform:translateX(var(--slide-x));pointer-events:none}
+.calma-slide .slide-knob svg{grid-area:1/1;width:23px;height:23px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:opacity .2s,stroke-dashoffset .35s}
+.calma-slide .slide-check{stroke-dasharray:24;stroke-dashoffset:24;opacity:0}
+.calma-slide.slide-drag{cursor:grabbing}.calma-slide.slide-drag .slide-knob svg{scale:.92}
+.calma-slide.slide-done{cursor:default;box-shadow:0 0 0 1px #edc58d,0 7px 24px #e9ba7660}
+.calma-slide.slide-done .slide-fill{background:linear-gradient(100deg,#c89656,#f6dbb1)}
+.calma-slide.slide-done .slide-confirm{opacity:1;transform:translateY(0)}
+.calma-slide.slide-done .slide-label,.calma-slide.slide-done .slide-arrow{opacity:0}
+.calma-slide.slide-done .slide-check{opacity:1;stroke-dashoffset:0}
+.calma-slide.slide-done .slide-knob svg.slide-check{animation:calma-slide-pop .5s ease both}
+.calma-slide:focus-visible{outline:2px solid #ffe1ac;outline-offset:4px}
+.calma-slide-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover){.calma-slide:not(.slide-done):hover .slide-arrow{animation:calma-slide-arrow 1.05s ease-in-out infinite}}
+@keyframes calma-slide-shine{to{background-position:-120% 0}}
+@keyframes calma-slide-arrow{50%{translate:3px 0}}
+@keyframes calma-slide-pop{40%{scale:1.2}}
+@media(max-width:600px){.kit-mini-lp .purchase .calma-slide.slide-ready{width:100%;flex:none;--slide-h:58px}.calma-slide .slide-label,.calma-slide .slide-confirm{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.calma-slide *{animation:none!important;transition:none!important}}
