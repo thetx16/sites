@@ -25,7 +25,8 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id],.kit-scene-stage .mom
   });node.replaceWith(fragment);
  });
  h.setAttribute('aria-label',original);
- const render=n=>{chars.forEach((ch,i)=>{ch.style.visibility=i<n?'visible':'hidden';});};
+ let shown=0;
+ const render=n=>{n=Math.max(0,Math.min(chars.length,Math.floor(n)));if(n>shown){for(let i=shown;i<n;i++)chars[i].style.visibility='visible'}else if(n<shown){for(let i=n;i<shown;i++)chars[i].style.visibility='hidden'}shown=n;};
  const hero=h.matches('.hero h1');
  if(hero){
   const state={n:0};const entry={tween:null,render,chars};entries.push(entry);

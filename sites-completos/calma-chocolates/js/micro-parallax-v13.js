@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)');
 const selectors='.guide-photo img,.photo-frame img,.kit-photo > img,.moment > img,.awards-photos figure img,.carousel img,.carrossel img,.swiper-slide img,.splide__slide img,[data-carousel] img';
 const items=Array.from(new Set(document.querySelectorAll(selectors))).filter(img=>!img.closest('[hidden]')).map(img=>({img,frame:img.parentElement,x:0,y:0,tx:0,ty:0}));
 if(!items.length)return;
@@ -35,8 +35,8 @@ function paint(){
  if(moving)queue();
 }
 function resetItem(i){i.x=i.y=i.tx=i.ty=0;i.img.style.removeProperty('--calma-px');i.img.style.removeProperty('--calma-py')}
-const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{for(const e of entries){const i=items.find(a=>a.frame===e.target);if(!i)continue;if(e.isIntersecting)visible.add(i);else{visible.delete(i);resetItem(i)}}queue()},{rootMargin:'80px'}):null;
-function setup(){enabled=!reduced.matches;pointer=null;for(const i of items){i.img.classList.toggle('calma-micro-image',enabled);i.frame.classList.toggle('calma-micro-frame',enabled);resetItem(i);if(!observer)visible.add(i)}if(enabled)queue();else if(raf){cancelAnimationFrame(raf);raf=0}}
+const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{for(const e of entries){const i=items.find(a=>a.frame===e.target);if(!i)continue;if(e.isIntersecting)visible.add(i);else{visible.delete(i);if(enabled)resetItem(i)}}queue()},{rootMargin:'80px'}):null;
+function setup(){enabled=!reduced.matches&&fine.matches;pointer=null;for(const i of items){i.img.classList.toggle('calma-micro-image',enabled);i.frame.classList.toggle('calma-micro-frame',enabled);resetItem(i);if(!observer)visible.add(i)}if(enabled)queue();else if(raf){cancelAnimationFrame(raf);raf=0}}
 if(observer)items.forEach(i=>observer.observe(i.frame));
 document.addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};queue()},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{pointer=null;queue()},{passive:true});
