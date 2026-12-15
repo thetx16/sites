@@ -28,9 +28,9 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
  const render=n=>{chars.forEach((ch,i)=>{ch.style.visibility=i<n?'visible':'hidden';});};
  const hero=h.matches('.hero h1');
  if(hero){
-  const state={n:0};
-  const tween=gs.to(state,{n:chars.length,duration:Math.max(.65,Math.min(1.35,chars.length*.045)),delay:.12,ease:'none',onUpdate:()=>render(Math.floor(state.n)),onComplete:()=>render(chars.length)});
-  entries.push({tween,render,chars});
+  const state={n:0};const entry={tween:null,render,chars};entries.push(entry);
+  const play=()=>{if(reduced.matches){render(chars.length);return;}entry.tween=gs.to(state,{n:chars.length,duration:Math.max(.65,Math.min(1.35,chars.length*.045)),delay:.12,ease:'none',onUpdate:()=>render(Math.floor(state.n)),onComplete:()=>render(chars.length)});};
+  if(document.documentElement.classList.contains('calma-intro-pending'))window.addEventListener('calma:intro-reveal',play,{once:true});else play();
   return;
  }
  const distance=()=>Math.max(120,Math.min(innerHeight*.42,chars.length*9));
