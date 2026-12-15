@@ -13,3 +13,11 @@ html.calma-intro-pending .hero.hero-cinematic .hero-art picture{animation-play-s
 @keyframes calma-intro-reveal{to{opacity:0;visibility:hidden}}
 @keyframes calma-intro-lift{to{opacity:0;transform:scale(1.08);filter:blur(3px)}}
 @media(prefers-reduced-motion:reduce){.calma-intro{display:none!important}html.calma-intro-pending .hero.hero-cinematic .hero-art picture{animation-play-state:running}}
+
+/* Feixe dourado: acompanha a revelação, sem flash de tela inteira. */
+.calma-intro-sweep{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483001}
+html.calma-intro-playing .calma-intro-sweep{display:block}
+.calma-intro-sweep::before{content:"";position:absolute;left:0;top:-40%;height:180%;width:clamp(220px,48vw,900px);background:linear-gradient(90deg,transparent 0%,rgba(224,164,85,.035) 15%,rgba(240,191,122,.13) 35%,rgba(255,225,173,.27) 49%,rgba(255,241,209,.38) 51%,rgba(247,202,137,.15) 61%,rgba(222,162,86,.045) 80%,transparent 100%);filter:blur(16px);opacity:0;transform:translate3d(-150%,0,0) skewX(-19deg);animation:calma-intro-sweep 1.18s cubic-bezier(.25,.55,.38,1) 1.76s both}
+@keyframes calma-intro-sweep{0%{transform:translate3d(-150%,0,0) skewX(-19deg);opacity:0}20%{opacity:.8}48%{opacity:1}82%{opacity:.65}100%{transform:translate3d(calc(100vw + 55%),0,0) skewX(-19deg);opacity:0}}
+@media(max-width:800px){.calma-intro-sweep::before{filter:blur(11px);width:65vw}}
+@media(prefers-reduced-motion:reduce){.calma-intro-sweep{display:none!important}.calma-intro-sweep::before{animation:none!important}}
