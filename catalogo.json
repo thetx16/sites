@@ -684,6 +684,30 @@
         "interactive-hit-regions"
       ],
       "notes": "V4: nuvem volumétrica procedural de 160 mil partículas, poses em pé/sentado interpoladas, sorriso com dentes e língua, tracking da cabeça e giro oblíquo. Reconstrução estilizada; validação visual WebGL em aparelhos reais pendente."
+    },
+    {
+      "id": "ziki-particle-lab",
+      "title": "ZIKI — Particle Playground",
+      "category": "secoes/hero",
+      "path": "secoes/hero/ziki-particle-lab",
+      "preview": "/secoes/hero/ziki-particle-lab/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, WebGL / GLSL, Canvas 2D",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "avatar-particulas",
+        "point-cloud",
+        "2-5d",
+        "morphing",
+        "character-states",
+        "mouse-tracking",
+        "expressions",
+        "poses",
+        "fallback",
+        "webgl"
+      ],
+      "notes": "Protótipo visual fiel à prancha aprovada: recortes WebP, poses e expressões interativas, vistas discretas, profundidade aproximada e fallback de partículas Canvas. GLB e rigging completos são a próxima fase, não implementados."
     }
   ],
   "categories": [
