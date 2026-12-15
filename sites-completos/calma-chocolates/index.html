@@ -144,7 +144,11 @@
 .authority-strip:hover .authority-link svg{transform:translateX(3px)}
 @media(max-width:800px){.authority-strip{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;gap:13px 18px;padding:23px 20px}.authority-strip .authority-count{font-size:76px;grid-row:1}.authority-strip .authority-text{gap:6px}.authority-strip .authority-text strong{font-size:clamp(26px,5.5vw,35px)}.authority-strip .authority-link{grid-column:2;justify-self:start;margin:0;padding:8px 12px;min-height:36px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.authority-strip .authority-link,.authority-strip .authority-link svg{transition:none}}
-</style><link rel="stylesheet" href="css/botoes-magneticos.css"/></head>
+</style><link rel="stylesheet" href="css/botoes-magneticos.css"/><style id="faq-icon-motion">
+.faq summary::after,.faq details[open] summary::after{content:"";flex:0 0 18px;width:18px;height:18px;background:linear-gradient(#e7c38e,#e7c38e) center / 100% 1.5px no-repeat,linear-gradient(#e7c38e,#e7c38e) center / 1.5px 100% no-repeat;transform:rotate(0deg);transform-origin:center;transition:transform .38s cubic-bezier(.23,1,.32,1),background-size .32s ease}
+.faq details[open]:not([data-accordion-closing]) summary::after{transform:rotate(180deg);background-size:100% 1.5px,1.5px 0%}
+@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none!important}}
+</style></head>
 <body id="inicio">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="masthead">
@@ -530,7 +534,7 @@
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="js/vendor/ScrollToPlugin.min.js"></script>
 <script defer src="js/main.js"></script>
-<script defer src="js/motion-v3.js"></script>
+<script defer src="js/motion-v3.js?v=faq-icon"></script>
 <script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{
  const list=document.querySelector('.delivery-timeline');if(!list)return;
  const steps=Array.from(list.querySelectorAll('.timeline-step'));if(!steps.length)return;
