@@ -698,16 +698,19 @@
       "tags": [
         "avatar-particulas",
         "point-cloud",
-        "2-5d",
-        "morphing",
         "character-states",
         "mouse-tracking",
         "expressions",
         "poses",
         "fallback",
-        "webgl"
+        "webgl",
+        "rigging",
+        "skinning",
+        "3d",
+        "orbit-camera",
+        "skeletal-animation"
       ],
-      "notes": "Protótipo visual fiel à prancha aprovada: recortes WebP, poses e expressões interativas, vistas discretas, profundidade aproximada e fallback de partículas Canvas. GLB e rigging completos são a próxima fase, não implementados."
+      "notes": "V2: malha 3D fechada, 52.533 vértices, 17 articulações, skinning e partículas vinculadas à superfície, expressões geométricas aproximadas, câmera orbital e fallback Canvas. Teste WebGL2 real e fidelidade anatômica pendentes. V1 preservada em index-v1.html."
     }
   ],
   "categories": [
