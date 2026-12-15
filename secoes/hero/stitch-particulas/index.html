@@ -77,7 +77,7 @@ let hip=[side*.26,-.84,0],knee=[side*.32,-1.09,.02],sh=[side*.29,-.97,.03],sk=[s
 for(let i=points.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[points[i],points[j]]=[points[j],points[i]]}
 const N=Math.min(MAX,points.length),data=new Float32Array(N*17);for(let i=0;i<N;i++){let a=points[i];data.set([...a.p,...a.n,...a.q,...a.m,...a.c,a.part,a.r],i*17)}points.length=0;
 const vs=[
-'precision highp float;attribute vec3 aPos,aNormal,aSit,aSitNormal,aColor;attribute float aPart,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize,uSit,uSmile,uTurn;varying vec3 vColor;varying float vAlpha;varying float vPart;varying vec3 vLocal;',
+'precision highp float;attribute vec3 aPos,aNormal,aSit,aSitNormal,aColor;attribute float aPart,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize,uSit,uTurn;uniform mediump float uSmile;varying mediump vec3 vColor;varying mediump float vAlpha;varying mediump float vPart;varying mediump vec3 vLocal;',
 'mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}',
 'void main(){vec3 p=mix(aPos,aSit,uSit);vec3 n=normalize(mix(aNormal,aSitNormal,uSit));float head=step(.5,aPart);vLocal=aPos;vPart=aPart;',
 'if(head>.5){p=aPos;vec3 pivot=vec3(0.,.22,.03);if(aPart>1.5&&aPart<2.5){p.y=.44+(p.y-.44)*max(.04,uSmile);p.z-=.035;}if(aPart>2.5&&aPart<3.5){p.y+=.035*uSmile;}if(aPart>3.5&&aPart<4.5){p.y-=.125*uSmile;}if(aPart>4.5){p.y-=.10*uSmile;}if(aPart<1.5&&aPos.y<.48){float jaw=1.-smoothstep(.16,.48,aPos.y);p.y-=.11*uSmile*jaw;}mat3 R=ry(uHead.x)*rx(uHead.y);p=R*(p-pivot)+pivot+vec3(0.,-.35*uSit,0.);n=R*n;}',
