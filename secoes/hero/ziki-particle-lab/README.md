@@ -18,3 +18,42 @@ Chromium headless sem WebGL disponível: Canvas exibiu partículas e oito contro
 - https://github.com/patrikherak/image-to-3d-character — pipeline imagem, textura, rig e visualizador.
 - https://github.com/chrismaldona2/tsl-morphing-particles — amostragem de superfícies e morph GPU.
 - TFBuilder: ../avatar-particulas/ENGENHARIA-REVERSA.md.
+
+
+---
+
+# ZIKI V2 — Guia executivo do personagem articulado
+
+## Objetivo
+Substituir a composição de imagens da V1 por um modelo único com geometria 3D, esqueleto e deformações contínuas. Preservar a V1 para comparação.
+
+## Plano executado
+1. Reconstruir volume fechado a partir da silhueta frontal e estimativa de profundidade regional. Projetar cores das vistas frontal e traseira.
+2. Gerar malha triangular conectada: 52.533 vértices e 105.062 triângulos. Verificação de fechamento e conectividade realizada com trimesh.
+3. Criar esqueleto hierárquico de 17 articulações e calcular até quatro influências por vértice. Exportar o GLB com skin, juntas e pesos.
+4. Amostrar a superfície por área de triângulo e coordenadas baricêntricas, preservando pesos de skinning e cores. Identidades dos pontos fixas durante a animação.
+5. Executar cinemática direta, interpolação temporal das rotações e ajuste vertical do quadril baseado no ponto inferior dos pés. Transições de postura e ações usam a mesma geometria; não há troca de imagens.
+6. Deformar geometricamente região ocular e mandibular. Dentes e cavidade oral são elementos volumétricos separados no runtime. As expressões ainda são aproximações, não um rig facial de produção.
+7. Renderização WebGL2 por shader de skinning, com fallback Canvas 2D projetando a mesma geometria tridimensional e usando z-buffer por pixel. Câmera orbital, zoom, tracking e controles independentes.
+8. Validar: sintaxe JS; malha fechada; navegador Chromium com fallback Canvas; estados sentado, em pé e sorrindo, vista lateral e aceno. Sem erros de JavaScript no teste concluído. WebGL2 não estava disponível no ambiente de teste; teste ampliado de todos os controles/mobile não concluído. Sem alegação de FPS ou aprovação visual definitiva.
+
+## Uso
+- Abra `index.html` (na pasta do ZIP) por um servidor HTTP estático ou use o HTML autônomo `ZIKI-V2-Final.html`.
+- Arraste para girar; roda para aproximar. Botões alternam postura, expressão e ação.
+- O GLB é a malha canônica rigada com cores por vértice. Os movimentos e deformações faciais estão no runtime JavaScript, não são clips/morph targets exportados no GLB.
+- Os scripts de construção e o modelo comprimido são fornecidos para auditoria e refino.
+
+## Próximo refinamento técnico
+- Esculpir a malha 3D usando vistas consistentes para corrigir perfil, volumes posteriores, mãos, orelhas e anatomia oral.
+- Refinar pesos, implementar IK com travamento dos pés, animações com curvas de movimento e morph targets faciais esculpidos.
+- Validar WebGL2 e desempenho em GPU real, toque, poses intermediárias e continuidade de todas as ações.
+- Só remover o estado experimental após aprovação visual.
+
+## Referências
+- TFBuilder: avatar-particulas/ENGENHARIA-REVERSA.md.
+- https://github.com/mrdoob/three.js/blob/dev/examples/webgl_animation_skinning_morph.html — referência conceitual para skinning/morph; não incorporado ao runtime.
+- https://github.com/patrikherak/image-to-3d-character — referência de pipeline de reconstrução e rig; não executado.
+- https://github.com/chrismaldona2/tsl-morphing-particles — referência de partículas; não incorporado.
+
+## Publicação
+V2 usa HTML autônomo com dados de malha e runtime incorporados. V1 arquivada em index-v1.html. O GLB e os scripts de autoria permanecem no pacote local, não são necessários para executar o HTML publicado.
