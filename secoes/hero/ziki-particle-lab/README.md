@@ -57,3 +57,21 @@ Substituir a composição de imagens da V1 por um modelo único com geometria 3D
 
 ## Publicação
 V2 usa HTML autônomo com dados de malha e runtime incorporados. V1 arquivada em index-v1.html. O GLB e os scripts de autoria permanecem no pacote local, não são necessários para executar o HTML publicado.
+
+
+## V3 — Motion Hub e storytelling (15/12/2026)
+Malha, esqueleto, pesos, cores e amostragem de superfície da V2 preservados. O refinamento desta versão é de animação, não de escultura.
+- Curvas temporais distintas de sentar/levantar: antecipação, transferência de peso visual, extensão e acomodação; tronco, braços e cabeça seguem canais independentes.
+- Aceno: elevação, oscilação do antebraço e punho, descida. Ações iniciam após concluir a mudança de postura.
+- Comemoração: flexão preparatória, elevação dos braços, arco parabólico de salto e amortecimento na aterrissagem.
+- Orelhas: resposta secundária amortecida à velocidade do tracking e mudança de postura.
+- Piscada temporária com retorno à expressão anterior; transições faciais sobre a mesma malha.
+- Storytelling opcional: cinco cenas (repouso, curiosidade, aceno, comemoração, relaxamento), cancelável por intervenção do usuário. Controles manuais preservados.
+- Não foi implementado IK completo com travamento dos pés, nem remodelagem anatômica ou novo sorriso nesta versão.
+### Referências de pesquisa (consultadas, sem incorporar dependências)
+- https://github.com/TrentSterling/critters — antecipação, salto e aterrissagem procedural por estados.
+- https://github.com/ChrisDa2/Procedural-Animation — organização por fases, transições e IK como referência futura.
+- https://github.com/giaBaoJS/procedural-3d-characters — keyframes procedurais e camadas de animação.
+- https://github.com/PabloMesquida/three-procedural-locomotion — referência futura de apoio/IK de pés.
+### Validação realizada
+Sintaxe JS e Chromium headless: antecipação, conclusão e interrupção/reversão de postura, piscada e retorno, salto e fim da ação, início/cancelamento da história. Zero erros JS. WebGL2 indisponível no ambiente; testes no Canvas com projeção 3D. Testes de aparência em GPU real e demais ações/mobile não concluídos. V2 arquivada em index-v2.html.
