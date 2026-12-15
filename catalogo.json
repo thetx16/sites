@@ -671,16 +671,19 @@
         "avatar-particulas",
         "point-cloud",
         "webgl",
-        "2-5d",
         "mouse-tracking",
         "head-tracking",
         "dynamic-lighting",
         "particle-assembly",
         "densidade-adaptativa",
         "reduced-motion",
-        "fallback"
+        "fallback",
+        "3d-procedural",
+        "pose-interpolation",
+        "facial-animation",
+        "interactive-hit-regions"
       ],
-      "notes": "Estudo independente de avatar colorido com cabeça articulada e corpo estável. Vetorização e profundidade aproximadas da imagem frontal fornecida; 160 mil partículas desktop e 46 mil mobile iniciais, ajustáveis automaticamente. Validação visual e em dispositivos pendente."
+      "notes": "V4: nuvem volumétrica procedural de 160 mil partículas, poses em pé/sentado interpoladas, sorriso com dentes e língua, tracking da cabeça e giro oblíquo. Reconstrução estilizada; validação visual WebGL em aparelhos reais pendente."
     }
   ],
   "categories": [
