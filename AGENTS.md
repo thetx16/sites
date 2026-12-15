@@ -17,3 +17,5 @@
 11. Antes de produzir assets, consulte o mapa V2 de cada guia selecionado e o modelo `skills/tf-web-builder/templates/ASSETS.md`. Derive a lista por slot e efeito, reaproveite masters autorizados, distinga variantes desktop/mobile, confirme arquivos existentes e declare lacunas. Solicite material real ou gere ilustração conforme necessário; sem inventar provas e sem geração redundante.
 
 12. Ao modelar novo negócio sobre LP escolhida, siga o fluxo 3.1 do TFBuilder: briefing → engenharia reversa → correspondência estrutural e copy adaptada/criada → diagnóstico de aderência técnica → inventário e lacunas de assets → construção. Não reescreva copy imutável, não invente fatos comerciais, não solicite arquivos já disponíveis. Se o usuário pediu alterar o próprio site, respeite escopo e preserve conteúdo aprovado.
+
+13. Para partículas, point clouds, hologramas, tracking e morphing, consulte o technicalStudy.path da referência avatar-particulas no catálogo e a seção 9 da skill TFBuilder. Distinga o que existe no código das extensões propostas; não trate geração 3D como disponível sem verificar ferramentas e compute.

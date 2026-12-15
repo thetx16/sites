@@ -45,3 +45,6 @@ Pacote fornecido pelo usuário para inclusão na biblioteca. O bundle identifica
 - `index.html`: `2a84c7a04c29865a86dd66b083cdcd7e38e72d4e`
 
 O mapa deriva do código recebido; o teste de navegação e o status de deploy são verificados separadamente.
+
+## Estudo técnico ampliado
+Consulte [ENGENHARIA-REVERSA.md](ENGENHARIA-REVERSA.md) para o formato binário, arquitetura dos shaders, tracking, pesquisa cruzada, pipeline de imagens/modelos 3D e extensões propostas de morphing por scroll. O runtime original permanece intacto.

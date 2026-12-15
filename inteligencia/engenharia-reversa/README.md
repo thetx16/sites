@@ -36,3 +36,6 @@ Os guias anteriores incluem uma matriz por seção: slots, quantidade de masters
 
 ## Modelagem por briefing
 Quando uma LP for escolhida como base de outro negócio, use o [modelo de modelagem](../../skills/tf-web-builder/templates/modelagem-lp.md) e o fluxo 3.1 da skill. Os guias descrevem a função narrativa de cada seção: converta essa função em copy nova ou ajustada ao briefing antes de calcular os assets faltantes. Compare os recursos existentes com as exigências dos efeitos e preserve apenas os elementos compatíveis.
+
+## Estudos de componentes e seções
+- [avatar-particulas](../../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md) — hero WebGL, formato de pontos, interação, produção de assets e morphing proposto. Runtime original preservado; technicalStudy no catálogo.

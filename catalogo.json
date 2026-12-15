@@ -598,9 +598,24 @@
         "loader",
         "responsividade",
         "reduced-motion",
-        "fallback"
+        "fallback",
+        "mouse-tracking",
+        "dynamic-lighting",
+        "particle-assembly",
+        "glsl",
+        "particle-morphing-estudo",
+        "image-to-3d-estudo",
+        "scroll-morphing-estudo"
       ],
-      "notes": "Hero imersiva conceitual: retrato de 66 mil partículas, interação de luz e movimento com cursor/toque, loader de progresso, modal nativo, fallback WebP desktop/mobile. Os dez arquivos originais foram preservados byte a byte; análise técnica e licenças identificadas no README."
+      "notes": "Hero imersiva conceitual: retrato de 66 mil partículas, interação de luz e movimento com cursor/toque, loader de progresso, modal nativo, fallback WebP desktop/mobile. Os dez arquivos originais foram preservados byte a byte; análise técnica e licenças identificadas no README. Estudo técnico vinculado; morphing e conversão image-to-3D são extensões propostas, não disponíveis no runtime original.",
+      "technicalStudy": {
+        "path": "secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md",
+        "sourceCommit": "42211105e999b413ac840486675922516ab6688c",
+        "sourceRuntimeBlob": "0dd1124c3bc9bed34df5fbb87b2e181748b6761a",
+        "scope": "analise-estatica-runtime-bin-shaders-tracking-pipeline-assets-morphing-pesquisa-cruzada",
+        "version": 1,
+        "status": "estudo-documentado"
+      }
     }
   ],
   "categories": [

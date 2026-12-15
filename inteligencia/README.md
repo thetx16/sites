@@ -12,3 +12,6 @@ Registro público mínimo de decisões técnicas efetivamente utilizadas.
 
 ## Estado inicial
 Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não prova reutilização. Novos registros serão feitos no encerramento das entregas conforme a skill. O repositório não executa sozinho a IA nem registra automaticamente uma publicação sem agente/pipeline autorizado.
+
+## Estudos técnicos reutilizáveis
+- [Avatar em partículas — engenharia reversa e pipeline](../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md): shaders, iluminação, tracking, contrato binário, reconstrução de assets e morph por scroll. Estudo de referência, não registro estatístico de projeto concluído.
