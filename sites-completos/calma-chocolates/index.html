@@ -86,8 +86,10 @@
 @media(max-width:800px){.calma-micro-image{scale:1.035}}
 @media(prefers-reduced-motion:reduce){.calma-micro-image{translate:none;scale:none}}
 </style><style id="cinematic-refinement-v13">
-/* Inspired by Trier Wailer scene-entry. Clip the section rather than reflowing it. */
-.hero.hero-cinematic{--hero-gutter:0px;--hero-radius:0px;--hero-inset-y:0px;margin:0!important;width:100%;max-width:none;border:0!important;border-radius:0!important;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;clip-path:inset(var(--hero-inset-y) var(--hero-gutter) round var(--hero-radius));padding-inline:clamp(32px,6vw,104px);padding-top:clamp(120px,10vw,160px);padding-bottom:clamp(48px,5vw,84px)}
+/* Trier Wailer: proportional scale of the whole scene, not a crop. */
+.hero-scale-shell{position:relative;display:block;width:100%;min-width:0;overflow-anchor:none}
+@media(prefers-reduced-motion:reduce){.hero.hero-cinematic{transform:none!important;border-radius:0!important}}
+.hero.hero-cinematic{--hero-scale:1;--hero-radius:0px;margin:0!important;width:100%;max-width:none;border:0!important;border-radius:var(--hero-radius)!important;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;clip-path:none!important;transform:scale(var(--hero-scale));transform-origin:50% 50%;padding-inline:clamp(32px,6vw,104px);padding-top:clamp(120px,10vw,160px);padding-bottom:clamp(48px,5vw,84px)}
 .hero.hero-cinematic .hero-art{position:absolute;inset:0;margin:0;aspect-ratio:auto;max-height:none;height:100%;width:100%;z-index:-2;overflow:hidden}
 .hero.hero-cinematic .hero-art picture{display:block;width:100%;height:100%;transform-origin:65% 45%;animation:calma-scene-entry 1.55s cubic-bezier(.2,.65,.25,1) both}
 .hero.hero-cinematic .hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:61% 50%;transform:none!important;animation:none!important;border-radius:0!important}
@@ -159,7 +161,7 @@
 </header>
 <main id="conteudo">
 <!-- 01 · Primeira dobra -->
-<section aria-labelledby="titulo" class="hero hero-cinematic" id="natal">
+<div class="hero-scale-shell"><section aria-labelledby="titulo" class="hero hero-cinematic" id="natal">
 <div class="hero-art">
 <picture><source media="(max-width: 1050px)" srcset="assets/hero-v4-mobile.webp" width="1000" height="736"/><img alt="Recriação ilustrativa do kit de Natal C’Alma sobre fundo dourado." fetchpriority="high" decoding="async" src="assets/hero-v4.webp" width="1672" height="941"/></picture>
 </div>
@@ -171,7 +173,7 @@
 <a class="button button-down calma-orbit" href="#presentes"><span class="orbit-label">Escolher meu kit</span><span class="orbit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a>
 </div>
 </div>
-<aside class="hero-offer"><span class="offer-label">Kits de Natal</span><div><small>A partir de</small><strong>R$ 274</strong></div><p>Até 3x sem juros <br/>5% de desconto no Pix</p><a aria-label="Ver kits de Natal" class="round-arrow" href="#presentes">↗</a></aside></section>
+<aside class="hero-offer"><span class="offer-label">Kits de Natal</span><div><small>A partir de</small><strong>R$ 274</strong></div><p>Até 3x sem juros <br/>5% de desconto no Pix</p><a aria-label="Ver kits de Natal" class="round-arrow" href="#presentes">↗</a></aside></section></div>
 <ul aria-label="Condições da coleção" class="conditions">
 <li><svg class="condition-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11M12 16C5 16 3 11 3 5c6 0 9 3 9 8M12 12c0-5 4-8 9-8 0 6-3 10-9 10"/></svg><div><strong>Do grão à barra</strong><span>Feitos em Goiânia</span></div></li>
 <li><svg class="condition-icon" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><div><strong>Até 3x sem juros</strong><span>Nos kits natalinos</span></div></li>
@@ -572,11 +574,32 @@
 const hero=document.querySelector('.hero-cinematic'),g=window.gsap,ST=window.ScrollTrigger,reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(!g||!ST)return;
 g.registerPlugin(ST);
-let rail=null;
-function resetHero(){if(rail){rail.kill();rail=null;}if(!hero)return;hero.style.setProperty('--hero-gutter','0px');hero.style.setProperty('--hero-radius','0px');hero.style.setProperty('--hero-inset-y','0px');if(reduced.matches)return;
-const render=p=>{const narrow=innerWidth<=800;hero.style.setProperty('--hero-gutter',(p*(narrow?8:Math.min(28,innerWidth*.018))).toFixed(2)+'px');hero.style.setProperty('--hero-radius',(p*(narrow?20:30)).toFixed(2)+'px');hero.style.setProperty('--hero-inset-y',(p*(narrow?3:8)).toFixed(2)+'px');};
-rail=ST.create({trigger:hero,start:'top top',end:()=>'+='+Math.min(320,innerHeight*.35),invalidateOnRefresh:true,onUpdate:s=>render(s.progress),onRefresh:s=>render(s.progress)});render(rail.progress);}
-resetHero();if(reduced.addEventListener)reduced.addEventListener('change',resetHero);
+let rail=null,rebuildFrame=0;
+const shell=hero?.closest('.hero-scale-shell');
+const compact=matchMedia('(max-width:819px)');
+const coarse=matchMedia('(pointer:coarse)');
+function resetHero(){
+ if(rail){rail.kill(true);rail=null;}
+ if(!hero||!shell)return;
+ hero.style.setProperty('--hero-scale','1');hero.style.setProperty('--hero-radius','0px');
+ if(reduced.matches)return;
+ const mobile=compact.matches;
+ const target=mobile?.922:.842;
+ const radius=mobile?18:28;
+ const canPin=!mobile&&!coarse.matches&&innerHeight>=600&&hero.offsetHeight<=innerHeight*1.08;
+ function render(p){p=Math.max(0,Math.min(1,p));const eased=p*p*(3-2*p);
+  const scale=1-(1-target)*eased;
+  hero.style.setProperty('--hero-scale',scale.toFixed(5));
+  hero.style.setProperty('--hero-radius',(radius*eased/scale).toFixed(2)+'px');
+ }
+ rail=ST.create({id:'calma-hero-scale',trigger:shell,start:'top top',end:()=>'+='+Math.round(innerHeight*(mobile?.43:.72)),pin:canPin,pinSpacing:canPin,anticipatePin:canPin?1:0,invalidateOnRefresh:true,refreshPriority:10,onUpdate:s=>render(s.progress),onRefresh:s=>render(s.progress)});
+ render(rail.progress);
+}
+function rebuildHero(){cancelAnimationFrame(rebuildFrame);rebuildFrame=requestAnimationFrame(()=>{resetHero();ST.sort();ST.refresh();});}
+resetHero();
+reduced.addEventListener('change',rebuildHero);compact.addEventListener('change',rebuildHero);coarse.addEventListener('change',rebuildHero);
+if(document.fonts?.ready)document.fonts.ready.then(()=>ST.refresh());
+window.addEventListener('load',()=>ST.refresh(),{once:true});
 if(reduced.matches)return;
 document.querySelectorAll('.award-card').forEach(card=>{
 const icon=card.querySelector('.award-medal-icon'),letters=card.querySelectorAll('.award-medal-label i');
