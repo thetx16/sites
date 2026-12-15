@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR"><head>
+<html lang="pt-BR"><head><script>(()=>{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.documentElement;root.classList.add('calma-intro-pending');setTimeout(()=>{if(root.classList.contains('calma-intro-pending')){root.classList.remove('calma-intro-pending','calma-intro-playing');window.dispatchEvent(new Event('calma:intro-reveal'));}},4000)})();</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex,nofollow" name="robots"/>
@@ -148,8 +148,8 @@
 .faq summary::after,.faq details[open] summary::after{content:"";flex:0 0 18px;width:18px;height:18px;background:linear-gradient(#e7c38e,#e7c38e) center / 100% 1.5px no-repeat,linear-gradient(#e7c38e,#e7c38e) center / 1.5px 100% no-repeat;transform:rotate(0deg);transform-origin:center;transition:transform .38s cubic-bezier(.23,1,.32,1),background-size .32s ease}
 .faq details[open]:not([data-accordion-closing]) summary::after{transform:rotate(180deg);background-size:100% 1.5px,1.5px 0%}
 @media(prefers-reduced-motion:reduce){.faq summary::after{transition:none!important}}
-</style></head>
-<body id="inicio">
+</style><link rel="stylesheet" href="css/abertura.css"/></head>
+<body id="inicio"><div class="calma-intro" aria-hidden="true"><div class="calma-intro-logo"></div></div><script defer src="js/abertura.js"></script>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="masthead">
 <div class="container masthead-inner">
@@ -535,7 +535,7 @@
 <script defer src="js/vendor/ScrollToPlugin.min.js"></script>
 <script defer src="js/main.js"></script>
 <script defer src="js/motion-v3.js?v=faq-icon"></script>
-<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=7"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{
+<script defer src="js/spotlight-v4.js?v=8"></script><script defer src="js/typing-v5.js?v=8"></script><script>(()=>{const cards=document.querySelectorAll('.conditions > li');if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;cards.forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--mx');card.style.removeProperty('--my')})})})();</script><script>document.addEventListener("DOMContentLoaded",()=>{
  const list=document.querySelector('.delivery-timeline');if(!list)return;
  const steps=Array.from(list.querySelectorAll('.timeline-step'));if(!steps.length)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
