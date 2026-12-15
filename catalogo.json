@@ -655,6 +655,32 @@
         "status": "em-validacao",
         "version": 2
       }
+    },
+    {
+      "id": "stitch-particulas",
+      "title": "Stitch — Avatar em partículas",
+      "category": "secoes/hero",
+      "path": "secoes/hero/stitch-particulas",
+      "preview": "/secoes/hero/stitch-particulas/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, SVG, WebGL / GLSL",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "hero",
+        "avatar-particulas",
+        "point-cloud",
+        "webgl",
+        "2-5d",
+        "mouse-tracking",
+        "head-tracking",
+        "dynamic-lighting",
+        "particle-assembly",
+        "densidade-adaptativa",
+        "reduced-motion",
+        "fallback"
+      ],
+      "notes": "Estudo independente de avatar colorido com cabeça articulada e corpo estável. Vetorização e profundidade aproximadas da imagem frontal fornecida; 160 mil partículas desktop e 46 mil mobile iniciais, ajustáveis automaticamente. Validação visual e em dispositivos pendente."
     }
   ],
   "categories": [
