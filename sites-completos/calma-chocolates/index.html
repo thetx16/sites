@@ -129,6 +129,19 @@
 .masthead .nav-cta{box-shadow:inset 0 1px #ffffff70,0 2px 9px #0002}
 @media(max-width:800px){.masthead .masthead-inner,.masthead.is-scrolled .masthead-inner{-webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%)}.masthead.js-ready nav{top:calc(100% + 10px);left:0;right:0;background:rgba(20,16,13,.78);border:1px solid #e7c38e40;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.masthead .masthead-inner,.masthead.is-scrolled .masthead-inner{background:rgba(21,17,14,.83)}}
+</style><style id="authority-type-v16">
+.authority-strip{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(18px,3vw,46px);padding:clamp(24px,3.2vw,46px) clamp(20px,4vw,58px);text-decoration:none;isolation:isolate}
+.authority-strip .authority-count{flex:none;font:400 clamp(76px,7.8vw,116px)/.85 var(--serif);letter-spacing:-.07em;color:#eac99b;background:linear-gradient(150deg,#fff0cf 10%,#e4bc80 55%,#b98b50);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.authority-strip .authority-text{display:flex;flex-direction:column;gap:8px;max-width:none;min-width:0;flex:0 1 auto}
+.authority-strip .authority-text strong{font:400 clamp(28px,3.4vw,48px)/1.08 var(--serif);letter-spacing:-.035em;color:#fff1df}
+.authority-strip .authority-text em{font-weight:400;font-style:italic;color:#e9c894}
+.authority-strip .authority-caption{font-size:clamp(13px,1.25vw,16px);font-weight:400;line-height:1.45;color:#cfc0af}
+.authority-strip .authority-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;min-height:44px;padding:11px 18px;margin-left:clamp(0px,2vw,26px);border:1px solid #e7c38e44;border-radius:999px;color:#f1d2a2;text-decoration:none;font-size:11px;letter-spacing:.08em;transition:background .2s,border-color .2s}
+.authority-strip:hover .authority-link{background:#e7c38e12;border-color:#e7c38e99;color:#ffe6bb}
+.authority-strip .authority-link svg{flex:none;transition:transform .2s}
+.authority-strip:hover .authority-link svg{transform:translateX(3px)}
+@media(max-width:800px){.authority-strip{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;gap:13px 18px;padding:23px 20px}.authority-strip .authority-count{font-size:76px;grid-row:1}.authority-strip .authority-text{gap:6px}.authority-strip .authority-text strong{font-size:clamp(26px,5.5vw,35px)}.authority-strip .authority-link{grid-column:2;justify-self:start;margin:0;padding:8px 12px;min-height:36px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.authority-strip .authority-link,.authority-strip .authority-link svg{transition:none}}
 </style></head>
 <body id="inicio">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -194,8 +207,8 @@
 <!-- Faixa compacta de autoridade -->
 <a class="authority-strip" href="#premios">
 <span class="authority-count">4</span>
-<span class="authority-text"><strong>medalhas internacionais</strong> conquistadas pelas barras C’Alma</span>
-<span class="authority-link">Conheça os prêmios</span>
+<span class="authority-text"><strong>Medalhas <em>internacionais</em></strong><span class="authority-caption">Conquistadas pelas barras C’Alma</span></span>
+<span class="authority-link">Conheça os prêmios <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
 </a>
 <!-- 03 · Kits protagonistas -->
 <div class="feature-kits">
