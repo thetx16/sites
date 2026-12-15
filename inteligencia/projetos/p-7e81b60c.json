@@ -71,6 +71,34 @@
     {
       "id": "fallback-canvas-zbuffer",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "curvas-de-movimento-em-fases",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "antecipacao-e-acomodacao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "movimento-secundario-amortecido",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "salto-parabolico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "piscada-temporaria",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "storytelling-de-acoes",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "interrupcao-de-transicoes",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -82,6 +110,10 @@
     {
       "data": "2026-12-15",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "animacao"
     },
     {
       "data": "2026-12-15",
