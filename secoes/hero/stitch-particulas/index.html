@@ -45,7 +45,7 @@ function sphere(){let y=rand()*2-1,a=TAU*rand(),k=Math.sqrt(1-y*y);return [k*Mat
 function ellipsoid(count,center,radii,col,part=0,sitCenter=center,sitRadii=radii){for(let i=0;i<count;i++){let u=sphere(),p=add(center,u.map((x,j)=>x*radii[j])),q=add(sitCenter,u.map((x,j)=>x*sitRadii[j])),n=unit(u.map((x,j)=>x/radii[j])),m=unit(u.map((x,j)=>x/sitRadii[j]));push(p,n,q,m,typeof col==='function'?col(u,p):col,part)}}
 function capsule(count,a,b,sa,sb,rx,rz,col){const frame=(a,b)=>{let v=unit(sub(b,a)),w=unit(cross(v,[0,0,1])),z=unit(cross(w,v));return {v,w,z,len:Math.hypot(...sub(b,a))}};let A=frame(a,b),B=frame(sa,sb);
 for(let i=0;i<count;i++){let t=rand(),phi=rand()*TAU,c=Math.cos(phi),s=Math.sin(phi),cap=Math.sin(PI*t),r=.56+.44*Math.sqrt(Math.max(0,cap)),v=add(mul(A.w,c*rx*r),mul(A.z,s*rz*r)),w=add(mul(B.w,c*rx*r),mul(B.z,s*rz*r));push(add(lerp(a,b,t),v),unit(add(mul(A.w,c/rx),mul(A.z,s/rz))),add(lerp(sa,sb,t),w),unit(add(mul(B.w,c/rx),mul(B.z,s/rz))),col,0)}}
-const drop=[0,-.35,0],head=[0,.73,.02],headR=[.76,.58,.59];
+const head=[0,.73,.02],headR=[.76,.58,.59];
 // Colored surface is sampled on a closed volumetric cranium; the rear has its own markings.
 function headColor(u,p){let x=p[0],y=p[1],z=p[2];if(u[2]<-.35){let d=Math.abs(x),k=y-.73;if(d<.23+.08*Math.cos(k*22)&&k>-.30&&k<.40)return navy}
 if(u[2]>.16){for(let side of [-1,1]){let dx=x-side*.385,dy=y-.805;let xx=dx*Math.cos(.25)+side*dy*Math.sin(.25),yy=-side*dx*Math.sin(.25)+dy*Math.cos(.25);let a=(xx/.255)**2+(yy/.32)**2,b=(xx/.163)**2+((yy+.015)/.224)**2;if(b<1){if(((xx+side*.034)/.043)**2+((yy-.078)/.061)**2<1)return white;return black}if(a<1)return cyan}
@@ -86,7 +86,7 @@ const vs=[
 const fs=[
 'precision mediump float;uniform float uSmile;varying vec3 vColor;varying float vAlpha;varying float vPart;varying vec3 vLocal;',
 'void main(){float r=length(gl_PointCoord-.5);if(r>.49)discard;float a=(1.-smoothstep(.22,.49,r))*vAlpha;if(a<.10)discard;vec3 color=vColor;',
-'if(vPart>.5&&vPart<1.5&&vLocal.z>.28&&vLocal.y<.62){float x=vLocal.x/.48;float y=(vLocal.y-.425)/(.012+.19*uSmile);if(x*x+y*y<1.){if(uSmile>.12)discard;color=vec3(.045,.07,.10);}}',
+'if(vPart>.5&&vPart<1.5&&vLocal.z>.28&&vLocal.y<.54){float x=vLocal.x/.48;float y=(vLocal.y-.395)/(.012+.145*uSmile);if(x*x+y*y<1.){if(uSmile>.12)discard;color=vec3(.045,.07,.10);}}',
 'if(vPart>1.5&&uSmile<.12)discard;gl_FragColor=vec4(color,a);}'
 ].join('\n');
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
