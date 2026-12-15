@@ -98,6 +98,10 @@ cp -R "secoes/hero/avatar-particulas/assets" "portfolio/secoes/hero/avatar-parti
 mkdir -p portfolio/efeitos/efeitos-3d/baly-3d-particulas
 for file in index.html particle-viewer.js sample-glb.js baly-prototipo.glb preview-frente.webp; do cp "efeitos/efeitos-3d/baly-3d-particulas/$file" "portfolio/efeitos/efeitos-3d/baly-3d-particulas/"; done
 
+# Publish independent particle avatar (self-contained runtime).
+mkdir -p portfolio/secoes/hero/stitch-particulas
+cp secoes/hero/stitch-particulas/index.html portfolio/secoes/hero/stitch-particulas/
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.
