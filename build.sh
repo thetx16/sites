@@ -89,6 +89,11 @@ mkdir -p portfolio/miniaturas
 cp biblioteca/miniaturas/*.webp portfolio/miniaturas/
 mkdir -p portfolio/efeitos/fundos/grade-holofote
 cp efeitos/fundos/grade-holofote/index.html efeitos/fundos/grade-holofote/grade.css efeitos/fundos/grade-holofote/grade.js portfolio/efeitos/fundos/grade-holofote/
+# Publish Sintonia particle hero, preserving all runtime assets.
+mkdir -p portfolio/secoes/hero/avatar-particulas
+cp "secoes/hero/avatar-particulas/index.html" "portfolio/secoes/hero/avatar-particulas/"
+cp -R "secoes/hero/avatar-particulas/assets" "portfolio/secoes/hero/avatar-particulas/"
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.

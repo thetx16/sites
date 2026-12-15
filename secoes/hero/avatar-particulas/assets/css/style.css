@@ -1,0 +1,349 @@
+/* ==========================================================================
+   Sintonia: experiência sonora imersiva
+   Local Styling & Design Tokens
+   ========================================================================== */
+
+/* Local Typography */
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/geistmono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/instrumentserif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Color & Font Tokens */
+:root {
+  --color-night: #0f110d;
+  --color-paper: #f0e5c8;
+  --color-dots: #c9d4b8;
+  --color-tech: #7fa8a3;
+  --color-muted: #7f8a6a;
+  --color-surface: #fff;
+  --color-ink: #111;
+  --color-line: #1111111a;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--color-night);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Page Container */
+.page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-night);
+  color: var(--color-paper);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.page[data-phase="ready"] {
+  cursor: none;
+}
+
+/* Film Grain Overlay */
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  filter: invert(1);
+  opacity: 0.05;
+  z-index: 10;
+}
+
+/* Stage Canvas */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Loader */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.15s;
+  z-index: 5;
+}
+
+.page[data-phase="ready"] .loader {
+  opacity: 0;
+}
+
+.loader-ring {
+  width: 220px;
+  height: 220px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.loader-ring circle {
+  fill: rgba(240, 229, 200, 0.18);
+  r: 1.6px;
+  transition: fill 0.25s, r 0.25s;
+}
+
+.loader-ring circle[data-on] {
+  fill: var(--color-paper);
+  r: 2.2px;
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  color: var(--color-paper);
+  line-height: 1;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 26px);
+  white-space: nowrap;
+  color: var(--color-paper);
+  line-height: 1;
+}
+
+/* Conteúdo da oferta — mesmas cores e famílias tipográficas. */
+.logo, .name, .tagline, .eyebrow, .hint {
+  opacity: 0;
+  margin: 0;
+  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+.logo, .headline-block, .tagline, .hint { position: absolute; z-index: 6; }
+.logo {
+  top: 20px;
+  left: clamp(20px, 4vw, 64px);
+  font: 26px var(--font-serif);
+  color: var(--color-paper);
+  text-decoration: none;
+  cursor: pointer;
+}
+.headline-block {
+  left: clamp(20px, 4vw, 64px);
+  top: 50%;
+  width: 26%;
+  max-width: 360px;
+  transform: translateY(-50%);
+}
+.eyebrow {
+  margin-bottom: 20px;
+  font: 10px/1.6 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.name {
+  font: 400 clamp(32px, 3.5vw, 54px)/1.08 var(--font-sans);
+  letter-spacing: -.045em;
+  color: var(--color-paper);
+  transform: translateY(10px);
+}
+.tagline {
+  right: clamp(20px, 4vw, 64px);
+  top: 50%;
+  width: 23%;
+  max-width: 300px;
+  font: 400 clamp(15px, 1.3vw, 18px)/1.65 var(--font-sans);
+  letter-spacing: -.01em;
+  color: var(--color-dots);
+  transform: translateY(calc(10px - 50%));
+  transition-delay: .12s;
+}
+.page[data-phase="ready"] .logo { opacity: .9; }
+.page[data-phase="ready"] .name, .page[data-phase="ready"] .eyebrow { opacity: 1; transform: none; }
+.page[data-phase="ready"] .tagline { opacity: 1; transform: translateY(-50%); }
+.logo:hover, .logo:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.hint {
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transform: translateY(10px);
+  transition-delay: .5s;
+}
+.page[data-phase="ready"] .hint { opacity: .45; transform: none; }
+.hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+.pill {
+  position: absolute;
+  left: clamp(20px, 4vw, 64px);
+  top: calc(50% + 110px);
+  z-index: 7;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 12px/1.5 var(--font-mono);
+  letter-spacing: .02em;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px rgba(0, 0, 0, .4);
+  animation: pillFadeUp .6s cubic-bezier(.22, 1, .36, 1) 1.8s both;
+}
+.pill span { margin-left: 12px; }
+.pill:hover { background: var(--color-paper); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-tech); outline-offset: 5px; }
+@keyframes pillFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Apresentação acessível do produto, aberta pelo botão principal. */
+.product-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 40px);
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid #c9d4b833;
+  border-radius: 12px;
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  cursor: auto;
+}
+.product-dialog::backdrop { background: #070906cc; }
+.dialog-close {
+  position: absolute; top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  border: 0; background: transparent; color: var(--color-paper);
+  font-size: 28px; cursor: pointer;
+}
+.dialog-eyebrow { margin: 0 0 20px; font: 10px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--color-tech); }
+.product-dialog h2 { margin: 0 0 20px; font-size: clamp(26px, 5vw, 34px); font-weight: 400; line-height: 1.15; letter-spacing: -.035em; }
+.product-dialog p, .product-steps { font-size: 15px; line-height: 1.65; }
+#dialog-description { color: var(--color-dots); }
+.product-steps { padding-left: 22px; margin: 28px 0; }
+.product-steps li { padding-left: 6px; margin-bottom: 18px; }
+.product-steps strong { display: block; font-weight: 500; }
+.product-steps span { color: var(--color-dots); }
+.product-dialog .concept-note { margin: 24px 0 0; font: 10px/1.6 var(--font-mono); color: var(--color-muted); }
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .headline-block { width: 27%; }
+  .name { font-size: 34px; }
+  .tagline { width: 25%; font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(320px, 1fr) auto;
+    gap: 16px;
+    padding: 78px 20px 20px;
+    height: auto;
+    min-height: 100svh;
+  }
+  .stage, .loader {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 4;
+    width: 94%;
+    justify-self: center;
+    min-height: 320px;
+  }
+  .stage canvas { position: absolute; inset: 0; }
+  .headline-block { position: relative; grid-row: 1; inset: auto; width: 100%; max-width: none; transform: none; }
+  .eyebrow { margin-bottom: 12px; font-size: 9px; }
+  .name { font-size: clamp(34px, 8.8vw, 42px); line-height: 1.02; }
+  .tagline { position: relative; grid-row: 2; inset: auto; width: 100%; max-width: 420px; font-size: 15px; line-height: 1.5; transform: translateY(10px); }
+  .page[data-phase="ready"] .tagline { transform: none; }
+  .pill { position: relative; grid-row: 3; inset: auto; justify-self: start; margin-top: 2px; }
+  .hint { position: relative; grid-row: 5; inset: auto; font-size: 9px; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .logo,
+  .name,
+  .tagline,
+  .hint,
+  .eyebrow,
+  .loader-ring circle {
+    transition: none !important;
+  }
+
+  .pill {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Only requested if the interactive renderer cannot run. */
+.loader[hidden] { display: none; }
+.page.has-fallback { cursor: crosshair; }
+.page.has-fallback canvas { visibility: hidden; }
+.page.has-fallback .stage {
+  background: var(--color-night) url('../images/hero-fallback.webp') center / cover no-repeat;
+}
+@media (max-width: 700px) {
+  .page.has-fallback .stage { background-image: url('../images/hero-fallback-mobile.webp'); }
+}

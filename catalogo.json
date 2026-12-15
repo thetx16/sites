@@ -576,13 +576,38 @@
         "acessibilidade"
       ],
       "notes": "Implementação independente do padrão de interação, sem inclusão do código de terceiros. Prévia sem destino comercial."
+    },
+    {
+      "id": "avatar-particulas",
+      "title": "Avatar em partículas — Sintonia",
+      "category": "secoes/hero",
+      "path": "secoes/hero/avatar-particulas",
+      "preview": "/secoes/hero/avatar-particulas/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, Three.js r170 / WebGL",
+      "status": "existente",
+      "tags": [
+        "hero",
+        "webgl",
+        "threejs",
+        "3d",
+        "particulas",
+        "point-cloud",
+        "shader",
+        "cursor",
+        "loader",
+        "responsividade",
+        "reduced-motion",
+        "fallback"
+      ],
+      "notes": "Hero imersiva conceitual: retrato de 66 mil partículas, interação de luz e movimento com cursor/toque, loader de progresso, modal nativo, fallback WebP desktop/mobile. Os dez arquivos originais foram preservados byte a byte; análise técnica e licenças identificadas no README."
     }
   ],
   "categories": [
     {
       "id": "secoes/hero",
       "path": "secoes/hero",
-      "status": "a-alimentar"
+      "status": "existente"
     },
     {
       "id": "secoes/sobre",
