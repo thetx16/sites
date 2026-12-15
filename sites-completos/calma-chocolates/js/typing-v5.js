@@ -6,7 +6,7 @@ if(reduced.matches||!window.ScrollTrigger||!window.gsap)return;
 const gs=window.gsap,ST=window.ScrollTrigger;
 gs.registerPlugin(ST);
 const entries=[];
-document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
+document.querySelectorAll('main h1,main h2,.hero h1,h2[id],.kit-scene-stage .moment-copy h3').forEach(h=>{
  if(h.closest('[hidden]')||h.dataset.typing)return;
  const original=h.textContent.trim();
  if(!original)return;
@@ -33,6 +33,8 @@ document.querySelectorAll('main h1,main h2,.hero h1,h2[id]').forEach(h=>{
   if(document.documentElement.classList.contains('calma-intro-pending'))window.addEventListener('calma:intro-reveal',play,{once:true});else play();
   return;
  }
+ const stage=h.closest('.kit-scene-stage');
+ if(stage&&stage.dataset.sceneProgress!==undefined){const sync=e=>render(Math.floor(Number(e.detail)*chars.length+1e-6));stage.addEventListener('calma:kit-progress',sync);entries.push({render,chars});render(Math.floor(Number(stage.dataset.sceneProgress)*chars.length+1e-6));return;}
  const distance=()=>Math.max(120,Math.min(innerHeight*.42,chars.length*9));
  const trigger=ST.create({
   trigger:h,
