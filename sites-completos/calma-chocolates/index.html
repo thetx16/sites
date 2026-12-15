@@ -115,7 +115,15 @@
 .medal-list .award-copy p{color:#d8c9b6;font-size:14px;line-height:1.5;margin:5px 0 0}
 @media(max-width:620px){.medal-list{gap:12px}.medal-list>li.award-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.award-badge{justify-self:start;min-height:38px;padding:6px 12px}.award-medal-icon{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){.award-card *{animation:none!important}}
-</style><link rel="stylesheet" href="css/kits-v14.css"/></head>
+</style><link rel="stylesheet" href="css/kits-v14.css"/><style id="masthead-glass-v15">
+.masthead .masthead-inner,.masthead.is-scrolled .masthead-inner{--header-x:15%;--header-y:0%;position:relative;isolation:isolate;overflow:visible;background:radial-gradient(ellipse 260px 120px at var(--header-x) var(--header-y),rgba(255,211,151,.23),rgba(235,180,105,.075) 48%,transparent 100%),linear-gradient(110deg,rgba(20,15,12,.42),rgba(19,15,12,.28) 60%,rgba(22,16,12,.40));border:1px solid rgba(244,218,181,.27);box-shadow:0 9px 30px #0003,inset 0 1px 0 #ffffff20;-webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%)}
+.masthead.is-scrolled .masthead-inner{background:radial-gradient(ellipse 260px 120px at var(--header-x) var(--header-y),rgba(255,211,151,.23),transparent 100%),rgba(19,15,12,.49)}
+.masthead .masthead-inner::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;background:radial-gradient(ellipse 230px 100px at var(--header-x) var(--header-y),#fff2d2f5,#e7b47180 40%,transparent 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.masthead nav a{color:#fff6e9;text-shadow:0 1px 6px #000b}
+.masthead .nav-cta{box-shadow:inset 0 1px #ffffff70,0 2px 9px #0002}
+@media(max-width:800px){.masthead .masthead-inner,.masthead.is-scrolled .masthead-inner{-webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%)}.masthead.js-ready nav{top:calc(100% + 10px);left:0;right:0;background:rgba(20,16,13,.78);border:1px solid #e7c38e40;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.masthead .masthead-inner,.masthead.is-scrolled .masthead-inner{background:rgba(21,17,14,.83)}}
+</style></head>
 <body id="inicio">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="masthead">
@@ -548,4 +556,4 @@ ST.create({trigger:card,start:'top 88%',once:true,onEnter:()=>{
 const tl=g.timeline();tl.fromTo(icon,{scale:.35,opacity:.25},{scale:1,opacity:1,duration:.65,ease:'back.out(2.7)'},0);tl.fromTo(letters,{opacity:0},{opacity:1,duration:.09,stagger:.075,ease:'none'},.13);
 }});
 });
-});</script><script defer src="js/kits-v14.js"></script></body></html>
+});</script><script defer src="js/kits-v14.js"></script><script>(()=>{const el=document.querySelector('.masthead-inner');if(!el)return;const fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');let frame=0,pos=null;function paint(){frame=0;if(!pos||!fine.matches)return;const r=el.getBoundingClientRect();el.style.setProperty('--header-x',Math.round(pos.x-r.left)+'px');el.style.setProperty('--header-y',Math.round(pos.y-r.top)+'px')}function reset(){pos=null;if(frame)cancelAnimationFrame(frame);frame=0;el.style.removeProperty('--header-x');el.style.removeProperty('--header-y')}el.addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType==='touch')return;pos={x:e.clientX,y:e.clientY};if(!frame)frame=requestAnimationFrame(paint)},{passive:true});el.addEventListener('pointerleave',reset,{passive:true});window.addEventListener('blur',reset);fine.addEventListener('change',reset)})();</script></body></html>
