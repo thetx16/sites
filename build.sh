@@ -94,6 +94,10 @@ mkdir -p portfolio/secoes/hero/avatar-particulas
 cp "secoes/hero/avatar-particulas/index.html" "portfolio/secoes/hero/avatar-particulas/"
 cp -R "secoes/hero/avatar-particulas/assets" "portfolio/secoes/hero/avatar-particulas/"
 
+# Publish BALY particle pilot (standalone WebGL demo; model masters remain in source).
+mkdir -p portfolio/efeitos/efeitos-3d/baly-3d-particulas
+cp "efeitos/efeitos-3d/baly-3d-particulas/index.html" "portfolio/efeitos/efeitos-3d/baly-3d-particulas/"
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.
