@@ -52,6 +52,14 @@
     {
       "id": "reduced-motion",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tracking-relativo-ao-rosto",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "pitch-assimetrico",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -62,6 +70,10 @@
     {
       "data": "2026-12-15",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "animacao"
     }
   ]
 }
