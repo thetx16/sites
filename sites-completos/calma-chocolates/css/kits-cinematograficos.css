@@ -16,3 +16,14 @@
 @media(max-width:900px){.feature-kits .kit .kit-mini-lp,.feature-kits .kit-identidades .kit-mini-lp,.moment-grid>.kit-mini-lp{grid-template-areas:"scene" "contents" "purchase"}.kit-scene-stage,.kit-identidades .kit-scene-stage,.moment .kit-scene-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "copy";gap:22px}}
 @media(max-width:600px){.kit-scene-stage{gap:18px}.kit-scene-stage>.kit-copy,.kit-scene-stage>.moment-copy{padding:4px 5px}}
 @media(prefers-reduced-motion:reduce){.kit-scene-stage.is-scene-managed .photo-frame,.kit-scene-stage.is-scene-managed>.kit-copy,.kit-scene-stage.is-scene-managed>.moment-copy{opacity:1!important;transform:none!important}.kit-scene-stage figcaption{opacity:1!important}}
+
+/* Revelar a moldura somente depois de encaixar a fotografia. */
+.feature-kits .kit .kit-mini-lp.is-kit-composing,.feature-kits .kit-calma .kit-mini-lp.is-kit-composing,.moment-grid>.kit-mini-lp.is-kit-composing{position:relative;isolation:isolate;background:transparent;border-color:transparent;box-shadow:none;overflow:visible}
+.kit-mini-lp.is-kit-composing>.kit-scene-envelope{position:absolute;inset:-1px;z-index:-2;pointer-events:none;border-radius:inherit;border:1px solid #e7c38e40;background:radial-gradient(ellipse at 5% 0%,#97613724,transparent 54%),linear-gradient(145deg,#211a16,#141210 76%);box-shadow:0 20px 65px #0004,inset 0 1px #ffffff12;opacity:var(--kit-envelope,0)}
+.kit-calma .kit-mini-lp.is-kit-composing>.kit-scene-envelope{background:radial-gradient(ellipse at 4% 0%,#79364d50,transparent 62%),linear-gradient(145deg,#2c1c20,#181412 80%)}
+.kit-mini-lp.is-kit-composing.tf-spot::before,.kit-mini-lp.is-kit-composing.tf-spot::after{opacity:var(--kit-envelope,0)}
+.kit-mini-lp.is-kit-composing>.kit-box-contents,.kit-mini-lp.is-kit-composing>.purchase{opacity:var(--kit-lower,0);transform:translateY(var(--kit-lower-y,0px))}
+.kit-mini-lp.is-kit-composing:not(.is-kit-ready)>.purchase{pointer-events:none}
+.kit-mini-lp.is-kit-composing:focus-within>.kit-scene-envelope,.kit-mini-lp.is-kit-composing:focus-within>.kit-box-contents,.kit-mini-lp.is-kit-composing:focus-within>.purchase{opacity:1;transform:none;pointer-events:auto}
+.kit-mini-lp.is-kit-composing:focus-within .kit-scene-stage>.kit-copy,.kit-mini-lp.is-kit-composing:focus-within .kit-scene-stage>.moment-copy{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.kit-mini-lp.is-kit-composing>.kit-scene-envelope,.kit-mini-lp.is-kit-composing>.kit-box-contents,.kit-mini-lp.is-kit-composing>.purchase{opacity:1!important;transform:none!important;pointer-events:auto!important}}
