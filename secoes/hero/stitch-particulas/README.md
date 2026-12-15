@@ -14,3 +14,6 @@ Conferir carregamento WebGL, fidelidade do desenho, movimento da cabeça e junç
 - Alvo relativo ao centro projetado do rosto, em vez do centro da viewport; iluminação continua respondendo à viewport.
 - Yaw ±33°, pitch assimétrico: até 19° para cima e 33° para baixo (V1: ±11°). Suavização exponencial mais responsiva (11 s⁻¹ para cabeça; 8 s⁻¹ para luz). Corpo e geometria preservados; centralização reinicia ambos os alvos.
 - Sintaxe JavaScript e valores-alvo em amostras verticais conferidos estaticamente. Validação visual do pescoço e movimento em navegador permanece pendente.
+
+## V3 — tipografia temática
+Slackey (Sideshow, Apache-2.0), carregada pelo Google Fonts com display=swap e fallback de sistema. Título em caixa alta, leve inclinação e sombra; fonte aplicada também à identificação do experimento e aos controles. Textos auxiliares preservados para legibilidade. Lettering original do filme não é uma fonte oficial pública. Runtime WebGL e tracking V2 preservados byte a byte. Validação visual e disponibilidade do CDN no navegador pendentes.
