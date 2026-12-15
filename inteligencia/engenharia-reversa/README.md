@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-16 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+17 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -20,6 +20,8 @@
 | [`helena-duarte`](helena-duarte.md) | Imersivo editorial | Fotografia documental, viewfinder sticky, filme horizontal, parallax e revelação reversível. |
 | [`calma-chocolates`](calma-chocolates.md) | Estrutural com motion leve | Catálogo editorial, hero com oferta, storytelling de marca, FAQ e CTA mobile. |
 | [`creatine-interactive`](creatine-interactive.md) | Imersivo | Produto persistente em quatro cenas, loop de vídeo com crossfade, geometria responsiva e navegação discreta. |
+
+| [`romano`](romano.md) | Dinâmico leve | Hero fotográfica, jornada de cinco etapas, cards de tratamentos, FAQ sticky e formulários demonstrativos. |
 
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.

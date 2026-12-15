@@ -715,6 +715,39 @@
         "secondary-motion"
       ],
       "notes": "V3: preserva a malha 3D rigada da V2, com movimentos em fases, antecipação, gestos, salto, movimentos secundários das orelhas, piscada temporária e storytelling opcional. Validação anatômica e WebGL2 real pendentes."
+    },
+    {
+      "id": "romano",
+      "title": "Romano — Odontologia",
+      "category": "sites-completos",
+      "path": "sites-completos/romano",
+      "preview": "/sites-completos/romano/",
+      "legacyPreview": "/romano/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "odontologia",
+        "implantes",
+        "fastnet",
+        "hero",
+        "scroll",
+        "timeline",
+        "faq",
+        "formulario",
+        "webp"
+      ],
+      "notes": "V3 demonstrativa aprovada; formulários sem envio de dados, página de obrigado, noindex. Conteúdo e assets aprovados preservados; integrações comerciais e materiais reais complementares pendentes.",
+      "updatedTree": "0cdb19d87addc76afdd78750150558bb1730dcd0",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/romano.md",
+        "sourceTree": "0cdb19d87addc76afdd78750150558bb1730dcd0",
+        "sourceCommit": "80dcd07088edf0ea000ff8bab08ae63911069f2e",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
