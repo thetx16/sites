@@ -129,7 +129,7 @@ function setupMotion(){
    const img=$('.hero-art img');if(img)g.fromTo(img,{scale:1.035},{scale:1,duration:1.5,ease:'power2.out',clearProps:'transform'});
   }
   const selectors=['.gift-guide h2','.guide-links li','.authority-strip .authority-count','.authority-strip .authority-text','.kit-photo img','.kit-copy .kit-name','.kit-copy h2','.kit-story','.kit-meaning','.kit-details','.value-note','.kit-copy .purchase','.customization-inner h2','.customization-inner p','.story-photos','.story-copy > *','.craft-head > *','.craft-photos','.craft-steps li','.awards-copy > *','.awards-photos figure','.press','.complementary > .eyebrow','.complementary > h2','.moment','.delivery-head > *','.delivery-steps li','.faq h2','.faq-list','.closing-copy > *'];
-  all(selectors.join(',')).filter(el=>!el.closest('[hidden]')).forEach(el=>{
+  all(selectors.join(',')).filter(el=>!el.closest('[hidden]')&&!el.closest('.kit-scene-stage')&&!el.matches('.moment.kit-mini-lp')).forEach(el=>{
    if(el.getBoundingClientRect().top<innerHeight*.9){seen.add(el);return;}
    ST.create({trigger:el,start:'top 94%',once:true,onEnter:()=>enter(el)});
   });
