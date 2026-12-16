@@ -2,8 +2,8 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), finalizada conforme confirmação do usuário.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `7251ac971461771aa2d89985d55a9aa9faada6ec`
-- Árvore: `b7dc075d6091c0c71b385aabdcb7cf0437d41feb`
+- Commit de origem: `a4fa8b00119c4af645e4c85a0d18fb26f5cb3023`
+- Árvore: `98889fbf8c41d21eedacddc9b9524ffff74b5224`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
@@ -94,3 +94,6 @@ Recuperados cinco WebP originais de gefersongilas-debug/ouze, commit 9f99dbb74d1
 
 ## V33 — restaurar banners originais nas duas variantes
 Hero desktop hero-noite.webp e mobile hero-mobile.webp, enquadramento, degradê e legenda originais V31 restaurados. A retoma JS V27 original (alternância Dia/Noite com dia-mobile.webp e hero-dia.webp); B permanece sem seletor, conforme copy. Nova copy e restante de ambas as páginas preservados byte a byte. Preloads restaurados. CSS mantém apenas adaptações de tipografia e CTAs necessárias à nova copy, sem sobrepor geometria da imagem original. Conferência estática, sem render em navegador.
+
+## V34 — somente versão A
+Por solicitação do usuário, a variante B foi removida das rotas públicas e do build. A permanece exatamente como V33: banner original desktop/mobile, copy atualizada exclusivamente na hero, layout e conteúdo das demais seções preservados. Entrega incremental para o cliente contém apenas lp02/index.html e lp02/css/site-copy-a33.css; HTML fora da hero e da referência de CSS idêntico ao repositório do cliente, JS e imagens existentes preservados. Validação estática dos caminhos absolutos /lp02/; formulário demonstrativo permanece como antes.
