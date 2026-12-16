@@ -1,0 +1,38 @@
+{
+  "method": "manual procedural volumetric sculpt refinement from V4, no external MCP/plugins",
+  "source": "ZIKI approved reference crops front/back/profile; manual anatomical correction",
+  "vertices": 160889,
+  "triangles": 321678,
+  "parts": 26,
+  "all_parts_watertight": true,
+  "body_watertight": true,
+  "body_components": 1,
+  "non_watertight": [],
+  "bounds": [
+    [
+      -1.353145215703355,
+      -0.0012649260461330414,
+      -0.7392572164535522
+    ],
+    [
+      1.353145215703355,
+      3.0816351542494105,
+      0.61
+    ]
+  ],
+  "changes": [
+    "reduced eye protrusion in profile",
+    "refined torso/head proportions",
+    "four toes and four hand digits",
+    "smaller nose and tighter muzzle plane",
+    "side spots and dorsal markings adjusted",
+    "ears enlarged and reshaped",
+    "brows reshaped and slightly reduced"
+  ],
+  "limitations": [
+    "separate intentional facial/ear/claw components, not production retopology",
+    "no rig, morphs or animation yet",
+    "manual interpretation from limited crops; no true multiview neural reconstruction",
+    "materials/colors are procedural; no UV texture painting"
+  ]
+}
