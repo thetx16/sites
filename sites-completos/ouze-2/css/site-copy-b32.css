@@ -302,12 +302,12 @@ html{scroll-behavior:auto}
 @media(max-height:420px){#projeto3d .facade-track.is-enhanced .facade-sticky{top:8px;max-width:calc((100svh - 95px) * 1.7768)}}
 @media(prefers-reduced-motion:reduce){#projeto3d .facade-track.is-enhanced:after{display:none}#projeto3d .facade-track.is-enhanced .facade-sticky{position:static;max-width:100%}#projeto3d .is-enhanced .facade-photo{opacity:1}#projeto3d .is-enhanced .facade-vector{opacity:0}}
 
-#comparador #facade-brand-motion{transform-box:fill-box;transform-origin:center;transform:scale(var(--brand-scale,1))}
+#projeto3d #facade-brand-motion{transform-box:fill-box;transform-origin:center;transform:scale(var(--brand-scale,1))}
 #projeto3d .facade-brand-fill{opacity:var(--brand-fill,0)}
-#comparador #facade-brand-motion.brand-lit{filter:drop-shadow(0 0 2px rgba(188,250,15,var(--brand-glow,0))) drop-shadow(0 0 var(--brand-glow-radius,0px) rgba(157,255,0,var(--brand-halo,0)))}
+#projeto3d #facade-brand-motion.brand-lit{filter:drop-shadow(0 0 2px rgba(188,250,15,var(--brand-glow,0))) drop-shadow(0 0 var(--brand-glow-radius,0px) rgba(157,255,0,var(--brand-halo,0)))}
 #projeto3d .facade-track.is-enhanced:after{height:clamp(800px,150svh,1450px)}
 @media(max-width:700px){#projeto3d .facade-track.is-enhanced:after{height:clamp(680px,120svh,1100px)}}
-@media(prefers-reduced-motion:reduce){#comparador #facade-brand-motion{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#projeto3d #facade-brand-motion{transform:none;filter:none}}
 
 /* V27 — mobile motion, stable viewport and native vertical gestures. */
 #projeto3d .stage{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -431,3 +431,19 @@ html[data-mode=day] .hero-scroll-icon{color:#397000}
 .copy-b .header-cta.ouze-stel-pill{display:inline-flex!important;font-size:12px;min-width:0}
 @media(max-width:900px){.copy-b .copy-audience{grid-template-columns:repeat(2,minmax(0,1fr))}.copy-b .desktop-nav{display:none}.copy-b .menu-button{display:inline-flex}.copy-b .header-row{gap:8px}}
 @media(max-width:700px){.copy-b .copy-audience,.copy-b .copy-project-facts,.copy-b .copy-project-steps,.copy-b .copy-testimonials,.copy-b .copy-fields{grid-template-columns:1fr}.copy-b .copy-compare-pending{grid-template-columns:1fr}.copy-b .copy-audience .plan-card{min-height:0}.copy-b .header-cta.ouze-stel-pill{font-size:10px;padding:4px 5px 4px 9px;gap:5px;min-height:44px}.copy-b .header-cta.ouze-stel-pill .ouze-arrow-disc{width:25px;height:25px}.copy-b .header-row .brand{width:90px;flex-shrink:0}.copy-b #servicos .service-immersive{min-height:360px}}
+
+/* B — actual Maranatha comparison and portfolio source photos. */
+.copy-b .copy-compare{--cut:50%;position:relative;isolation:isolate;width:min(100%,1050px);margin:auto;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#0d1726}
+.copy-b .copy-compare>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.copy-b .copy-compare>.copy-before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.copy-b .copy-compare-label{position:absolute;z-index:2;top:12px;padding:7px 11px;border-radius:6px;background:#080d15df;color:#fff;font-size:12px;font-weight:650;pointer-events:none}
+.copy-b .copy-compare-label.left{left:12px}.copy-b .copy-compare-label.right{right:12px}
+.copy-b .copy-compare-line{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;background:#8bf000;transform:translateX(-50%);pointer-events:none;z-index:3}
+.copy-b .copy-compare-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#8bf000;color:#080d15;font-size:22px;font-weight:800}
+.copy-b .copy-compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.001;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.copy-b .copy-compare:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.copy-b .copy-case-photo{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--bg)}
+.copy-b .copy-case-photo img{width:100%;height:100%;object-fit:cover}
+.copy-b .copy-proof+.copy-pending{color:var(--hero-fg,#fff);opacity:.8}
+.copy-b section[id]{scroll-margin-top:85px}
+@media(max-width:700px){.copy-b .copy-compare{aspect-ratio:4/3}.copy-b .copy-compare-label{font-size:10px;padding:5px 7px;top:9px}}
