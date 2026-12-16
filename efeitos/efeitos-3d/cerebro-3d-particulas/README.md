@@ -1,4 +1,4 @@
-# Neural Form V2 — malha anatômica em partículas
+# Neural Form V3 — malha anatômica em partículas volumétricas
 V1 procedural rejeitada; preservada no histórico. V2 substitui a forma por malha BodyParts3D 4.0 via OrganUI (GLB original verificado: 5.865.004 bytes, blob 744407ab0488d71b234a41bc26f9ab74eb867b00). Referência visual do usuário orientou hemisférios, giros/sulcos, cerebelo, tronco e vista lateral. Não é reconstrução exata da ilustração nem modelo clínico.
 
 ## Origem e licença
@@ -6,3 +6,5 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 
 ## Validação
 183108 triângulos não degenerados, 12 estruturas, 330.000 pontos finitos, normais interpoladas. Fonte binária lida e amostragem executada antes do commit. Build tenta hospedar GLB localmente; fallback para URL bruta fixada e CDN. Mantidos controles WebGL BALY V2, densidade adaptativa e reduced-motion. Inspeção visual/GPU e testes em dispositivos pendentes.
+## V3 — 2026-12-16
+Commit de implementação: 67d137b88302f132b51d5d4e45ca95acc14a281a. Preserva a malha V2 e adiciona amostragem interna por paridade de raios em ambas as direções, por estrutura, acelerada por grade YZ 64×64. Distribuição intercalada: meta 330.000 pontos superficiais e 170.000 internos, com fallback superficial para tentativas sem interior válido. O total interno efetivo é contado em execução. Shader com núcleo opaco maior e iluminação interna diferenciada; densidade máxima 500.000, adaptação automática mantida. Inspeção de GPU, tempo de geração, validade das malhas abertas e aprovação visual pendentes; paridade é aproximação para malhas não estanques.
