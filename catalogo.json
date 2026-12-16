@@ -692,7 +692,7 @@
       "path": "secoes/hero/ziki-particle-lab",
       "preview": "/secoes/hero/ziki-particle-lab/",
       "entry": "index.html",
-      "stack": "HTML, CSS, JavaScript, WebGL / GLSL, Canvas 2D",
+      "stack": "HTML, CSS, JavaScript, Three.js r170 / WebGL, GLB",
       "status": "existente",
       "projectStatus": "em-construcao",
       "tags": [
@@ -712,9 +712,13 @@
         "motion-hub",
         "storytelling",
         "keyframe-curves",
-        "secondary-motion"
+        "secondary-motion",
+        "glb",
+        "surface-sampling",
+        "anatomy-review",
+        "solid-viewer"
       ],
-      "notes": "V3: preserva a malha 3D rigada da V2, com movimentos em fases, antecipação, gestos, salto, movimentos secundários das orelhas, piscada temporária e storytelling opcional. Validação anatômica e WebGL2 real pendentes."
+      "notes": "V5: escultura volumétrica procedural refinada, 160.889 vértices e 321.678 triângulos; inspeção sólida 360°, partículas amostradas na superfície e prévia estática. GLB reproduzido no GitHub Actions com hash idêntico ao original. Sem rigging ou expressões V5; V3 arquivada. Aprovação anatômica e teste em GPU real pendentes."
     },
     {
       "id": "romano",
