@@ -665,7 +665,6 @@
       "entry": "index.html",
       "stack": "HTML, CSS, JavaScript, SVG, WebGL / GLSL",
       "status": "existente",
-      "projectStatus": "em-construcao",
       "tags": [
         "hero",
         "avatar-particulas",
@@ -680,7 +679,7 @@
         "fallback",
         "2.5d"
       ],
-      "notes": "V1 original restaurada byte a byte do commit 0b429341ed833e1a5d14b41f2277252b98e0e571. Desenho frontal 2D convertido em nuvem volumétrica 2.5D, cabeça e orelhas acompanham o cursor, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, luz e montagem em anel. Sem poses/rigging das versões posteriores. Em construção até validação."
+      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente."
     },
     {
       "id": "romano",

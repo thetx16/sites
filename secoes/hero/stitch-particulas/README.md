@@ -8,4 +8,7 @@ Imagem frontal fornecida pelo usuário, 736 × 1041. Vetorização simplificada 
 WebGL 1 / GLSL, buffer de 160.000 pontos, 46.000 iniciais no mobile; redução adaptativa por frame time; seed fixo; rotação parcial da cabeça em torno do pescoço por atributo regional; corpo sem rotação; iluminação com cursor, montagem em anel, botões tracking/centralizar/remontar. DPR limitado, suspensão em aba invisível ou fora da viewport, suporte toque e movimento reduzido, fallback SVG. Sem CDN nem dependências externas. SVG e runtime no mesmo index.html.
 
 ## Validação
-Conferir carregamento WebGL, fidelidade do desenho, movimento da cabeça e junção no pescoço, toque, fallback, FPS e qualidade visual em aparelhos reais. Em construção até aprovação explícita; sem alegações de benchmark.
+Conferir carregamento WebGL, fidelidade do desenho, movimento da cabeça e junção no pescoço, toque, fallback, FPS e qualidade visual em aparelhos reais. Etiqueta Em construção removida por solicitação do usuário; sem alegações de benchmark.
+
+## Refinamento V1 — tracking e entrada
+Desenho SVG, mapa de profundidade, segmentação da cabeça e densidade originais preservados. Tracking exponencial de 7 para 11 s⁻¹, yaw máximo 0,62 rad, pitch assimétrico de 0,32 rad para cima e 0,42 rad para baixo, sensibilidade 1,24× horizontal e 1,15× vertical; iluminação suavizada separadamente. Entrada de 2,5 s com dispersão inicial em anel de raio variável e opacidade progressiva; SVG oculto desde o CSS inicial, exibido somente em fallback ou sem JS. Canvas revelado após a primeira chamada de desenho. Precisões dos varyings GLSL explicitamente iguais nos dois shaders. Revisão estática; testar visual e interações em navegador com GPU.
