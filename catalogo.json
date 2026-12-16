@@ -738,12 +738,12 @@
         "formulario",
         "webp"
       ],
-      "notes": "V3 demonstrativa aprovada; formulários sem envio de dados, página de obrigado, noindex. Conteúdo e assets aprovados preservados; integrações comerciais e materiais reais complementares pendentes.",
-      "updatedTree": "0cdb19d87addc76afdd78750150558bb1730dcd0",
+      "notes": "V3 demonstrativa aprovada; formulários sem envio de dados, página de obrigado, noindex. Conteúdo e assets aprovados preservados; integrações comerciais e materiais reais complementares pendentes. V3.1: endereço institucional, telefone clicável e link de localização; horário e integrações pendentes.",
+      "updatedTree": "e72a5fe71741af8f265e0a44c0ffa4a90fde166f",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/romano.md",
-        "sourceTree": "0cdb19d87addc76afdd78750150558bb1730dcd0",
-        "sourceCommit": "80dcd07088edf0ea000ff8bab08ae63911069f2e",
+        "sourceTree": "e72a5fe71741af8f265e0a44c0ffa4a90fde166f",
+        "sourceCommit": "e930b3c12066861186e0d2e3ace84bbbe282bccc",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
