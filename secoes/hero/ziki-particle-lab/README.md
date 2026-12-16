@@ -78,3 +78,6 @@ Sintaxe JS e Chromium headless: antecipação, conclusão e interrupção/revers
 
 ## Retrospectiva e novo pipeline
 A avaliação visual do usuário rejeitou a anatomia aproximada da V2 e o resultado da V3. A publicação existente permanece experimental. A nova produção deverá seguir `skills/tf-character-3d-motion-hub/SKILL.md` e `inteligencia/estudos/character-3d-motion-hub.md` na raiz do repositório. Etapa 02 bloqueada: reconstrução multiview em motor especializado ainda não executada; novo GLB não gerado. Não avançar para animação antes de aprovar o novo sólido.
+
+## V5 — revisão anatômica e visualizador
+Publicação solicitada. Escultura procedural em `sculpt-v5.py`, 26 componentes fechadas, corpo conectado, 160.889 vértices e 321.678 triângulos. GitHub Actions [49706358130](https://github.com/thetx16/sites/actions/runs/49706358130) regenerou o GLB, verificou contagens/fechamento e confirmou o mesmo blob Git `4eee2aef074b6b038d3f194ab0aec2e18847fc7b` que o original local. Visualizador Three.js r170, órbita e vistas predefinidas, modo sólido inicial, amostragem de partículas por área e fallback da prévia em quatro ângulos. V3 preservada em `index-v3.html`, sem aplicar rig antigo à nova geometria. Limitações: anatomia ainda não aprovada, sem rig/morph/retopologia de produção, não é reconstrução neural multiview. Testes interativos WebGL e mobile físico pendentes.
