@@ -95,8 +95,9 @@ precision highp float;
 attribute vec3 position,normal,meta;
 uniform mat3 model;
 uniform vec2 resolution,pointer;
-uniform float scale,dpr,time,assembly,zoom;
-uniform int mode;
+uniform float scale,dpr,assembly,zoom;
+uniform mediump float time;
+uniform mediump int mode;
 varying mediump vec3 color;
 varying mediump float alpha,along,seed,depth,flow;
 void main(){
@@ -130,8 +131,8 @@ void main(){
 `;
 const fs=`
 precision mediump float;
-uniform int mode;
-uniform float time;
+uniform mediump int mode;
+uniform mediump float time;
 varying mediump vec3 color;
 varying mediump float alpha,along,seed,depth,flow;
 void main(){
@@ -231,7 +232,7 @@ function controls(){
  function end(e){if(drag&&drag.id===e.pointerId){drag=null;canvas.classList.remove('qc-dragging');if(!modalOpen){manual=false;mx=my=0}start()}}
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,end);
  canvas.addEventListener('pointerleave',()=>{if(!drag&&!modalOpen){mx=my=0;start()}},{passive:true});
- if(!explore||!('showModal' in HTMLDialogElement.prototype))return;
+ if(!explore||typeof HTMLDialogElement==='undefined'||!('showModal' in HTMLDialogElement.prototype)){explore=null;return;}
  modal=document.createElement('dialog');modal.className='qc-cloud-dialog';modal.setAttribute('aria-label','Exploração da nuvem 3D');
  modal.innerHTML='<div class="qc-cloud-modal-head"><strong>QCloud 3D</strong><button type="button" data-cloud-close aria-label="Fechar visualização">×</button></div><div class="qc-cloud-modal-view"></div><div class="qc-cloud-modal-controls"><button type="button" data-cloud-action="left" aria-label="Girar à esquerda">←</button><button type="button" data-cloud-action="right" aria-label="Girar à direita">→</button><button type="button" data-cloud-action="out" aria-label="Diminuir zoom">−</button><button type="button" data-cloud-action="in" aria-label="Aumentar zoom">+</button><button type="button" data-cloud-action="reset">Restaurar</button></div>';
  document.body.append(modal);modalHome=document.createComment('cloud-canvas');canvas.before(modalHome);
