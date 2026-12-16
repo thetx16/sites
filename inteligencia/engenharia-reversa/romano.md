@@ -2,8 +2,8 @@
 
 - ID: romano
 - Referência de modelagem: fastnet (árvore 2ddae4a4023de66635d358665eb6c7988fb167ec).
-- Árvore analisada: 01afc105bdd942a47e7ccc9c2c17875a5c1124f9
-- Commit de origem: c168e7396ae0d1a1354f3783156e7cb8cfff3a1a
+- Árvore analisada: 7db9af34d1652e71ea212a56be821c291748f199
+- Commit de origem: bb78966fc0d8487421281470d5b272447bb01da6
 - Prévia: /sites-completos/romano/
 - Perfil: dinâmico leve, HTML/CSS/JS nativos.
 
@@ -41,3 +41,6 @@ Hero com fotografia vertical da equipe enquadrada à direita no desktop e no top
 
 ## V4.3
 Hero original desktop/mobile restaurada. Fotografias institucionais do Drive nos cards, sem atribuir resultados clínicos. Copy preservada. Casos clínicos dependem de autorização do responsável técnico.
+
+## V4.4–V4.5
+Restauradas as ilustrações didáticas correspondentes aos três tratamentos; substituída a fotografia ilustrativa de benefícios por beneficios-v45.webp (1440 × 732, 146340 bytes), com recorte CSS 4:3 e lazy loading. Hero original, restante do layout e copy preservados.
