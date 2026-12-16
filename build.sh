@@ -119,6 +119,10 @@ cp secoes/hero/ziki-particle-lab/index-v3.html portfolio/secoes/hero/ziki-partic
 mkdir -p portfolio/secoes/hero/ziki-particle-lab/assets
 for file in ZIKI-V5-Solido.glb ZIKI-V5-Preview.jpg ZIKI-V5-Auditoria.json; do cp "secoes/hero/ziki-particle-lab/assets/$file" "portfolio/secoes/hero/ziki-particle-lab/assets/"; done
 
+# Publish neural particle lab V1.
+mkdir -p portfolio/efeitos/efeitos-3d/cerebro-3d-particulas
+cp efeitos/efeitos-3d/cerebro-3d-particulas/index.html portfolio/efeitos/efeitos-3d/cerebro-3d-particulas/
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.
