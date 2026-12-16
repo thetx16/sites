@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "p-f2c6b9a4",
+  "status": "publicado",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-15",
+  "publicadoEm": "2026-12-15",
+  "referencias": [
+    {
+      "id": "stel-energia-pill",
+      "uso": "botao"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "card",
+      "commit": "ea0d99120d0c014f670f6f7ac76ac61f73119364"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "cta-pill",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-pointer",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "glassmorphism",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-dividida",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "menu-sticky",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fallback-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seo-basico",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "svg",
+    "icones"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-15",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "publicacao"
+    }
+  ]
+}
