@@ -2,8 +2,8 @@
 
 - ID: romano
 - Referência de modelagem: fastnet (árvore 2ddae4a4023de66635d358665eb6c7988fb167ec).
-- Árvore analisada: 7db9af34d1652e71ea212a56be821c291748f199
-- Commit de origem: bb78966fc0d8487421281470d5b272447bb01da6
+- Árvore analisada: a96de9299aa98eb61636d3776cfa9007806b9b75
+- Commit de origem: d73c3e8274e1dee6113b87643497f177f60e720e
 - Prévia: /sites-completos/romano/
 - Perfil: dinâmico leve, HTML/CSS/JS nativos.
 
@@ -44,3 +44,6 @@ Hero original desktop/mobile restaurada. Fotografias institucionais do Drive nos
 
 ## V4.4–V4.5
 Restauradas as ilustrações didáticas correspondentes aos três tratamentos; substituída a fotografia ilustrativa de benefícios por beneficios-v45.webp (1440 × 732, 146340 bytes), com recorte CSS 4:3 e lazy loading. Hero original, restante do layout e copy preservados.
+
+## V4.12 — Revisão de imagens e conversão
+Ilustrações didáticas de implante unitário e múltiplo em WebP 1120×840. Comparação clínica com extensão lateral determinística (1200×900, lossless), pixels centrais preservados na resolução final; não reconstruir dentes ou rostos de pacientes. Retrato original com cover quadrado e object-position top. Chevrons SVG nos CTAs; links externos limitados ao WhatsApp; cinco trechos de avaliações do acervo sem link externo. Revisão clínica e autorização documental permanecem não verificadas.

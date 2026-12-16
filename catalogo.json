@@ -742,12 +742,12 @@
         "formulario",
         "webp"
       ],
-      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex. V4.1: entrada estável, sem animação tardia na hero nem alteração de opacidade nos reveals; fontes pré-carregadas sem troca tardia. V4.2: quatro fotografias institucionais locais; hero, retrato e galeria atualizados, copy preservada. V4.3: hero original restaurada e fotografias oficiais de contexto nos três cards. V4.4: ilustrações dos tratamentos restauradas. V4.5: imagem de benefícios revisada, WebP local, copy preservada.",
-      "updatedTree": "7db9af34d1652e71ea212a56be821c291748f199",
+      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex. V4.1: entrada estável, sem animação tardia na hero nem alteração de opacidade nos reveals; fontes pré-carregadas sem troca tardia. V4.2: quatro fotografias institucionais locais; hero, retrato e galeria atualizados, copy preservada. V4.3: hero original restaurada e fotografias oficiais de contexto nos três cards. V4.4: ilustrações dos tratamentos restauradas. V4.5: imagem de benefícios revisada, WebP local, copy preservada. V4.12: duas ilustrações revisadas, comparação clínica com expansão lateral não generativa e retrato reenquadrado.",
+      "updatedTree": "a96de9299aa98eb61636d3776cfa9007806b9b75",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/romano.md",
-        "sourceTree": "7db9af34d1652e71ea212a56be821c291748f199",
-        "sourceCommit": "bb78966fc0d8487421281470d5b272447bb01da6",
+        "sourceTree": "a96de9299aa98eb61636d3776cfa9007806b9b75",
+        "sourceCommit": "d73c3e8274e1dee6113b87643497f177f60e720e",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
