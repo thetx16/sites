@@ -2,8 +2,8 @@
 
 - ID: romano
 - Referência de modelagem: fastnet (árvore 2ddae4a4023de66635d358665eb6c7988fb167ec).
-- Árvore analisada: e72a5fe71741af8f265e0a44c0ffa4a90fde166f
-- Commit de origem: e930b3c12066861186e0d2e3ace84bbbe282bccc
+- Árvore analisada: e9a5f9f35cc09071f4b6b2c4883b35ef0019cc65
+- Commit de origem: fe5cfe4dc5204495523e3afdd6e062a20581213a
 - Prévia: /sites-completos/romano/
 - Perfil: dinâmico leve, HTML/CSS/JS nativos.
 
@@ -29,3 +29,6 @@ Hashes dos 14 arquivos runtime conferidos com pacote aprovado. Prévia local ant
 
 ## V3.1
 Dobra de contato: endereço, link tel e link externo de localização carregado somente mediante clique. Horário não inserido devido à divergência entre materiais. Sem alterações no formulário demonstrativo.
+
+## V4 — encerramento front-end
+Galeria externa sob demanda com tratamento de erro, nota pública com data de consulta, privacidade em rota independente (rascunho), localização. Sem coleta ou automação por decisão do solicitante. Escopo de desenvolvimento aprovado; não equivale a lançamento de campanha. A tag de construção foi removida. Noindex e formulários demonstrativos mantidos.

@@ -89,6 +89,22 @@
     {
       "id": "noindex-demonstracao",
       "aprovacao": "explicita"
+    },
+    {
+      "id": "galeria-sob-demanda",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "fallback-imagem-externa",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "formulario-demonstrativo",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "pagina-obrigado",
+      "aprovacao": "explicita"
     }
   ],
   "assetsTipos": [
@@ -117,6 +133,10 @@
     {
       "data": "2026-12-15",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "refinamento-visual"
     }
   ],
   "publicadoEm": "2026-12-15"
