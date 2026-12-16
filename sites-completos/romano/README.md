@@ -10,3 +10,6 @@ V4 aprovada: galeria oficial sob demanda com fallback, nota pública consultada 
 
 ## V4.1 — Estabilidade no carregamento
 Removida a animação tardia de entrada da hero. Reveals abaixo da dobra só após scroll e sem variação de opacidade. Fontes locais pré-carregadas com font-display optional para evitar troca tardia; em conexão muito lenta pode permanecer a fonte de fallback até nova visita. Fundo de carregamento coerente, imagem prioritária e versionamento dos arquivos CSS/JS. Formulários, conteúdo, assets e demais interações preservados.
+
+## V4.2 — Acervo institucional
+Quatro JPEGs fornecidos pelo banco de fotos da clínica, selecionados visualmente: equipe na hero, retrato profissional, recepção e fachada. Arquivos locais, dimensões declaradas, preload da hero e lazy loading nas demais. A copy comercial permanece inalterada; somente as mídias e o controle de galeria foram ajustados. Casos clínicos e fotos com informação de pacientes não foram incluídos. Vídeos indisponíveis no Drive conectado. As fotos anteriores permanecem no acervo do projeto, sem uso na hero/retrato. Não foi adicionada integração.
