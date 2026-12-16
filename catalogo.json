@@ -680,7 +680,7 @@
         "2.5d",
         "viewport-particle-assembly"
       ],
-      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente. Entrada refinada: partículas dispersas por toda a viewport em profundidades variadas convergem em trajetórias curvas para o desenho, sem anel inicial; duração 3,2 s."
+      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente. Entrada refinada: partículas dispersas em uma nuvem central compacta, com profundidades variadas convergem em trajetórias curvas para o desenho, sem anel inicial; duração 3,2 s."
     },
     {
       "id": "romano",

@@ -15,3 +15,6 @@ Desenho SVG, mapa de profundidade, segmentação da cabeça e densidade originai
 
 ## Refinamento da montagem — nuvem espacial
 Substituição do anel por distribuição determinística independente em X/Y da viewport e Z entre -2,4 e 1,5. Origem calculada inversamente à projeção perspectiva para preencher a tela em qualquer proporção. Cada ponto recebe atraso de até 28% do tempo, easing quintic e desvio curvo que zera nas extremidades. Duração 3,2 s e fade-in progressivo. A posição final, o desenho, a densidade e o tracking permanecem intactos; reduced-motion mantém formação instantânea. Sem teste visual em GPU nesta etapa.
+
+## Ajuste fino — dispersão intermediária
+A origem da montagem passa a ocupar uma nuvem central responsiva, dimensionada em relação à proporção do canvas, em vez de preencher toda a viewport. Redução da amplitude lateral, da profundidade inicial (Z -1,55 a 1,05) e dos desvios curvos. Mantidos 3,2 s, easing quintic, atrasos individuais, desenho e tracking. Sem retorno ao anel. Revisão estática; validação visual em navegador pendente.

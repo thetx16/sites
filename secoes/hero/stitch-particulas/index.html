@@ -43,10 +43,13 @@ float sz=fract(sin(dot(key,vec3(11.73,53.19,97.71)))*38471.617);
 float delay=aRand*.28;
 float progress=clamp((uAssembly-delay)/(.72),0.,1.);
 float t=progress*progress*progress*(progress*(progress*6.-15.)+10.);
-float z0=mix(-2.4,1.5,sz);
-vec2 screen=(vec2(sx,sy)*2.-1.)*1.08;
+// Compact, soft-edged cloud, scaled around the character (not a ring).
+float z0=mix(-1.55,1.05,sz);
+vec2 seed=vec2(sx,sy)*2.-1.;
+vec2 spread=vec2(min(.80,.82/max(uAspect,.65)),.84);
+vec2 screen=seed*spread*(.88+.12*sz);
 vec3 origin=vec3(screen*vec2(uAspect,1.)*(5.2-z0)/f,z0);
-vec3 bend=vec3((sy-.5)*.85,(sz-.5)*.65,(sx-.5)*1.3);
+vec3 bend=vec3((sy-.5)*.55,(sz-.5)*.44,(sx-.5)*.80);
 float arc=4.*t*(1.-t);
 p=mix(origin,p,t)+bend*arc;
 float d=5.2-p.z;gl_Position=vec4(p.x*f/uAspect,p.y*f,1.0134*d-.2013,d);gl_PointSize=clamp(uDpr*uSize*(.8+aRand*.4)*5.2/d,1.,7.);vec3 L=normalize(vec3(uLight*2.1,3.)-p);float lam=max(dot(n,L),0.);float spot=exp(-dot(p.xy-uLight*1.3,p.xy-uLight*1.3)*1.7);float sparkle=pow(max(0.,sin(uTime*1.2+aRand*125.)),18.)*.15;vColor=clamp((aColor*.94+vec3(.055,.07,.11))*(.75+.28*lam+.22*spot+sparkle),0.,1.);vAlpha=mix(.46,.98,smoothstep(-.25,.2,n.z))*mix(.48,1.,t)*smoothstep(0.,.075,uAssembly);}`;
