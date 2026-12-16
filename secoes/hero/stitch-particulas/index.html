@@ -40,19 +40,19 @@ vec3 key=aPos+vec3(aRand*17.13,aRand*29.71,aRand*43.37);
 float sx=fract(sin(dot(key,vec3(37.17,81.37,13.91)))*43758.5453);
 float sy=fract(sin(dot(key,vec3(73.31,19.57,47.13)))*21781.391);
 float sz=fract(sin(dot(key,vec3(11.73,53.19,97.71)))*38471.617);
-float delay=aRand*.28;
-float progress=clamp((uAssembly-delay)/(.72),0.,1.);
+float delay=aRand*.22;
+float progress=clamp((uAssembly-delay)/(.78),0.,1.);
 float t=progress*progress*progress*(progress*(progress*6.-15.)+10.);
 // Each particle starts in an expanded version of its own anatomical position.
 // Preserve the silhouette in perspective while spreading the original depth.
 vec3 seed=vec3(sx,sy,sz)*2.-1.;
 float expansion=mix(.78,1.22,aRand);
-vec2 scale=vec2(1.+.34*expansion,1.+.19*expansion);
-vec2 jitter=seed.xy*vec2(.13,.10);
-float z0=p.z*1.65+seed.z*.60-.16;
+vec2 scale=vec2(1.+.43*expansion,1.+.27*expansion);
+vec2 jitter=seed.xy*vec2(.20,.16);
+float z0=p.z*1.85+seed.z*.78-.16;
 vec2 expanded=(p.xy*scale+jitter)*(5.2-z0)/(5.2-p.z);
 vec3 origin=vec3(expanded,z0);
-vec3 bend=vec3(seed.y*.09,-seed.x*.07,seed.z*.23);
+vec3 bend=vec3(seed.y*.13,-seed.x*.10,seed.z*.30);
 float arc=4.*t*(1.-t);
 p=mix(origin,p,t)+bend*arc;
 float d=5.2-p.z;gl_Position=vec4(p.x*f/uAspect,p.y*f,1.0134*d-.2013,d);gl_PointSize=clamp(uDpr*uSize*(.8+aRand*.4)*5.2/d,1.,7.);vec3 L=normalize(vec3(uLight*2.1,3.)-p);float lam=max(dot(n,L),0.);float spot=exp(-dot(p.xy-uLight*1.3,p.xy-uLight*1.3)*1.7);float sparkle=pow(max(0.,sin(uTime*1.2+aRand*125.)),18.)*.15;vColor=clamp((aColor*.94+vec3(.055,.07,.11))*(.75+.28*lam+.22*spot+sparkle),0.,1.);vAlpha=mix(.46,.98,smoothstep(-.25,.2,n.z))*mix(.48,1.,t)*smoothstep(0.,.075,uAssembly);}`;
@@ -68,7 +68,7 @@ function target(e){if(e.target.closest('button,a'))return;let r=canvas.getBoundi
 page.addEventListener('pointermove',target,{passive:true});page.addEventListener('pointerdown',target,{passive:true});page.addEventListener('pointerleave',()=>{mx=my=0});page.addEventListener('pointercancel',()=>{mx=my=0});
 $('track').onclick=()=>{track=!track;$('track').setAttribute('aria-pressed',String(track))};$('reset').onclick=()=>{mx=my=0};$('replay').onclick=()=>{start=elapsed};
 function tick(now){raf=0;if(failed||!visible||document.hidden)return;let dt=last?Math.min(.07,(now-last)/1000):.016;last=now;elapsed+=dt;let s=reduce?1:1-Math.exp(-dt*11),ls=reduce?1:1-Math.exp(-dt*8),tx=track?clamp(mx*1.24,-1,1):0,ty=track?clamp(my*1.15,-1,1):0;hx+=(tx*.62-hx)*s;hy+=(-ty*(ty<0?.42:.32)-hy)*s;lx+=(mx-lx)*ls;ly+=(my-ly)*ls;
-gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.uHead,hx,hy);gl.uniform2f(u.uLight,lx,ly);gl.uniform1f(u.uAspect,aspect);gl.uniform1f(u.uTime,reduce?0:elapsed);gl.uniform1f(u.uAssembly,reduce?1:Math.min(1,(elapsed-start)/3.2));gl.uniform1f(u.uDpr,dpr);gl.uniform1f(u.uSize,(mobile?2.0:1.65)*Math.sqrt((mobile?46000:MAX)/count));gl.drawArrays(gl.POINTS,0,count);if(page.className!=='ready')page.className='ready';
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.uHead,hx,hy);gl.uniform2f(u.uLight,lx,ly);gl.uniform1f(u.uAspect,aspect);gl.uniform1f(u.uTime,reduce?0:elapsed);gl.uniform1f(u.uAssembly,reduce?1:Math.min(1,(elapsed-start)/2.25));gl.uniform1f(u.uDpr,dpr);gl.uniform1f(u.uSize,(mobile?2.0:1.65)*Math.sqrt((mobile?46000:MAX)/count));gl.drawArrays(gl.POINTS,0,count);if(page.className!=='ready')page.className='ready';
 if(++frames===60){if(slow>30&&elapsed-adjusted>3&&count>(mobile?20000:65000)){count=Math.round(count*.8);adjusted=elapsed;report()}frames=slow=0}if(dt>.035)slow++;raf=requestAnimationFrame(tick)}
 function resume(){if(!raf&&!failed&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}}new ResizeObserver(resize).observe(page);new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)resume();else{cancelAnimationFrame(raf);raf=0}}).observe(page);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else resume()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});resize();report();resume();
 }catch(e){console.error(e);fallback()}})();

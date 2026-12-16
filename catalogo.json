@@ -681,7 +681,7 @@
         "silhouette-particle-assembly",
         "depth-expansion"
       ],
-      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente. Montagem por expansão anatômica da própria nuvem de pontos: silhueta ampliada e suavemente dispersa em profundidade, convergindo para as posições originais em 3,2 s; sem anel ou distribuição retangular."
+      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente. Montagem por expansão anatômica da própria nuvem de pontos: silhueta ampliada e suavemente dispersa em profundidade, convergindo para as posições originais em 2,25 s; sem anel ou distribuição retangular. Dispersão anatômica ligeiramente ampliada nos três eixos, sem perder a silhueta."
     },
     {
       "id": "romano",
