@@ -110,6 +110,9 @@ cp secoes/hero/stitch-particulas/index.html portfolio/secoes/hero/stitch-particu
 # Publish independent ZIKI particle playground.
 mkdir -p portfolio/secoes/hero/ziki-particle-lab
 cp secoes/hero/ziki-particle-lab/index.html portfolio/secoes/hero/ziki-particle-lab/
+cp secoes/hero/ziki-particle-lab/index-v3.html portfolio/secoes/hero/ziki-particle-lab/
+mkdir -p portfolio/secoes/hero/ziki-particle-lab/assets
+for file in ZIKI-V5-Solido.glb ZIKI-V5-Preview.jpg ZIKI-V5-Auditoria.json; do cp "secoes/hero/ziki-particle-lab/assets/$file" "portfolio/secoes/hero/ziki-particle-lab/assets/"; done
 
 node biblioteca/update-dates.cjs
 
