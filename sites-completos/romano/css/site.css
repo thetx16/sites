@@ -97,3 +97,54 @@ html{background:#062f36}.hero-copy{opacity:1;visibility:visible}.hero-photo{back
 
 /* V4.22 — preserve the full supplied family photograph on all viewports. */
 .benefit-photo{aspect-ratio:2000/1333}.benefit-photo img{display:block;object-fit:contain;object-position:center}
+
+
+/* V4.23 — jornada de tratamento e rodapé institucional. */
+#tratamento h2{max-width:850px;margin-inline:auto;text-align:center}
+#tratamento .timeline{--step-gap:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--step-gap);margin:40px 0 0;padding:0;position:relative;overflow:visible;background:none;border:0;align-items:stretch}
+#tratamento .timeline::before,#tratamento .timeline::after{display:block;top:25px;bottom:auto;left:calc((100% - 4 * var(--step-gap)) / 10);right:calc((100% - 4 * var(--step-gap)) / 10);width:auto;height:2px;border-radius:2px}
+#tratamento .timeline::before{background:#76e2c33d}
+#tratamento .timeline::after{transform:scaleX(0);transform-origin:left}
+#tratamento .timeline.is-visible::after{transform:scaleX(1)}
+#tratamento .timeline .tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;min-height:0;margin:68px 0 0;padding:24px 15px 22px;grid-column:auto;border:1px solid #8de5c72e;border-radius:18px;background:linear-gradient(150deg,#ffffff0d,#ffffff04);box-shadow:none}
+#tratamento .timeline .tile:hover{border-color:#8de5c76b;box-shadow:none}
+#tratamento .step-num{position:absolute;top:-68px;left:50%;transform:translateX(-50%);width:52px;height:52px;margin:0;display:grid;place-items:center;font:700 21px/1 OpenSans,Arial,sans-serif;color:#a6f1d9;background:#0a383e;border:1px solid #83e7c8;box-shadow:0 0 0 5px #75e3c412}
+#tratamento .timeline .tile h3{font-size:clamp(19px,1.75vw,23px);line-height:1.2;margin:0 0 12px;padding:0;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+#tratamento .timeline .tile p{font-size:15px;line-height:1.65;margin:0;color:#d5e8e6}
+#tratamento>.wrap>.cta{display:flex;width:fit-content;margin:34px auto 0}
+.romano-footer{padding:56px 0 0;background:#05272e;color:#e5f1ee;border-top:1px solid #85d6bf26}
+.romano-footer .footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:38px}
+.romano-footer .footer-brand img{width:178px;height:auto;margin:0 0 18px}
+.romano-footer p,.romano-footer address,.romano-footer a{font-size:14px;line-height:1.65;color:#cee2de}
+.romano-footer .footer-brand p{max-width:380px;margin:0}
+.romano-footer h2{font-size:20px;line-height:1.25;margin:0 0 15px;color:#f3faf7;letter-spacing:-.02em}
+.romano-footer .footer-nav,.romano-footer .footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.romano-footer .footer-nav h2,.romano-footer .footer-contact h2{margin-bottom:7px}
+.romano-footer address{font-style:normal;margin:0 0 6px}
+.romano-footer a{text-decoration:none;text-underline-offset:4px;overflow-wrap:anywhere}
+.romano-footer a:hover,.romano-footer a:focus-visible{color:#a6f1d9;text-decoration:underline}
+.romano-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid #85d6bf26;padding:20px 0}
+.romano-footer .footer-bottom p,.romano-footer .footer-bottom a{font-size:12px;margin:0;color:#b8d0cc}
+@media(max-width:1080px){
+ #tratamento .timeline{grid-template-columns:1fr;gap:14px;max-width:720px;margin:32px auto 0;padding-left:67px}
+ #tratamento .timeline::before,#tratamento .timeline::after{display:none}
+ #tratamento .timeline .tile{margin:0;padding:19px 22px;text-align:left;align-items:flex-start}
+ #tratamento .timeline .tile:not(:last-child)::before{content:'';position:absolute;left:-42px;top:43px;bottom:-39px;width:2px;background:#76e2c370;pointer-events:none}
+ #tratamento .step-num{left:-67px;top:17px;transform:none;width:50px;height:50px}
+ #tratamento .timeline .tile h3{min-height:0;display:block;font-size:22px;margin:0 0 6px;text-wrap:initial}
+ #tratamento .timeline .tile p{font-size:16px}
+}
+@media(max-width:700px){
+ #tratamento h2{text-align:left}
+ #tratamento .timeline{padding-left:55px;margin-top:28px;gap:12px}
+ #tratamento .timeline .tile{padding:17px 15px;border-radius:14px}
+ #tratamento .step-num{left:-55px;top:15px;width:42px;height:42px;font-size:17px;box-shadow:0 0 0 3px #75e3c412}
+ #tratamento .timeline .tile:not(:last-child)::before{left:-34px;top:36px;bottom:-34px}
+ #tratamento .timeline .tile h3{font-size:21px}
+ #tratamento .timeline .tile p{font-size:15px}
+ #tratamento>.wrap>.cta{width:100%;justify-content:space-between}
+ .romano-footer{padding-top:38px}
+ .romano-footer .footer-grid{grid-template-columns:1fr;gap:28px;padding-bottom:28px}
+ .romano-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){#tratamento .timeline::after{transform:scaleX(1);transition:none}}
