@@ -1,6 +1,94 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d10"><meta name="description" content="Cloud privada no Brasil, no modelo IaaS, com ambiente dimensionado para a sua operação, gestão pelo Portal QCloud e monitoramento 24x7 pelo QNOC. Mensalidade em reais."><title>Cloud privada no Brasil para operações críticas | QCloud</title><link rel="icon" href="/sites-completos/qcloud/favicon.png"><link rel="preload" href="/sites-completos/qcloud/assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sites-completos/qcloud/style.css"><script src="/sites-completos/qcloud/main.js" defer></script><style>
 html{scroll-padding-top:125px}.home-top{border-bottom:1px solid #2b3038;font-size:.78rem}.home-top .shell{display:flex;justify-content:flex-end;gap:22px;padding:6px 0}.pending-link{opacity:.62;cursor:default}.desktop-nav>.pending-link{font-size:.94rem}.mobile-nav>.pending-link{display:block;padding:11px}.footer-grid .pending-link{display:block;font-size:.9rem;margin-bottom:10px}.home-footer-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.home-block h2{max-width:27ch;margin-bottom:25px}.home-block p{max-width:78ch;font-size:1.07rem}.home-white{background:white}.home-mist{background:#f2f2f2}.home-cyan{background:#02ddfe;color:#0b0d10}.home-graphite{background:#505151;color:white}.home-turq{background:#038c8c;color:#fff}.home-turq .button,.home-cyan .button{background:#0b0d10;border-color:#0b0d10;color:#fff}.home-turq .button:hover,.home-cyan .button:hover{background:#252b31}.home-split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.home-checks{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:10px}.home-checks li{position:relative;padding-left:26px}.home-checks li:before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--turq)}.hero .home-checks li:before,.home-graphite .home-checks li:before{color:var(--cyan)}.home-cyan .home-checks li:before,.home-turq .home-checks li:before{color:currentColor}.home-architecture{background:#15181d;border:1px solid #2b3038;border-radius:16px;padding:45px 20px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 20px 60px #02ddfe15}.cloud-symbol{border:2px solid #02ddfe;border-radius:70px;padding:24px 35px;color:#02ddfe;font:700 2rem "Exo 2",sans-serif;box-shadow:0 0 36px #02ddfe30}.art-connect{height:40px;width:2px;background:#02ddfe}.arch-nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;border-top:1px solid #02ddfe66;padding-top:20px}.arch-nodes span{text-align:center;background:#232b32;border:1px solid #41515a;padding:14px 6px;border-radius:8px;font-size:.85rem}.home-photo{border-radius:16px;width:100%;object-fit:cover;aspect-ratio:4/3}.home-location{min-height:0}.home-small{margin-top:22px;font-size:.9rem!important}.home-solutions{margin-top:30px}.home-solutions .card{display:flex;flex-direction:column}.home-solutions .text-link{margin-top:auto;padding-top:18px}.home-logos{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin:30px 0 46px}.home-logos img{width:115px;max-height:55px;object-fit:contain}.home-quote blockquote{margin:0 0 18px;font-size:1rem;color:#505151}.home-quote cite{font-size:.85rem;font-style:normal;font-weight:700}.home-faq{max-width:900px;margin:28px 0}.home-faq details{background:white;border-radius:10px;padding:18px 22px;margin-bottom:12px}.home-faq summary{cursor:pointer;font-weight:700}.home-faq p{margin:15px 0 0;font-size:1rem}.contact-form select{width:100%;border:1px solid #cbd3d9;border-radius:7px;padding:11px 12px;background:white;color:#16191d;font:inherit}.review-note{font-size:.85rem!important;color:#253238}.hero-copy h1{max-width:17ch}.hero-copy>p{font-size:1.07rem}.home-block .card p{font-size:1rem}.nav-menu{width:290px}
 @media(max-width:1100px){.home-top .shell{justify-content:center}.home-split{gap:35px}}@media(max-width:950px){.home-split{grid-template-columns:1fr}.home-architecture{min-height:240px}.mobile-nav.open{max-height:calc(100dvh - 105px);overflow:auto}}@media(max-width:650px){.home-logos{justify-content:center}.home-logos img{width:88px}.home-architecture{padding:25px 12px}.arch-nodes span{font-size:.75rem}.home-top .shell{gap:16px}.hero-copy h1{font-size:2.55rem}.home-block h2{max-width:none}.home-faq details{padding:15px}.home-footer-links{gap:12px}}
+
+/* Design da LP SaaS de referência: tipografia Exo 2, superfícies, molduras e espaçamentos. */
+:root{--q-ref-dark:#0b0d10;--q-ref-alt:#111419;--q-ref-card:#15181d;--q-ref-line:#262b33;--q-ref-muted:#a9b1ba;--q-ref-cyan:#02ddfe}
+body{line-height:1.55}
+h1,h2,h3{text-wrap:balance}
+.site-header{background:rgba(11,13,16,.96);border-bottom-color:#1d2127}
+.site-header .nav{height:64px;gap:24px}
+.site-header .desktop-nav{gap:24px}
+.home-top .shell{padding:5px 0}
+.home-block{overflow:clip}
+.home-block h2{font-size:clamp(1.7rem,1.15rem + 2.3vw,2.75rem);letter-spacing:-.015em;max-width:29ch;margin:0 0 20px}
+.home-block p{line-height:1.6;font-size:1.08rem}
+.home-block.section{padding:96px 0}
+.home-block .button{border:0;min-height:52px;border-radius:10px;padding:12px 26px;font:700 1rem/1.2 "Exo 2",Arial,sans-serif;transition:background .15s,transform .15s}
+.home-block .button:hover{transform:translateY(-2px)}
+.hero.home-block{background:#0b0d10}
+.hero.home-block .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;min-height:min(720px,calc(100svh - 90px));padding:58px 0}
+.hero-copy h1{font-size:clamp(2.05rem,1.4rem + 2.9vw,3.4rem);max-width:18ch;line-height:1.12;letter-spacing:-.02em;margin:14px 0 18px}
+.hero-copy>p{font-size:1.08rem;color:#cfd6dd;max-width:58ch}
+.hero .kicker{color:#02ddfe;font:600 .9rem/1.3 "Exo 2",Arial,sans-serif;letter-spacing:0}
+.hero .home-checks{margin:18px 0 24px}
+.hero .hero-actions{margin-top:24px}
+.home-checks{gap:0;margin:20px 0 26px}
+.home-checks li{padding:9px 0 9px 28px;font-size:1rem;font-weight:400}
+.home-checks li:before{content:"";left:3px;top:16px;width:13px;height:7px;border:solid #038c8c;border-width:0 0 2.4px 2.4px;transform:rotate(-45deg)}
+.hero .home-checks li:before,.home-graphite .home-checks li:before,.home-turq .home-checks li:before{border-color:#02ddfe}
+.home-cyan .home-checks li:before{border-color:#038c8c}
+.home-split{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px}
+.home-white{background:#fff;color:#16191d}
+.home-mist{background:#f2f2f2;color:#16191d}
+.home-cyan{background:#e3fbff;color:#16191d}
+.home-graphite{background:#111419;color:#f2f5f7}
+.home-graphite p{color:#a9b1ba}
+.home-turq{background:#026f6f;color:white}
+.home-turq .button{background:#02ddfe;color:#0b0d10}
+.home-cyan .button{background:#0b0d10;color:#fff}
+.home-architecture{isolation:isolate;position:relative;overflow:hidden;background:#15181d;border:1px solid #333a44;border-radius:16px;box-shadow:0 40px 90px -40px rgba(2,221,254,.45);min-height:350px;padding:64px 24px 28px}
+.home-architecture:before{content:"";position:absolute;top:0;left:0;right:0;height:36px;background:#20252c;border-bottom:1px solid #303640;z-index:-1}
+.home-architecture:after{content:"";position:absolute;top:13px;left:16px;width:9px;height:9px;border-radius:50%;background:#3a414b;box-shadow:15px 0 #3a414b,30px 0 #3a414b}
+.cloud-symbol{border:1px solid #1d4a50;background:#0f2a2f;border-radius:12px;padding:24px 45px;box-shadow:0 24px 50px -26px rgba(2,221,254,.55);font:700 2rem/1.1 "Exo 2",Arial,sans-serif}
+.art-connect{height:44px;width:1px;background:#02ddfe}
+.arch-nodes{border-top:1px solid #02ddfe80;gap:10px;padding-top:16px}
+.arch-nodes span{position:relative;border:1px solid #2b3038;background:#1d2127;border-radius:10px;padding:18px 8px;font:600 .9rem/1.3 "Exo 2",Arial,sans-serif}
+.arch-nodes span:before{content:"";position:absolute;width:1px;height:16px;top:-17px;left:50%;background:#02ddfe80}
+.home-photo{border-radius:18px;aspect-ratio:5/4;box-shadow:0 30px 80px -40px rgba(2,221,254,.35)}
+.home-block .card-grid{gap:14px}
+.home-block .card{border:1px solid #dfe3e7;border-radius:18px;padding:30px;box-shadow:none;background:#fff;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.home-block .card h3{font-size:1.3rem;font-weight:700}
+.home-block .card p{color:#4f5961;font-size:1rem;line-height:1.55}
+.home-block .card-mark{width:34px;height:4px;margin-bottom:22px;background:#038c8c}
+.home-location{border-top:2px solid #038c8c!important}
+.home-solutions .card{min-height:230px}
+.home-solutions .text-link{color:#026f6f;font:700 .95rem/1.4 "Exo 2",Arial,sans-serif;text-underline-offset:4px}
+.home-solutions .pending-link{color:#505151}
+.home-steps{gap:18px;margin:28px 0}
+.home-steps li{border-top:2px solid #038c8c;padding:20px 0 10px}
+.home-steps li span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0b0d10;color:#02ddfe;font-size:.95rem}
+.home-steps h3{margin:13px 0 0;font-size:1.2rem}
+.home-logos{border-block:1px solid #eceef0;padding:26px 0;margin:28px 0 36px;gap:34px}
+.home-logos img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;opacity:.72;max-height:45px;max-width:112px}
+.home-quote blockquote{font:400 1.12rem/1.55 "Exo 2",Arial,sans-serif;color:#16191d}
+.home-quote cite{font-size:.87rem;color:#505151}
+#faq{background:#111419;color:#f2f5f7}
+#faq .shell{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px 64px;align-items:start}
+#faq h2{grid-column:1}
+#faq .home-faq{grid-column:2;grid-row:1/span 2;margin:0;max-width:none}
+#faq .button{grid-column:1;justify-self:start;background:#02ddfe;color:#0b0d10}
+.home-faq details{background:transparent;border-radius:0;border-top:1px solid #262b33;padding:0;margin:0}
+.home-faq details:last-child{border-bottom:1px solid #262b33}
+.home-faq summary{display:flex;justify-content:space-between;gap:14px;padding:18px 0;min-height:44px;list-style:none;font:600 1.06rem/1.3 "Exo 2",Arial,sans-serif}
+.home-faq summary::-webkit-details-marker{display:none}
+.home-faq summary:after{content:"+";font-size:1.5rem;line-height:1;color:#02ddfe;transition:transform .2s}
+.home-faq details[open] summary:after{transform:rotate(45deg)}
+.home-faq p{color:#a9b1ba;padding:0 0 18px;margin:0;font-size:1rem}
+.contact-section.home-block{padding:96px 0;background:#0b0d10}
+.contact-grid{gap:64px}
+.contact-form{padding:28px;border-radius:16px}
+.contact-form h3{font:700 1.3rem/1.2 "Exo 2",Arial,sans-serif}
+.contact-form label{font-size:.86rem;gap:5px}
+.contact-form input,.contact-form select{min-height:46px;border:1.5px solid #c9ced4;border-radius:9px;padding:10px 12px;font-size:1rem;font-weight:400}
+.contact-form input:focus,.contact-form select:focus{outline:0;border-color:#038c8c;box-shadow:0 0 0 3px rgba(3,140,140,.18)}
+.home-block .form-note{font-size:.76rem;line-height:1.4;color:#505151}
+.footer{background:#07090b;padding-top:48px}
+@media(hover:hover) and (pointer:fine){.home-block .card:hover{transform:translateY(-3px);border-color:#038c8c;box-shadow:0 18px 36px -26px rgba(11,13,16,.4)}}
+@media(max-width:1050px){.site-header .desktop-nav{gap:16px}.site-header .nav{gap:18px}.hero.home-block .hero-grid{gap:36px}.home-split{gap:32px}.contact-grid{gap:36px}}
+@media(max-width:950px){.hero.home-block .hero-grid{grid-template-columns:1fr;min-height:0;padding:44px 0 48px}.home-split{grid-template-columns:1fr}.home-block.section,.contact-section.home-block{padding:64px 0}#faq .shell{display:block}#faq .button{margin-top:28px}.home-architecture{min-height:280px}.home-photo{aspect-ratio:4/3}}
+@media(max-width:650px){.hero-copy h1{font-size:clamp(2.05rem,1.4rem + 2.9vw,3.4rem)}.home-block h2{max-width:none}.home-block .card{padding:24px 22px}.home-solutions .card{min-height:0}.home-architecture{padding:58px 12px 24px}.arch-nodes span{font-size:.78rem;padding:12px 5px}.home-logos{gap:18px}.home-logos img{max-width:88px}.contact-form{padding:22px 18px}.home-faq details{padding:0}.home-steps{gap:16px}}
+@media(prefers-reduced-motion:reduce){.home-block *, .home-block *:before,.home-block *:after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style></head><body><a class="skip" href="#main">Ir para o conteúdo</a><header class="site-header"><div class="home-top"><div class="shell"><span class=" pending-link" aria-disabled="true" title="Destino a confirmar">Trabalhe conosco</span><span class=" pending-link" aria-disabled="true" title="Destino a confirmar">Acessar o Portal QCloud</span></div></div><div class="shell nav"><a class="brand" href="/sites-completos/qcloud/" aria-label="QCloud, início"><img src="/sites-completos/qcloud/assets/img/logo-qcloud-claro.webp" alt="QCloud"></a><nav class="desktop-nav" aria-label="Navegação principal"><div class="nav-group"><button type="button" aria-expanded="false" aria-controls="solutions-menu">Soluções <span class="chev"></span></button><div class="nav-menu" id="solutions-menu"><a href="/sites-completos/qcloud/cloud-privada/">Cloud Privada</a><a href="/sites-completos/qcloud/bucket-s3/">Backup QCloud</a><a href="#solucao-2">Servidor de Arquivos QCloud</a><a href="/sites-completos/qcloud/migracao-cloud/">Migração para QCloud</a><a href="#solucao-4">Disaster Recovery</a><a href="/sites-completos/qcloud/firewall-gerenciado/">Firewall Dedicado Gerenciado</a><a href="/sites-completos/qcloud/waf-gerenciado/">WAF Gerenciado</a></div></div><a href="/sites-completos/qcloud/portal-qcloud/">Conheça o Portal QCloud</a><div class="nav-group"><button type="button" aria-expanded="false" aria-controls="partners-menu">Seja um parceiro <span class="chev"></span></button><div class="nav-menu" id="partners-menu"><a href="/sites-completos/qcloud/parceiros/software-saas/">Programa de Parceiros SaaS e Software Houses</a><a href="/sites-completos/qcloud/parceiros/integradores/">Programa de Parceiros Integradores de TI</a></div></div><span class=" pending-link" aria-disabled="true" title="Destino a confirmar">Sobre nós</span><a href="#contato">Contato</a></nav><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">Menu</button></div><nav class="mobile-nav" aria-label="Navegação móvel"><details><summary>Soluções</summary><a href="/sites-completos/qcloud/cloud-privada/">Cloud Privada</a><a href="/sites-completos/qcloud/bucket-s3/">Backup QCloud</a><a href="#solucao-2">Servidor de Arquivos QCloud</a><a href="/sites-completos/qcloud/migracao-cloud/">Migração para QCloud</a><a href="#solucao-4">Disaster Recovery</a><a href="/sites-completos/qcloud/firewall-gerenciado/">Firewall Dedicado Gerenciado</a><a href="/sites-completos/qcloud/waf-gerenciado/">WAF Gerenciado</a></details><a href="/sites-completos/qcloud/portal-qcloud/">Conheça o Portal QCloud</a><details><summary>Seja um parceiro</summary><a href="/sites-completos/qcloud/parceiros/software-saas/">Programa de Parceiros SaaS e Software Houses</a><a href="/sites-completos/qcloud/parceiros/integradores/">Programa de Parceiros Integradores de TI</a></details><span class=" pending-link" aria-disabled="true" title="Destino a confirmar">Sobre nós</span><a href="#contato">Contato</a></nav></header><main id="main"><section class="hero home-block" id="inicio"><div class="hero-glow"></div><div class="shell hero-grid"><div class="hero-copy"><span class="kicker">CLOUD PRIVADA NO BRASIL</span><h1>Cloud privada para operações críticas</h1><p>A QCloud é uma cloud privada no Brasil, no modelo IaaS, com o ambiente dimensionado e customizado para a sua operação. Sua TI administra tudo pelo Portal QCloud, e especialistas acompanham o ambiente 24x7.</p><ul class="home-checks"><li>Ambiente cloud customizado</li><li>Alta performance e disponibilidade</li><li>Gestão pelo Portal QCloud, com Backup Gerenciado e WAF Gerenciado no mesmo lugar</li><li>Suporte humanizado</li><li>Monitoramento 24x7 pelo QNOC</li></ul><div class="hero-actions"><a class="button" href="/sites-completos/qcloud/cloud-privada/">Conheça a QCloud</a></div></div><div class="home-architecture" role="img" aria-label="Composição ilustrativa de arquitetura cloud"><div class="cloud-symbol">QCloud</div><div class="art-connect"></div><div class="arch-nodes"><span>Portal QCloud</span><span>Backup Gerenciado</span><span>QNOC 24x7</span></div></div></div></section>
 <section id="ambiente" class="section home-block home-white"><div class="shell"><h2>Um ambiente cloud dimensionado para a sua operação</h2><div class="home-split"><div><p>Cada empresa tem sistemas, aplicações e demandas próprias. Por isso, a QCloud dimensiona e configura o ambiente a partir do que a sua operação roda hoje, e os recursos acompanham a evolução do negócio.</p><ul class="home-checks"><li>O projeto começa pelos sistemas e aplicações da empresa</li><li>Ambiente configurado para a realidade da operação</li><li>Recursos ajustados conforme surgem novas demandas</li></ul><a class="button" href="/sites-completos/qcloud/cloud-privada/">Conheça a Cloud Privada</a></div><div class="home-architecture" role="img" aria-label="Composição ilustrativa de arquitetura cloud"><div class="cloud-symbol">QCloud</div><div class="art-connect"></div><div class="arch-nodes"><span>Sistemas</span><span>Aplicações</span><span>Operação</span></div></div></div></div></section>
 <section id="portal" class="section home-block home-cyan"><div class="shell"><h2>Portal QCloud. Sua cloud sob seu comando.</h2><p>Pelo Portal QCloud, sua equipe de TI redistribui os recursos do pool entre as máquinas virtuais conforme a demanda, cria ambientes a partir de templates e acompanha a performance em tempo real. No mesmo portal, administra as rotinas de Backup Gerenciado e configura o WAF Gerenciado.</p><p>O pool contratado é da sua operação: se um sistema precisa de mais capacidade no fechamento do mês, a TI realoca recursos de outra máquina virtual pelo próprio Portal.</p><ul class="home-checks"><li>Redistribuir recursos do pool entre máquinas virtuais</li><li>Criar ambientes a partir de templates e dimensionar máquinas virtuais</li><li>Acompanhar o ambiente e a performance em tempo real</li><li>Administrar e configurar as rotinas de Backup Gerenciado</li></ul><p class="review-note">Integração do WAF Gerenciado: confirmação pendente da Quality.</p><a class="button" href="/sites-completos/qcloud/portal-qcloud/">Conheça o Portal QCloud</a></div></section>
