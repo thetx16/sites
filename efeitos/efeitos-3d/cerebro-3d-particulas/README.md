@@ -1,10 +1,35 @@
-# Neural Form V3 — malha anatômica em partículas volumétricas
-V1 procedural rejeitada; preservada no histórico. V2 substitui a forma por malha BodyParts3D 4.0 via OrganUI (GLB original verificado: 5.865.004 bytes, blob 744407ab0488d71b234a41bc26f9ab74eb867b00). Referência visual do usuário orientou hemisférios, giros/sulcos, cerebelo, tronco e vista lateral. Não é reconstrução exata da ilustração nem modelo clínico.
+# Neural Form V4
 
-## Origem e licença
-BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. Fonte: https://github.com/organui/brain-3d/tree/e2f8c172716d8f4e8db6080b7d23f38fabe3add8 ; https://raw.githubusercontent.com/organui/brain-3d/e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb. Modificações: seleção das doze malhas externas, centralização e escala uniforme, amostragem barycêntrica proporcional à área, interpolação de normais e paleta ilustrativa. O modelo original e sua derivação mantêm os avisos de atribuição. SHA-256 do GLB informado no manifesto: 1e8d62f8579c195a85cf81790cd74b7d1d158e182f418767668089e209f0c478.
+Visualização ilustrativa em 3D. Sirva esta pasta por HTTP, por exemplo com `python3 -m http.server 8080`. O site funciona sem bibliotecas de terceiros. A aba Sobre explica os controles e os créditos.
 
-## Validação
-183108 triângulos não degenerados, 12 estruturas, 330.000 pontos finitos, normais interpoladas. Fonte binária lida e amostragem executada antes do commit. Build tenta hospedar GLB localmente; fallback para URL bruta fixada e CDN. Mantidos controles WebGL BALY V2, densidade adaptativa e reduced-motion. Inspeção visual/GPU e testes em dispositivos pendentes.
-## V3 — 2026-12-16
-Commit de implementação: 67d137b88302f132b51d5d4e45ca95acc14a281a. Preserva a malha V2 e adiciona amostragem interna por paridade de raios em ambas as direções, por estrutura, acelerada por grade YZ 64×64. Distribuição intercalada: meta 330.000 pontos superficiais e 170.000 internos, com fallback superficial para tentativas sem interior válido. O total interno efetivo é contado em execução. Shader com núcleo opaco maior e iluminação interna diferenciada; densidade máxima 500.000, adaptação automática mantida. Inspeção de GPU, tempo de geração, validade das malhas abertas e aprovação visual pendentes; paridade é aproximação para malhas não estanques.
+## Origem
+
+Base de geometria [BodyParts3D 4.0 via OrganUI](https://github.com/organui/brain-3d/tree/e2f8c172716d8f4e8db6080b7d23f38fabe3add8). BodyParts3D © The Database Center for Life Science, [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Alterações de seleção, amostragem, preenchimento aproximado, cores, oclusão, quantização e projeção. O preenchimento das lacunas centrais é artístico e as conexões não representam tratos nervosos. A visualização não tem finalidade clínica.
+
+A V4 substitui a V3 no endereço existente da biblioteca. A V3 preencheu cada peça separadamente. Para resolver o vazio central, a V4 também estima o volume entre as peças. Referência técnica adicional, avatar-particulas. Os pontos azuis, as concentrações de luz e o giro foram orientados pelo [vídeo do Kortx](https://www.instagram.com/dukloppel/reel/DfpZbgJPZiW/). Código próprio. Nenhum quadro do Instagram foi incorporado.
+
+## Regenerar a nuvem quando a geometria mudar
+
+Use Python, NumPy, SciPy, Pillow e g++ com C++17. A página já inclui os pontos e não precisa dessa etapa para rodar.
+
+```sh
+cd tools
+mkdir -p neural
+curl -fsSL https://raw.githubusercontent.com/organui/brain-3d/e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb -o neural/brain.glb
+echo "1e8d62f8579c195a85cf81790cd74b7d1d158e182f418767668089e209f0c478  neural/brain.glb" | sha256sum --check
+g++ -fPIC -shared -std=c++17 -O3 visibility.cpp -o vis.so
+OPENBLAS_NUM_THREADS=1 python3 generate.py
+OPENBLAS_NUM_THREADS=1 python3 snapshot.py
+```
+
+A amostragem usa a ordem de malhas do GLB fixado. Se a origem mudar, reveja a seleção em geometry.py. O script snapshot.py gera as quatro miniaturas. O pôster cerebro.webp foi renderizado separadamente com os shaders da página.
+
+## Formato do binário
+
+cortex.bin começa com quatro inteiros uint32 little-endian. São a assinatura 0x3446544e, total de pontos, total de nós e número de índices das linhas. Os pontos e depois os nós ocupam 10 bytes por registro, com posição int16 × 3 dividida por 15800, normal octaédrica uint8 × 2, visibilidade uint8 (zero para interior) e semente uint8. Pares de índices uint16 ligam os nós. A cada 50 pontos, 33 são de superfície e 17 de interior.
+
+## Integração com a biblioteca
+
+A entrada `cerebro-3d-particulas` fica em Efeitos 3D. O build copia somente os dez arquivos de execução. A miniatura passiva usa o pôster da própria V4 para evitar carregar o binário e manter uma segunda animação WebGL em segundo plano. A visualização ampliada e a página direta carregam o modelo interativo.
+
+O arquivo tem 330.000 amostras na superfície e 170.000 internas, incluindo 89.343 amostras no preenchimento ilustrativo. A interface permite ajustar a densidade, girar, aproximar, pulsar, dispersar, reunir e cortar o volume. A V4 foi conferida no Chrome com WebGL, em Canvas e em larguras móveis simuladas. Para revisar uma atualização, compare as vistas lateral e superior, ative o corte a 50%, gire e restaure a vista.

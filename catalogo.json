@@ -783,14 +783,14 @@
     },
     {
       "id": "cerebro-3d-particulas",
-      "title": "Neural Form — Cérebro 3D em partículas",
+      "title": "Neural Form V4 — Cérebro 3D em partículas",
       "category": "efeitos/efeitos-3d",
       "path": "efeitos/efeitos-3d/cerebro-3d-particulas",
       "preview": "/efeitos/efeitos-3d/cerebro-3d-particulas/",
       "entry": "index.html",
-      "stack": "HTML, CSS, JavaScript, WebGL e GLSL",
+      "stack": "HTML, CSS, JavaScript, WebGL, GLSL e Canvas",
       "status": "existente",
-      "projectStatus": "em-construcao",
+      "projectStatus": "finalizado",
       "tags": [
         "3d",
         "particulas",
@@ -802,15 +802,20 @@
         "rotacao-3-eixos",
         "densidade-adaptativa",
         "malha-anatomica",
-        "glb",
-        "amostragem-superficie"
+        "amostragem-superficie",
+        "volume",
+        "amostragem-volumetrica",
+        "corte",
+        "pulso",
+        "oclusao-ambiente",
+        "canvas"
       ],
-      "notes": "V2: malha externa BodyParts3D/OrganUI (CC BY 4.0), 12 estruturas selecionadas, amostragem de superfície por área e normais interpoladas, 330 mil pontos. Referência visual fornecida para orientar anatomia e vista lateral. Validação numérica executada; validação visual em navegador pendente. V1 preservada no Git.",
+      "notes": "V4 com até 500 mil partículas, rotação livre, zoom, pulso, dispersão e corte interativo. A superfície usa 12 estruturas de BodyParts3D via OrganUI (CC BY 4.0). O volume central é estimado. Inclui alternativa em Canvas.",
       "technicalStudy": {
         "path": "efeitos/efeitos-3d/cerebro-3d-particulas/README.md",
-        "scope": "point-cloud-malha-anatomica-bodyparts3d-webgl",
-        "status": "em-validacao",
-        "version": 2
+        "scope": "point-cloud-volumetrica-bodyparts3d-webgl-canvas",
+        "status": "estudo-documentado",
+        "version": 4
       }
     }
   ],

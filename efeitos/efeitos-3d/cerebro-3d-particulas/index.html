@@ -1,109 +1,100 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Neural Form — Cérebro 3D em partículas</title>
-<style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080d18;color:#e4efff;font:14px/1.5 system-ui,sans-serif}main{max-width:1680px;margin:auto;min-height:100svh;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,3fr) minmax(220px,1.12fr);align-items:center;gap:24px;padding:28px}h1{font-size:clamp(32px,4.5vw,70px);line-height:1.02;letter-spacing:-.065em;margin:18px 0}h2{font-size:15px;margin:0 0 12px}.eyebrow,.stat{font:12px/1.5 ui-monospace,monospace;color:#7cd7ff}.eyebrow{letter-spacing:.12em;text-transform:uppercase}p{color:#abbcd5}.small{font-size:12px}.stage{height:min(84svh,850px);min-height:360px;position:relative;overflow:hidden;border:1px solid #233552;border-radius:24px;background:radial-gradient(ellipse,#142744,#080d18 75%)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid #71cfff;outline-offset:-3px}.hint{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;color:#c0cfe2;font-size:11px;pointer-events:none;background:#080d18ae;padding:7px;border-radius:8px}.poster{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.stage.loading .poster,.stage.failed .poster{display:block}.stage.failed canvas{visibility:hidden}.controls{border:1px solid #283b55;background:#101a2b;border-radius:18px;padding:17px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{border:1px solid #385575;background:#182d48;color:#eef7ff;font:inherit;font-size:12px;padding:10px 5px;border-radius:8px;cursor:pointer;min-height:40px}button[aria-pressed=true]{background:#18518b}button:hover,button:focus-visible{border-color:#78dcff}button:disabled,input:disabled{opacity:.45}label{display:flex;justify-content:space-between;gap:8px;color:#bbcbe0;font-size:12px;margin:12px 0 2px}output{color:#88dfff;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#55bdff;display:block}.views{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stat{margin-top:18px}a{color:#83d8ff} @media(max-width:1050px){main{grid-template-columns:1fr 2.4fr;gap:16px}.controls{grid-column:1/-1;display:block;max-width:720px;width:100%;justify-self:center}.stage{height:72svh}}@media(max-width:650px){main{grid-template-columns:1fr;padding:18px;gap:14px;min-height:auto}.stage{height:62svh;min-height:350px}.controls{grid-column:auto}h1{margin:6px 0;font-size:42px}.stat{margin-top:8px}.intro p{margin:5px 0}}[hidden]{display:none!important}
-
-body{background:#07060c;color:#f3f0ff}main{max-width:1740px;grid-template-columns:minmax(230px,.95fr) minmax(0,3.1fr) minmax(220px,1fr);padding:34px;gap:22px}h1{font-size:clamp(36px,4.6vw,78px);font-weight:650}h1 span{color:#b7a0ff}.eyebrow,.stat,output{color:#a899f9}p{color:#a5a1b8}.stage{border-color:#2b2542;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#1c1735 0%,#0b0a15 56%,#08070e 90%)}.controls{background:#11101c;border-color:#302840}button{background:#1e1b30;border-color:#3b3252}button[aria-pressed=true]{background:#453374}button:hover,button:focus-visible{border-color:#b9a5ff}input[type=range]{accent-color:#ac91ff}.hint{background:#0b0a16b5;color:#b1abc7}.poster{place-items:center;text-align:center;color:#a7a0cb;padding:20px}.stage.failed .poster{display:grid}.stage.loading .poster{display:none}.poster small{font-size:12px;color:#a4a0b7}.intro .small{font:10px/1.8 ui-monospace,monospace;letter-spacing:.12em}.intro:before{content:'◈';display:block;font-size:26px;color:#b9a5ff;margin-bottom:25px}@media(max-width:1050px){main{grid-template-columns:1fr 2.4fr;padding:20px}}@media(max-width:650px){main{grid-template-columns:1fr;padding:18px}.intro:before{display:none}.stage{height:60svh}.intro h1{font-size:48px}} 
-</style></head><body><main><section class="intro"><div class="eyebrow">TF PARTICLE LAB / 003 · V3</div><h1>A mente<br><span>em partículas.</span></h1><p>Uma escultura neural digital. Explore o cérebro em qualquer direção, mova a luz e transforme seu volume em uma nuvem de pontos.</p><p class="small">EXPERIMENTO 03 / MALHA VOLUMÉTRICA</p><div class="stat" id="stats" role="status">Preparando modelo 3D…</div></section><div class="stage loading" id="stage"><canvas id="canvas" tabindex="0" aria-label="Modelo 3D. Setas giram, Q e E inclinam, mais e menos ajustam zoom, Home restaura a vista."></canvas><div class="poster" role="status"><div>Experiência neural 3D<br><small>Este navegador precisa de WebGL para exibir o modelo interativo.</small></div></div><div class="hint" id="hint">Carregando a geometria…</div></div><section class="controls" aria-label="Controles do modelo"><h2>Controle da experiência</h2><fieldset id="controls" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="buttons"><button id="assemble">Remontar</button><button id="explode" aria-pressed="false">Dispersar</button><button id="auto" aria-pressed="false">Giro automático</button><button id="tracking" aria-pressed="true">Mouse tracking</button></div>
-<div class="views"><button data-view="front">Frente</button><button data-view="back">Verso</button><button data-view="top">Topo</button><button data-view="bottom">Base</button><button data-view="side">Lateral</button><button data-view="reset">Restaurar</button></div>
-<label for="yaw">Rotação horizontal <output id="yawVal"></output></label><input id="yaw" type="range" min="-180" max="180" value="0">
-<label for="pitch">Rotação vertical <output id="pitchVal"></output></label><input id="pitch" type="range" min="-180" max="180" value="9">
-<label for="roll">Inclinação lateral <output id="rollVal"></output></label><input id="roll" type="range" min="-180" max="180" value="0">
-<label for="zoom">Zoom <output id="zoomVal"></output></label><input id="zoom" type="range" min="50" max="220" value="100">
-<label for="density">Densidade <output id="densityVal"></output></label><input id="density" type="range" min="20000" max="500000" step="5000" value="500000">
-<label for="size">Tamanho dos pontos <output id="sizeVal"></output></label><input id="size" type="range" min="0.6" max="3" step=".1" value="1.8">
-<p class="small">Arraste para girar. Shift + arraste para inclinar. Botão direito para mover. Roda do mouse para zoom. No celular: um dedo gira; dois movem e aproximam. Malha anatômica externa de referência; uso ilustrativo, não clínico.</p></fieldset><p class="small">BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Malha via <a href="https://github.com/organui/brain-3d" target="_blank" rel="noopener">OrganUI Brain</a>. Adaptação: amostragem híbrida de superfície e volume em partículas TF.</p></section></main><script type="module">
-function sampleBrain(buf,count){
- const dv=new DataView(buf),len=dv.getUint32(12,true);
- if(dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2||dv.getUint32(8,true)!==buf.byteLength)throw Error("GLB inválido");
- const j=JSON.parse(String.fromCharCode(...new Uint8Array(buf,20,len))),bin=28+len;
- const select=/frontal|parietal|temporal|occipital|cerebellum|midbrain|pons|medulla/;
- function acc(i){const a=j.accessors[i],v=j.bufferViews[a.bufferView],n=a.type==='VEC3'?3:1,s=a.componentType===5123?2:a.componentType===5121?1:4,st=bin+(v.byteOffset||0)+(a.byteOffset||0),stride=v.byteStride||n*s;const arr=new Float32Array(a.count*n);for(let k=0;k<a.count;k++)for(let t=0;t<n;t++){const o=st+k*stride+t*s;arr[k*n+t]=a.componentType===5126?dv.getFloat32(o,true):a.componentType===5125?dv.getUint32(o,true):a.componentType===5123?dv.getUint16(o,true):dv.getUint8(o)}return arr}
- const meshes=[],ends=[],faces=[];let total=0;
- const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
- for(const m of j.meshes){if(!select.test(m.name))continue;for(const p of m.primitives){const pos=acc(p.attributes.POSITION),norm=acc(p.attributes.NORMAL),idx=acc(p.indices),mi=meshes.length;meshes.push({pos,norm,name:m.name});for(let k=0;k<pos.length;k++) {let a=k%3;min[a]=Math.min(min[a],pos[k]);max[a]=Math.max(max[a],pos[k])}for(let k=0;k<idx.length;k+=3){const a=idx[k]*3,b=idx[k+1]*3,c=idx[k+2]*3;const ax=pos[b]-pos[a],ay=pos[b+1]-pos[a+1],az=pos[b+2]-pos[a+2],bx=pos[c]-pos[a],by=pos[c+1]-pos[a+1],bz=pos[c+2]-pos[a+2];const area=.5*Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);if(area<1e-12)continue;total+=area;ends.push(total);faces.push(mi,a,b,c)}}}
- if(meshes.length!==12||!total)throw Error("Estruturas externas ausentes");
- const center=min.map((x,i)=>(x+max[i])/2),scale=2.72/Math.max(...max.map((x,i)=>x-min[i])),positions=new Float32Array(count*3),normals=new Float32Array(count*3),colors=new Float32Array(count*3),inside=new Float32Array(count);let seed=702194;
- function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
- // V3: indexed ray parity, independent for each anatomical structure.
- const G=64, low=min.map((v,k)=>(v-center[k])*scale),high=max.map((v,k)=>(v-center[k])*scale);
- const dy=high[1]-low[1],dz=high[2]-low[2],bins=Array.from({length:G*G},()=>[]),tri=[];
- const cell=(v,a,d)=>Math.max(0,Math.min(G-1,Math.floor((v-a)/d*G)));
- for(let k=0;k<faces.length;k+=4){
-   const mi=faces[k],p=meshes[mi].pos;
-   const a=faces[k+1],b=faces[k+2],c=faces[k+3];
-   const A=[0,1,2].map(j=>(p[a+j]-center[j])*scale);
-   const B=[0,1,2].map(j=>(p[b+j]-center[j])*scale);
-   const C=[0,1,2].map(j=>(p[c+j]-center[j])*scale);
-   const by=B[1]-A[1],bz=B[2]-A[2],cy=C[1]-A[1],cz=C[2]-A[2],det=by*cz-bz*cy;
-   if(Math.abs(det)<1e-12)continue;
-   const id=tri.length/10;
-   tri.push(A[0],A[1],A[2],B[0]-A[0],C[0]-A[0],cz/det,-cy/det,-bz/det,by/det,1<<mi);
-   const y0=cell(Math.min(A[1],B[1],C[1]),low[1],dy),y1=cell(Math.max(A[1],B[1],C[1]),low[1],dy);
-   const z0=cell(Math.min(A[2],B[2],C[2]),low[2],dz),z1=cell(Math.max(A[2],B[2],C[2]),low[2],dz);
-   for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)bins[y*G+z].push(id*10);
- }
- const T=new Float32Array(tri);let volumeCount=0;
- function volume(o){
-   for(let attempt=0;attempt<48;attempt++){
-     const x=low[0]+rand()*(high[0]-low[0]),y=low[1]+rand()*dy,z=low[2]+rand()*dz;
-     const list=bins[cell(y,low[1],dy)*G+cell(z,low[2],dz)];
-     let left=0,right=0;
-     for(let q=0;q<list.length;q++){
-       const k=list[q],Y=y-T[k+1],Z=z-T[k+2],u=Y*T[k+5]+Z*T[k+6],v=Y*T[k+7]+Z*T[k+8];
-       if(u<0||v<0||u+v>1)continue;
-       const hit=T[k]+u*T[k+3]+v*T[k+4],mask=T[k+9];
-       if(hit<x)left^=mask;else right^=mask;
-     }
-     // Odd intersections on BOTH sides: avoid leaking through open structures.
-     if(!(left&right))continue;
-     positions.set([x,y,z],o);
-     const n=Math.hypot(x,y,z)||1;normals.set([x/n,y/n,z/n],o);
-     const v=.85+.15*rand();colors.set([.54*v,.57*v,.74*v],o);
-     inside[o/3]=1;volumeCount++;return true;
-   }
-   return false;
- }
- for(let i=0;i<count;i++){if((i%50)<17&&volume(i*3))continue;let lo=0,hi=ends.length-1;const a=rand()*total;while(lo<hi){const m=(lo+hi)>>>1;if(ends[m]<a)lo=m+1;else hi=m}const k=lo*4,{pos,norm,name}=meshes[faces[k]],ia=faces[k+1],ib=faces[k+2],ic=faces[k+3],r=Math.sqrt(rand()),t=rand(),w=[1-r,r*(1-t),r*t],o=i*3;for(let j=0;j<3;j++){positions[o+j]=(w[0]*pos[ia+j]+w[1]*pos[ib+j]+w[2]*pos[ic+j]-center[j])*scale;normals[o+j]=w[0]*norm[ia+j]+w[1]*norm[ib+j]+w[2]*norm[ic+j]}const l=Math.hypot(normals[o],normals[o+1],normals[o+2])||1;for(let j=0;j<3;j++)normals[o+j]/=l;
- const v=.85+.15*rand();const cereb=name==="cerebellum",stem=/midbrain|pons|medulla/.test(name);colors.set(cereb?[.69*v,.73*v,.88*v]:stem?[.68*v,.71*v,.82*v]:[.82*v,.84*v,.98*v],o)}
- return {positions,normals,colors,inside,volumeCount,triangles:ends.length,structures:meshes.length};
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070d">
+<meta name="robots" content="noindex">
+<title>Neural Form — Cérebro em partículas</title>
+<meta name="description" content="Gire, ilumine e explore o volume de um cérebro em meio milhão de partículas.">
+<script>
+try {
+ if (window.frameElement?.classList.contains('live-thumb')) document.documentElement.classList.add('catalog-cover');
+} catch {}
+if (!document.documentElement.classList.contains('catalog-cover')) {
+ const preload=document.createElement('link');
+ preload.rel='preload';preload.as='fetch';preload.crossOrigin='anonymous';preload.href='cortex.bin';
+ document.head.appendChild(preload);
 }
-async function loadBrain(){const urls=['./brain.glb','https://raw.githubusercontent.com/organui/brain-3d/e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb','https://cdn.jsdelivr.net/gh/organui/brain-3d@e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb'];for(const url of urls){try{const r=await fetch(url);if(!r.ok)continue;const b=await r.arrayBuffer();if(b.byteLength===5865004&&new DataView(b).getUint32(0,true)===0x46546c67)return b}catch(e){console.warn('Tentativa de carregar malha',e)}}throw Error('Malha anatômica indisponível')}
-const $=id=>document.getElementById(id),canvas=$('canvas'),stage=$('stage'),panel=$('controls'),stats=$('stats'),hint=$('hint'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const MAX=500000,mobile=matchMedia('(max-width:650px),(pointer:coarse)').matches;
-const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'high-performance'});
-function fail(e){console.error(e);stage.className='stage failed';panel.disabled=true;stats.textContent='Visualização indisponível';hint.textContent='Visualização 3D indisponível neste navegador.'}
-if(!gl)fail('WebGL indisponível');else start().catch(fail);
-async function start(){
- const data=sampleBrain(await loadBrain(),MAX);
- const vs=`precision highp float;attribute vec3 aPos,aNormal,aColor;attribute float aInside;uniform vec3 uRot;uniform vec2 uMouse,uPan;uniform float uAspect,uTime,uAssembly,uExplode,uSize,uDpr,uZoom,uDensity;varying vec3 vColor;varying float vAlpha;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}void main(){float rnd=hash(aPos);float t=smoothstep(rnd*.37,rnd*.37+.63,uAssembly);vec3 normal=normalize(aNormal);vec3 p=aPos+normal*sin(uTime*1.8+rnd*80.)*.002;vec3 start=vec3(cos(rnd*6.283)*1.45,sin(rnd*6.283)*1.45,(rnd-.5)*1.5);p=mix(start,p,t);p+=normalize(aPos+vec3(.001))*uExplode*(.4+rnd*1.35);mat3 R=rz(uRot.z)*rx(uRot.y)*ry(uRot.x);p=R*p;normal=R*normal;float depth=4.8-p.z;float f=3.05*uZoom*min(1.,uAspect);gl_Position=vec4(p.x*f/uAspect+uPan.x*depth,p.y*f+uPan.y*depth,1.01*depth-.21,depth);gl_PointSize=clamp(uSize*uDpr*(.83+rnd*.36)*4.8/depth*sqrt(uZoom)*uDensity,.8,8.);vec3 light=normalize(vec3(uMouse*2.6,2.8)-p);float lambert=max(dot(normal,light),0.);float rim=pow(1.-abs(normal.z),2.);float sweep=exp(-pow((p.y-p.x*.35)-sin(uTime*.5)*1.7,2.)*22.)*.09;float key=max(0.,dot(normal,normalize(vec3(-.65,.8,1.15))));vColor=clamp(aColor*mix(.30+.62*key+.28*lambert+sweep,.62+.30*key,aInside)+vec3(.035,.045,.09)*rim*(1.-aInside),0.,1.);vAlpha=mix(1.,.72,max(1.-t,uExplode));}`;
- const fs=`precision mediump float;varying vec3 vColor;varying float vAlpha;void main(){float r=length(gl_PointCoord-.5);if(r>.49||vAlpha<.18)discard;float a=(1.-smoothstep(.38,.49,r))*vAlpha;if(a<.15)discard;gl_FragColor=vec4(vColor,a);}`;
- function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);
- for(const [name,arr] of [['aPos',data.positions],['aNormal',data.normals],['aColor',data.colors],['aInside',data.inside]]){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);const a=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,name==='aInside'?1:3,gl.FLOAT,false,0,0)}
- const loc={};for(const k of ['uRot','uMouse','uPan','uAspect','uTime','uAssembly','uExplode','uSize','uDpr','uZoom','uDensity'])loc[k]=gl.getUniformLocation(p,k);
- gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
- let yaw=-77,pitch=7,roll=0,zoom=100,panX=0,panY=0,mx=0,my=0,lx=0,ly=0,auto=false,tracking=!reduced,explode=false,ex=0,raf=0,visible=true,failed=false,dpr=1,aspect=1,elapsed=0,prev=performance.now(),assemblyStart=elapsed,manualDensity=false,lastAdjust=0,slow=0,fast=0;
- const angles=[-77,7,0],pointers=new Map(),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+180)%360+360)%360-180,fmt=x=>Number(x).toLocaleString('pt-BR'),rad=Math.PI/180;
- const density=$('density'),size=$('size');density.value=mobile?90000:MAX;$('tracking').setAttribute('aria-pressed',String(tracking));
- function sync(){for(const [k,v] of Object.entries({yaw,pitch,roll,zoom})){ $(k).value=Math.round(v);$(k+'Val').value=Math.round(v)+(k==='zoom'?'%':'°')} }
- function refresh(){const n=Number(density.value);$('densityVal').value=fmt(n);$('sizeVal').value=Number(size.value).toFixed(1);stats.textContent=fmt(n)+' pontos · WebGL · V3 · '+fmt(Math.round(n*data.volumeCount/MAX))+' internos (aprox.)'}
- function autoOff(){auto=false;$('auto').setAttribute('aria-pressed','false')}
- function setView(name){autoOff();yaw=name==='reset'?-77:name==='back'?180:name==='side'?90:0;pitch=name==='reset'?7:name==='top'?90:name==='bottom'?-90:0;roll=0;zoom=100;panX=panY=0;sync()}
- for(const id of ['yaw','pitch','roll','zoom'])$(id).oninput=()=>{autoOff();const v=Number($(id).value);if(id==='yaw')yaw=v;if(id==='pitch')pitch=v;if(id==='roll')roll=v;if(id==='zoom')zoom=v;sync()};density.oninput=()=>{manualDensity=true;refresh()};size.oninput=refresh;
- document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
- function toggle(id,cb){$(id).onclick=()=>$(id).setAttribute('aria-pressed',String(cb()))}toggle('auto',()=>auto=!auto);toggle('tracking',()=>tracking=!tracking);toggle('explode',()=>explode=!explode);$('assemble').onclick=()=>{assemblyStart=elapsed;explode=false;$('explode').setAttribute('aria-pressed','false')};
- function cursor(e){const r=canvas.getBoundingClientRect();mx=clamp((e.clientX-r.left)/r.width*2-1,-1,1);my=clamp(1-(e.clientY-r.top)/r.height*2,-1,1)}
- canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0&&e.button!==1&&e.button!==2)return;autoOff();cursor(e);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,mode:e.button===2||e.button===1?'pan':e.shiftKey?'roll':'rotate'});canvas.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')canvas.focus({preventScroll:true})});
- canvas.addEventListener('pointermove',e=>{cursor(e);const old=pointers.get(e.pointerId);if(!old)return;const dx=e.clientX-old.x,dy=e.clientY-old.y;const r=canvas.getBoundingClientRect();if(pointers.size===2){const other=[...pointers.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(old.x-other.x,old.y-other.y),d1=Math.hypot(e.clientX-other.x,e.clientY-other.y);if(d0>8)zoom=clamp(zoom*d1/d0,50,220);panX=clamp(panX+dx/r.width,-1.5,1.5);panY=clamp(panY-dy/r.height,-1.5,1.5)}else if(pointers.size===1){if(old.mode==='pan'){panX=clamp(panX+2*dx/r.width,-1.5,1.5);panY=clamp(panY-2*dy/r.height,-1.5,1.5)}else if(old.mode==='roll'||e.shiftKey){roll=wrap(roll+dx*.6)}else{yaw=wrap(yaw+dx*.55);pitch=wrap(pitch-dy*.55)}}old.x=e.clientX;old.y=e.clientY;sync()});
- function release(e){pointers.delete(e.pointerId)}for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,release);canvas.addEventListener('pointerleave',()=>{if(!pointers.size)mx=my=0});canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0012),50,220);sync()},{passive:false});
- canvas.addEventListener('keydown',e=>{const actions={ArrowLeft:()=>yaw=wrap(yaw-10),ArrowRight:()=>yaw=wrap(yaw+10),ArrowUp:()=>pitch=wrap(pitch+10),ArrowDown:()=>pitch=wrap(pitch-10),q:()=>roll=wrap(roll-10),e:()=>roll=wrap(roll+10),'+':()=>zoom=clamp(zoom+10,50,220),'=':()=>zoom=clamp(zoom+10,50,220),'-':()=>zoom=clamp(zoom-10,50,220),Home:()=>setView('reset')};const a=actions[e.key];if(a){e.preventDefault();autoOff();a();sync()}});
- function resize(){dpr=Math.min(devicePixelRatio||1,mobile?1.75:2.5);canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));aspect=canvas.width/canvas.height;gl.viewport(0,0,canvas.width,canvas.height)}
- new ResizeObserver(resize).observe(canvas);resize();
- function frame(now){raf=0;if(failed||!visible||document.hidden)return;const raw=(now-prev)/1000,dt=Math.min(.05,Math.max(0,raw));prev=now;elapsed+=dt;if(auto){yaw=wrap(yaw+dt*38);sync()}const k=1-Math.exp(-dt*11);lx+=(mx-lx)*k;ly+=(my-ly)*k;const t=[yaw+(tracking&&!pointers.size?lx*9:0),pitch+(tracking&&!pointers.size?ly*5:0),roll];for(let i=0;i<3;i++)angles[i]+=wrap(t[i]-angles[i])*k;ex+=((explode?1:0)-ex)*(1-Math.exp(-dt*7));
- if(!manualDensity&&elapsed>3&&raw>0&&raw<.5){slow=raw>1/35?slow+1:Math.max(0,slow-1);fast=raw<1/55?fast+1:0;if(elapsed-lastAdjust>2&&slow>35&&Number(density.value)>50000){density.value=Math.max(50000,Math.floor(Number(density.value)*.75/5000)*5000);lastAdjust=elapsed;slow=0;refresh()}else if(elapsed-lastAdjust>5&&fast>180&&Number(density.value)<(mobile?90000:MAX)){density.value=Math.min(mobile?90000:MAX,Number(density.value)+20000);lastAdjust=elapsed;fast=0;refresh()}}
- const n=Number(density.value);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(loc.uRot,...angles.map(a=>a*rad));gl.uniform2f(loc.uMouse,tracking?lx:0,tracking?ly:0);gl.uniform2f(loc.uPan,panX,panY);gl.uniform1f(loc.uAspect,aspect);gl.uniform1f(loc.uTime,reduced?0:elapsed);gl.uniform1f(loc.uAssembly,reduced?1:Math.min(1,(elapsed-assemblyStart)/2.3));gl.uniform1f(loc.uExplode,ex);gl.uniform1f(loc.uSize,Number(size.value));gl.uniform1f(loc.uDpr,dpr);gl.uniform1f(loc.uZoom,zoom/100);gl.uniform1f(loc.uDensity,clamp(Math.sqrt(MAX/n),1,2.8));gl.drawArrays(gl.POINTS,0,n);raf=requestAnimationFrame(frame)}
- function resume(){if(!failed&&visible&&!document.hidden&&!raf){prev=performance.now();raf=requestAnimationFrame(frame)}}function stop(){if(raf)cancelAnimationFrame(raf);raf=0}new IntersectionObserver(e=>{visible=e[0].isIntersecting;visible?resume():stop()}).observe(canvas);document.addEventListener('visibilitychange',()=>document.hidden?stop():resume());canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;stop();fail('Contexto WebGL perdido')});
- sync();refresh();panel.disabled=false;stage.classList.remove('loading');hint.textContent='Arraste para girar · Shift para inclinar · botão direito para mover · roda para zoom';resume();
-}
-
-</script></body></html>
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6.5h3m5 0h10M3 17.5h10m5 0h3"/><circle cx="8.5" cy="6.5" r="2.5"/><circle cx="15.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 5v6h6M4.7 10A8 8 0 1 1 6 17"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7v4"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="m9 6-3-3m3 3L6 9m3-3c-9 1-10 11 3 11 11 0 13-8 4-10"/><path d="M12 3v18" stroke-dasharray="1 3"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 8l4-4m-4 9 7-7m-7 12 9-9m-7 12 7-7"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4.2" cy="7" r="1.4"/><circle cx="10" cy="4" r="1.15"/><circle cx="5.2" cy="14" r="1.1"/><circle cx="9" cy="19.2" r="1.65"/><circle cx="16" cy="19" r="1"/><circle cx="20" cy="14" r="1.4"/><circle cx="16.5" cy="7" r="1.7"/><circle cx="11.5" cy="12" r="2.1"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3" stroke-width="2"/></symbol>
+</defs></svg>
+<main>
+<div class="aura"></div>
+<div id="scene">
+ <img src="cerebro.webp" class="poster" alt="Cérebro em partículas azuis visto de lado">
+ <canvas id="brain" tabindex="0" aria-label="Cérebro 3D. Arraste para girar. Use as setas para rotacionar, Q e E para inclinar, mais e menos para o zoom e Início para restaurar."></canvas>
+</div>
+<header>
+ <div class="logo">
+ <svg viewBox="0 0 48 44" width="48" height="44" aria-hidden="true" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M3 20v7M9 12v19M15 7v19M21 4v17m0 7v6M27 5v8m0 7v20M33 9v19M39 14v13M45 19v5"/></svg>
+ <h1>Neural Form</h1>
+ </div>
+ <div class="topbar">
+ <div id="count" class="number">Preparando modelo…</div>
+ <button class="icon" id="help" title="Sobre o modelo" aria-label="Sobre o modelo"><svg><use href="#i-info"/></svg></button>
+ <button class="icon" id="full" title="Tela cheia" aria-label="Tela cheia" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+ </div>
+</header>
+<nav class="views" aria-label="Ângulos do cérebro">
+ <button data-view="lateral" aria-pressed="true"><span><img src="lateral.webp" alt=""></span>Lateral</button>
+ <button data-view="frente" aria-pressed="false"><span><img src="frente.webp" alt=""></span>Frontal</button>
+ <button data-view="superior" aria-pressed="false"><span><img src="superior.webp" alt=""></span>Superior</button>
+ <button data-view="posterior" aria-pressed="false"><span><img src="posterior.webp" alt=""></span>Posterior</button>
+</nav>
+<div class="zoom">
+ <button class="icon" id="in" aria-label="Aproximar" title="Aproximar"><svg><path d="M5 12h14M12 5v14"/></svg></button>
+ <output id="value">100%</output>
+ <button class="icon" id="out" aria-label="Afastar" title="Afastar"><svg><path d="M5 12h14"/></svg></button>
+ <button class="icon" id="reset" aria-label="Restaurar visualização" title="Restaurar visualização"><svg><use href="#i-fit"/></svg></button>
+</div>
+<footer>
+ <div class="caption"><svg><use href="#i-move"/></svg>Arraste para girar</div>
+ <div class="dock" role="group" aria-label="Animação e ajustes">
+ <button id="spin" aria-pressed="false"><svg><use href="#i-spin"/></svg><span>Girar</span></button>
+ <button id="pulse" aria-pressed="false"><svg><use href="#i-pulse"/></svg>Pulso</button>
+ <button id="scatter" aria-pressed="false"><svg><use href="#i-dots"/></svg><span>Dispersar</span></button>
+ <button id="cut" aria-pressed="false"><svg><use href="#i-cut"/></svg>Corte</button>
+ <i></i>
+ <button id="tune" aria-label="Ajustes" aria-controls="settings" aria-expanded="false" title="Ajustes"><svg><use href="#i-tune"/></svg><span>Ajustes</span></button>
+ </div>
+ <div class="sign">TF PARTICLE LAB <span>/</span> V4</div>
+</footer>
+<section id="settings" class="panel" hidden aria-label="Ajustes">
+ <div class="row"><h2>Ajustes</h2><button class="icon" id="closeTune" aria-label="Fechar ajustes"><svg><use href="#i-close"/></svg></button></div>
+ <label for="amount">Partículas<output id="amountVal"></output></label><input type="range" min="50000" max="500000" step="10000" value="500000" id="amount">
+ <label for="size">Tamanho dos pontos<output id="sizeVal"></output></label><input type="range" min="50" max="190" value="100" id="size">
+ <label for="glow">Brilho<output id="glowVal"></output></label><input type="range" min="20" max="170" value="100" id="glow">
+ <label for="slice">Profundidade do corte<output id="sliceVal"></output></label><input type="range" min="0" max="90" value="0" id="slice">
+ <label for="tilt">Inclinação<output id="tiltVal"></output></label><input type="range" min="-180" max="180" value="-3" id="tilt">
+ <label class="tracking">Luz segue o cursor<input type="checkbox" id="track" checked></label>
+ <button id="defaults">Restaurar padrão</button>
+</section>
+<div id="cutbar" class="panel" hidden><label for="section">Corte<output id="sectionVal">50%</output></label><input type="range" min="0" max="90" value="50" id="section"></div>
+<dialog id="about" class="panel">
+ <div class="row"><h2>Sobre o modelo</h2><button id="closeInfo" class="icon" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
+ <p>A nuvem completa reúne 330 mil pontos na superfície e 170 mil no interior. O corte revela o volume estimado entre os lobos. Gire o cérebro para ver o preenchimento por outros ângulos.</p>
+ <p>Arraste com um dedo para girar. Use dois para mover ou aproximar. No computador, mova com o botão direito e incline com Shift ao arrastar.</p>
+ <p>As setas giram o cérebro. Q e E inclinam, + e − ajustam o zoom e a tecla Home restaura a vista.</p>
+ <small>Experimento visual. O pulso e as conexões são ilustrativos.</small>
+ <small>BodyParts3D © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Malha via <a href="https://github.com/organui/brain-3d/tree/e2f8c172716d8f4e8db6080b7d23f38fabe3add8" target="_blank" rel="noopener">OrganUI</a>. Adaptação em partículas com amostragem de volume e sombreamento.</small>
+</dialog>
+<div id="error" role="alert" hidden></div>
+</main>
+<script src="renderer.js"></script><script src="app.js"></script>
+</body>
+</html>

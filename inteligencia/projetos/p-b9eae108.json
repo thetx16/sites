@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "p-b9eae108",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "webgl",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-16",
+  "atualizadoEm": "2026-12-16",
+  "referencias": [
+    {
+      "id": "cerebro-3d-particulas",
+      "uso": "3d",
+      "commit": "67d137b88302f132b51d5d4e45ca95acc14a281a"
+    },
+    {
+      "id": "avatar-particulas",
+      "uso": "animacao"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "oclusao-ambiente",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "nuvem-de-pontos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "preenchimento-volumetrico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "rotacao-3-eixos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "iluminacao-dinamica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "plano-de-corte",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "densidade-adaptativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fallback-canvas",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "modelo-3d",
+    "webp",
+    "svg",
+    "poster"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-16",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-16",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-16",
+      "tipo": "publicacao"
+    }
+  ],
+  "publicadoEm": "2026-12-16"
+}
