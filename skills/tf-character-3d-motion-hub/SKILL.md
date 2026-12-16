@@ -67,3 +67,6 @@ Validar GLB com Khronos glTF Validator ou equivalente; revisar malha/rig/clips/m
 
 ## Implementação reutilizável — Colab
 Use [colab/hunyuan3d-2mv.ipynb](colab/hunyuan3d-2mv.ipynb) e [colab/README.md](colab/README.md) para a etapa 02 sem fal. Código upstream fixado; pesos e ambiente registrados na execução. Notebook implementado e estrutura conferida, mas instalação e inferência GPU ainda não testadas. Não marque a reconstrução como concluída até receber GLB real e validar o sólido. Atualize documentação apenas com evidência da execução.
+
+## Ponte de API e MCP
+Consulte [api-bridge/README.md](api-bridge/README.md) e [api-bridge/bridge.mjs](api-bridge/bridge.mjs) antes de recorrer a Colab. Em 15/12/2026 a conexão MCP personalizada direta no plano Plus não está documentada como suportada; não implantar endpoint para contornar essa restrição. Adaptador Runway Dev e CI offline implementados; integração privada de submissão/coleta ainda pendente. Proteger chaves, referências e modelos, exigir orçamento e autorização por geração, não repetir POST automaticamente. Não confundir teste mock com inferência real.
