@@ -742,12 +742,12 @@
         "formulario",
         "webp"
       ],
-      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex.",
-      "updatedTree": "e9a5f9f35cc09071f4b6b2c4883b35ef0019cc65",
+      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex. V4.1: entrada estável, sem animação tardia na hero nem alteração de opacidade nos reveals; fontes pré-carregadas sem troca tardia.",
+      "updatedTree": "c21a9d41bf623165baa8b2837ff128177f69d814",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/romano.md",
-        "sourceTree": "e9a5f9f35cc09071f4b6b2c4883b35ef0019cc65",
-        "sourceCommit": "fe5cfe4dc5204495523e3afdd6e062a20581213a",
+        "sourceTree": "c21a9d41bf623165baa8b2837ff128177f69d814",
+        "sourceCommit": "63ffcd79614adc2d5360803544600481bd3fb929",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"

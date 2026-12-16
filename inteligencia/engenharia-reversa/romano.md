@@ -2,8 +2,8 @@
 
 - ID: romano
 - Referência de modelagem: fastnet (árvore 2ddae4a4023de66635d358665eb6c7988fb167ec).
-- Árvore analisada: e9a5f9f35cc09071f4b6b2c4883b35ef0019cc65
-- Commit de origem: fe5cfe4dc5204495523e3afdd6e062a20581213a
+- Árvore analisada: c21a9d41bf623165baa8b2837ff128177f69d814
+- Commit de origem: 63ffcd79614adc2d5360803544600481bd3fb929
 - Prévia: /sites-completos/romano/
 - Perfil: dinâmico leve, HTML/CSS/JS nativos.
 
@@ -32,3 +32,6 @@ Dobra de contato: endereço, link tel e link externo de localização carregado 
 
 ## V4 — encerramento front-end
 Galeria externa sob demanda com tratamento de erro, nota pública com data de consulta, privacidade em rota independente (rascunho), localização. Sem coleta ou automação por decisão do solicitante. Escopo de desenvolvimento aprovado; não equivale a lançamento de campanha. A tag de construção foi removida. Noindex e formulários demonstrativos mantidos.
+
+## V4.1 — Correção de estabilidade visual
+Hero estática desde a primeira renderização, reveal por deslocamento sem opacidade após primeira rolagem, font-display optional com preload, fundo de carregamento e versão de cache CSS/JS. Validação visual em navegador ainda necessária; não foram medidos CLS ou LCP.

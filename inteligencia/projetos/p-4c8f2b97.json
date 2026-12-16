@@ -9,7 +9,7 @@
     "javascript"
   ],
   "concluidoEm": "2026-12-09",
-  "atualizadoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-16",
   "referencias": [
     {
       "id": "fastnet",
@@ -137,6 +137,10 @@
     {
       "data": "2026-12-15",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-16",
+      "tipo": "correcao"
     }
   ],
   "publicadoEm": "2026-12-15"
