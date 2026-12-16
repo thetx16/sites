@@ -13,3 +13,6 @@ Removida a animação tardia de entrada da hero. Reveals abaixo da dobra só ap�
 
 ## V4.2 — Acervo institucional
 Quatro JPEGs fornecidos pelo banco de fotos da clínica, selecionados visualmente: equipe na hero, retrato profissional, recepção e fachada. Arquivos locais, dimensões declaradas, preload da hero e lazy loading nas demais. A copy comercial permanece inalterada; somente as mídias e o controle de galeria foram ajustados. Casos clínicos e fotos com informação de pacientes não foram incluídos. Vídeos indisponíveis no Drive conectado. As fotos anteriores permanecem no acervo do projeto, sem uso na hero/retrato. Não foi adicionada integração.
+
+## V4.3
+Hero original desktop/mobile e gradientes anteriores restaurados. Três cards usam fotos institucionais contextualizadas do banco oficial, não imagens de resultados de tratamentos: retrato profissional, planejamento digital e foto da equipe. Imagens de casos clínicos aguardam autorização expressa do responsável técnico. Copy, galeria institucional e correção de carregamento preservadas.
