@@ -18,3 +18,6 @@
 
 ## Estado
 Código do adaptador e CI offline registrados. Sem chave, sem geração paga, sem GLB novo do ZIKI, sem servidor MCP na Vercel e sem alteração do runtime do site. Testes offline exercitam contratos/mocks, não confirmam conectividade real, compatibilidade do payload em produção, qualidade ou anatomia. Coleta de artefatos e execução paga permanecem pendentes. Não contabilizar como novo projeto publicado.
+
+## Resultado confirmado do CI
+[Run 49702973475](https://github.com/thetx16/sites/actions/runs/49702973475), job 153104574844, concluído com sucesso. Log confirmou: PASS: multiview schema, costs, invalid labels, paid gate, mock submit, invalid GLB. No network or credits used. O push pelo conector disparou o Actions neste repo público; isso não prova o acionamento ou as permissões de um futuro repo privado.
