@@ -43,3 +43,6 @@ Fotografia profissional original do acervo (WhatsApp Image 2026-08-24 at 14.46.3
 
 ## V4.15 — Hero DSC_6989
 Substituída a composição com recorte de silhueta por fotografia original enviada pelo solicitante, com cenário de estúdio azul estendido lateralmente no desktop (somente a área de fundo gerada é utilizada); retrato original redimensionado, sem reconstrução facial/corporal. Mobile mantém a foto original e prolonga a parte inferior por degradê até o fundo da seção. WebP desktop 1920×1080, 57.432 bytes; mobile 1080×1920, 59.188 bytes. Preload responsivo, ajustes CSS, copy e demais seções mantidos. A compressão WebP e o enquadramento não significam identidade de pixels no arquivo final.
+
+## V4.16 — Hero desktop com enquadramento amplo
+Banner original DSC_6989 recomposto a partir da fotografia enviada, retirando somente espaço superior do cenário e preservando o corpo até a extremidade inferior original, com suave transição na borda esquerda inferior. Nenhuma reconstrução do rosto ou da pose. WebP 1920×1080. Desktop com altura proporcional 16:9 e contain ancorado à direita, sem corte vertical adicional; copy limitada à área livre esquerda. Mobile V4.15 mantido. Nenhuma outra seção alterada.
