@@ -34,7 +34,7 @@ let seed=63263;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;ret
 const data=new Float32Array(MAX*11);
 for(let j=0;j<MAX;j++){let i=pixels[Math.floor(rand()*pixels.length)],x=i%W,y=Math.floor(i/W),Y=y+83,front=rand()>.16,z=depth[i],a=i*4,k=j*11,nx=(depth[i-1]||0)-(depth[i+1]||0),ny=(depth[i+W]||0)-(depth[i-W]||0);let n=[nx*90,ny*90,front?1:-1],l=Math.hypot(...n)||1;
 data.set([(x+rand()-.5-184)/180,(276-Y-rand()+.5)/180,front?z:-z*.68,n[0]/l,n[1]/l,n[2]/l,front?rgba[a]/255:.31,front?rgba[a+1]/255:.49,front?rgba[a+2]/255:.72,1-sm(287,309,Y),rand()],k)}
-const vs=`precision highp float;attribute vec3 aPos,aNormal,aColor;attribute float aHead,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize;varying mediump vec3 vColor;varying mediump float vAlpha;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}void main(){vec3 pivot=vec3(0.,-.105,.12);mat3 R=ry(uHead.x)*rx(uHead.y);vec3 p=mix(aPos,R*(aPos-pivot)+pivot,aHead);vec3 n=normalize(mix(aNormal,R*aNormal,aHead));p+=n*sin(uTime*1.5+aRand*62.)*.0015;// Independent screen-space seeds and depth: no circular origin.
+const vs=`precision highp float;attribute vec3 aPos,aNormal,aColor;attribute float aHead,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize;varying mediump vec3 vColor;varying mediump float vAlpha;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}void main(){vec3 pivot=vec3(0.,-.105,.12);mat3 R=ry(uHead.x)*rx(uHead.y);vec3 p=mix(aPos,R*(aPos-pivot)+pivot,aHead);vec3 n=normalize(mix(aNormal,R*aNormal,aHead));p+=n*sin(uTime*1.5+aRand*62.)*.0015;// Deterministic per-point seeds for silhouette expansion.
 float f=3.95*min(1.,uAspect*1.05);
 vec3 key=aPos+vec3(aRand*17.13,aRand*29.71,aRand*43.37);
 float sx=fract(sin(dot(key,vec3(37.17,81.37,13.91)))*43758.5453);
@@ -43,13 +43,16 @@ float sz=fract(sin(dot(key,vec3(11.73,53.19,97.71)))*38471.617);
 float delay=aRand*.28;
 float progress=clamp((uAssembly-delay)/(.72),0.,1.);
 float t=progress*progress*progress*(progress*(progress*6.-15.)+10.);
-// Compact, soft-edged cloud, scaled around the character (not a ring).
-float z0=mix(-1.55,1.05,sz);
-vec2 seed=vec2(sx,sy)*2.-1.;
-vec2 spread=vec2(min(.80,.82/max(uAspect,.65)),.84);
-vec2 screen=seed*spread*(.88+.12*sz);
-vec3 origin=vec3(screen*vec2(uAspect,1.)*(5.2-z0)/f,z0);
-vec3 bend=vec3((sy-.5)*.55,(sz-.5)*.44,(sx-.5)*.80);
+// Each particle starts in an expanded version of its own anatomical position.
+// Preserve the silhouette in perspective while spreading the original depth.
+vec3 seed=vec3(sx,sy,sz)*2.-1.;
+float expansion=mix(.78,1.22,aRand);
+vec2 scale=vec2(1.+.34*expansion,1.+.19*expansion);
+vec2 jitter=seed.xy*vec2(.13,.10);
+float z0=p.z*1.65+seed.z*.60-.16;
+vec2 expanded=(p.xy*scale+jitter)*(5.2-z0)/(5.2-p.z);
+vec3 origin=vec3(expanded,z0);
+vec3 bend=vec3(seed.y*.09,-seed.x*.07,seed.z*.23);
 float arc=4.*t*(1.-t);
 p=mix(origin,p,t)+bend*arc;
 float d=5.2-p.z;gl_Position=vec4(p.x*f/uAspect,p.y*f,1.0134*d-.2013,d);gl_PointSize=clamp(uDpr*uSize*(.8+aRand*.4)*5.2/d,1.,7.);vec3 L=normalize(vec3(uLight*2.1,3.)-p);float lam=max(dot(n,L),0.);float spot=exp(-dot(p.xy-uLight*1.3,p.xy-uLight*1.3)*1.7);float sparkle=pow(max(0.,sin(uTime*1.2+aRand*125.)),18.)*.15;vColor=clamp((aColor*.94+vec3(.055,.07,.11))*(.75+.28*lam+.22*spot+sparkle),0.,1.);vAlpha=mix(.46,.98,smoothstep(-.25,.2,n.z))*mix(.48,1.,t)*smoothstep(0.,.075,uAssembly);}`;

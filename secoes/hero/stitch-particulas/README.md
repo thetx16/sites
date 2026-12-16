@@ -18,3 +18,6 @@ Substituição do anel por distribuição determinística independente em X/Y da
 
 ## Ajuste fino — dispersão intermediária
 A origem da montagem passa a ocupar uma nuvem central responsiva, dimensionada em relação à proporção do canvas, em vez de preencher toda a viewport. Redução da amplitude lateral, da profundidade inicial (Z -1,55 a 1,05) e dos desvios curvos. Mantidos 3,2 s, easing quintic, atrasos individuais, desenho e tracking. Sem retorno ao anel. Revisão estática; validação visual em navegador pendente.
+
+## Montagem por expansão da silhueta — versão atual
+Em substituição às origens circular e retangular, cada ponto parte da sua própria posição anatômica já expandida: escala X média 1,34 e Y média 1,19, modulação individual de 0,78–1,22, jitter XY limitado a ±0,13/±0,10 e profundidade inicial z = 1,65 × z final + ruído ±0,60 - 0,16. A compensação de perspectiva em XY mantém a silhueta reconhecível mesmo com o espalhamento em Z. O desvio curvo diminui para preservar o contorno durante a convergência, e zera no destino. Duração 3,2 s, easing quintic e atrasos mantidos. Sem alteração no desenho original, densidade, tracking, fallback ou estado do catálogo. Técnica aplicável à expansão/contração de outros objetos em partículas, a partir de seus próprios pontos-alvo; não exige geometria adicional. Revisão estática; validação visual em GPU pendente.
