@@ -90,6 +90,96 @@ function makeCloud(maxPoints){
   return {particles,nodeData,lineData,surfaceCount,insideCount,triangles:tris.length,links:edges.length,field};
 }
 
+
+/* Solid infrastructure and luminous data paths; all coordinates in the same 3D scene. */
+function makeInfrastructure(){
+ const mesh=[],lines=[],packets=[];
+ const vec=(dst,p,n,m)=>dst.push(...p,...n,...m);
+ function face(a,b,c,d,n,m){for(const p of [a,b,c,a,c,d])vec(mesh,p,n,m)}
+ function box(x,y,z,w,h,d,material=0){
+  const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2,f=z+d/2,k=z-d/2,m=[material,0,0];
+  face([l,b,f],[r,b,f],[r,t,f],[l,t,f],[0,0,1],m);
+  face([r,b,k],[l,b,k],[l,t,k],[r,t,k],[0,0,-1],m);
+  face([r,b,f],[r,b,k],[r,t,k],[r,t,f],[1,0,0],m);
+  face([l,b,k],[l,b,f],[l,t,f],[l,t,k],[-1,0,0],m);
+  face([l,t,f],[r,t,f],[r,t,k],[l,t,k],[0,1,0],m);
+  face([l,b,k],[r,b,k],[r,b,f],[l,b,f],[0,-1,0],m);
+ }
+ function slab(x,y,z,w,h,d,bevel,mat){
+  const l=x-w/2,r=x+w/2,k=z-d/2,f=z+d/2,t=y+h/2,b=y-h/2;
+  const poly=[[l+bevel,k],[r-bevel,k],[r,k+bevel],[r,f-bevel],[r-bevel,f],[l+bevel,f],[l,f-bevel],[l,k+bevel]];
+  for(let i=0;i<8;i++){
+   const a=poly[i],q=poly[(i+1)%8],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
+   face([a[0],b,a[1]],[q[0],b,q[1]],[q[0],t,q[1]],[a[0],t,a[1]],[dz/len,0,-dx/len],[mat,0,0]);
+   for(const p of [[x,t,z],[a[0],t,a[1]],[q[0],t,q[1]]])vec(mesh,p,[0,1,0],[mat,0,0]);
+   for(const p of [[x,b,z],[q[0],b,q[1]],[a[0],b,a[1]]])vec(mesh,p,[0,-1,0],[mat,0,0]);
+  }
+ }
+ function path(points,phase=0,active=true){
+  let lens=[],total=0;
+  for(let i=1;i<points.length;i++){let d=Math.hypot(...points[i].map((v,j)=>v-points[i-1][j]));lens.push(d);total+=d}
+  let dist=0;
+  for(let i=0;i<lens.length;i++){
+   const a=points[i],b=points[i+1],l=lens[i],s=dist/total,e=(dist+l)/total;
+   vec(lines,a,[0,1,0],[phase,active?1:0,s]);vec(lines,b,[0,1,0],[phase,active?1:0,e]);
+   if(active){const count=Math.max(3,Math.ceil(l*32));for(let j=0;j<count;j++){let t=j/count;vec(packets,a.map((v,k)=>v+(b[k]-v)*t),[0,1,0],[phase,1,s+(e-s)*t])}}
+   dist+=l;
+  }
+ }
+ function outline(x,y,z,w,d,b,phase,active=false){
+  const l=x-w/2,r=x+w/2,k=z-d/2,f=z+d/2;
+  path([[l+b,y,k],[r-b,y,k],[r,y,k+b],[r,y,f-b],[r-b,y,f],[l+b,y,f],[l,y,f-b],[l,y,k+b],[l+b,y,k]],phase,active);
+ }
+ // Floating layered data-center board, with narrow luminous seam.
+ slab(0,-1.30,0,4.18,.16,2.82,.22,0);
+ slab(0,-1.185,0,4.02,.055,2.68,.20,3);
+ slab(0,-1.085,0,4.08,.145,2.74,.20,1);
+ outline(0,-1.006,0,3.92,2.58,.19,.03,false);
+ outline(0,-1.207,0,4.03,2.69,.20,.13,true);
+ // Raised central processor / cloud core.
+ slab(0,-.94,0,1.50,.15,1.14,.15,0);
+ slab(0,-.845,0,1.32,.043,.97,.12,3);
+ slab(0,-.78,0,1.23,.09,.89,.11,1);
+ outline(0,-.731,0,1.12,.79,.09,.29,true);
+ for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)box(i*.18,-.728,j*.19,.10,.009,.10,3);
+ // Three independent banks of server racks. Each unit has solid chassis,
+ // inset front panels, individual status LEDs and vent geometry.
+ const racks=[[-1.38,.37,.11],[1.38,.38,.39],[1.24,-.82,.68]];
+ for(const [x,z,phase] of racks){
+  const w=.60,d=.64,y=-.54,H=.91;
+  slab(x,-.973,z,w+.15,.065,d+.15,.08,1);
+  box(x,y,z,w,H,d,0);
+  box(x,-.068,z,w+.035,.055,d+.025,1);
+  box(x,-.54,z+d/2+.005,w-.08,H-.095,.018,2);
+  for(let i=0;i<8;i++){
+    const yy=-.91+i*.103;
+    box(x,yy,z+d/2+.027,w-.12,.073,.034,1);
+    for(let v=0;v<4;v++)box(x-.15+v*.053,yy,z+d/2+.047,.026,.014,.008,2);
+    box(x+.172,yy,z+d/2+.047,.037,.018,.011,i%3===0?4:3);
+  }
+  // Edge strips and side vents improve readability at oblique angles.
+  for(const sx of [-1,1]){
+   box(x+sx*(w/2-.025),y,z+d/2+.037,.026,H-.06,.022,3);
+   for(let k=0;k<6;k++)box(x+sx*(w/2+.008),-.88+k*.13,z,.015,.024,d*.60,2);
+  }
+  outline(x,-.932,z,w+.11,d+.11,.06,phase,true);
+  const tx=x<0?-.81:.81;
+  path([[x,-1.003,z],[x,-1.003,0],[tx,-1.003,0],[tx,-.73,0],[tx*.65,-.73,0],[tx*.45,-.20,0],[tx*.32,.16,0]],phase,true);
+  // Parallel etched circuit tracks; solid geometry remains legible when idle.
+  for(let i=0;i<3;i++){
+    const zz=z+(i-1)*.14;
+    path([[x,-1.003,zz],[x*.74,-1.003,zz],[x*.74,-1.003,.75-i*.12],[tx,-1.003,.75-i*.12]],phase+i*.07,false);
+  }
+ }
+ // Upright optical data pillars and thin perimeter circuitry.
+ for(const [x,z] of [[-1.72,-.93],[-1.72,.94],[1.72,.94]]){
+   slab(x,-.963,z,.21,.08,.21,.04,1);box(x,-.87,z,.06,.16,.06,3);
+   path([[x,-.78,z],[x,-.36,z],[x*.76,.04,z*.70],[x*.42,.20,z*.31]],.42+x*.1,true);
+ }
+ for(let i=0;i<4;i++){const z=-1.05+i*.7;path([[-1.85,-1.002,z],[-.96,-1.002,z],[-.82,-1.002,z*.72]],.14+i*.09,false)}
+ return {mesh:new Float32Array(mesh),lines:new Float32Array(lines),packets:new Float32Array(packets)};
+}
+
 const vs=`
 precision highp float;
 attribute vec3 position,normal,meta;
@@ -105,10 +195,34 @@ void main(){
  float local=smoothstep(0.,1.,clamp((assembly-rnd*.20)/.80,0.,1.));
  float scatter=1.-local;
  vec3 p=position;
+ if(mode>=3){
+   vec3 v=model*p,n=normalize(model*normal);
+   float f=7.8/(7.8-v.z);
+   gl_Position=vec4(v.xy*scale*zoom*f*2./resolution,.25-.20*v.z,1.);
+   vec3 L=normalize(vec3(-.65,1.4,1.1)+vec3(pointer*.65,0.));
+   float lam=max(dot(n,L),0.);
+   float rim=pow(1.-abs(n.z),2.);
+   float material=meta.x;
+   color=(vec3(.035,.085,.13)+vec3(.035,.12,.18)*lam+vec3(.009,.025,.035)*rim);
+   if(material>.5)color=vec3(.055,.13,.18)+vec3(.045,.17,.23)*lam;
+   if(material>1.5)color=vec3(.013,.031,.048)+vec3(.019,.045,.055)*lam;
+   if(material>2.5)color=vec3(.055,.60,.78)*( .8+.2*lam);
+   if(material>3.5)color=vec3(.40,1.,.91);
+   alpha=1.;along=meta.z;seed=meta.x;depth=v.z;flow=meta.y;
+   gl_PointSize=1.;
+   if(mode==4){color=vec3(.045,.57,.76);alpha=meta.y>.5?.59:.24;gl_Position.z-=.002;}
+   if(mode==5){
+     float phase=fract(time*.43+meta.x),d=abs(meta.z-phase);d=min(d,1.-d);
+     float pulse=1.-smoothstep(.014,.095,d);
+     color=vec3(.14,.85,1.);alpha=pulse;
+     gl_PointSize=clamp((2.+5.*pulse)*dpr*f,1.,14.);gl_Position.z-=.006;
+   }return;
+ }
  vec3 radial=normalize(position+vec3(.001));
  p+=radial*scatter*(.20+.60*rnd)+normal*scatter*.13*sin(rnd*80.);
  p+=normal*.009*sin(time*.8+rnd*30.);
  p.y+=.025*sin(time*.75);
+ p=p*.70+vec3(0.,.83,0.);
  vec3 v=model*p,n=normalize(model*normal);
  float f=7.8/(7.8-v.z);
  gl_Position=vec4(v.xy*scale*zoom*f*2./resolution,.25-.20*v.z,1.);
@@ -136,6 +250,17 @@ uniform mediump float time;
 varying mediump vec3 color;
 varying mediump float alpha,along,seed,depth,flow;
 void main(){
+ if(mode==3){gl_FragColor=vec4(color,1.);return;}
+ if(mode==4){
+   float d=abs(along-fract(time*.43+seed));d=min(d,1.-d);
+   float pulse=(1.-smoothstep(.01,.15,d))*flow;
+   gl_FragColor=vec4(color*(.8+1.4*pulse),alpha+.27*pulse);return;
+ }
+ if(mode==5){
+   vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);if(r>1.||alpha<.012)discard;
+   float core=exp(-14.*r),halo=exp(-4.*r);
+   gl_FragColor=vec4(color*(.8*halo+1.5*core),alpha*halo);return;
+ }
  if(mode==1){
    float packet=1.-smoothstep(.015,.18,abs(along-fract(time*.54+seed*.72)));
    gl_FragColor=vec4(color*(.75+1.3*packet),alpha+packet*.36);return;
@@ -151,7 +276,7 @@ void main(){
 `;
 let gl=null,program=null,buffers=[],uniforms={},data=null,raf=0,ready=false,failed=false,visible=false;
 let width=0,height=0,dpr=1,density=0,baseDensity=0,t=0,elapsed=0,last=0,frameAvg=16,checkAt=0;
-let mx=0,my=0,lightX=0,lightY=0,yaw=-.14,pitch=.08,goalYaw=-.14,goalPitch=.08,zoom=1,goalZoom=1,drag=null,manual=false;
+let mx=0,my=0,lightX=0,lightY=0,yaw=-.57,pitch=.30,goalYaw=-.57,goalPitch=.30,zoom=1,goalZoom=1,drag=null,manual=false;
 let modal=null,modalHome=null,modalOpen=false,explore=null,sceneObserver=null;
 function fail(){
   failed=true;ready=false;cancelAnimationFrame(raf);raf=0;
@@ -188,13 +313,15 @@ function draw(){
  gl.uniformMatrix3fv(uniforms.model,false,matrix(yaw,pitch));
  gl.uniform2f(uniforms.resolution,width,height);
  gl.uniform2f(uniforms.pointer,lightX,lightY);
- gl.uniform1f(uniforms.scale,Math.min(width/4.05,height/2.85));
+ gl.uniform1f(uniforms.scale,Math.min(width/5.15,height/3.85));
  gl.uniform1f(uniforms.zoom,zoom);gl.uniform1f(uniforms.dpr,dpr);
  gl.uniform1f(uniforms.time,t);gl.uniform1f(uniforms.assembly,reduce.matches?1:Math.min(1,elapsed/2.15));
+ drawPart(3,3,data.infrastructure.mesh.length/9,gl.TRIANGLES);
  drawPart(0,0,density,gl.POINTS);
  gl.depthMask(false);
  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  drawPart(1,1,data.lineData.length/9,gl.LINES);drawPart(2,2,data.nodeData.length/9,gl.POINTS);
+ drawPart(4,4,data.infrastructure.lines.length/9,gl.LINES);drawPart(5,5,data.infrastructure.packets.length/9,gl.POINTS);
  gl.depthMask(true);gl.disable(gl.BLEND);return true;
 }
 function active(){return ready&&!failed&&!document.hidden&&(visible||modalOpen)}
@@ -204,7 +331,7 @@ function frame(now){
  if(!reduce.matches){
    elapsed+=dt;t+=dt;
    frameAvg=frameAvg*.96+dt*1000*.04;
-   if(!manual&&!drag){goalYaw=-.14+mx*.38+Math.sin(t*.32)*.07;goalPitch=.08+my*.21}
+   if(!manual&&!drag){goalYaw=-.57+mx*.38+Math.sin(t*.32)*.07;goalPitch=.30+my*.19}
    const a=1-Math.exp(-dt*7);
    yaw+=(goalYaw-yaw)*a;pitch+=(goalPitch-pitch)*a;zoom+=(goalZoom-zoom)*a;
    lightX+=(mx-lightX)*a;lightY+=(my-lightY)*a;
@@ -215,9 +342,9 @@ function frame(now){
 }
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
 function start(){if(active()&&!raf)raf=requestAnimationFrame(frame)}
-function reset(){manual=false;goalYaw=-.14;goalPitch=.08;goalZoom=1;mx=my=0;start()}
+function reset(){manual=false;goalYaw=-.57;goalPitch=.30;goalZoom=1;mx=my=0;start()}
 function pointer(e){
- if(reduce.matches||e.pointerType==='touch'&&!drag)return;
+ if((reduce.matches&&!drag)||e.pointerType==='touch'&&!drag)return;
  const b=canvas.getBoundingClientRect();
  mx=clamp((e.clientX-b.left)/Math.max(1,b.width)*2-1,-1,1);my=clamp(1-(e.clientY-b.top)/Math.max(1,b.height)*2,-1,1);
  if(drag&&drag.id===e.pointerId){manual=true;goalYaw+=(e.clientX-drag.x)*.009;goalPitch=clamp(goalPitch+(e.clientY-drag.y)*.009,-1.42,1.42);drag.x=e.clientX;drag.y=e.clientY}
@@ -256,8 +383,8 @@ function init(){
    ['position','normal','meta'].forEach((s,i)=>gl.bindAttribLocation(program,i,s));gl.linkProgram(program);gl.deleteShader(a);gl.deleteShader(b);
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
    ['model','resolution','pointer','scale','dpr','time','assembly','zoom','mode'].forEach(s=>uniforms[s]=gl.getUniformLocation(program,s));
-   baseDensity=compact.matches?36000:100000;density=baseDensity;data=makeCloud(baseDensity);
-   buffers=[buffer(data.particles),buffer(data.lineData),buffer(data.nodeData)];
+   baseDensity=compact.matches?36000:100000;density=baseDensity;data=makeCloud(baseDensity);data.infrastructure=makeInfrastructure();
+   buffers=[buffer(data.particles),buffer(data.lineData),buffer(data.nodeData),buffer(data.infrastructure.mesh),buffer(data.infrastructure.lines),buffer(data.infrastructure.packets)];
    ready=true;controls();
    new ResizeObserver(resize).observe(canvas);
    resize();start();
