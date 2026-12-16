@@ -61,6 +61,11 @@ mkdir -p portfolio/romano
 cp "$src/romano/index.html" portfolio/romano/
 for item in assets css js obrigado privacidade; do cp -R "$src/romano/$item" portfolio/romano/; done
 
+# Publish GEM Voyage V01 (runtime only).
+mkdir -p portfolio/gem-voyage
+for file in index.html style.css script.js; do cp "$src/gem-voyage/$file" portfolio/gem-voyage/; done
+cp -R "$src/gem-voyage/assets" portfolio/gem-voyage/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

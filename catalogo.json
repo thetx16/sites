@@ -752,6 +752,34 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "gem-voyage",
+      "title": "GEM Voyage — Turismo · V01",
+      "category": "sites-completos",
+      "path": "sites-completos/gem-voyage",
+      "preview": "/sites-completos/gem-voyage/",
+      "legacyPreview": "/gem-voyage/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "turismo",
+        "hero",
+        "cards",
+        "formulario",
+        "faq",
+        "responsividade"
+      ],
+      "notes": "Prévia demonstrativa. Contato WhatsApp, masters HD, fotos reais e validação comercial pendentes.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/gem-voyage.md",
+        "sourceTree": "b3f4131a55deacad726c52e52beb444db69678a4",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
