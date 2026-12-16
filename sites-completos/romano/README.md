@@ -40,3 +40,6 @@ Duas ilustrações didáticas regeneradas em WebP 1120×840, acabamento mais nat
 
 ## V4.14 — Hero com Dr. Roberto
 Fotografia profissional original do acervo (WhatsApp Image 2026-08-24 at 14.46.32.jpeg), recortada por máscara de fundo de estúdio; RGB do retrato não reconstruído por IA. Cenário clínico ilustrativo gerado separadamente, composto atrás do retrato. WebP desktop 1920×1080 (70.460 bytes) e mobile 1080×1920 (49.768 bytes), com fade inferior abaixo do busto; preload por media query, picture responsivo, posição superior para preservar cabeça e fundos estáveis. Art direction mobile/tablet até 900px. Copy, CTAs, demais assets e formulário único no final preservados. Não representa fotografia das instalações reais.
+
+## V4.15 — Hero DSC_6989
+Substituída a composição com recorte de silhueta por fotografia original enviada pelo solicitante, com cenário de estúdio azul estendido lateralmente no desktop (somente a área de fundo gerada é utilizada); retrato original redimensionado, sem reconstrução facial/corporal. Mobile mantém a foto original e prolonga a parte inferior por degradê até o fundo da seção. WebP desktop 1920×1080, 57.432 bytes; mobile 1080×1920, 59.188 bytes. Preload responsivo, ajustes CSS, copy e demais seções mantidos. A compressão WebP e o enquadramento não significam identidade de pixels no arquivo final.
