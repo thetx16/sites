@@ -99,12 +99,29 @@
     {
       "id": "consentimento-analytics",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-banner-integral",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "art-direction-desktop-mobile",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "picture-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-texto-html",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
     "logo",
     "svg",
-    "icones"
+    "icones",
+    "foto"
   ],
   "revisoes": [
     {
@@ -118,6 +135,10 @@
     {
       "data": "2026-12-15",
       "tipo": "integracao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "refinamento-visual"
     }
   ]
 }
