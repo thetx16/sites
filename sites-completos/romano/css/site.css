@@ -94,3 +94,6 @@ html{background:#062f36}.hero-copy{opacity:1;visibility:visible}.hero-photo{back
  .hero-photo img{object-position:center 15%}
  .hero-shade{background:linear-gradient(180deg,transparent 0%,transparent 64%,rgba(10,34,50,.28) 73%,rgba(10,34,50,.84) 88%,#0a2232 100%)}
 }
+
+/* V4.22 — preserve the full supplied family photograph on all viewports. */
+.benefit-photo{aspect-ratio:2000/1333}.benefit-photo img{display:block;object-fit:contain;object-position:center}

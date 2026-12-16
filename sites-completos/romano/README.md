@@ -58,3 +58,6 @@ Expansão generativa Adobe Firefly aplicada à fotografia DSC_6989 redimensionad
 
 ## V4.21 — Hero mobile editorial
 Referência: triwailer (sites-completos/triwailer/index.html e css/hero-3d.css, commit 9d91757cb61c9ec1c79d03cc996c8a98c594faae). Adaptadas as variáveis independentes de altura da fotografia e reserva superior do conteúdo, sobreposição de copy centralizada e degradê inferior integrado à cor da seção. Sem tracking, parallax, 3D, máscaras laterais ou JS adicional. Foto original mobile V4.19 reutilizada; desktop, copy, CTAs SVG e demais seções preservados. Teste local em prévia derivada com as regras novas nas larguras 320, 390, 768, 1024, 1440, 1920px, sem overflow horizontal; não equivale a auditoria visual do deploy final.
+
+## V4.22 — Foto de benefícios
+Substituída a imagem de almoço pela fotografia de três gerações enviada pelo solicitante. WebP original 2000×1333, 260486 bytes, preservado byte a byte, sem IA ou recompressão. Proporção CSS correspondente e lazy loading mantido. Alt descritivo atualizado; copy e demais seções intactas.
