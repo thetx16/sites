@@ -33,6 +33,96 @@ document.querySelector('#contact-form')?.addEventListener('submit',event=>{
 document.querySelectorAll('[data-qcloud-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const body=Array.from(data.entries()).map(([k,v])=>k+': '+v).join('\n');location.href='mailto:comercial@qualitytechnology.com.br?subject='+encodeURIComponent('Contato pelo site QCloud — '+location.pathname)+'&body='+encodeURIComponent(body+'\nPágina: '+location.href)}));
 
 
+
+/* TFBuilder — semantic iconography, reusable feature components. */
+(()=>{
+'use strict';
+const shapes={
+cloud:'<path d="M7 18h11a4 4 0 0 0 .5-8 6.5 6.5 0 0 0-12-1.7A4.9 4.9 0 0 0 7 18Z"/><path d="m10 14 2 2 4-4"/>',
+gauge:'<path d="M4 17a8 8 0 1 1 16 0M12 13l4-4M3 19h18"/><circle cx="12" cy="13" r="1.4"/>',
+panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m3-7h5m-5 3h3"/>',
+headset:'<path d="M4 13v-2a8 8 0 0 1 16 0v2M20 17v1a3 3 0 0 1-3 3h-3"/><rect x="3" y="12" width="4" height="6" rx="2"/><rect x="17" y="12" width="4" height="6" rx="2"/>',
+activity:'<path d="M2 12h4l3-7 5 14 3-7h5"/><circle cx="19" cy="5" r="2"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--qc-icon-surface,currentColor)"/><circle cx="16" cy="12" r="2" fill="var(--qc-icon-surface,currentColor)"/><circle cx="10" cy="18" r="2" fill="var(--qc-icon-surface,currentColor)"/>',
+growth:'<path d="M4 19V5m0 14h16M7 15l5-5 3 3 5-7m-5 0h5v5"/>',
+transfer:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>',
+template:'<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><path d="M17.5 14v7M14 17.5h7"/>',
+backup:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3m8-10v4M4 12v6c0 1.7 3.6 3 8 3m4-8 2 2 4-4"/>',
+shield:'<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+team:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3c2 1 3 2.4 3 4v3"/>',
+message:'<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H3V5a1 1 0 0 1 1-1Z"/><path d="M7 9h10M7 13h7"/>',
+phone:'<path d="m7 3 3 5-3 3a15 15 0 0 0 6 6l3-3 5 3-1 4C10 22 2 14 3 4l4-1Z"/>',
+wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9V6l13-3m5 8h-6a2 2 0 0 0 0 4h6"/><circle cx="15" cy="13" r=".7"/>',
+network:'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
+server:'<rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6m-6 10h6"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+folder:'<path d="M3 6h7l3 3h8v11H3V6Z"/><path d="M3 6V4h7l3 3h6"/>',
+check:'<path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10" opacity=".35"/>'
+};
+function svg(key){const el=document.createElement('span');el.className='qc-feature-icon';el.setAttribute('aria-hidden','true');el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(shapes[key]||shapes.check)+'</svg>';return el;}
+const semantic=[
+[/mensalidade|preço|custo|fatur|receita|condiç.*comerc|remunera|econom|orçamento/i,'wallet'],
+[/tráfego|transferência|redistribu|migra|restaura/i,'transfer'],
+[/waf|firewall|proteç|seguran|ameaça|disaster/i,'shield'],
+[/permiss|mfa|isolamento|autentica/i,'lock'],
+[/snapshot|backup|retenção|cópia/i,'backup'],
+[/0800|telefone|whatsapp/i,'phone'],
+[/atendimento|suporte|especialista|humanizado/i,'headset'],
+[/canal|chamado|contato/i,'message'],
+[/monitoramento|monitorar|tempo real|alerta|qnoc|indicador/i,'activity'],
+[/alta performance|desempenho|disponibilidade/i,'gauge'],
+[/template|modelo pronto|nova instância/i,'template'],
+[/portal|painel|histórico/i,'panel'],
+[/equipe|treinamento|capacita/i,'team'],
+[/expansão|evolu|cresce|novas demandas|escalab/i,'growth'],
+[/dimensiona|configura|ajuste|recursos/i,'sliders'],
+[/data center|equinix|cirion|servidor/i,'server'],
+[/arquivo|pasta|documento/i,'folder'],
+[/rede|conectividade|integração/i,'network'],
+[/sistemas|aplicaç|infraestrutura/i,'layers'],
+[/cloud|nuvem/i,'cloud'],
+[/prazo|24x7|tempo/i,'clock']];
+const choose=(txt)=>semantic.find(([re])=>re.test(txt))?.[1]||'check';
+const homeSets={inicio:['cloud','gauge','panel','headset','activity'],ambiente:['layers','sliders','growth'],portal:['transfer','template','activity','backup','shield'],atendimento:['activity','backup','team','headset','message','phone'],previsibilidade:['wallet','transfer','sliders']};
+for(const list of document.querySelectorAll('main .home-checks,main .check-grid')){
+  if(list.closest('.legal-layout'))continue;
+  const items=[...list.children].filter(el=>el.tagName==='LI');
+  if(!items.length)continue;
+  const section=list.closest('section');
+  const custom=homeSets[section?.id];
+  list.classList.add('qc-feature-list');
+  if(section?.id==='inicio')list.classList.add('qc-feature-compact');
+  if(section?.id==='previsibilidade')list.classList.add('qc-feature-benefits');
+  items.forEach((li,i)=>{
+    if(li.classList.contains('qc-feature-item'))return;
+    const key=custom?.[i]||choose(li.textContent);
+    const text=document.createElement('span');text.className='qc-feature-copy';
+    while(li.firstChild)text.append(li.firstChild);
+    li.classList.add('qc-feature-item');
+    li.append(svg(key),text);
+  });
+}
+for(const card of document.querySelectorAll('main .card')){
+  const mark=card.querySelector(':scope > .card-mark');if(!mark||mark.children.length)continue;
+  const h=card.querySelector(':scope > h3');if(!h)continue;
+  const location=card.classList.contains('home-location');
+  mark.classList.add('qc-card-icon');mark.append(svg(location?'server':choose(h.textContent)));
+  if(location){
+    const match=h.textContent.match(/^(.+),\s*(São Paulo|Rio de Janeiro)$/);
+    if(match){
+      const name=document.createElement('span');name.className='qc-location-name';name.textContent=match[1];
+      const city=document.createElement('span');city.className='qc-location-city';
+      const comma=document.createElement('span');comma.className='qc-location-comma';comma.textContent=', ';
+      city.append(svg('pin'),comma,document.createTextNode(match[2]));
+      h.replaceChildren(name,city);
+    }
+  }
+}
+})();
+
 /* TF Motion — progressive enhancement, all QCloud pages.
    Native scroll on touch/trackpads; damped discrete mouse wheel.
    Based on Fastnet, Romano and Trier's motion patterns. */
@@ -102,7 +192,7 @@ if('IntersectionObserver' in window){
   ].join(',');
   const els=[...new Set(main.querySelectorAll(revealSelector))].filter(el=>!el.closest('.hero'));
   // Observe compact items rather than entire nested panels to avoid double reveal.
-  const items=els.filter(el=>!els.some(parent=>parent!==el&&parent.contains(el)&&parent.matches('.card,.contact-form,.home-split > div:first-child,.tf-portal-copy,.legal-layout section')));
+  const items=els.filter(el=>!el.matches('.qc-feature-item')&&!els.some(parent=>parent!==el&&parent.contains(el)&&parent.matches('.card,.contact-form,.home-split > div:first-child,.tf-portal-copy,.legal-layout section')));
   const seen=new WeakSet();
   io=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -117,6 +207,23 @@ if('IntersectionObserver' in window){
   },{threshold:.08});
   items.forEach(el=>io.observe(el));
 }
+
+// Individual feature entries, once per visit; no content is hidden without JS.
+if('IntersectionObserver' in window){
+  const featureObserver=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const item=entry.target;featureObserver.unobserve(item);
+      if(!enabled()||entry.boundingClientRect.top<0)continue;
+      // Do not fade initial hero content, which must remain immediately readable.
+      if(scrollY<20&&entry.boundingClientRect.top<innerHeight*.92)continue;
+      const idx=[...item.parentElement.children].indexOf(item);
+      animate(item,[{translate:'0 18px',opacity:.42},{translate:'0 0',opacity:1}],{duration:560,delay:Math.min(Math.max(idx,0),4)*60,easing:ease,fill:'none'});
+    }
+  },{threshold:.15});
+  main.querySelectorAll('.qc-feature-item').forEach(el=>featureObserver.observe(el));
+}
+
 // Microparallax: compositor-only translate; visible media, bounded amplitudes,
 // no changes to geometry, no perpetual requestAnimationFrame.
 const media=[...new Set(main.querySelectorAll('.hero .hero-media,.hero .home-architecture,.home-photo,.tf-portal-frame,.copy-portal,.home-split > .home-architecture'))];

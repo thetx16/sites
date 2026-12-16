@@ -12,3 +12,8 @@ Validação estática: igualdade do texto visível e dos hrefs da Home antes/dep
 - FAQ: título e eventual CTA juntos, sticky no desktop, fluxo normal em mobile; respostas expandem independentemente. Aplicado às 12 FAQs internas sem criar CTAs ausentes na copy.
 - Formulários: título e texto da seção acima, formulário centralizado, uma pergunta por etapa, progressão com validação, Voltar/Continuar, indicador de transição e handoff de e-mail. Campos, opções, obrigatoriedade e texto do CTA final permanecem no HTML original; sem integração de CRM nem confirmação falsa de envio. Referência reutilizada: triwailer/js/experience-flow.js (progressão, validação e transições), adaptada a número variável de campos. Fallback sem aprimoramento do formulário se JS falhar.
 - Não alterar copy ou integrações em refinamentos visuais. Teste de sintaxe JS realizado; teste visual e de interação em navegador pendente.
+
+## Componentes de benefícios e iconografia
+- Hero: diferenciais compactos com ícones semânticos; ambiente, Portal e atendimento: filas visuais com símbolos específicos e variantes cromáticas; previsibilidade: cards de benefício com hierarquia reforçada; datacenters: ícone de infraestrutura e cidade em chip, sem afirmar novas informações.
+- Padrão compartilhado de listas e cards internos; ícones SVG decorativos, sem fontes externas; notas pendentes separadas do texto principal. Nenhum texto ou destino alterado; sem interação de clique fictícia em conteúdo estático.
+- Reveal individual por IntersectionObserver/Web Animations, após entrada na viewport; mantém conteúdo inicial legível e respeita reduced-motion. Sintaxe JS verificada, inspeção visual no navegador pendente.
