@@ -1,0 +1,129 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › VPS Gerenciada
+VPS gerenciada para empresas
+A VPS saiu barata. Até a 
+primeira vez que o sistema 
+parou.
+Muita VPS chega como uma máquina vazia: você instala o sistema 
+operacional, configura, sobe a aplicação, paga as licenças e, 
+quando para de madrugada, não tem com quem falar.
+Na VPS Gerenciada QCloud, o servidor é dimensionado para o seu 
+uso, fica em data center no Brasil e tem uma equipe técnica 
+acompanhando. As responsabilidades de sistema e aplicação 
+ficam combinadas antes de começar.
+Encontre a configuração adequada
+Tela real do Portal com uma máquina virtual em uso
+VPS de prateleira ou VPS gerenciada?
+Critério
+O que você recebe
+Q ue m  administ r a
+M o nit or am e nt o
+S u p or t e
+Ba c k u p
+O que p e sa  na  d ec isã o
+VPS de prateleira
+A máquina, sem nada instalado.
+Você, sozinho.
+Por sua conta.
+Básico, por tic k et.
+Não vem.
+O  preço do plano.
+VPS Gerenciada QCloud
+A  máquina e o serviço de g est ã o com b inado no p ro j eto .
+E s p ecialistas a p oiam a o p eraç ã o .
+QNO C 24x7 . a  co nfi r ma r
+Su p orte t é cnico em n í veis ,  con f orme o contrato . a  co nfi r ma r
+B ac k u p  G erenciado como o p ç ã o ,  contratado à  p arte .
+O  sistema no ar e al g u é m do outro lado .
+Antes de comparar o preço, some o tempo da sua equipe, as licenças e o bac k up.
+O  que est á  inclu í do no gerenciamento
+Camada
+Inf r a e st ru t ur a
+Sist e ma  o p er a c i o na l
+Ban co d e dad o s  e 
+ap l i c a ç ã o
+M o nit or am e nt o
+Ba c k u p
+Quem cuida
+QCloud, em data centers no Brasil.
+A confirmar: instalação, atualização e administração. a  co nfi r ma r
+A confirmar: limites do suporte. a  co nfi r ma r
+A confirmar: o que o QN O C acompanha na VPS. a  co nfi r ma r
+Bac k up Gerenciado QCloud, contratado à  parte.
+Para que serve
+ER P e sistemas de gest ã o
+O  sistema da empresa em um servidor dimensionado, com equipe técnica 
+acompanhando.
+Sistema de u ma so f t w are h o u se
+O  ambiente de um cliente seu, separado dos demais.
+B anco de dados
+SQ L  Server, PostgreSQ L  e outros bancos em um servidor s ó  para isso.
+T estes e h omo l oga çã o
+U m servidor para testar atualizações antes de levar para produção.
+VPS ou pool de recursos?
+VPS G erenciada
+U m servidor virtual com recursos definidos para um uso específico.
+Poo l  na C l o u d Pri v ada
+U ma capacidade contratada que a sua T I distribui entre várias máquinas 
+virtuais pelo Portal.
+Con h ecer a Cloud Privada
+Perguntas f requentes sobre VPS
+Q u a l  a di f eren ç a para u ma VPS de b ai x o c u sto ?
+A de bai x o custo entrega a máquina ;  a gestão, o suporte e o bac k up ficam com você. Antes de comparar o preço, some o 
+tempo da sua equipe e as licenças.
+O  q u e est á  inc lu í do no gerenciamento ?
+R esposta a confirmar com o time técnico. a  co nfi r ma r
+Posso contratar b ac k u p ?
+Sim. O  Bac k up Gerenciado QCloud é contratado à  parte, com política e retenção definidas para o seu ambiente.
+Q u a l  a di f eren ç a entre u ma VPS e u m poo l  de rec u rsos ?
+A VPS é um servidor virtual com recursos definidos. O  pool da Cloud Privada é uma capacidade que a sua T I distribui entre 
+várias máquinas virtuais.
+Q u ais sistemas operacionais posso u sar ?
+R esposta a confirmar com o time técnico. a  co nfi r ma r
+D á  para contratar direto pe l o site ?
+Não. A configuração é definida com um especialista, a partir do uso que você vai dar ao servidor.
+Encontre a configuração 
+adequada
+Conte para que você vai usar o servidor. U m especialista 
+da QCloud vai indicar a configuração e o nível de gestão.
+F a l e com u m especia l ista
+N ome
+Nome
+E - mail da em p resa
+E- mail da empresa
+W hats App  com DDD
+W hatsApp com DDD
+E m p resa
+E mpresa
+Car g o
+Cargo
+Para que voc ê  vai usar o servidor ?
+E screva aqui
+Encontrar min h a configuração
+U samos seus dados s ó  para responder a este pedido, como e x plica a Política de 
+Privacidade.
+Prefere o W hatsApp ?  F ale com o comercial: (11)  2172-0200
+A cloud privada da Qualit y  T echnolog y , em 
+data centers no Brasil.
+Qualit y  Service Instalações e Manutenção de 
+T elefonia e Informática L T D A
+Soluç õ es
+Cloud Privada
+VPS Gerenciada
+Migração Cloud
+Bac k up Gerenciado
+Bac k up e Buc k et S 3
+W A F  Gerenciado
+F ire w all D edicado Gerenciado
+QCloud
+Conheça o Portal
+Acessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Soft w are houses e SaaS
+Contato
+T elefone e W hatsApp comercial: 
+(11)  2172-0200
+E- mail comercial a  co nfi r ma r
+F ale com um especialista
+©  QCloud b y  Qualit y  T echnolog y Política de Privacidade Qualit y  T echnolog y Blog T rabalhe Conosco

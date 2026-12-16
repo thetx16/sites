@@ -783,6 +783,26 @@
         "status": "estudo-documentado",
         "version": 4
       }
+    },
+    {
+      "id": "qcloud",
+      "title": "QCloud — site institucional",
+      "origin": "PDFs de copy e identidade visual fornecidos pelo cliente; LP de referência quality-lps-v2.vercel.app/parceiros-saas",
+      "category": "sites-completos",
+      "path": "sites-completos/qcloud",
+      "preview": "/sites-completos/qcloud/",
+      "legacyPreview": "/qcloud/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "prévia",
+      "tags": [
+        "cloud",
+        "qcloud",
+        "institucional",
+        "parceiros",
+        "infraestrutura"
+      ],
+      "notes": "Prévia navegável com 15 páginas. Copy completa, manual e logos no pacote local; texto extraído e contexto em sites-completos/qcloud/. Política de privacidade pendente de validação jurídica."
     }
   ],
   "categories": [

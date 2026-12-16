@@ -1,0 +1,133 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Parceiros › Software houses e SaaS
+Parceria para software houses, ISVs e SaaS
+Concentre sua equipe na 
+evolução do software
+Cada hora que o seu time gasta com servidor sai do produto.
+A QCloud oferece uma base de infraestrutura para hospedar 
+aplicações, com apoio para avaliar o ambiente, preparar a 
+homologação e organizar a expansão de acordo com as 
+necessidades do negócio.
+Apresente sua aplicação para avaliação Ver como funciona
+Tela real do Portal com instâncias criadas a partir de um template
+O que muda para a sua software house
+Menos horas por implantação Cliente ativado mais rápido
+Ambiente homologado e templates da sua 
+aplicação para cada cliente novo.
+Novas instâncias provisionadas pelo Portal a 
+partir do modelo aprovado.
+Custo para plane j ar Visi b ilidade
+Condição de parceria construída conforme 
+recursos, volume e modelo comercial.
+R ecursos, m á quinas virtuais, indicadores e 
+histórico no Portal QCloud.
+T ime focado no produto
+A equipe QCloud cuida da infraestrutura e da 
+sustentação contratada.
+E spaço para crescer
+Pool de recursos e expansão dimensionada para 
+acompanhar a sua base.
+H omolo g ar ,  medir e evoluir o am b iente do 
+software
+01
+R e q uisitos
+E ntendemos aplicação, banco, 
+storage e conectividade.
+02
+H omolo g ação
+T estamos instalação, depend ê ncias 
+e uso de recursos com a sua equipe.
+03
+T emplate
+A configuração aprovada vira 
+template ou imagem.
+04
+Produção
+V oc ê  provisiona novas instâncias 
+pelo Portal e acompanha a 
+capacidade.
+A homologação não tem custo. D uração e condições a confirmar com a Qualit y . a confirmar
+Q uem cuida do qu ê
+Com a Q Cloud
+Infraestrutura em data centers no B rasil
+Sustentação e monitoramento 24x7  pelo QN O C
+Apoio na arquitetura e no dimensionamento da infraestrutura
+Com a sua empresa
+Código, regras de negócio, correções e evolução funcional
+Atendimento aos seus clientes
+Sistema operacional, licenças e banco de dados, quando incluídos 
+no pro j eto a confirmar
+Condição de parceria
+O s valores são construídos conforme recursos, volume e 
+modelo comercial, com condição especial para SaaS.
+V oc ê  escolhe como faturar :  a QCloud fatura o seu cliente e 
+repassa a sua margem, ou voc ê  contrata o ambiente e 
+entrega o software j á  hospedado. A homologação não tem 
+custo. a confirmar
+F oto real do time de pr é-v endas ou do QNO C
+F alar com o time de parcerias
+Per g untas frequentes
+Posso homolo g ar meu software ?
+Sim. A QCloud prepara um ambiente para validar instalação, depend ê ncias e uso de recursos com a sua equipe.
+É  poss í vel usar templates para ativar novos am b ientes ?
+Sim. A configuração aprovada vira template ou imagem, usada para criar novas instâncias pelo Portal.
+Preciso reescrever o meu software para rodar na Q Cloud ?
+Não para começar. A homologação parte do software como ele roda ho j e e aponta o que precisa de a j uste antes de virar 
+template. a confirmar
+Como fi ca o isolamento entre os meus clientes ?
+Cada cliente seu ganha m á quinas próprias, separadas das demais. R ede e segmentação a confirmar com o time t é cnico.
+a confirmar
+Posso co b rar a infraestrutura do meu cliente j unto com o software ?
+Sim. A QCloud pode faturar o seu cliente e repassar a sua margem, ou voc ê  contrata o ambiente e inclui a infraestrutura no 
+preço do software. a confirmar
+Q uem cuida da aplicação ?
+A sua empresa. A QCloud cuida da infraestrutura e da sustentação contratada.
+Apresente sua aplicação 
+para avaliação
+Conte qual é  o software e onde ele roda ho j e. O  time de 
+parcerias vai entender o cen á rio e explicar a 
+homologação e as condições.
+F ale com o time de parcerias
+N ome
+Nome
+E - mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W hatsApp com DDD
+E mpresa
+E mpresa
+Car g o
+Cargo
+N ome e tipo do so f t w are
+Nome e tipo do software
+O nde a aplicaç ã o est á  hospedada ho j e ?
+Servidor próprio Nuvem p ú blica O utra nuvem ou hospedagem
+Ainda em desenvolvimento
+Apresentar minha aplicação
+U samos seus dados só para responder a este pedido, como explica a Política de 
+Privacidade.
+Prefere o W hatsApp ?  F ale com o comercial :  (11)  2 1 72 -0 2 00
+A cloud privada da Qualit y  T echnolog y , em 
+data centers no B rasil.
+Qualit y  Service Instalações e M anutenção de 
+T elefonia e Inform á tica L TD A
+S oluç õ es
+Cloud Privada
+V PS G erenciada
+M igração Cloud
+B ac k up G erenciado
+B ac k up e B uc k et S 3
+W A F  G erenciado
+F irewall D edicado G erenciado
+Q Cloud
+Conheça o Portal
+Acessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Software houses e SaaS
+Contato
+T elefone e W hatsApp comercial :  
+(11)  2 1 72 -0 2 00
+E - mail comercial a confirmar
+F ale com um especialista
+©  QCloud b y  Qualit y  T echnolog y Política de Privacidade Qualit y  T echnolog y B log T rabalhe Conosco

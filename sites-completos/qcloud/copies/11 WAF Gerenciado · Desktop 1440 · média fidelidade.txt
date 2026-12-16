@@ -1,0 +1,127 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › WAF Gerenciado
+WAF Gerenciado QCloud
+Seu sistema está aberto na 
+internet. O que fica entre ele e 
+quem tenta entrar?
+O formulário de contato do seu site aceita qualquer texto, e é por 
+campos assim que se tenta injetar comandos no banco de dados.
+O WAF Gerenciado QCloud fica na frente das aplicações e APIs 
+publicadas, analisa o tráfego antes que ele chegue até elas e 
+aplica regras ajustadas por especialistas para o seu ambiente.
+Avalie a proteção das suas aplicações
+Diagrama simples: visitante, WAF e aplicação publicada
+WAF Gerenciado, em resumo
+O que é?
+P ara que m  é?
+O que a equi p e f a z ?
+O que ele n ã o f a z ?
+U m fire w all de aplicaç ã o w eb ( WAF )  contratado como ser v iço. E le analisa o tráfego que chega à s 
+aplicações e APIs publicadas e aplica regras antes que esse tráfego chegue até elas.
+Para empresas com sites, portais, sistemas w eb ou APIs abertos na internet.
+Implanta, define as políticas, acompanha o funcionamento, trata bloqueios inde v idos e ajusta as 
+regras conforme o ambiente.
+Nã o garante bloqueio total de ataques e n ã o substitui o fire w all de rede, as atuali z ações das 
+aplicações nem a análise de segurança.
+C omo acontece a implantação
+01
+L e v an t a m en t o
+M apeamos as aplicações e APIs que 
+ser ã o protegidas.
+02
+P u b lica çã o
+Ajustamos domínio, certificado e o 
+caminho do tráfego até o WAF.
+03
+P ol ít ica s
+D efinimos as regras para o 
+ambiente contratado. Antes de 
+bloquear, elas podem rodar em 
+modo de obser v aç ã o, para separar 
+ataque de acesso legítimo.
+a confirmar
+04
+Aco mp an h a m en t o
+T ratamos falsos positi v os, ajustamos 
+regras e en v iamos relat ó rios.
+T r ê s controles di f erentes, cada um com o seu 
+papel
+WAF Fire w all de rede Fire w all p or VM  no P or t al
+Atua no contexto das aplicações w eb, analisando 
+o tráfego de sites e APIs publicados.
+Controla as comunicações do ambiente 
+conforme as políticas de acesso.
+Quando disponí v el, é outro recurso, com 
+alcance pr ó prio em cada máquina v irtual.
+a confirmar
+Q uem cuida do qu ê
+Co m  a s ua equi p e
+Informar as aplicações e os domínios a proteger
+V alidar as regras e os acessos legítimos
+M anter as aplicações atuali z adas
+Co m  a equi p e do WAF
+Implantaç ã o e publicaç ã o
+Políticas e ajustes de regras
+T ratamento de bloqueios inde v idos
+L ogs e relat ó rios, conforme o contrato a confirmar
+Per g untas f requentes sobre WAF
+Qual a di f eren ç a en t re WAF e fi re w all de rede?
+O WAF atua no tráfego das aplicações w eb e APIs. O fire w all de rede controla as comunicações entre redes conforme as 
+políticas de acesso. U m n ã o substitui o outro.
+Co m o ocorre a i mp lan t a çã o?
+Começa pelo le v antamento das aplicações, passa pelo ajuste de domínio e certificado e termina com as políticas definidas 
+para o ambiente.
+Que m  a j u st a a s  re g ra s  e t ra t a b loqueio s  inde v ido s ?
+A equipe que gerencia o WAF, a partir do que a sua equipe informar sobre os acessos legítimos.
+I nclui p ro t e çã o con t ra DD o S,  b o ts  ou li m i t e de requi s i ç õ e s ?
+R esposta a confirmar com o time técnico. a confirmar
+Con t ra o que o WAF p ro t e g e?
+R esposta a confirmar com o time técnico :  cobertura de ataques comuns a aplicações w eb, como injeç ã o de SQ L  e scripts 
+maliciosos ( X SS ) .a confirmar
+O WAF p ro t e g e a p lica ç õ e s  que n ã o e stã o na QCloud?
+R esposta a confirmar com o time técnico. a confirmar
+Avalie a proteção das suas 
+aplicações
+Conte quais aplicações est ã o publicadas. U m especialista 
+v ai entender o cenário e indicar o pr ó ximo passo.
+Fale co m  u m  e sp eciali st a
+N ome
+N ome
+E- mail da empresa
+E - mail da empresa
+WhatsApp com DDD
+WhatsApp com DDD
+E mpresa
+E mpresa
+Cargo
+Cargo
+Q uantas aplicações ou dom í nios voc ê  q uer proteger ?
+1 2  a 5 M ais de 5 Ainda n ã o sei
+Avaliar min h as aplicações
+U samos seus dados s ó  para responder a este pedido, como explica a Política de 
+Pri v acidade.
+Prefere o WhatsApp ?  Fale com o comercial :  ( 11 )  2172-0200
+A cloud pri v ada da Qualit y  T echnolog y , em 
+data centers no B rasil.
+Qualit y  Ser v ice Instalações e M anutenç ã o de 
+T elefonia e Informática L T D A
+Soluções
+Cloud Pri v ada
+V PS Gerenciada
+M igraç ã o Cloud
+B ac k up Gerenciado
+B ac k up e B uc k et S 3
+WAF Gerenciado
+Fire w all D edicado Gerenciado
+Q C loud
+Conheça o Portal
+Acessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Soft w are houses e SaaS
+C ontato
+T elefone e WhatsApp comercial :  
+( 11 )  2172-0200
+E - mail comercial a confirmar
+Fale com um especialista
+©  QCloud b y  Qualit y  T echnolog y Política de Pri v acidade Qualit y  T echnolog y B log T rabalhe Conosco

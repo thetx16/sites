@@ -1,0 +1,445 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Cloud privada para empresas no Brasil
+Servidor na nuvem, qualquer 
+provedor entrega. A diferença é 
+quem cuida dele com você.
+Precisa de mais um servidor para o ERP? Sua equipe cria a 
+máquina virtual pelo Portal QCloud, em até três cliques, sem abrir 
+chamado e sem precisar ser especialista em virtualização.
+Se um alerta dispara de madrugada, quem atende é o QNOC, a 
+equipe da Quality Technology que acompanha a infraestrutura 24 
+horas por dia. Tudo como serviço (IaaS), em data centers de São 
+Paulo e do Rio de Janeiro.
+Conheça as soluções Fale com um especialista
+Foto real da sala do QNOC ou tela real do Portal QCloud
+Desde 
+1997
+Quality 
+Technology
+24x7
+QNOC com 
+equipe própria
+3 data centers
+em São Paulo e no Rio 
+de Janeiro
+3 cliques
+para criar uma VM 
+no Portal
+E mpresas q ue c on fi am na Q Cloud a confirmar
+L ogo de cliente L ogo de cliente L ogo de cliente L ogo de cliente L ogo de cliente L ogo de cliente
+Seus servidores est ã o onde ho j e ?
+A  QCloud atende quem quer levar servidores próprios para a nuvem, quem quer sair da nuvem 
+p ú blica e quem j á sentiu o limite de uma hospedagem barata.
+N a sua empresa
+Renovar 
+hard w are, energia 
+e refrigeração 
+pesa no 
+orçamento
+→ M ensalidade 
+p re v is ív el ,  co m  a 
+in f raestrutura 
+m antida p ela 
+QCloud
+O hard w are local 
+limita o 
+crescimento
+→ R ecursos 
+a mp liados e m  
+m inutos ,  
+con f or m e o 
+p ro j eto
+U ma falha para a 
+operação e 
+sobrecarrega a TI
+→ I n f raestrutura 
+redundante e 
+m onitorada p elo 
+QNOC 24x7
+Como migrar seus servidores
+N a nuvem p úb li c a
+Custos variáveis e 
+fatura dif í cil de 
+prever
+→ M ensalidade e m  
+reais ,  co m  
+recursos e 
+ser v iços 
+de f inidos no 
+p ro j eto
+O suporte é um 
+contrato à  parte, e 
+a sua equipe 
+resolve sozinha no 
+painel do 
+provedor
+→ M onitora m ento 
+p elo QNOC 
+24x7  e su p orte 
+es p eciali z ado 
+con f or m e o 
+contrato
+Cada a j uste pede 
+alguém treinado 
+nas ferramentas 
+do provedor
+→ No Portal 
+QCloud ,  a TI  cria 
+e a j usta 
+m áq uinas se m  
+ser es p ecialista 
+e m  v irtuali z aç ã o
+Como sair da nuvem p úb lica
+E m uma VPS  ou h ospeda g em 
+de b ai x o c us t o
+A  máquina chega 
+vazia :  sistema, 
+configuração e 
+licenças ficam 
+com você
+→ A m b iente 
+di m ensionado 
+p ara o seu 
+siste m a ,  co m  a 
+e q ui p e t é cnica 
+j unto
+Quando para, não 
+há com quem falar
+→ QNOC 
+aco mp anhando 
+a in f raestrutura 
+24x7
+→ B ac k u p  
+G erenciado 
+co m o o p ç ã o ,  
+contratado à  
+p arte
+V er V PS G erenciada
+Sem bac k up
+R eais ,  sem t a x a de t r áf e g o e dados no Brasil s ã o o pon t o de par t ida
+Isso você vai ouvir de quase todo provedor nacional. A  pergunta que separa um do outro é outra :  quem você encontra 
+do outro lado quando algo sai do normal? Na QCloud, é o QNOC, com equipe interna acompanhando a infraestrutura 
+24 x7 , e um time de pro j etos que conhece o seu ambiente desde a análise.
+Fale com um especialista
+Soluções Q Cloud
+A  QCloud é uma nuvem só. Você começa pelo ambiente, pelo bac k up ou pela migração e soma 
+os serviços que o pro j eto pedir.
+O ferta principal
+Cloud P rivada Q Cloud
+Para empresas que precisam 
+manter as operaç õ es no ar 
+24 x7 .
+M ensalidade fi xa em 
+reais
+Capacidade definida na proposta.
+V er Cloud Privada
+Processamento, memória, 
+armazenamento e rede 
+dimensionados
+Sua TI a j usta as VMs dentro 
+do pool contratado
+Monitoramento 24 x7  pelo 
+QNOC
+D ata centers em São Paulo 
+e no Rio de Janeiro
+VPS  G eren c iada 
+Q Cloud
+Para quem procurava uma VPS e 
+precisa de alguém cuidando 
+dela.
+So b  proposta
+Configuração definida com o time 
+técnico.
+V er V PS G erenciada
+Servidor virtual 
+dimensionado para o seu 
+uso
+Equipe técnica 
+acompanhando, sem você 
+sozinho com a máquina
+B ac k up G erenciado como 
+opção, contratado à  parte
+M i g ra ç ã o Cloud
+A  QCloud prepara e valida o 
+ambiente antes da virada.
+Condiç ã o na proposta
+D epende da análise do ambiente.
+V er M igraç ã o
+D o servidor local ou da 
+nuvem p ú blica
+A nálise, proposta, testes e 
+virada
+H omologação com a sua TI
+A  Q Cloud opera as ro t inas
+Ba c k up G eren c iado 
+Q Cloud
+Pol í tica de bac k up definida e 
+restauração mediante chamado.
+R$  0 ,3 0
+por GB  ao mês, a partir de
+Conforme a pol í tica comercial.
+V er B ac k up G erenciado
+QNOC acompanha as rotinas 
+24 x7
+F alhas tratadas e bac k up 
+ree x ecutado
+Sem cobrança pelo tráfego 
+de entrada e sa í da
+S ua e q uipe adminis t ra
+Bu c k e t  S 3  Q Cloud
+A rmazenamento compat í vel com 
+S 3  para dados e cópias de 
+bac k up.
+R$  0 , 05
+por GB  ao mês, a partir de
+Valor inicial do armazenamento.
+V er B uc k et S3
+Compat í vel com S 3
+Capacidade que cresce com 
+o uso
+Sem cobrança pelo tráfego 
+de entrada e sa í da
+W A F  G eren c iado 
+Q Cloud
+Proteção das aplicaç õ es w eb 
+com regras acompanhadas por 
+especialistas.
+So b  proposta
+Conforme as aplicaç õ es protegidas.
+V er W AF G erenciado
+Controle do tráfego das 
+aplicaç õ es e A PIs 
+publicadas a confirmar
+Aj ustes e tratamento de 
+bloqueios indevidos
+a confirmar
+F ire w all D edi c ado 
+G eren c iado Q Cloud
+Mais controle sobre as cone x õ es 
+do seu ambiente em nuvem.
+So b  proposta
+Conforme o escopo contratado.
+V er Fire w all Dedicado
+Pol í ticas de acesso e 
+comunicação do ambiente
+a confirmar
+VPN, quando aplicável
+a confirmar
+T em um so f t w are para h ospedar ou é  in t e g rador de TI?
+Soft w are house prepara o ambiente uma vez e ativa cada cliente novo pelo Portal. Integrador oferece nuvem 
+aos clientes e ganha com cada contrato, sem montar infraestrutura e sem pagar para ser parceiro.
+Conheça o Programa de Parceiros
+Portal Q Cloud :  seu am b iente 
+cloud nas suas m ã os
+Sua TI acompanha o pool contratado e administra as 
+máquinas virtuais pelo navegador, sem precisar ser 
+especialista em virtualização.
+Estado das máquinas e uso dos recursos em tempo real
+Pool contratado, alocado e dispon í vel
+VMs criadas em até três cliques, a partir de modelos prontos, imagens 
+ou ISOs
+Snapshot antes de uma atualização ou mudança
+H istórico de quem fez o quê, quando e com qual resultado
+Conheça o Portal Acessar o Portal
+T ela real do Portal QCloud ,  co m  dados anoni m i z ados ,  ou ví deo curto da 
+criaç ã o de u m a V M
+Foto real da sala do QNOC
+Sua equipe no comando. A 
+operaç ã o com a gente.
+O QNOC monitora a infraestrutura e acompanha os alertas 24 
+horas por dia. A  equipe atua nas ocorrências e apoia a sua TI 
+conforme o serviço contratado.
+Implantação e migração com o time de pro j etos
+Monitoramento 24 x7  pelo QNOC, com equipe interna
+Suporte especializado
+Sustentação da infraestrutura pela QCloud
+Seus dados fi cam no B rasil, na infraestrutura 
+Q Cloud
+A rquitetura em três localidades, entre São Paulo e Rio de Janeiro.
+M a p a do B rasil co m  as tr ê s unidades
+E quinix SP3
+Cirion SP1
+E quinix R J 3
+São Paulo
+São Paulo
+Rio de Janeiro
+Cer t i fic a ç õ es e c on f ormidades da in f raes t ru t ura dos da t a c en t ers
+Selo Selo Selo Selo Selo Selo
+M edo de parar a operaç ã o ?  A Q Cloud prepara 
+e valida o am b iente antes da virada.
+0 1
+A n á lise
+L evantamos servidores, aplicaç õ es, 
+dados e dependências da operação.
+0 2
+P ropos t a
+A presentamos o ambiente 
+dimensionado e o plano de 
+migração.
+0 3
+T es t es
+Preparamos o ambiente de destino e 
+conduzimos com sua TI os testes e a 
+homologação de sistemas e acessos.
+0 4
+V irada
+E x ecutamos a transição na j anela 
+acordada, com acompanhamento 
+técnico e validação da operação 
+após a mudança.
+Como funciona a migraç ã o
+Q uem est á  por tr á s da 
+Q Cloud
+A  Quality Technology estrutura e sustenta a tecnologia de 
+empresas de médio e grande porte em todo o B rasil desde 
+199 7 , com mais de 3 00  clientes. A  QCloud é a nuvem privada 
+da Quality. a confirmar
+Foto real da e q ui p e da QCloud ,  co m  a sala do QNOC ao f undo
+1997
+F unda ç ã o
+In í cio em Telecom, 
+estruturando a base técnica da 
+operação.
+2 005  a 2 0 1 0
+T e c nolo g ia da I n f orma ç ã o
+Portfólio ampliado para 
+Tecnologia da Informação.
+2 0 1 5
+Ci b erse g uran ç a
+A tuação estruturada em 
+proteção de dados e 
+ambientes.
+2 0 2 0
+Q Cloud
+L ançamento da nuvem privada 
+da Quality.
+2 0 2 5
+P or t al Q Cloud
+Mais autonomia, visibilidade e 
+controle para os clientes.
+O  que nossos clientes di z em so b re a Q Cloud
+Três empresas, três pontos de partida diferentes.
+Sa b ó
++10  anos de rela c ionamen t o
+D a T ele c om à  Q Cloud
+F abricante de j untas, retentores e sistemas de 
+vedação para as principais montadoras. 
+Somou nuvem privada à s redes gerenciadas e 
+à  cibersegurança que j á eram da Quality. No 
+Portal, gerencia os servidores e acompanha 
+capacidade e consumo em tempo real.
+“ O atendimento da Quality continua sendo 
+um diferencial :  ágil, pró x imo e sempre 
+e x celente. ”
+A lessandro L aurenti, D iretor de Tecnologia, 
+Sabó
+Provet, G rupo Petlove
+E x pans ã o na c ional
+O s servidores das fi liais na 
+Q Cloud
+Rede de diagnóstico veterinário que precisava 
+de servidores nas novas unidades, sem alugar 
+servidor local em cada filial. A  Quality colocou 
+os servidores na QCloud, a j ustou os recursos 
+à  e x pansão e assumiu a sustentação.
+“ A pós migrarmos, tivemos um salto de 
+qualidade :  estabilidade impecável, alta 
+performance, escalabilidade sob demanda 
+e um atendimento ao cliente final muito 
+mais ágil e satisfatório. ”
+Carlos H umberto B . Rodrigues, H ead de TI, 
+Provet, G rupo Petlove
+B uddha Spa
+D a nuvem p úb li c a
+D a nuvem p úb li c a para a 
+Q Cloud ,  c om supor t e pr ó x imo
+Rede de spas que saiu da nuvem p ú blica para 
+um ambiente privado. Resultado :  melhor 
+desempenho, suporte mais pró x imo e redução 
+de custos em relação ao modelo anterior.
+“ A  QCloud trou x e mais estabilidade, 
+segurança e confiança para a nossa 
+operação. ”
+Raphael Carrilho, G erente de TI, B uddha Spa
+a confirmar
+Perguntas frequentes
+O  q ue es t á  in c lu í do na in f raes t ru t ura Q Cloud ?
+A  QCloud entrega processamento, memória, armazenamento e rede dimensionados para o seu ambiente, com sustentação da 
+infraestrutura e monitoramento 24 x7  pelo QNOC. Pelo Portal QCloud, sua TI monitora e gerencia as máquinas virtuais. A  
+proposta define o S LA  e o escopo de suporte, além das condiç õ es para contratação de B ac k up G erenciado e contingência.
+Q ual a di f eren ç a en t re a Q Cloud e a nuvem p úb li c a ?
+Na nuvem p ú blica, a fatura acompanha o consumo de cada serviço e pode subir com o tráfego de sa í da e com o c â mbio, e o 
+suporte costuma ser um contrato à  parte. Na QCloud, a proposta fi x a uma mensalidade em reais para a capacidade 
+contratada, sem cobrança pelo tráfego de sa í da, e quem atende a sua TI é uma equipe que conhece o seu ambiente.
+O  q ue a min h a e q uipe pode adminis t rar pelo P or t al ?
+Sua TI acompanha o pool contratado, cria e a j usta máquinas virtuais dentro dele, usa modelos prontos, faz snapshots e 
+consulta o histórico de aç õ es. Cada usuário tem o perfil de acesso definido pela sua empresa.
+S naps h o t  su b s t i t ui b a c k up ?
+Não. O snapshot guarda o estado da máquina antes de uma mudança. A  pol í tica de bac k up e a recuperação dos dados ficam 
+com o B ac k up G erenciado QCloud, contratado à  parte.
+O nde fic a o da t a c en t er da Q Cloud ?
+Em três data centers no B rasil :  Equini x  SP 3  e Cirion SP 1 , em São Paulo, e Equini x  RJ 3 , no Rio de Janeiro. Os operadores 
+fornecem energia, climatização, conectividade e segurança f í sica, e as certificaç õ es dos prédios são deles. Os servidores, o 
+armazenamento e a rede da QCloud ficam dentro desses data centers, operados pela equipe e acompanhados pelo QNOC.
+A  Q Cloud a j uda na ade q ua ç ã o à  L G P D ?
+Os dados ficam em data centers no B rasil, o que evita a transferência internacional de dados pessoais, um dos pontos que a 
+L G P D  regula. A  adequação completa depende também dos processos e controles da sua empresa. a confirmar
+E x is t e pra z o m í nimo de c on t ra t o ?
+O prazo vem na proposta, j unto com a mensalidade e as condiç õ es de rea j uste.
+A  Q Cloud serve para c riar sis t emas ou usar in t eli g ê n c ia ar t i fic ial ?
+Não. A  QCloud é a infraestrutura onde o sistema da sua empresa roda depois de pronto :  servidores, armazenamento e rede. 
+Para desenvolver o sistema, a sua equipe continua usando as ferramentas que j á usa.
+D á  para mi g rar da nuvem p úb li c a para a Q Cloud ?
+Sim. O time de pro j etos levanta o ambiente atual, dimensiona os recursos e conduz com a sua TI os testes e a homologação 
+antes da virada.
+Comece pela an á lise do seu 
+am b iente
+Conte onde seus servidores e sistemas estão ho j e. Este 
+pedido é para empresas que têm um ambiente para 
+hospedar ou migrar. U m especialista da QCloud entende 
+o cenário e orienta o pró x imo passo.
+Sem compromisso de contratação
+Mensalidade fi x a definida antes de qualquer mudança
+Testes e homologação antes da virada
+P e ç a a an á lise do seu am b ien t e
+No m e
+Nome
+E- m ail da e mp resa
+E - mail da empresa
+W hats A pp  co m  DDD
+W hats A pp com DDD
+E mp resa
+Empresa
+Car g o
+Cargo
+Onde est á  seu a m b iente ho j e ?
+Servidor próprio Nuvem p ú blica Outra nuvem ou hospedagem
+A inda vou começar
+Pedir an á lise do am b iente
+U samos seus dados só para responder a este pedido, como e x plica a Pol í tica de 
+Privacidade.
+Prefere o W hats A pp? F ale com o comercial :  ( 11 ) 2 1 7 2 - 0 2 00
+A  cloud privada da Quality Technology, em 
+data centers no B rasil.
+Quality Service Instalaç õ es e Manutenção de 
+Telefonia e Informática L T D A
+Soluções
+Cloud Privada
+VPS G erenciada
+Migração Cloud
+B ac k up G erenciado
+B ac k up e B uc k et S 3
+W A F  G erenciado
+F ire w all D edicado G erenciado
+Q Cloud
+Conheça o Portal
+A cessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Soft w are houses e SaaS
+Contato
+Telefone e W hats A pp comercial :  
+( 11 ) 2 1 7 2 - 0 2 00
+E - mail comercial a confirmar
+F ale com um especialista
+©  QCloud by Quality Technology Pol í tica de Privacidade Quality Technology B log Trabalhe Conosco

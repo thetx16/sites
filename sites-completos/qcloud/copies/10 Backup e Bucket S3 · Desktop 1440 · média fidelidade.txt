@@ -1,0 +1,182 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › Bucket S3
+Bucket S3 QCloud
+Armazenamento compatível 
+com S3 para os seus dados e 
+backups
+Bucket S3 em data centers no Brasil para dados e cópias de 
+backup que a sua equipe administra.
+A partir de R$ 0,05 por GB ao mês, sem cobrança pelo tráfego de 
+entrada e saída de dados.
+Dimensione seu repositório Comparar com Backup Gerenciado
+Ilustração simples: ferramenta de backup da empresa enviando 
+cópias para o Bucket S3 QCloud
+R$ 0,05
+por GB ao mês, a 
+partir de
+Zero
+cobrança de tráfego de 
+entrada e saída
+Brasil
+dados em data centers 
+nacionais
+Bucket S3 QCloud, em resumo
+Qu an to cu s t a ?
+Paga-s e para  r ecu p e rar  o s  
+d a do s ?
+O n de fi c am  o s  d a do s ?
+Arma z enamento de ob j etos compatí v el com S3 para dados e cópias de backup que a sua equipe 
+administra.
+P ara equipes de T I que j á operam a própria ferramenta de backup e precisam de um destino em 
+nu v em, ou de arma z enamento de ob j etos para aplicações.
+A partir de R$ 0,05 por GB ao mês. O  v alor final v em na proposta, conforme a política comercial.
+Nã o h á cobrança pelo tráfego de entrada ou saída dos dados, inclusi v e quando v ocê precisa 
+recuperá - los.
+N a infraestrutura QC loud, em data centers no Brasil.
+O que é?
+Para  que m  é?
+Para q ue serve o Bucket S3
+C ópias  e x te rnas
+D estino para retenç ã o e x terna e cópias adicionais. Sua T I define e opera as 
+rotinas.
+C apa c i d a de que c r e s ce co m  o u s o
+Infraestrutura no Brasil, com capacidade para acompan h ar o v olume dos 
+dados.
+O bj eto s  de ap l i c açõ e s
+Arma z enamento de ob j etos e integraç ã o v ia S3, conforme as necessidades 
+da aplicaç ã o.
+Se m  co brança  para  r ecu p e rar
+Sem cobrança pelo tráfego de entrada e saída de dados.
+Qu an to fi c a  o s eu r e p o si t óri o
+1  T B (1 .0 24  GB ):  a partir de R$ 5 1 , 2 0 por mês. 1 0 T B :  a partir de R$ 5 12 ,00 por mês. Sem cobrança pelo tráfego de 
+entrada e saída. O  v alor final v em na proposta. a confirmar
+Dimensione seu repositório
+Pr ocu ran do u m  lu gar  para  a  equ ip e g u ar d ar  ar qu i v o s ?
+O  Bucket S3 é  repositório :  o arqui v o v ai para lá e fica guardado, acessado por ferramentas compatí v eis com S3. 
+Se a equipe precisa abrir, editar e compartil h ar arqui v os com permiss ã o por pasta, o camin h o é  um ser v idor de 
+arqui v os na QC loud.
+F alar sobre servidor de ar q uivos
+Backup Gerenciado e Bucket S3
+A diferença está em quem cuida da política de backup, monitora as rotinas e condu z  a 
+restauraç ã o. N o Backup Gerenciado, a QC loud assume essa operaç ã o. N o Bucket S3, sua 
+equipe administra as cópias e usa a QC loud como repositório em nu v em.
+Su a  equ ip e a d minis t ra
+Bucket S3 QCloud
+Arma z enamento compatí v el com S3 para dados e cópias de backup.
+R$ 0,05
+por GB ao mês, a partir de
+V alor inicial do arma z enamento.
+Quero o Bucket S3
+C ompatí v el com S3
+C apacidade que cresce com o uso
+Sem cobrança pelo tráfego de entrada e saída
+A  QCloud o p e ra  as  r ot inas
+B a cku p  G e r e n c ia do QCloud
+P olítica de backup definida e restauraç ã o mediante c h amado.
+R$ 0,30
+por GB ao mês, a partir de
+C onforme a política comercial.
+Con h ecer o Backup Gerenciado
+QNOC  acompan h a as rotinas 24 x7
+F al h as tratadas e backup ree x ecutado
+Sem cobrança pelo tráfego de entrada e saída
+V alores iniciais por GB ao mês, conforme a política comercial. O  v alor final v em na proposta. O  Bucket S3 tamb é m pode compor a estrat é gia do Backup Gerenciado, conforme o 
+pro j eto.
+Qual escol h er ?
+A sp ecto
+O  que  é
+Que m a d mini st ra a s  ro t ina s
+M oni t oram e n t o
+Rest a u ra çã o
+I m ut a b i l i d a de
+Bucket S3
+Arma z enamento de ob j etos acessado por A P I compatí v el com 
+S3.
+A sua equipe, com a ferramenta que j á usa.
+F eito pela sua equipe.
+P ela soluç ã o da sua empresa.
+O b j ect L ock, quando suportado e configurado. a confirmar
+Backup Gerenciado
+Ser v iço de operaç ã o das rotinas de backup.
+A QC loud, conforme a política acordada.
+QNOC  24 x7 .
+F eita pela QC loud, mediante c h amado.
+O pç ã o de cópia imutá v el, conforme a soluç ã o.
+F unciona com a f erramenta 
+de backup q ue voc ê  já  usa
+O  Bucket S3 QC loud usa A P I compatí v el com S3. A 
+compatibilidade depende da ferramenta, da v ers ã o e da 
+configuraç ã o.
+F erramentas j á testadas com o Bucket S3 QC loud, como 
+V eeam e Acronis :  lista a confirmar com o time t é cnico.
+a confirmar
+L o g os das ferramentas de backup testadas ,  q uando confirmadas
+Per g untas f re q uentes sobre o Bucket S3
+Qu a l a  d i f e r e nça  e n t r e Bucket S3 e B a cku p  G e r e n c ia do?
+O  Bucket S3 é  um arma z enamento de ob j etos compatí v el com S3 para dados e cópias que sua equipe administra. N o Backup 
+Gerenciado, a QC loud configura as rotinas, monitora as e x ecuções pelo QNOC  24 x7  e reali z a a restauraç ã o mediante 
+c h amado.
+O Bucket S3 in clu i  m o ni to ram e n to d as  r ot inas  de ba cku p ?
+Nã o. N o Bucket S3, as rotinas ficam com a sua equipe. Se preferir que a QC loud cuide delas, o camin h o é  o Backup 
+Gerenciado.
+Qu an to cu s t a ?
+O  Bucket S3 parte de R$ 0,05 por GB ao mês. O  Backup Gerenciado parte de R$ 0,30 por GB ao mês, conforme a política 
+comercial.
+Há  co brança  p o r  r equ isiç ã o?
+Resposta a confirmar com a Q ualit y . Se n ã o h ou v er :  n ã o, gra v ar, ler e listar ob j etos n ã o entra na fatura ;  v ocê paga pelo GB 
+arma z enado. a confirmar
+E xis te v olu m e m í nim o?
+Resposta a confirmar com a Q ualit y .a confirmar
+O Bucket S3 s e r v e co m o s e r v i do r  de ar qu i v o s  d a  equ ip e?
+Nã o. O  Bucket guarda ob j etos e cópias acessados por ferramentas compatí v eis com S3. P ara a equipe abrir e compartil h ar 
+arqui v os com permiss ã o por pasta, o camin h o é  um ser v idor de arqui v os na QC loud.
+M eu s  d a do s  fi c am  n o B rasi l?
+Sim. O s dados ficam na infraestrutura QC loud, em data centers no Brasil.
+Dimensione seu repositório 
+S3
+C onte quanto v ocê precisa guardar e qual ferramenta 
+usa. U m especialista da QC loud indica a combinaç ã o 
+entre Bucket S3 e Backup Gerenciado.
+Que r o o Bucket S3
+N ome
+N ome
+E- mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W h atsApp com DDD
+E mpresa
+E mpresa
+Car g o
+C argo
+F erramenta de backup q ue voc ê  usa
+F erramenta de backup que v ocê usa
+Quanto voc ê  precisa g uardar ?
+At é  1  T B D e 1  a 1 0 T B M ais de 1 0 T B Ainda n ã o sei
+Dimensionar meu repositório
+U samos seus dados só para responder a este pedido, como e x plica a P olítica de 
+P ri v acidade.
+P refere o W h atsApp ?  F ale com o comercial :  (11)  21 7 2 - 0 2 00
+A cloud pri v ada da Q ualit y  T ec h nolog y , em 
+data centers no Brasil.
+Q ualit y  Ser v ice Instalações e M anutenç ã o de 
+T elefonia e Informática L TD A
+Solu çõ es
+C loud P ri v ada
+V P S Gerenciada
+M igraç ã o C loud
+Backup Gerenciado
+Backup e Bucket S3
+W A F  Gerenciado
+F ire w all D edicado Gerenciado
+QCloud
+C on h eça o P ortal
+Acessar o P ortal
+P rograma de P arceiros
+P arceiros Integradores
+Soft w are h ouses e SaaS
+Contato
+T elefone e W h atsApp comercial :  
+(11)  21 7 2 - 0 2 00
+E - mail comercial a confirmar
+F ale com um especialista
+©  QC loud b y  Q ualit y  T ec h nolog y P olítica de P ri v acidade Q ualit y  T ec h nolog y Blog T rabal h e C onosco

@@ -1,0 +1,166 @@
+Quero homologar meu software
+Cloud para software houses e SaaS
+Fechou mais um 
+cliente? O ambiente 
+dele sai do modelo que 
+você já homologou.
+Na nuvem pública, a máquina chega vazia e o resto fica com a sua 
+equipe: instalar, configurar, acompanhar e resolver quando para.
+Na QCloud, você homologa o software uma vez. A configuração 
+aprovada vira um modelo no Portal, e cada cliente novo ganha o 
+seu servidor a partir dele. Você configura o sistema; a 
+infraestrutura e o suporte ficam com a QCloud.
+Quero homologar meu software na QCloud
+Tela real do Portal criando uma instância a partir de um template
+Portal QCloud
+modelos e novas instâncias
+24x7
+monitoramento pelo QNOC
+Desde 1997
+Quality Technology
+Cada cliente novo não precisa começar do 
+zero
+O que acontece hoje
+Cada cliente exige 
+configurar tudo de novo
+Demora entre a venda e a 
+ativação
+O suporte da nuvem 
+pública é contratado à 
+parte, e cada chamado 
+consome horas de 
+infraestrutura
+Infraestrutura consome 
+horas dos desenvolvedores
+O sistema roda em uma 
+VPS barata, sem suporte e 
+sem backup
+Custo de infraestrutura 
+pressiona o produto
+Pouca visibilidade de 
+recursos e desempenho
+O que a QCloud entrega
+Ambiente homologado e templates ou imagens da sua 
+aplicação
+Novas instâncias provisionadas pelo Portal a partir do modelo 
+aprovado
+M onitoramento pelo QNOC e suporte especializado conforme 
+o contrato
+E quipe especializada na infraestrutura e na sustentação 
+contratada
+Ambiente dimensionado para o software, com B ac k up 
+G erenciado como opção
+Condiç õ es especiais para a parceria
+Portal com recursos, máquinas virtuais, indicadores e hist ó rico
+O que muda no neg ó cio
+M enos horas de implantação e novas instâncias padronizadas
+Cliente ativado mais rápido
+M enos horas pagas para resolver servidor
+M ais tempo do time para o produto
+M enos risco de parar o seu cliente
+D ados para revisar a capacidade
+B ase para plane j ar o custo por ambiente
+Da homologação à  primeira inst â ncia em 
+produção
+D epois de homologar a configuração do seu software, você prepara novos ambientes sem 
+repetir todo o trabalho de infraestrutura.
+0 1
+R equ i s i tos
+E ntendemos o software: aplicação, 
+banco, storage e conectividade.
+0 2
+H o m olo g a çã o
+Preparamos o ambiente e testamos 
+com a sua equipe.
+03
+T e m plate
+A configuração aprovada vira 
+template ou imagem.
+0 4
+N o v as i nst â nc i as
+Você provisiona pelo Portal e 
+acompanha os recursos em tempo 
+real.
+Templates e imagens podem trazer o ambiente j á preparado. U ma IS O é  s ó  a m í dia de instalação.
+Do template à  nova 
+inst â ncia em poucos cliques
+Com templates personalizados, o Portal QCloud permite 
+provisionar instâncias e acompanhar recursos e indicadores de 
+desempenho em tempo real.
+E scolha o template aprovado
+A j uste os recursos permitidos
+Acompanhe a criação e o uso do ambiente
+Ví deo curto com a g ra v a çã o real do f lu x o de template para no v a VM
+Quem cuida do quê
+Co m  a Q Cloud
+I nfraestrutura em data centers no B rasil
+S ustentação e monitoramento 24x7  pelo QNOC
+Apoio no dimensionamento e na arquitetura da infraestrutura
+Templates preparados com a sua equipe
+Co m  a sua software house
+C ó digo, regras de neg ó cio e correç õ es
+E volução funcional do software
+Atendimento aos seus clientes
+S istema operacional, licenças e banco de dados, quando inclu í dos 
+no pro j eto a confirmar
+Condição de parceria para 
+software houses
+Os valores são constru í dos conforme recursos, volume e 
+modelo comercial, com condição especial para S aa S .
+F oto real da e q uipe t é cnica ou do QNOC
+O ambiente de homologação não tem custo. A equipe 
+prepara o ambiente, você testa o seu software e s ó  depois 
+decide. a confirmar
+Você escolhe como faturar: a QCloud fatura o seu cliente e 
+repassa a sua parte todo mês, ou você contrata o ambiente 
+com a condição de parceiro e entrega o software j á 
+hospedado. a confirmar
+Quero homologar meu software
+Perguntas frequentes
+P osso ho m olo g ar m eu software na Q Cloud ?
+S im. A equipe avalia os requisitos e prepara um ambiente para testar a instalação, as dependências e o uso de processador, 
+mem ó ria e storage.
+P rec i so reescre v er o m eu software para rodar na Q Cloud ?
+Não para começar. A homologação parte do software como ele roda ho j e: a equipe testa instalação, dependências e 
+consumo de recursos com o seu time e aponta o que precisa de a j uste antes de virar template. a confirmar
+P rec i so le v ar todos os m eus cl i entes de u m a v e z?
+Não. D á para começar por um cliente novo ou migrar um ambiente por vez.
+Co m o os te m plates s ã o preparados ?
+D epois da homologação, a configuração aprovada vira um template ou uma imagem, usada para criar novas instâncias pelo 
+Portal.
+P osso le v ar a mi nha im a g e m  ou I SO ?
+A forma de padronizar é  definida com a sua equipe. Template e imagem podem trazer o ambiente pronto; a IS O é  a m í dia de 
+instalação.
+Co m o aco m panho os recursos ?
+Pelo Portal QCloud, com o uso de processador, mem ó ria e disco de cada máquina e o pool contratado.
+H á  cond içã o d i ferenc i ada para software houses ?
+S im. A condição é  constru í da conforme recursos, volume e modelo comercial.
+Q ue m  cu i da da apl i ca çã o e da i nfraestrutura ?
+A QCloud cuida da infraestrutura. A sua empresa continua responsável pelo c ó digo, pelas regras de neg ó cio e pela evolução 
+do software.
+A presente sua aplicação 
+para avaliação
+Conte qual é  o software e onde ele roda ho j e. U m 
+especialista da QCloud vai avaliar o ambiente e e x plicar 
+como funciona a homologação.
+Q uero ho m olo g ar m eu software
+N ome
+Nome
+E- mail da empresa
+E - mail da empresa
+Wh ats A pp com DDD
+W hatsApp com DDD
+E mpresa
+E mpresa
+C ar g o
+Cargo
+N ome e tipo do so f t w are
+Nome e tipo do software
+O nde o so f t w are est á  h ospedado h o j e ?
+S ervidor pr ó prio Nuvem pública Outra nuvem ou hospedagem
+Ainda em desenvolvimento
+Quero homologar meu software
+U samos seus dados s ó  para responder a este pedido, como e x plica a Pol í tica de 
+Privacidade.
+Prefere o W hatsApp ?  F ale com o comercial: (11)  2 1 72 -0 2 00
+©  QCloud by Quality Technology Pol í tica de Privacidade

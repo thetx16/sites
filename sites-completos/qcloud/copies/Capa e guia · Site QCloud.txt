@@ -1,0 +1,96 @@
+Site QCloud · copy e wireframes em 
+média fidelidade15 páginas do contrato, na ordem do contrato. Versão para revisão interna e validação com a Quality, 15 de 
+novembro de 2026.
+Como ler
+Cada página do arquivo tem uma lâmina 
+desktop de 1440 px, com a copy real, e um 
+quadro de notas ao lado: endereço, title, 
+description, de onde veio o texto e o que 
+falta confirmar.
+Contorno tracejado a confirmar
+marca o texto que ainda depende da 
+Quality.
+Marca
+Manual QCloud: Exo 2 nos títulos, ciano 
+#02DDFE nos botões e destaques, grafite 
+#505151 nos títulos, turquesa #038C8C de 
+apoio, fundos #F2F2F2 e branco.
+O texto corrido do manual é Helvetica. Aqui 
+está em Inter porque a Helvetica não está 
+disponível no arquivo.
+Imagens
+Os quadros cinza indicam a imagem real 
+que entra em cada lugar: QNOC, data 
+center, equipe e telas do Portal, do kit das 
+LPs no Drive.
+Nada de banco de imagem, ilustração 
+genérica de IA, cadeado ou nuvem 
+artificial.
+As 15 páginas
+Nº
+01
+02
+03
+04
+05
+06
+07
+08
+09
+10
+11
+12
+13
+14
+15
+Página
+Home /
+Portal QCloud /portal-qcloud/
+LP de conversão: soft w are h ouses e 
+S aa S
+/lp/software-houses/
+Política de Privacidade /politica-de-privacidade/
+Página 404 qualquer endereço que não existe
+Programa de Parceiros QCloud /parceiros/
+Parceiros Integradores /parceiros/integradores/
+Parceiros de S oft w are, I S Vs e S aa S /parceiros/software-saas/
+Cloud Privada e Iaa S /cloud-privada/
+B ackup e B ucket S 3 / b uc k et-s 3 /
+W AF G erenciado /waf-gerenciado/
+Migração Cloud / m igracao-cloud/
+B ackup G erenciado / b ac k up-gerenciado/
+Fire w all Dedicado G erenciado /firewall-gerenciado/
+VP S  G erenciada /vps-gerenciada/
+Endereço Situação do texto
+B a se  a p ro v a d a
+B a se  a p ro v a d a
+Text o de  p ar t i d a
+R a s c u n h o p ara o ju r íd ico
+P ron t a
+B a se  a p ro v a d a
+B a se  a p ro v a d a
+Text o de  p ar t i d a
+B a se  a p ro v a d a
+B a se  a p ro v a d a
+Text o de  p ar t i d a
+B a se  a p ro v a d a
+B a se  a p ro v a d a
+Text o de  p ar t i d a
+Text o de  p ar t i d a
+I tens a 
+confirmar
+8
+7
+3
+9
+0
+6
+2
+6
+14
+5
+6
+3
+5
+5
+7

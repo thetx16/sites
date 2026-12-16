@@ -66,6 +66,17 @@ mkdir -p portfolio/gem-voyage
 for file in index.html style.css script.js; do cp "$src/gem-voyage/$file" portfolio/gem-voyage/; done
 cp -R "$src/gem-voyage/assets" portfolio/gem-voyage/
 
+# Publish QCloud institutional preview (runtime only).
+mkdir -p portfolio/qcloud
+for file in index.html 404.html style.css main.js favicon.png; do
+  cp "$src/qcloud/$file" "portfolio/qcloud/"
+done
+for d in "$src/qcloud"/*/; do
+  name=${d%/}; name=${name##*/}
+  case "$name" in copies|source) continue;; esac
+  cp -R "$d" "portfolio/qcloud/$name"
+done
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

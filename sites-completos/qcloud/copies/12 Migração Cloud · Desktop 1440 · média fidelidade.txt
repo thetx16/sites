@@ -1,0 +1,194 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › Migração Cloud
+Migração para cloud privada
+Medo de parar a operação? A 
+QCloud prepara e valida o 
+ambiente antes da virada.
+Planeje a mudança para a QCloud com apoio técnico em cada 
+etapa. A migração começa pela avaliação do ambiente e das 
+dependências, segue com dimensionamento e homologação e 
+avança para a produção conforme um plano acordado.
+Solicite uma avaliação de migração
+Foto real do time de projetos ou do QNOC durante uma virada
+De onde vem o seu ambiente?
+Do servidor local para a nuvem
+Hardware envelhecido e novo 
+investimento à vista
+→ Infraestrutura como serviço, 
+com capacidade definida no 
+projeto
+E nergia, climati z ação e 
+manutenção do CP D
+→ D ata centers com 
+infraestrutura redundante
+Eq uipe redu z ida e 
+conhecimento concentrado
+→ Operaç ã o acompanhada e 
+suporte especiali z ado
+Capacidade limitada para 
+crescer
+→ R ecursos ampliados sem 
+comprar cada novo servidor
+Da nuvem p úb lica para a cloud privada
+Conta vari á vel ou difícil de 
+entender
+→ Proposta dimensionada, com 
+mensalidade em reais
+Suporte contratado à parte, e 
+a e q uipe resolve so z inha
+→ M onitoramento 24x7  pelo 
+QNOC e suporte especiali z ado 
+conforme o contrato
+Pouca visibilidade e 
+dependência de chamados
+→ Portal com administraç ã o, 
+indicadores e hist ó rico de 
+ações
+R eceio de migrar sistemas 
+críticos
+→ A n á lise de compati b ilidade, 
+homolo g aç ã o, janela e plano de 
+retorno
+Como a migração acontece
+01
+A n á lise
+L evantamos servidores, aplicações, 
+dados e dependências da operação.
+0 2
+P ropos t a
+Apresentamos o ambiente 
+dimensionado e o plano de 
+migração.
+0 3
+T es t es
+Preparamos o ambiente de destino e 
+condu z imos com sua T I os testes e a 
+homologação de sistemas e acessos.
+0 4
+V irada
+E x ecutamos a transição na janela 
+acordada, com acompanhamento 
+técnico e validação da operação 
+ap ó s a mudança.
+N ovos contratos podem ter migração sem custo e primeiro mês isento, sujeitos à an á lise do ambiente. a confirmar
+O  q ue entra na an á lise do seu ambiente
+S ervidores e aplicaç õ es C us t o t o t al de h o j e
+Invent á rio, dependências entre sistemas e 
+volume de dados.
+Hardware, energia, climati z ação, conectividade, 
+contratos de manutenção e horas da e q uipe, ou 
+a fatura da nuvem p ú blica.
+S erviços da nuvem p úb lica J anela e plano de re t orno
+B anco gerenciado, funções e APIs e x igem 
+an á lise pr ó pria. Migrar nem sempre é copiar a 
+m áq uina virtual.
+Quando a virada acontece, o impacto em cada 
+aplicação e como voltar, se for preciso.
+L icenças e conec t ividade
+L icenciamento dos sistemas, lin k s e a forma de 
+acesso depois da virada.
+P ro t eção e con t inuidade
+B ac k up e contingência dimensionados como 
+serviços, contratados à parte.
+Quanto custa manter o seu 
+CPD f uncionando?
+Some hardware, energia, climati z ação, conectividade, 
+contratos de manutenção e horas da e q uipe. Com a QCloud, 
+parte dessa estrutura vira um serviço dimensionado, com 
+redund â ncia de infraestrutura, operação especiali z ada e 
+controle pelo Portal.
+A comparação considera o cen á rio completo, incluindo 
+migração, licenças, lin k s e serviços contratados.
+Quero comparar com o meu ambiente
+Foto real do data center ou do QNOC
+Quem j á  migrou para a QCloud
+D o servidor local e da nuvem p ú blica.
+Provet ,  G rupo Petlove
+Ex pansão nacional
+O s servidores das fi liais na Q C loud
+R ede de diagn ó stico veterin á rio q ue precisava de servidores nas novas 
+unidades, sem alugar servidor local em cada filial. A Qualit y  colocou os 
+servidores na QCloud, ajustou os recursos à e x pansão e assumiu a 
+sustentação.
+“ Ap ó s migrarmos, tivemos um salto de q ualidade :  estabilidade 
+impec á vel, alta performance, escalabilidade sob demanda e um 
+atendimento ao cliente final muito mais á gil e satisfat ó rio. ”
+Carlos Humberto B . R odrigues, Head de T I, Provet, G rupo Petlove
+B udd h a Spa
+Da nuvem p úb lica
+Da nuvem p úb lica para a Q C loud ,  com supor t e 
+pr ó x imo
+R ede de spas q ue saiu da nuvem p ú blica para um ambiente privado. 
+R esultado :  melhor desempenho, suporte mais pr óx imo e redução de custos 
+em relação ao modelo anterior.
+“ A QCloud trou x e mais estabilidade, segurança e confiança para a nossa 
+operação. ”
+R aphael Carrilho, G erente de T I, B uddha Spa a confirmar
+Perguntas f re q uentes sobre migração
+V ou economi z ar ?
+D epende do ambiente real. A an á lise compara o custo total de hoje com o projeto na QCloud, sem percentual fi x o de 
+economia.
+P reciso migrar t udo de uma ve z?
+N ão. Dá  para levar um sistema por ve z , com o ambiente atual funcionando até a virada de cada um. A an á lise recomenda a 
+ordem.
+Q uan t o t empo leva a migração ?
+D epende do volume de dados, do n ú mero de sistemas e da janela q ue a sua operação permite. O  plano de migração, entregue 
+com a proposta, tra z  as etapas e as datas antes de q ual q uer mudança.
+C omo os dados fi cam pro t egidos duran t e a t rans f er ê ncia ?
+R esposta a confirmar com o time técnico. a confirmar
+H aver á  indisponi b ilidade ?
+A janela e o impacto são planejados por aplicação e acordados com a sua e q uipe antes da virada.
+Q uem valida os sis t emas ?
+A sua T I, junto com a QCloud, nos testes e na homologação antes da virada.
+É  poss í vel migrar de ou t ra cloud ?
+Sim. A an á lise considera os serviços q ue o ambiente usa na nuvem atual e o q ue precisa mudar na QCloud.
+A  migração es t á  inclu í da no pro j e t o ?
+A condição da migração aparece na proposta, depois da an á lise do ambiente.
+Solicite uma avaliação de 
+migração
+Conte onde est á  o ambiente hoje e o motivo da mudança. 
+U m especialista vai entender o cen á rio e indicar o 
+pr óx imo passo.
+Q uero avaliar min h a migração
+Nome
+N ome
+E- mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W hatsApp com DDD
+E mpresa
+E mpresa
+Car g o
+Cargo
+Onde est á  o am b iente hoje ?
+Servidor pr ó prio N uvem p ú blica O utro data center O utro
+Quantos servidores, apro x imadamente ?
+Até 5 6  a 20 Mais de 20 N ão sei
+Avaliar min h a migração
+U samos seus dados s ó  para responder a este pedido, como e x plica a Política de 
+Privacidade.
+Prefere o W hatsApp ?  F ale com o comercial :  (11)  2172-0200
+A cloud privada da Qualit y  T echnolog y , em 
+data centers no B rasil.
+Qualit y  Service Instalações e Manutenção de 
+T elefonia e Inform á tica L T D A
+Soluç õ es
+Cloud Privada
+V PS G erenciada
+Migração Cloud
+B ac k up G erenciado
+B ac k up e B uc k et S 3
+W A F  G erenciado
+F irewall D edicado G erenciado
+QCloud
+Conheça o Portal
+Acessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Software houses e SaaS
+Contato
+T elefone e W hatsApp comercial :  
+(11)  2172-0200
+E - mail comercial a confirmar
+F ale com um especialista
+©  QCloud b y  Qualit y  T echnolog y Política de Privacidade Qualit y  T echnolog y B log T rabalhe Conosco

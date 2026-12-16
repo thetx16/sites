@@ -1,0 +1,131 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Portal QCloud
+Portal QCloud
+Criar um servidor não precisa 
+de curso nem de chamado
+Precisa de um servidor de testes? Sua TI escolhe um modelo 
+pronto, define CPU, memória e disco dentro do pool contratado e 
+vê na mesma tela quanto ainda está livre.
+Antes de atualizar o sistema, tira um snapshot. Cada mudança fica 
+no histórico, com quem fez, quando e com qual resultado.
+Solicite uma demonstração Acessar o Portal
+Tela real do painel do Portal, com dados anonimizados
+Decida e aja com uma visão clara do ambiente
+Monitore Controle Acompanhe
+Estado das máquinas e dos recursos em tempo 
+real.
+Pool contratado, alocado e disponível. Atividades recentes e alertas do ambiente.
+É  assim q ue a sua e q uipe administra a Q Cloud
+Telas reais do Portal, com nomes de usuário e de servidor trocados.
+Painel
+Servidores, alertas, operaç õ es recentes e o pool contratado :  quanto e x iste, 
+quanto está em uso e quanto está livre.
+Criar s er v idor
+Em at é  três cliques, a partir de modelos prontos, ima g ens ou IS O s, sem 
+abrir chamado. Em menos de um minuto, a máquina está pronta para você 
+confi g urar o sistema. a confirmar
+Modelo s  pronto s
+M odelos de sistema operacional e templates preparados para o seu pro j eto, 
+para padronizar novos ambientes.
+S nap s hot
+Salve o estado da máquina virtual antes de uma atualizaç ã o ou mudança 
+para ter um ponto de retorno.
+Quem f e z  o q u ê
+H istórico de aç õ es para auditoria :  quem fez a alteraç ã o, quando e com qual 
+resultado.
+Con s ole com M F A
+Abra o console da máquina virtual direto pelo Portal, com MF A e sem V P N .
+Chamado s
+Abra e acompanhe chamados no mesmo Portal, ao lado das máquinas 
+virtuais.
+B ac k up inte g rado a confirmar
+Telas reais :  painel, criar ser v idor, snapshot e hist ó rico de ações
+O  bac k up contratado aparece no mesmo Portal, ao lado das máquinas 
+virtuais. a confirmar
+Crie uma m á q uina virtual em tr ê s etapas
+Use um template disponível ou um template e x clusivo preparado pela QCloud.
+01
+E s colha o template
+Selecione a base da máquina.
+V ídeo curto com a g ravaç ã o real do flu x o, ao lado das etapas.
+02
+Con fi g ure a m á q uina
+D efina CPU, memória e disco dentro do pool 
+contratado.
+03
+I mplante e acompanhe
+V e j a o status da criaç ã o.
+O  Portal e a e q uipe 
+trabalham juntos
+Pelo Portal, sua TI acompanha o ambiente e administra as 
+máquinas virtuais. A QCloud opera e sustenta a infraestrutura, 
+com monitoramento 24x7  pelo Q NO C.
+Quando a tarefa está fora do que o seu perfil faz pelo Portal, 
+sua equipe abre um chamado e fala com especialistas que 
+conhecem o ambiente.
+F oto real da sala do QNO C
+Per g untas f re q uentes sobre o Portal Q Cloud
+Preci s o entender de v irtuali z a çã o para u s ar o Portal ?
+Nã o. V ocê escolhe um modelo pronto, define os recursos e acompanha a criaç ã o pelo nave g ador. O  que estiver fora do seu 
+perfil, a equipe resolve por chamado.
+Preci s o a b rir chamado para toda opera çã o ?
+Nã o. As operaç õ es disponíveis ao seu perfil, como criar, li g ar, desli g ar e reiniciar máquinas virtuais, s ã o feitas pelo próprio 
+Portal.
+S nap s hot s u b s titui b ac k up ?
+Nã o. O  snapshot é  um ponto de retorno antes de uma mudança. A política de bac k up e a recuperaç ã o dos dados ficam com o 
+B ac k up G erenciado QCloud, contratado à  parte.
+Quem pode ace ss ar o Portal ?
+O s usuários que a sua empresa definir, cada um com o seu perfil :  quem administra e quem só visualiza.
+Como ace ss o o con s ole de uma m á q uina v irtual ?
+D ireto pelo Portal, com MF A e sem V P N . O  acesso dos usuários à s aplicaç õ es se g ue a arquitetura definida no pro j eto.
+T odo s  o s  recur s o s  do Portal v alem para q ual q uer contrata çã o ? a confirmar
+R esposta a confirmar com o time t é cnico :  recursos por perfil e por volume contratado. a confirmar
+O  Portal tem AP I ? a confirmar
+R esposta a confirmar com o time t é cnico. a confirmar
+V eja o Portal Q Cloud 
+f uncionando
+Peça uma demonstraç ã o com telas reais. Um especialista 
+mostra como a sua equipe vai acompanhar e administrar 
+o ambiente.
+S olicite uma demon s tra çã o
+N ome
+N ome
+E- mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W hatsApp com DDD
+E mpresa
+Empresa
+Car g o
+Car g o
+O nde est á  seu am b iente ho j e ?
+Servidor próprio N uvem p ú blica O utra nuvem ou hospeda g em
+J á sou cliente QCloud
+Solicitar demonstração
+Usamos seus dados só para responder a este pedido, como e x plica a Política de 
+Privacidade.
+Prefere o W hatsApp? F ale com o comercial :  (11)  2 1 72 -0 2 00
+A cloud privada da Qualit y  Technolo g y , em 
+data centers no B rasil.
+Qualit y  Service Instalaç õ es e M anutenç ã o de 
+Telefonia e Informática L T D A
+Soluç õ es
+Cloud Privada
+V PS G erenciada
+M i g raç ã o Cloud
+B ac k up G erenciado
+B ac k up e B uc k et S 3
+W A F  G erenciado
+F ire w all D edicado G erenciado
+Q Cloud
+Conheça o Portal
+Acessar o Portal
+Pro g rama de Parceiros
+Parceiros Inte g radores
+Soft w are houses e SaaS
+Contato
+Telefone e W hatsApp comercial :  
+(11)  2 1 72 -0 2 00
+E - mail comercial a confirmar
+F ale com um especialista
+©  QCloud b y  Qualit y  Technolo g y Política de Privacidade Qualit y  Technolo g y B lo g Trabalhe Conosco

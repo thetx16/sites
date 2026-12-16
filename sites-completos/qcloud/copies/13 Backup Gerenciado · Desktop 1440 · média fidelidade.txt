@@ -1,0 +1,258 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › Backup Gerenciado
+Backup gerenciado em nuvem para empresas
+O maior risco é acreditar que o 
+backup da sua empresa já está 
+seguro
+Com o Backup Gerenciado QCloud, seus dados são protegidos por 
+uma política de backup com frequência de cópias e prazos de 
+retenção definidos para sua empresa.
+O QNOC monitora as rotinas 24x7 , e nossa equipe trata falhas e 
+realiza a restauração dos dados mediante chamado.
+Quero backup gerenciado Ver como funciona
+Foto real do QNOC acompanhando as rotinas de backup
+R$ 0,30
+a partir de, por GB ao mês, com a 
+QCloud operando as rotinas
+24x7
+rotinas 
+monitoradas pelo 
+QNOC
+Zero
+cobrança de tráfego 
+de entrada e saída
+B ackup G erenciado Q C loud, em resumo
+O  q ue é?
+P ara q uem é?
+P or q u ê?
+C omo f unciona ?
+Q uan t o cus t a ?
+U m ser v iço de backup em nu v em que mant é m cópias protegidas dos dados da sua empresa na 
+infraestrutura QCloud, em data centers no Brasil. Nossa equipe configura as rotinas, monitora a 
+e x ecução e realiza a restauração mediante chamado.
+P ara empresas que precisam proteger seus dados com uma política de backup definida, prazos de 
+retenção estabelecidos e um processo claro para recuperar informações.
+P ara saber se as cópias estão sendo feitas conforme a política e contar com uma equipe que age 
+quando uma rotina falha.
+D imensionamos a capacidade e configuramos as rotinas conforme a política acordada. O QNOC 
+acompanha a e x ecução 24x7 . P ara recuperar dados, sua equipe abre um chamado e a QCloud 
+conduz a restauração.
+A  partir de R$  0 , 30  por GB ao mês, conforme a política comercial. A  proposta considera a 
+capacidade necessária e a política de backup e retenção.
+Quatro perguntas que mostram se o seu 
+backup v oltaria h oje
+Nunca ter precisado restaurar não pro v a que a restauração funciona.
+Q uando f oi o úl t imo t es t e de res t aura çã o ? Q uem perce b e se a ro t ina f a lh ou es t a noi t e ?
+R otina que depende de algu é m conferir falha em silêncio. Na QCloud, o 
+QNOC monitora as rotinas 24x7 e a equipe trata as falhas.
+Backup só pro v a que funciona quando os dados v oltam. Na QCloud, nossa 
+equipe realiza a restauração mediante chamado. O time t é cnico tamb é m 
+acompanha testes de restauração, conforme o contrato. a confirmar
+A  c ó pia resis t e a um ransom w are ?
+Se o ataque alcança o backup, não sobra de onde recuperar. Na QCloud, o 
+pro j eto pode incluir cópias imutá v eis, protegidas contra alteração ou 
+e x clusão.
+Q uan t o cus t a recuperar t udo ?
+E m nu v em p ú blica, pode ha v er cobrança pelo tráfego de saída j usto na 
+crise. Na QCloud, não há cobrança pelo tráfego de entrada e saída de 
+dados.
+C omo funciona o B ackup G erenciado Q C loud
+R otinas monitoradas, restauração feita pela QCloud.
+0 1
+P o l í t ica
+D efinimos com sua equipe os dados a proteger, a 
+frequência das cópias e o prazo de retenção, por 
+ser v idor, sistema ou con j unto de dados. A  
+frequência define quanto dado a empresa pode 
+perder no pior caso, o que a T I chama de RP O. E m 
+quanto tempo cada sistema v olta ( R T O )  entra no 
+pro j eto de contingência, dimensionado à  parte.
+02
+M oni t oramen t o
+O QNOC acompanha as rotinas 24x7 . E m caso de 
+falha, a equipe trata a ocorrência e ree x ecuta o 
+backup conforme o procedimento acordado.
+03
+R es t aura çã o
+A bra um chamado e informe o que precisa 
+recuperar. Nossa equipe restaura os dados ou o 
+ambiente, e tamb é m arqui v os ou pastas, conforme 
+a solução.
+O  servidor es t á  na empresa ,  e a c ó pia t am b é m ?
+Se o pr é dio para, as duas param j untas. U ma cópia na QCloud fica fora do alcance do mesmo incidente, com as rotinas 
+acompanhadas pelo QNOC e a restauração feita pela equipe. V ai trazer o ambiente para a QCloud ?  T raga o backup 
+j unto.
+Quero backup gerenciado
+B ackup G erenciado e B ucket S 3
+A  diferença está em quem cuida da política de backup, monitora as rotinas e conduz a 
+restauração.
+A  QC l oud opera as ro t inas
+Backup G erenciado QC l oud
+P olítica de backup definida e restauração mediante chamado.
+R$ 0,30
+por GB ao mês, a partir de
+Conforme a política comercial.
+Quero o B ackup G erenciado
+F requência e retenção definidas com v ocê
+E x ecuções e alertas monitorados 24x7 pelo QNOC
+F alhas tratadas e backup ree x ecutado
+R estauração feita pela QCloud, mediante chamado
+Opção de cópia imutá v el contra ransom w are
+S ua e q uipe adminis t ra
+Bucke t  S3  QC l oud
+A rmazenamento compatí v el com S 3  para dados e cópias de backup.
+R$ 0,0 5
+por GB ao mês, a partir de
+V alor inicial do armazenamento.
+C on h ecer o B ucket S 3
+Compatí v el com S 3
+Capacidade que cresce com o uso
+Sem cobrança pelo tráfego de entrada e saída
+V alores iniciais por GB ao mês, conforme a política comercial. O v alor final v em na proposta.
+B ackup em nu v em p ú blica ou com a Q C loud ?
+C ri té rio
+T r á f eg o de  d a d o s
+Cust o
+M oni t oram e n t o d a s  ro t ina s
+Rest a u ra çã o
+N u v em p ú blica
+P ode ha v er cobrança pelo tráfego de saída, conforme o 
+pro v edor e o ser v iço.
+V ariá v el, muitas v ezes em dólar.
+F eito pela sua equipe.
+R esponsabilidade da sua equipe.
+B ackup G erenciado Q C loud
+Sem cobrança pelo tr áf e g o de entrada e sa í da de dados .
+Pre v is ív el ,  por GB  contratado .
+QNOC 24x7 .
+Feita pela QCloud ,  mediante chamado .
+Comparação entre modelos de contratação, não entre produtos.
+Foto real da e q uipe da QCloud com a sala do QNOC ao f undo
+Quem acompan h a o seu 
+backup
+O QNOC é  o centro de monitoramento da Qualit y  T echnolog y , 
+empresa por trás da QCloud, com equipe interna olhando as 
+rotinas 24 horas por dia. E m operação desde 199 7 .
+O que nossos clientes di z em sobre a Q C loud
+Na Sabó, a operação de backup é  gerenciada pela QCloud.
+S ab ó
++10  anos de re l acionamen t o
+D a T e l ecom à  QC l oud
+F abricante de j untas, retentores e sistemas de 
+v edação para as principais montadoras. 
+Somou nu v em pri v ada à s redes gerenciadas e 
+à  cibersegurança que j á eram da Qualit y . No 
+P ortal, gerencia os ser v idores e acompanha 
+capacidade e consumo em tempo real.
+“ O atendimento da Qualit y  continua sendo 
+um diferencial :  ágil, pró x imo e sempre 
+e x celente. ”
+A lessandro L aurenti, D iretor de T ecnologia, 
+Sabó
+Pro v et, G rupo Petlo v e
+Ex pans ã o naciona l
+O s servidores das fi l iais na 
+QC l oud
+R ede de diagnóstico v eterinário que precisa v a 
+de ser v idores nas no v as unidades, sem alugar 
+ser v idor local em cada filial. A  Qualit y  colocou 
+os ser v idores na QCloud, a j ustou os recursos 
+à  e x pansão e assumiu a sustentação.
+“ A pós migrarmos, ti v emos um salto de 
+qualidade :  estabilidade impecá v el, alta 
+performance, escalabilidade sob demanda 
+e um atendimento ao cliente final muito 
+mais ágil e satisfatório. ”
+Carlos H umberto B. R odrigues, H ead de T I, 
+P ro v et, Grupo P etlo v e
+B udd h a S pa
+D a nuvem p úbl ica
+D a nuvem p úbl ica para a 
+QC l oud ,  com supor t e pr ó x imo
+R ede de spas que saiu da nu v em p ú blica para 
+um ambiente pri v ado. R esultado :  melhor 
+desempenho, suporte mais pró x imo e redução 
+de custos em relação ao modelo anterior.
+“ A  QCloud trou x e mais estabilidade, 
+segurança e confiança para a nossa 
+operação. ”
+R aphael Carrilho, Gerente de T I, Buddha Spa
+a confirmar
+Perguntas frequentes sobre backup em 
+nu v em
+O  q ue é  b ackup em nuvem ?
+É  uma cópia dos dados da empresa guardada fora do ambiente principal, para recuperar informações depois de uma falha, 
+e x clusão acidental ou ataque.
+C omo sei q ue o b ackup rodou ?
+O QNOC acompanha cada rotina 24x7 , e a equipe da QCloud trata as falhas e ree x ecuta o backup. O backup contratado 
+tamb é m aparece no P ortal QCloud, ao lado das máquinas v irtuais. a confirmar
+H á  co b ran ç a para res t aurar os dados ?
+R esposta a confirmar com a Qualit y .a confirmar
+Backup serve para a e q uipe guardar e compar t i lh ar ar q uivos ?
+Não. O backup guarda cópias para recuperar dados depois de uma falha. P ara a equipe guardar, abrir e compartilhar arqui v os 
+com permissão por pasta, o caminho é  um ser v idor de arqui v os na QCloud.
+O  Backup G erenciado pro t ege servidores q ue n ã o es t ã o na QC l oud ?
+R esposta a confirmar com a Qualit y .a confirmar
+C omo so l ici t o uma res t aura çã o ?
+A bra um chamado e informe o que precisa recuperar. A  QCloud identifica a cópia disponí v el conforme a retenção contratada e 
+faz a restauração.
+J á  t en h o b ackup in t erno .  P reciso de ou t ro ?
+U ma cópia em nu v em complementa o backup interno e fica fora do local que pode ser atingido pelo mesmo incidente.
+O  b ackup pro t ege con t ra ransom w are ?
+O pro j eto pode incluir cópias imutá v eis, protegidas contra alteração ou e x clusão durante o período configurado. A  proteção 
+antimal w are tamb é m pode ser incluída, conforme a solução contratada.
+Backup e recupera çã o de desas t re s ã o a mesma coisa ?
+Não. O backup guarda cópias para recuperar dados. A  contingência mant é m um ambiente pronto para a operação continuar, e 
+é  dimensionada à  parte.
+M eus dados fi cam no Brasi l ?
+Sim. A s cópias ficam na infraestrutura QCloud, em data centers no Brasil.
+A v alie a sua pol í tica de 
+backup
+U m especialista da QCloud analisa o cenário atual e 
+indica a combinação entre Bucket S 3  e Backup 
+Gerenciado.
+A nálise do seu cenário atual
+E stimati v a de custo, sem cobrança de tráfego
+A tendimento de especialistas
+Q uero b ackup gerenciado
+Nome
+Nome
+E- mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W hats A pp com DDD
+E mpresa
+E mpresa
+Car g o
+Cargo
+Como é  o backup ho j e ?
+Interno, na empresa E m nu v em p ú blica Outro fornecedor
+Não fazemos backup atualmente
+A v aliar meu backup
+U samos seus dados só para responder a este pedido, como e x plica a P olítica de 
+P ri v acidade.
+P refere o W hats A pp ?  F ale com o comercial :  ( 11 )  2 1 72 - 0 2 00
+A  cloud pri v ada da Qualit y  T echnolog y , em 
+data centers no Brasil.
+Qualit y  Ser v ice Instalações e M anutenção de 
+T elefonia e Informática L T DA
+S olu çõ es
+Cloud P ri v ada
+V P S Gerenciada
+M igração Cloud
+Backup Gerenciado
+Backup e Bucket S 3
+W A F  Gerenciado
+F ire w all D edicado Gerenciado
+Q C loud
+Conheça o P ortal
+A cessar o P ortal
+P rograma de P arceiros
+P arceiros Integradores
+Soft w are houses e SaaS
+C ontato
+T elefone e W hats A pp comercial :  
+( 11 )  2 1 72 - 0 2 00
+E - mail comercial a confirmar
+F ale com um especialista
+©  QCloud b y  Qualit y  T echnolog y P olítica de P ri v acidade Qualit y  T echnolog y Blog T rabalhe Conosco

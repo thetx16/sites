@@ -1,0 +1,102 @@
+Soluções Parceiros Conheça o Portal Contato Acessar o Portal
+Início › Soluções › Firewall Dedicado Gerenciado
+Firewall dedicado gerenciado
+Mais controle sobre as 
+conexões do seu ambiente em 
+nuvem
+Quem pode acessar o banco de dados do ERP? Se a resposta está 
+na memória de alguém, e não em uma regra, o risco também está.
+O Firewall Dedicado Gerenciado QCloud separa redes e servidores 
+conforme a função de cada um, define o que fica exposto para 
+fora e registra cada alteração. Sua TI decide a política; a equipe 
+QCloud implanta e aplica as mudanças, conforme o escopo 
+contratado.
+Converse sobre a segurança do ambiente
+Diagrama simples: ambiente na QCloud, firewall dedicado, VPN e 
+acessos
+Para que serve
+Segmentação do ambiente
+Separar redes e servidores conforme a função de cada um.
+VPN
+Conexões seguras entre unidades e equipes remotas, quando aplicável.
+a confirmar
+Publicação de serviços
+Controlar o que fica acessível fora do ambiente e para quem.
+A cessos e registros
+Regras de acesso definidas com a sua equipe e registro das alterações.
+S ua TI  decide o que p roteger .  A equi p e o p era o 
+fi re w all .
+C om a sua e q ui p e
+Definir prioridades e políticas de acesso
+Solicitar a j ustes quando a operação mudar
+A compan h ar os relatórios
+C om a e q ui p e QC loud
+Implantação do firewall dedicado
+A lterações de regras solicitadas
+M onitoramento e relatórios, conforme o escopo
+A lta disponibilidade, como opção a confirmar
+a confirmar
+F ire w all dedicado ,  fi re w all p or V M e W A F
+Cada controle tem o seu alcance, e nen h um vem automaticamente com a Cloud Privada.
+Firewall dedicado Firewall p or V M  no Portal
+Organi z a as políticas de acesso e comunicação 
+do ambiente contratado.
+WA F
+Protege as aplicações web e A PIs publicadas.Quando disponível, regras de cada máquina 
+virtual, a j ustadas pelo Portal. a confirmar
+Perguntas f requentes
+O  q ue signi fi ca dedicado nesta o f erta ?
+Resposta a confirmar com o time técnico :  dedicação virtual ou física, fabricante e limites. a confirmar
+Q uais alteraç õ es a e q ui p e e x ecuta ?
+A s alterações de regras solicitadas pela sua equipe, conforme o escopo contratado.
+C omo se di f erencia do fi rewall p or V M  do Portal ?
+O firewall dedicado organi z a as políticas do ambiente. O firewall por V M , quando disponível, atua em cada máquina virtual.
+E ste é  o mesmo fi rewall q ue a Q ualit y  instala na em p resa ?
+N ão. O Firewall Gerenciado da Qualit y  Tec h nolog y , com equipamento Sop h os ou Fortinet na rede da sua empresa, é outro 
+serviço e tem página própria. O Firewall Dedicado Gerenciado QCloud protege o ambiente que está na nuvem.
+Converse sobre a 
+segurança do ambiente
+Conte como o ambiente está organi z ado h o j e. U m 
+especialista vai entender o cenário e indicar o próximo 
+passo.
+Fale com um es p ecialista
+Nome
+N ome
+E- mail da empresa
+E - mail da empresa
+W hats A pp com DDD
+W h ats A pp com DDD
+E mpresa
+Empresa
+Cargo
+Cargo
+O  ambiente já  est á  na QCloud ?
+Sim N ão, ainda vou migrar N ão sei
+F alar com um es p ecialista
+U samos seus dados só para responder a este pedido, como explica a Política de 
+Privacidade.
+Prefere o W h ats A pp? Fale com o comercial :  (11)  2172-0200
+A  cloud privada da Qualit y  Tec h nolog y , em 
+data centers no B rasil.
+Qualit y  Service Instalações e M anutenção de 
+Telefonia e Informática L TD A
+S oluções
+Cloud Privada
+V PS Gerenciada
+M igração Cloud
+B ac k up Gerenciado
+B ac k up e B uc k et S 3
+W A F Gerenciado
+Firewall Dedicado Gerenciado
+Q Cloud
+Con h eça o Portal
+A cessar o Portal
+Programa de Parceiros
+Parceiros Integradores
+Software h ouses e SaaS
+Contato
+Telefone e W h ats A pp comercial :  
+(11)  2172-0200
+E - mail comercial a confirmar
+Fale com um especialista
+©  QCloud b y  Qualit y  Tec h nolog y Política de Privacidade Qualit y  Tec h nolog y B log Trabal h e Conosco
