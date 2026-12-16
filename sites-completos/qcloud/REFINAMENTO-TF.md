@@ -29,3 +29,6 @@ Removido botão/modal de exploração. Canvas transparente com overscan de 50% h
 
 ## Revisão de feedback visual — 16/12/2026
 Correção dos CTAs internos: contraste e quebra de linha, cards sem overflow e rótulos de categorias realocados para os cards corretos. Guia de migração da Home convertido em timeline vertical com introdução sticky no desktop; listas de etapas internas adotam o mesmo padrão com linha contínua e destaque conforme scroll. Sem novos textos promocionais. Hero híbrida V4: canvas enquadrado dentro da área disponível, projeção centralizada e margem de segurança calculada por pose, sem overscan lateral; chips permanecem em camada superior. Sintaxe JS e 3276 combinações de enquadramento validadas matematicamente; renderização visual no navegador ainda não conferida.
+
+## Correção estrutural global de cards
+Reparados 7 cards em Backup, Migração e Cloud Privada: rótulos corretamente associados, sem articles aninhados ou fechamento inválido. Ícones têm dimensões mínimas e flex-basis fixos; títulos, listas e CTA permanecem no fluxo. Seletor de iconografia prioriza título real. Inspeção estrutural das 15 rotas identificou os três HTMLs com tags inválidas; revalidados após correção, texto preservado e sintaxe JS verificada. CSS compartilhado corrigido em todas as rotas. Validação visual no navegador pendente.

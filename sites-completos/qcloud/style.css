@@ -421,3 +421,36 @@ body.copy-page main .copy-section .copy-steps>li.qc-step-current{border-color:#0
 body.copy-page main .copy-section .copy-steps>li.qc-step-current>span{background:#02ddfe;color:#0b0d10;box-shadow:0 0 0 5px #02ddfe18}
 @media(max-width:650px){body.copy-page main .copy-section .copy-steps>li{grid-template-columns:42px minmax(0,1fr);column-gap:14px;padding:17px 15px 17px 10px}body.copy-page main .copy-section .copy-steps>li>span{width:42px;height:42px}body.copy-page main .copy-section .copy-steps>li:after{left:30px;top:52px;bottom:-35px}body.copy-page main .copy-section .copy-steps>li>h3{font-size:1.1rem}body.copy-page main .card .copy-actions .button{width:100%}}
 @media(prefers-reduced-motion:reduce){body.copy-page main .copy-section .copy-steps>li,body.copy-page main .copy-section .copy-steps>li>*{transition:none!important;transform:none!important}}
+
+
+/* Global card geometry: icon boxes participate in layout and cannot shrink. */
+body main .card>.card-mark.qc-card-icon{
+ display:grid;place-items:center;position:relative;inset:auto;
+ width:48px;height:48px;min-width:48px;min-height:48px;
+ flex:0 0 48px;align-self:flex-start;margin:0 0 18px;
+ background:transparent;border:0;border-radius:0;overflow:visible;
+}
+body main .card>.card-mark.qc-card-icon>.qc-feature-icon{
+ position:static;width:48px;height:48px;min-width:48px;min-height:48px;
+ flex:none;margin:0;box-sizing:border-box;
+}
+body main .card>.card-mark.qc-card-icon+h3{margin-top:0}
+body.tf-qcloud-home #arquitetura .home-location>.card-mark.qc-card-icon{
+ width:54px;height:54px;min-width:54px;min-height:54px;flex-basis:54px;
+}
+body.tf-qcloud-home #arquitetura .home-location>.card-mark.qc-card-icon>.qc-feature-icon{width:54px;height:54px;min-width:54px;min-height:54px}
+body.copy-page main .copy-subcard{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;min-height:0}
+body.copy-page main .copy-subcard>h3{margin:0;flex:none;overflow-wrap:break-word}
+body.copy-page main .copy-subcard>p{margin:0;flex:none;overflow-wrap:break-word}
+body.copy-page main .copy-subcard>.check-grid{margin:8px 0;flex:none}
+body.copy-page main .copy-subcard>.section-action{margin-top:12px;padding-top:0;flex:none}
+body.copy-page main .copy-subcard>.section-action:last-child{margin-top:auto;padding-top:12px}
+body.copy-page main .copy-subcard>.section-action>.button{margin:0}
+body.copy-page main .qc-category-grid{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+body.copy-page main .qc-category-card>.copy-minor-heading{color:#7fecfe;font-size:.78rem;letter-spacing:.065em;line-height:1.45;margin:0;overflow-wrap:break-word}
+body.copy-page main .qc-category-card>.card-mark.qc-card-icon{margin-bottom:4px}
+body.copy-page main .qc-category-card>.copy-minor-heading+h3{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.3;margin:0 0 4px}
+body.copy-page main .qc-category-card>.copy-quote{min-width:0;margin:8px 0;overflow-wrap:break-word}
+body.copy-page main .qc-category-card>.section-action{margin-top:auto;padding-top:14px}
+body.copy-page main .qc-category-card>.section-action+p{font-size:.9rem;line-height:1.5;margin-top:3px}
+@media(max-width:650px){body.copy-page main .qc-category-grid{grid-template-columns:minmax(0,1fr)}body.copy-page main .copy-subcard{gap:10px}}

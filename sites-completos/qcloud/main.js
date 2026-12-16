@@ -107,7 +107,7 @@ for(const list of document.querySelectorAll('main .home-checks,main .check-grid'
 }
 for(const card of document.querySelectorAll('main .card')){
   const mark=card.querySelector(':scope > .card-mark');if(!mark||mark.children.length)continue;
-  const h=card.querySelector(':scope > h3');if(!h)continue;
+  const h=card.querySelector(':scope > h3:not(.copy-minor-heading)')||card.querySelector(':scope > h3');if(!h)continue;
   const location=card.classList.contains('home-location');
   mark.classList.add('qc-card-icon');mark.append(svg(location?'server':choose(h.textContent)));
   if(location){
