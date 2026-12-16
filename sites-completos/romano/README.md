@@ -46,3 +46,6 @@ Substituída a composição com recorte de silhueta por fotografia original envi
 
 ## V4.16 — Hero desktop com enquadramento amplo
 Banner original DSC_6989 recomposto a partir da fotografia enviada, retirando somente espaço superior do cenário e preservando o corpo até a extremidade inferior original, com suave transição na borda esquerda inferior. Nenhuma reconstrução do rosto ou da pose. WebP 1920×1080. Desktop com altura proporcional 16:9 e contain ancorado à direita, sem corte vertical adicional; copy limitada à área livre esquerda. Mobile V4.15 mantido. Nenhuma outra seção alterada.
+
+## V4.17 — Enquadramento compacto
+Hero desktop desvinculada da proporção 16:9, altura mínima responsiva 570–740px, sem camada de cor sobre o médico. Banner V4.16 preservado; cover ancorado à direita e próximo ao topo, com corte inferior permitido. Em telas largas, largura da camada fotográfica dimensionada pela altura da hero, com transição apenas na borda vazia esquerda. Mobile inalterado. Teste local de enquadramento em 320, 390, 768, 1024, 1440 e 1920px, sem overflow horizontal; teste realizado com prévia local e regras novas, não com deploy final.
