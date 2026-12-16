@@ -1,0 +1,43 @@
+name: Build ZIKI V5 model
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ziki-v5-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ziki-v5-model
+  cancel-in-progress: false
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build solid from original V5 source
+        run: |
+          set -eu
+          python -m pip install 'numpy==2.3.5' 'scipy==1.17.0' 'scikit-image==0.26.0' 'trimesh==4.11.1' 'Pillow==12.3.0' 'numba==0.65.1'
+          mkdir -p 'secoes/hero/ziki-particle-lab/assets'
+          ZIKI_OUT='secoes/hero/ziki-particle-lab/assets' python 'secoes/hero/ziki-particle-lab/sculpt-v5.py'
+          python - <<'PY'
+          import json, pathlib, trimesh
+          p=pathlib.Path('secoes/hero/ziki-particle-lab/assets')
+          s=trimesh.load(p/'ZIKI-V5-Solido.glb',force='scene',process=False)
+          report=json.loads((p/'ZIKI-V5-Auditoria.json').read_text())
+          assert len(s.geometry)==26
+          assert sum(len(m.faces) for m in s.geometry.values())==321678
+          assert report['body_watertight'] and report['all_parts_watertight']
+          print('V5 solid geometry verified',report['vertices'],report['triangles'])
+          PY
+      - name: Commit V5 generated assets only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'secoes/hero/ziki-particle-lab/assets/ZIKI-V5-Solido.glb' 'secoes/hero/ziki-particle-lab/assets/ZIKI-V5-Preview.jpg' 'secoes/hero/ziki-particle-lab/assets/ZIKI-V5-Auditoria.json'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish reproducibly generated ZIKI V5 solid assets'
+          git pull --rebase origin main
+          git push origin HEAD:main
