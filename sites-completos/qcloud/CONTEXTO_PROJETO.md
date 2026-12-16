@@ -60,3 +60,8 @@ O guia operacional está em `IDENTIDADE_VISUAL.md`. A marca usa Exo 2 em título
 ## Entrega e publicação
 
 O ZIP de entrega contém `public/` para subir ao servidor, `source/` para continuar o código, `copies/` com os PDFs e textos extraídos, `brand/` com brand book e logos, `reference/` com a extração da LP, o ZIP original, este contexto e o guia visual. Para um servidor simples, publique **o conteúdo de `public/` na raiz do domínio**. A versão cadastrada na biblioteca `thetx16/sites` usa o prefixo `/sites-completos/qcloud/` e precisa preservar esse prefixo nos links e assets.
+
+- Site publicado: https://sites-five-opal.vercel.app/sites-completos/qcloud/
+- Pasta do projeto no GitHub: https://github.com/thetx16/sites/tree/main/sites-completos/qcloud
+- Catálogo da biblioteca: `catalogo.json`, entrada `qcloud`.
+- A hospedagem da biblioteca usa o Vercel e pode solicitar autenticação da conta conectada.
