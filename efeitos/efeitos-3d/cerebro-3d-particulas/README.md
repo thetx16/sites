@@ -33,3 +33,6 @@ cortex.bin começa com quatro inteiros uint32 little-endian. São a assinatura 0
 A entrada `cerebro-3d-particulas` fica em Efeitos 3D. O build copia somente os dez arquivos de execução. A miniatura passiva usa o pôster da própria V4 para evitar carregar o binário e manter uma segunda animação WebGL em segundo plano. A visualização ampliada e a página direta carregam o modelo interativo.
 
 O arquivo tem 330.000 amostras na superfície e 170.000 internas, incluindo 89.343 amostras no preenchimento ilustrativo. A interface permite ajustar a densidade, girar, aproximar, pulsar, dispersar, reunir e cortar o volume. A V4 foi conferida no Chrome com WebGL, em Canvas e em larguras móveis simuladas. Para revisar uma atualização, compare as vistas lateral e superior, ative o corte a 50%, gire e restaure a vista.
+
+## Preset visual padrão — 16/12/2026
+Configuração solicitada pelo usuário: 500.000 partículas, tamanho dos pontos 50%, brilho 101%, corte 0%, inclinação 0°, luz seguindo o cursor. Aplicada ao carregamento e a Restaurar padrão. O preset usa a vista lateral existente, sem inclinação lateral. Em dispositivos limitados, o controle adaptativo pode reduzir a densidade; fallback Canvas mantém capacidade segura e movimento reduzido desativa tracking por acessibilidade. Malha e shaders preservados.

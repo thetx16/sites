@@ -77,14 +77,14 @@ if (!document.documentElement.classList.contains('catalog-cover')) {
 <section id="settings" class="panel" hidden aria-label="Ajustes">
  <div class="row"><div><h2>Ajustes</h2><p class="control-subtitle">Personalize sua visualização.</p></div><button class="icon" id="closeTune" aria-label="Fechar ajustes"><svg><use href="#i-close"/></svg></button></div><div class="control-group"><span class="control-kicker">Aparência</span>
  <label for="amount">Partículas<output id="amountVal"></output></label><input type="range" min="50000" max="500000" step="10000" value="500000" id="amount">
- <label for="size">Tamanho dos pontos<output id="sizeVal"></output></label><input type="range" min="50" max="190" value="100" id="size">
- <label for="glow">Brilho<output id="glowVal"></output></label><input type="range" min="20" max="170" value="100" id="glow">
+ <label for="size">Tamanho dos pontos<output id="sizeVal"></output></label><input type="range" min="50" max="190" value="50" id="size">
+ <label for="glow">Brilho<output id="glowVal"></output></label><input type="range" min="20" max="170" value="101" id="glow">
  </div><div class="control-group"><span class="control-kicker">Exploração 3D</span><label for="slice">Profundidade do corte<output id="sliceVal"></output></label><input type="range" min="0" max="90" value="0" id="slice">
- <label for="tilt">Inclinação<output id="tiltVal"></output></label><input type="range" min="-180" max="180" value="-3" id="tilt">
+ <label for="tilt">Inclinação<output id="tiltVal"></output></label><input type="range" min="-180" max="180" value="0" id="tilt">
  </div><div class="control-group light-group"><label class="tracking" for="track"><span>Luz segue o cursor<small>Iluminação interativa</small></span><input type="checkbox" id="track" role="switch" checked></label></div>
  <button id="defaults">Restaurar padrão</button>
 </section>
-<div id="cutbar" class="panel" hidden><label for="section">Corte<output id="sectionVal">50%</output></label><input type="range" min="0" max="90" value="50" id="section"></div>
+<div id="cutbar" class="panel" hidden><label for="section">Corte<output id="sectionVal">50%</output></label><input type="range" min="0" max="90" value="0" id="section"></div>
 <dialog id="about" class="panel">
  <div class="row"><h2>Sobre o modelo</h2><button id="closeInfo" class="icon" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></div>
  <p>A nuvem completa reúne 330 mil pontos na superfície e 170 mil no interior. O corte revela o volume estimado entre os lobos. Gire o cérebro para ver o preenchimento por outros ângulos.</p>
@@ -95,6 +95,6 @@ if (!document.documentElement.classList.contains('catalog-cover')) {
 </dialog>
 <div id="error" role="alert" hidden></div>
 </main>
-<script src="renderer.js"></script><script src="app.js?v=controls5"></script>
+<script src="renderer.js"></script><script src="app.js?v=default6"></script>
 </body>
 </html>

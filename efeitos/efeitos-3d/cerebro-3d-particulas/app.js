@@ -4,7 +4,8 @@ const rad=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=x=>(x%360+54
 const compact=matchMedia('(max-width:785px),(max-aspect-ratio:4/5)'),wideShort=matchMedia('(max-height:645px) and (orientation:landscape)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedia('(pointer:coarse)');
 let canvas=$('brain'),data,draw,soft=false,raf=0,ready=false;
-const views={lateral:[-94,13,-3],frente:[0,21,0],superior:[0,90,0],posterior:[180,11,0]};
+const defaults=Object.freeze({amount:500000,size:50,glow:101,tilt:0,slice:0,track:true});
+const views={lateral:[-94,13,defaults.tilt],frente:[0,21,0],superior:[0,90,0],posterior:[180,11,0]};
 const viewButtons=[...document.querySelectorAll('[data-view]')],pointers=new Map();
 let pose=[...views.lateral],angles=[...pose],zoom=1,mag=1,dx=0,dy=0,mx=0,my=0,
    lx=0,ly=0,spinning=false,pulsing=false,scattered=false,spread=0,cut=0,section=0,
@@ -60,7 +61,7 @@ function panel(value){
  $('settings').hidden=!value;$('tune').setAttribute('aria-expanded',String(value));$('cutbar').hidden=value||!cut;
 }
 function reset(all){
- if(all){manual=false;$('amount').value=capacity;$('glow').value=$('size').value=100;$('track').checked=!reduced.matches}
+ if(all){manual=false;$('amount').value=Math.min(defaults.amount,capacity);$('glow').value=defaults.glow;$('size').value=defaults.size;$('track').checked=defaults.track&&!reduced.matches}
  turn('lateral');setCut(0);setSpread(false);setPulse(false);mx=my=0;dirty=true;
 }
 function controls(){
@@ -156,7 +157,7 @@ function fail(error){
  $('error').textContent='O modelo 3D não carregou. Recarregue a página para tentar novamente.';$('error').hidden=false;console.error(error)
 }
 async function init(){
- controls();$('track').checked=!reduced.matches;values();
+ controls();$('amount').value=defaults.amount;$('size').value=defaults.size;$('glow').value=defaults.glow;$('tilt').value=defaults.tilt;$('track').checked=defaults.track&&!reduced.matches;setCut(defaults.slice);values();
  const res=await fetch('cortex.bin');
  if(!res.ok)throw Error('Sem modelo');
  data=unpack(await res.arrayBuffer());
@@ -165,7 +166,7 @@ async function init(){
    if(!gl)throw Error('Sem WebGL');
    draw=gpu(canvas,gl,data);gestures();
    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!soft)fallback()});
-   capacity=touch.matches?250000:500000;if(!manual)$('amount').value=capacity;
+   capacity=defaults.amount;if(!manual)$('amount').value=capacity;
  }catch(err){console.warn(err);fallback()}
  ready=true;last=performance.now();values();resize();
  window.addEventListener('resize',resize);
