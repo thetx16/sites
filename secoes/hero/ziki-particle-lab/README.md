@@ -75,3 +75,6 @@ Malha, esqueleto, pesos, cores e amostragem de superfície da V2 preservados. O 
 - https://github.com/PabloMesquida/three-procedural-locomotion — referência futura de apoio/IK de pés.
 ### Validação realizada
 Sintaxe JS e Chromium headless: antecipação, conclusão e interrupção/reversão de postura, piscada e retorno, salto e fim da ação, início/cancelamento da história. Zero erros JS. WebGL2 indisponível no ambiente; testes no Canvas com projeção 3D. Testes de aparência em GPU real e demais ações/mobile não concluídos. V2 arquivada em index-v2.html.
+
+## Retrospectiva e novo pipeline
+A avaliação visual do usuário rejeitou a anatomia aproximada da V2 e o resultado da V3. A publicação existente permanece experimental. A nova produção deverá seguir `skills/tf-character-3d-motion-hub/SKILL.md` e `inteligencia/estudos/character-3d-motion-hub.md` na raiz do repositório. Etapa 02 bloqueada: reconstrução multiview em motor especializado ainda não executada; novo GLB não gerado. Não avançar para animação antes de aprovar o novo sólido.
