@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "p-e42d8f91",
+  "status": "publicado",
+  "nivel": "estrutural",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "concluidoEm": "2026-12-16",
+  "atualizadoEm": "2026-12-16",
+  "publicadoEm": "2026-12-16",
+  "referencias": [],
+  "padroes": [
+    {
+      "id": "navegacao-compartilhada",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "formulario-mailto",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "foto",
+    "webp",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-16",
+      "tipo": "publicacao"
+    }
+  ]
+}
