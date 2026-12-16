@@ -12,3 +12,6 @@ Conferir carregamento WebGL, fidelidade do desenho, movimento da cabeça e junç
 
 ## Refinamento V1 — tracking e entrada
 Desenho SVG, mapa de profundidade, segmentação da cabeça e densidade originais preservados. Tracking exponencial de 7 para 11 s⁻¹, yaw máximo 0,62 rad, pitch assimétrico de 0,32 rad para cima e 0,42 rad para baixo, sensibilidade 1,24× horizontal e 1,15× vertical; iluminação suavizada separadamente. Entrada de 2,5 s com dispersão inicial em anel de raio variável e opacidade progressiva; SVG oculto desde o CSS inicial, exibido somente em fallback ou sem JS. Canvas revelado após a primeira chamada de desenho. Precisões dos varyings GLSL explicitamente iguais nos dois shaders. Revisão estática; testar visual e interações em navegador com GPU.
+
+## Refinamento da montagem — nuvem espacial
+Substituição do anel por distribuição determinística independente em X/Y da viewport e Z entre -2,4 e 1,5. Origem calculada inversamente à projeção perspectiva para preencher a tela em qualquer proporção. Cada ponto recebe atraso de até 28% do tempo, easing quintic e desvio curvo que zera nas extremidades. Duração 3,2 s e fade-in progressivo. A posição final, o desenho, a densidade e o tracking permanecem intactos; reduced-motion mantém formação instantânea. Sem teste visual em GPU nesta etapa.
