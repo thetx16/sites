@@ -678,47 +678,9 @@
         "densidade-adaptativa",
         "reduced-motion",
         "fallback",
-        "3d-procedural",
-        "pose-interpolation",
-        "facial-animation",
-        "interactive-hit-regions"
+        "2.5d"
       ],
-      "notes": "V4: nuvem volumétrica procedural de 160 mil partículas, poses em pé/sentado interpoladas, sorriso com dentes e língua, tracking da cabeça e giro oblíquo. Reconstrução estilizada; validação visual WebGL em aparelhos reais pendente."
-    },
-    {
-      "id": "ziki-particle-lab",
-      "title": "ZIKI — Particle Playground",
-      "category": "secoes/hero",
-      "path": "secoes/hero/ziki-particle-lab",
-      "preview": "/secoes/hero/ziki-particle-lab/",
-      "entry": "index.html",
-      "stack": "HTML, CSS, JavaScript, Three.js r170 / WebGL, GLB",
-      "status": "existente",
-      "projectStatus": "em-construcao",
-      "tags": [
-        "avatar-particulas",
-        "point-cloud",
-        "character-states",
-        "mouse-tracking",
-        "expressions",
-        "poses",
-        "fallback",
-        "webgl",
-        "rigging",
-        "skinning",
-        "3d",
-        "orbit-camera",
-        "skeletal-animation",
-        "motion-hub",
-        "storytelling",
-        "keyframe-curves",
-        "secondary-motion",
-        "glb",
-        "surface-sampling",
-        "anatomy-review",
-        "solid-viewer"
-      ],
-      "notes": "V5: escultura volumétrica procedural refinada, 160.889 vértices e 321.678 triângulos; inspeção sólida 360°, partículas amostradas na superfície e prévia estática. GLB reproduzido no GitHub Actions com hash idêntico ao original. Sem rigging ou expressões V5; V3 arquivada. Aprovação anatômica e teste em GPU real pendentes."
+      "notes": "V1 original restaurada byte a byte do commit 0b429341ed833e1a5d14b41f2277252b98e0e571. Desenho frontal 2D convertido em nuvem volumétrica 2.5D, cabeça e orelhas acompanham o cursor, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, luz e montagem em anel. Sem poses/rigging das versões posteriores. Em construção até validação."
     },
     {
       "id": "romano",
