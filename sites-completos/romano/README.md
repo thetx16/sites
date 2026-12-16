@@ -31,3 +31,6 @@ Cinco trechos transcritos das capturas fornecidas pelo cliente em `Avaliações 
 
 ## V4.9 — Avaliações
 Removido o box de nota agregada e os botões de consulta. Mantidos os cinco depoimentos do acervo, estrelas, autores, data e atribuição com link ao Google Maps. O endpoint permanece inativo; script de consulta não carregado na LP. Nenhuma outra seção alterada.
+
+## V4.11 — Conversão sem distrações
+Mantido o chevron SVG fornecido pelo cliente nos 12 CTAs (inclusive obrigado). Removidos os links de galeria externa, Google Maps e localização; telefone e atribuição Google permanecem como texto. Somente CTAs WhatsApp são links externos. Navegação e política de privacidade internas preservadas. Cinco avaliações mantidas.
