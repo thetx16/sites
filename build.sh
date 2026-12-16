@@ -122,6 +122,9 @@ for file in ZIKI-V5-Solido.glb ZIKI-V5-Preview.jpg ZIKI-V5-Auditoria.json; do cp
 # Publish neural particle lab V1.
 mkdir -p portfolio/efeitos/efeitos-3d/cerebro-3d-particulas
 cp efeitos/efeitos-3d/cerebro-3d-particulas/index.html portfolio/efeitos/efeitos-3d/cerebro-3d-particulas/
+# Cache the pinned CC BY 4.0 source mesh in static output when the download is available.
+brain_dest="portfolio/efeitos/efeitos-3d/cerebro-3d-particulas/brain.glb"
+if curl -fsSL --max-time 45 --retry 1 "https://raw.githubusercontent.com/organui/brain-3d/e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb" -o "$brain_dest.tmp" && printf '%s  %s\n' '1e8d62f8579c195a85cf81790cd74b7d1d158e182f418767668089e209f0c478' "$brain_dest.tmp" | sha256sum -c -; then mv "$brain_dest.tmp" "$brain_dest"; else rm -f "$brain_dest.tmp"; echo 'Brain mesh cache unavailable; pinned runtime URLs retained.'; fi
 
 node biblioteca/update-dates.cjs
 

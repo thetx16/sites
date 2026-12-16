@@ -1,9 +1,8 @@
-# Neural Form — cérebro 3D em partículas V1
-Experiência independente, ilustrativa, não anatômica clínica. Modelo volumétrico procedural (não foto 2.5D nem GLB importado). Implementação original da geometria; reaproveita o runtime WebGL/GLSL da referência interna baly-3d-particulas (commit 124f230a7f44c92a1c6d306f97fcad8ebabfd112, viewer blob b9b3d3f156a64c59fd5cd04184d06a2cb2a27097). Estudo adicional: avatar-particulas/ENGENHARIA-REVERSA.md.
-## Técnica
-- Dois hemisférios paramétricos com fissura longitudinal, campo de sulcos, cerebelo e tronco estilizados; amostras determinísticas XYZ/RGB/normais por diferenças finitas.
-- 330.000 pontos no desktop, 90.000 no mobile como padrão; faixa manual 20.000–330.000, adaptação por tempo de quadro, iluminação direcional, tracking, montagem, dispersão.
-- Três eixos, pan, zoom, presets, toque/teclado; DPR limitado, pausa fora da viewport/aba oculta, prefers-reduced-motion, mensagem de fallback.
-- HTML único, sem APIs, bibliotecas ou assets externos. Não há malha GLB, nem validação médica.
+# Neural Form V2 — malha anatômica em partículas
+V1 procedural rejeitada; preservada no histórico. V2 substitui a forma por malha BodyParts3D 4.0 via OrganUI (GLB original verificado: 5.865.004 bytes, blob 744407ab0488d71b234a41bc26f9ab74eb867b00). Referência visual do usuário orientou hemisférios, giros/sulcos, cerebelo, tronco e vista lateral. Não é reconstrução exata da ilustração nem modelo clínico.
+
+## Origem e licença
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/. Fonte: https://github.com/organui/brain-3d/tree/e2f8c172716d8f4e8db6080b7d23f38fabe3add8 ; https://raw.githubusercontent.com/organui/brain-3d/e2f8c172716d8f4e8db6080b7d23f38fabe3add8/public/models/brain.glb. Modificações: seleção das doze malhas externas, centralização e escala uniforme, amostragem barycêntrica proporcional à área, interpolação de normais e paleta ilustrativa. O modelo original e sua derivação mantêm os avisos de atribuição. SHA-256 do GLB informado no manifesto: 1e8d62f8579c195a85cf81790cd74b7d1d158e182f418767668089e209f0c478.
+
 ## Validação
-Amostragem executada: 330.000 posições, normais e cores finitas. Teste visual/GPU real, FPS, acessibilidade e responsividade em dispositivos ainda pendentes. V1 em validação.
+183108 triângulos não degenerados, 12 estruturas, 330.000 pontos finitos, normais interpoladas. Fonte binária lida e amostragem executada antes do commit. Build tenta hospedar GLB localmente; fallback para URL bruta fixada e CDN. Mantidos controles WebGL BALY V2, densidade adaptativa e reduced-motion. Inspeção visual/GPU e testes em dispositivos pendentes.

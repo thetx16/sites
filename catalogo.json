@@ -799,16 +799,18 @@
         "glsl",
         "mouse-tracking",
         "dynamic-lighting",
-        "modelagem-procedural",
         "rotacao-3-eixos",
-        "densidade-adaptativa"
+        "densidade-adaptativa",
+        "malha-anatomica",
+        "glb",
+        "amostragem-superficie"
       ],
-      "notes": "V1: escultura neural procedural em 3D com hemisférios, sulcos, cerebelo e tronco estilizados. Motor BALY V2 adaptado; 330 mil pontos finitos verificados; validação visual em navegador pendente. Não é modelo clínico.",
+      "notes": "V2: malha externa BodyParts3D/OrganUI (CC BY 4.0), 12 estruturas selecionadas, amostragem de superfície por área e normais interpoladas, 330 mil pontos. Referência visual fornecida para orientar anatomia e vista lateral. Validação numérica executada; validação visual em navegador pendente. V1 preservada no Git.",
       "technicalStudy": {
         "path": "efeitos/efeitos-3d/cerebro-3d-particulas/README.md",
-        "scope": "point-cloud-procedural-cerebro-webgl",
+        "scope": "point-cloud-malha-anatomica-bodyparts3d-webgl",
         "status": "em-validacao",
-        "version": 1
+        "version": 2
       }
     }
   ],
