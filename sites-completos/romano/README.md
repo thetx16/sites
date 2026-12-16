@@ -28,3 +28,6 @@ Integração opt-in, sem scraper, com Place Details (New), endpoint fixo `/api/r
 
 ## V4.8 — prova social disponível sem credenciais
 Cinco trechos transcritos das capturas fornecidas pelo cliente em `Avaliações Google` (03/09/2026), com autores e estrelas preservados; sem retratos nem detalhes clínicos. Identificação explícita da seleção e da data. Link curto fornecido pelo solicitante aplicado ao CTA de consulta. A consulta Places existente continua opt-in, desativada por falta de credenciais; erro preserva os cards estáticos. Referências estudadas: https://github.com/common-repository/wp-reviews-plugin-for-google e https://github.com/GenieTim/wp-google-reviews-plugin; implementação própria, não usa backend Trustindex. Sem nova cobrança ou coleta de leads.
+
+## V4.9 — Avaliações
+Removido o box de nota agregada e os botões de consulta. Mantidos os cinco depoimentos do acervo, estrelas, autores, data e atribuição com link ao Google Maps. O endpoint permanece inativo; script de consulta não carregado na LP. Nenhuma outra seção alterada.
