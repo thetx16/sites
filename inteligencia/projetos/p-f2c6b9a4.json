@@ -63,6 +63,42 @@
     {
       "id": "seo-basico",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seo-local",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "schema-json-ld",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-conversacional",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "open-graph",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canonical",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "robots-txt",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "sitemap-preparado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "ga4-preparado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "consentimento-analytics",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -78,6 +114,10 @@
     {
       "data": "2026-12-15",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-15",
+      "tipo": "integracao"
     }
   ]
 }
