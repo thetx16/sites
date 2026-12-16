@@ -16,3 +16,6 @@ Quatro JPEGs fornecidos pelo banco de fotos da clínica, selecionados visualment
 
 ## V4.3
 Hero original desktop/mobile e gradientes anteriores restaurados. Três cards usam fotos institucionais contextualizadas do banco oficial, não imagens de resultados de tratamentos: retrato profissional, planejamento digital e foto da equipe. Imagens de casos clínicos aguardam autorização expressa do responsável técnico. Copy, galeria institucional e correção de carregamento preservadas.
+
+## V4.5
+Imagem ilustrativa do almoço em família substituída pela revisão aprovada pelo solicitante, com tons naturais e correção visual das mãos. WebP 1440 × 732, 146340 bytes, lazy loading; mantém o recorte 4:3 do card sem alterar layout, copy ou demais imagens.
