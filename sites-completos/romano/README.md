@@ -34,3 +34,6 @@ Removido o box de nota agregada e os botões de consulta. Mantidos os cinco depo
 
 ## V4.11 — Conversão sem distrações
 Mantido o chevron SVG fornecido pelo cliente nos 12 CTAs (inclusive obrigado). Removidos os links de galeria externa, Google Maps e localização; telefone e atribuição Google permanecem como texto. Somente CTAs WhatsApp são links externos. Navegação e política de privacidade internas preservadas. Cinco avaliações mantidas.
+
+## V4.12 — Correção de imagens
+Duas ilustrações didáticas regeneradas em WebP 1120×840, acabamento mais natural; não são fotografias de procedimentos reais e exigem revisão clínica. Comparação fotográfica expandida lateralmente a 1200×900 com continuação do fundo e vestuário pelas bordas; região central redimensionada sem alteração de conteúdo, WebP lossless, pixels centrais conferidos. Não foi utilizada a reconstrução generativa dos rostos. Retrato original mantido, enquadramento square cover com posição superior para preservar a cabeça. Mantidos 12 chevrons SVG, cinco avaliações e somente WhatsApp como destino externo. Copy comercial intacta.
