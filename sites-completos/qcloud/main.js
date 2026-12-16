@@ -185,3 +185,104 @@ function resetMotion(){stopWheel();clearPar();release();for(const st of states.v
 reduce.addEventListener('change',resetMotion);fine.addEventListener('change',resetMotion);
 document.addEventListener('visibilitychange',resetMotion);
 })();
+
+
+/* QCloud: a single accessible lead wizard for all existing contact forms.
+   Native fields and original mailto submit listeners remain untouched.
+   Reference: Trier Wailer, experience-flow.js. */
+(()=>{
+  'use strict';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el};
+  const forms=document.querySelectorAll('main .contact-form');
+  for(const form of forms){
+    const labels=[...form.querySelectorAll(':scope > label')].filter(el=>el.querySelector('input:not([type="hidden"]),select,textarea'));
+    const submit=form.querySelector(':scope > button[type="submit"]');
+    if(labels.length<2||!submit||form.classList.contains('qc-wizard'))continue;
+    const total=labels.length;
+    let index=0,transition=null,resetTimer=0,opening=false;
+    const intro=make('div','qc-wizard-progress');
+    const meta=make('div','qc-wizard-meta');
+    const count=make('span','qc-wizard-count');
+    count.setAttribute('aria-live','polite');
+    const percent=make('span','qc-wizard-percent');
+    const statusIcon=make('span','qc-wizard-spinner');
+    statusIcon.setAttribute('aria-hidden','true');
+    meta.append(count,percent,statusIcon);
+    const rail=make('div','qc-wizard-rail');
+    rail.setAttribute('role','progressbar');rail.setAttribute('aria-label','Progresso do formulário');
+    rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','100');
+    const fill=make('span','qc-wizard-fill');rail.append(fill);intro.append(meta,rail);
+    form.insertBefore(intro,labels[0]);
+    const stage=make('div','qc-wizard-stage');form.insertBefore(stage,labels[0]);
+    const steps=labels.map((label,i)=>{
+      const wrap=make('div','qc-wizard-step');
+      wrap.dataset.step=String(i+1);stage.append(wrap);wrap.append(label);
+      const control=label.querySelector('input:not([type="hidden"]),select,textarea');
+      if(control&&control.type==='tel'){control.inputMode='tel';if(!control.autocomplete)control.autocomplete='tel'}
+      return wrap;
+    });
+    const nav=make('div','qc-wizard-nav');
+    const prev=make('button','qc-wizard-prev','Voltar');prev.type='button';
+    const next=make('button','button qc-wizard-next','Continuar');next.type='button';
+    form.insertBefore(nav,submit);nav.append(prev,next,submit);
+    const message=make('p','qc-wizard-status');message.setAttribute('role','status');
+    nav.after(message);
+    function progress(value){
+      const pct=Math.max(0,Math.min(100,Math.round(value)));
+      count.textContent='Etapa '+(index+1)+' de '+total;percent.textContent=pct+'%';
+      rail.setAttribute('aria-valuenow',String(pct));fill.style.width=pct+'%';
+    }
+    function stopTransition(){
+      if(transition){transition.cancel();transition=null}
+      form.classList.remove('qc-wizard-transition');
+    }
+    function show(to,{focus=true,motion=true}={}){
+      const from=index;index=Math.max(0,Math.min(total-1,to));
+      stopTransition();
+      steps.forEach((step,i)=>{step.hidden=i!==index});
+      prev.hidden=index===0;next.hidden=index===total-1;submit.hidden=index!==total-1;
+      progress(index*100/total);
+      if(focus){
+        const control=steps[index].querySelector('input:not([type="hidden"]),select,textarea');
+        control?.focus({preventScroll:true});
+      }
+      if(motion&&!reduce.matches&&steps[index].animate&&from!==index){
+        form.classList.add('qc-wizard-transition');
+        transition=steps[index].animate([{opacity:.55,transform:'translateX('+(index>from?12:-12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:280,easing:'cubic-bezier(.22,.78,.2,1)',fill:'none'});
+        const current=transition;current.onfinish=()=>{if(transition===current){transition=null;form.classList.remove('qc-wizard-transition')}};
+      }
+    }
+    function validate(i){
+      for(const control of steps[i].querySelectorAll('input,select,textarea')){
+        if(control.type==='hidden'||control.disabled)continue;
+        if(!control.checkValidity()){show(i,{focus:false,motion:false});control.reportValidity();control.focus({preventScroll:true});return false}
+      }return true;
+    }
+    function advance(){if(!opening&&validate(index)&&index<total-1)show(index+1)}
+    prev.addEventListener('click',()=>{if(!opening)show(index-1)});
+    next.addEventListener('click',advance);
+    form.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!e.isComposing&&index<total-1&&e.target.matches('input:not([type="button"]):not([type="submit"])')){
+        e.preventDefault();advance();
+      }
+    });
+    // Capture first: existing mailto listeners run only after the last valid step.
+    form.addEventListener('submit',e=>{
+      if(opening){e.preventDefault();e.stopImmediatePropagation();return}
+      if(index<total-1){e.preventDefault();e.stopImmediatePropagation();advance();return}
+      for(let i=0;i<total;i++){if(!validate(i)){e.preventDefault();e.stopImmediatePropagation();return}}
+      progress(100);opening=true;form.classList.add('qc-wizard-opening');form.setAttribute('aria-busy','true');
+      message.textContent='Abrindo seu aplicativo de e-mail…';
+      clearTimeout(resetTimer);
+      // This is a handoff, not a server-confirmed send. Never claim lead delivery.
+      resetTimer=setTimeout(()=>{opening=false;form.classList.remove('qc-wizard-opening');form.removeAttribute('aria-busy');message.textContent='Finalize o envio no seu aplicativo de e-mail.'},1200);
+    },true);
+    form.addEventListener('input',()=>{if(!opening){message.textContent='';progress(index*100/total)}});
+    form.addEventListener('reset',()=>{clearTimeout(resetTimer);opening=false;form.classList.remove('qc-wizard-opening');form.removeAttribute('aria-busy');message.textContent='';show(0,{focus:false,motion:false})});
+    reduce.addEventListener('change',stopTransition);
+    form.classList.add('qc-wizard');form.noValidate=true;
+    form.closest('.contact-grid')?.classList.add('qc-wizard-layout');
+    show(0,{focus:false,motion:false});
+  }
+})();

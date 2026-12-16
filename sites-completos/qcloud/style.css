@@ -257,3 +257,59 @@ body .copy-table tr{transition:background-color var(--tf-motion-fast) ease}
   body :is(.button,.header-cta,.menu-toggle,.solution-card,.card,.card-mark,.check-grid>li,.steps>li,.nav-menu,.nav-menu a,.mobile-nav a,.desktop-nav>a,.text-link,.home-faq details,.copy-faq details,.home-faq summary,.copy-faq summary,.contact-form input,.contact-form textarea,.contact-form select,.copy-logos img,.home-logos img,.tf-parallax-active){transition:none!important;animation:none!important;translate:none!important;scale:none!important}
   body .tf-cloud-core,body .tf-data-lines{animation:none!important}
 }
+
+
+/* Padrão global de FAQ: título independente da altura das respostas. */
+body.copy-page .copy-section:has(>.shell>.copy-faq){overflow:visible}
+body.copy-page .copy-section>.shell:has(>.copy-faq){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px 64px;align-items:start}
+body.copy-page .copy-section>.shell:has(>.copy-faq)>.section-heading{position:sticky;top:120px;align-self:start;min-width:0;margin:0;grid-column:1;grid-row:1}
+body.copy-page .copy-section>.shell:has(>.copy-faq)>.section-heading h2{margin:0;overflow-wrap:break-word}
+body.copy-page .copy-section>.shell>.copy-faq{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none;margin:0}
+@media(max-width:950px){body.copy-page .copy-section>.shell:has(>.copy-faq){grid-template-columns:minmax(0,1fr);gap:24px}body.copy-page .copy-section>.shell:has(>.copy-faq)>.section-heading{position:static;grid-column:1;grid-row:1}body.copy-page .copy-section>.shell>.copy-faq{grid-column:1;grid-row:2}}
+@media(max-height:440px){body.copy-page .copy-section>.shell:has(>.copy-faq)>.section-heading{position:static}}
+
+/* QCloud — formulário imersivo global; mantém os campos e CTA de cada página. */
+body #contato .contact-grid.qc-wizard-layout{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;gap:34px;max-width:1000px}
+body #contato .qc-wizard-layout>div:first-child{width:100%;max-width:850px;text-align:center}
+body #contato .qc-wizard-layout>div:first-child h2{max-width:22ch;margin:0 auto 18px;text-align:center;font-size:clamp(2rem,4.1vw,3.55rem);line-height:1.08;letter-spacing:-.035em}
+body #contato .qc-wizard-layout>div:first-child p{max-width:65ch;margin-inline:auto;text-align:center}
+body #contato .qc-wizard-layout>div:first-child .check-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));text-align:left;margin:20px 0 0;gap:10px}
+body #contato .contact-form.qc-wizard{width:100%;max-width:710px;min-width:0;background:linear-gradient(160deg,#18232c 0%,#111920 65%);color:#f2f5f7;border:1px solid #35444e;border-radius:24px;padding:clamp(24px,4vw,46px);box-shadow:0 35px 90px -40px #02ddfe48;position:relative}
+body #contato .qc-wizard h3{color:#f2f5f7;font-size:clamp(1.15rem,2.1vw,1.45rem);line-height:1.3;font-weight:600;margin:0 0 24px}
+body .qc-wizard [hidden]{display:none!important}
+body .qc-wizard .qc-wizard-progress{margin:0 0 34px}
+body .qc-wizard-meta{display:flex;align-items:center;gap:9px;margin-bottom:11px;font:600 .82rem/1.4 "Exo 2",Arial,sans-serif;color:#b4c4ce}
+body .qc-wizard-percent{margin-left:auto;color:#7fecfe;font-variant-numeric:tabular-nums}
+body .qc-wizard-spinner{display:block;flex:none;width:15px;height:15px;border:2px solid #42606a;border-top-color:#02ddfe;border-radius:50%;opacity:.65}
+body .qc-wizard-transition .qc-wizard-spinner,body .qc-wizard-opening .qc-wizard-spinner{animation:qc-spinner .65s linear infinite;opacity:1}
+@keyframes qc-spinner{to{transform:rotate(360deg)}}
+body .qc-wizard-rail{height:5px;border-radius:999px;background:#33434d;overflow:hidden}
+body .qc-wizard-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#038c8c,#02ddfe);transition:width .32s cubic-bezier(.22,.78,.2,1)}
+body .qc-wizard-stage{min-height:130px;display:flex;align-items:flex-start;min-width:0}
+body .qc-wizard-step{width:100%;min-width:0}
+body #contato .qc-wizard-step label{display:grid;gap:14px;font:700 clamp(1.3rem,2.7vw,1.9rem)/1.2 "Exo 2",Arial,sans-serif;color:#f2f5f7;margin:0}
+body #contato .qc-wizard-step :is(input,select,textarea){width:100%;min-width:0;min-height:58px;border:1px solid #52636e;background:#0b1117;color:#f2f5f7;border-radius:12px;padding:14px 16px;font-size:1rem;color-scheme:dark;box-shadow:none}
+body #contato .qc-wizard-step :is(input,select,textarea):focus{outline:0;border-color:#02ddfe;box-shadow:0 0 0 3px #02ddfe25}
+body #contato .qc-wizard-step select option{background:#151e26;color:#f2f5f7}
+body #contato .qc-wizard-nav{display:flex;align-items:stretch;gap:12px;margin:6px 0 0}
+body #contato .qc-wizard-nav .button{margin:0;flex:1;width:auto;min-width:0;justify-content:space-between;text-align:left;gap:10px;padding:6px 7px 6px 22px;min-height:54px;border-radius:999px;white-space:normal}
+body #contato .qc-wizard-nav .button:after{content:"";display:block;width:40px;height:40px;flex:none;border-radius:50%;background:#0b0d10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2302ddfe' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/19px no-repeat;transition:transform .25s}
+body #contato .qc-wizard-nav .button:is(:hover,:focus-visible):after{transform:rotate(-35deg)}
+body #contato .qc-wizard-prev{border:1px solid #657680;background:transparent;color:#f2f5f7;border-radius:999px;padding:12px 20px;min-height:54px;font:600 .96rem "Exo 2",Arial,sans-serif;transition:background-color .2s,border-color .2s}
+body #contato .qc-wizard-prev:is(:hover,:focus-visible){background:#25343e;color:#fff;border-color:#7fecfe}
+body #contato .qc-wizard-status{min-height:1.2em;margin:12px 0 0;font-size:.85rem;color:#7fecfe;line-height:1.4}
+body #contato .qc-wizard .form-note{color:#b4c4ce;font-size:.77rem;line-height:1.45;margin:10px 0 0}
+body #contato .qc-wizard .form-note a{color:#7fecfe;text-underline-offset:3px}
+body #contato .qc-wizard .form-note a:hover{color:#d9faff}
+body #contato .qc-wizard-opening .qc-wizard-nav{pointer-events:none}
+@media(max-width:650px){
+  body #contato .contact-grid.qc-wizard-layout{gap:25px}
+  body #contato .contact-form.qc-wizard{padding:24px 18px;border-radius:18px}
+  body .qc-wizard .qc-wizard-progress{margin-bottom:27px}
+  body .qc-wizard-stage{min-height:118px}
+  body #contato .qc-wizard-nav{gap:8px}
+  body #contato .qc-wizard-prev{padding:10px 15px}
+  body #contato .qc-wizard-nav .button{padding-left:15px;font-size:.9rem}
+  body #contato .qc-wizard-nav .button:after{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){body .qc-wizard-spinner,body .qc-wizard-fill,body .qc-wizard-nav .button:after,body .qc-wizard-prev{animation:none!important;transition:none!important}}
