@@ -184,7 +184,7 @@ const vs=`
 precision highp float;
 attribute vec3 position,normal,meta;
 uniform mat3 model;
-uniform vec2 resolution,pointer;
+uniform vec2 resolution,pointer,frameOffset;
 uniform float scale,dpr,assembly,zoom;
 uniform mediump float time;
 uniform mediump int mode;
@@ -198,7 +198,7 @@ void main(){
  if(mode>=3){
    vec3 v=model*p,n=normalize(model*normal);
    float f=7.8/(7.8-v.z);
-   gl_Position=vec4(v.xy*scale*zoom*f*2./resolution,.25-.20*v.z,1.);
+   gl_Position=vec4((v.xy*scale*zoom*f+frameOffset)*2./resolution,.25-.20*v.z,1.);
    vec3 L=normalize(vec3(-.65,1.4,1.1)+vec3(pointer*.65,0.));
    float lam=max(dot(n,L),0.);
    float rim=pow(1.-abs(n.z),2.);
@@ -225,7 +225,7 @@ void main(){
  p=p*.70+vec3(0.,.83,0.);
  vec3 v=model*p,n=normalize(model*normal);
  float f=7.8/(7.8-v.z);
- gl_Position=vec4(v.xy*scale*zoom*f*2./resolution,.25-.20*v.z,1.);
+ gl_Position=vec4((v.xy*scale*zoom*f+frameOffset)*2./resolution,.25-.20*v.z,1.);
  vec3 light=normalize(vec3(-.7,1.1,1.35)+vec3(pointer*1.1,0.));
  float lit=max(0.,dot(n,light));
  float rim=pow(1.-abs(n.z),2.);
@@ -307,14 +307,19 @@ function drawPart(i,mode,count,primitive){
 
 /* Keep the original model size inside an overscanned framebuffer.
    Project a conservative scene box to protect every orientation from clipping. */
-function fitScene(m,w,h,preferred,pixel){
- let ex=0,ey=0;
- for(const x of [-2.10,2.10])for(const y of [-1.39,2.25])for(const z of [-1.43,1.43]){
+
+function fitScene(m,w,h,preferred,pixel,assem){
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ const spread=(1-assem)*.8;
+ const boxes=[[-2.10,2.10,-1.39,-.04,-1.43,1.43],[-1.39-spread,1.39+spread,.19-spread,1.82+spread,-.75-spread,.75+spread]];
+ for(const [xl,xh,yl,yh,zl,zh] of boxes)for(const x of [xl,xh])for(const y of [yl,yh])for(const z of [zl,zh]){
    const vx=m[0]*x+m[3]*y+m[6]*z,vy=m[1]*x+m[4]*y+m[7]*z,vz=m[2]*x+m[5]*y+m[8]*z;
-   const f=7.8/(7.8-vz);
-   ex=Math.max(ex,Math.abs(vx*f));ey=Math.max(ey,Math.abs(vy*f));
+   const f=7.8/(7.8-vz),px=vx*f,py=vy*f;
+   minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);
  }
- return Math.max(1,Math.min(preferred,(w*.5-12*pixel)/Math.max(ex,.01),(h*.5-12*pixel)/Math.max(ey,.01)));
+ const margin=Math.max(16*pixel,Math.min(w,h)*.045);
+ const scale=Math.max(1,Math.min(preferred,(w-2*margin)/Math.max(maxX-minX,.01),(h-2*margin)/Math.max(maxY-minY,.01)));
+ return [scale,-(minX+maxX)*scale*.5,-(minY+maxY)*scale*.5];
 }
 
 function draw(){
@@ -325,7 +330,7 @@ function draw(){
  const pose=matrix(yaw,pitch);gl.uniformMatrix3fv(uniforms.model,false,pose);
  gl.uniform2f(uniforms.resolution,width,height);
  gl.uniform2f(uniforms.pointer,lightX,lightY);
- const preferred=Math.min(stage.clientWidth*dpr/5.15,stage.clientHeight*dpr/3.85);gl.uniform1f(uniforms.scale,fitScene(pose,width,height,preferred,dpr));
+ const assembly=reduce.matches?1:Math.min(1,elapsed/2.15);const preferred=Math.min(width/4.45,height/3.6);const framing=fitScene(pose,width,height,preferred,dpr,assembly);gl.uniform1f(uniforms.scale,framing[0]);gl.uniform2f(uniforms.frameOffset,framing[1],framing[2]);
  gl.uniform1f(uniforms.zoom,zoom);gl.uniform1f(uniforms.dpr,dpr);
  gl.uniform1f(uniforms.time,t);gl.uniform1f(uniforms.assembly,reduce.matches?1:Math.min(1,elapsed/2.15));
  drawPart(3,3,data.infrastructure.mesh.length/9,gl.TRIANGLES);
@@ -380,7 +385,7 @@ function init(){
    const a=shader(gl.VERTEX_SHADER,vs),b=shader(gl.FRAGMENT_SHADER,fs);program=gl.createProgram();gl.attachShader(program,a);gl.attachShader(program,b);
    ['position','normal','meta'].forEach((s,i)=>gl.bindAttribLocation(program,i,s));gl.linkProgram(program);gl.deleteShader(a);gl.deleteShader(b);
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-   ['model','resolution','pointer','scale','dpr','time','assembly','zoom','mode'].forEach(s=>uniforms[s]=gl.getUniformLocation(program,s));
+   ['model','resolution','pointer','frameOffset','scale','dpr','time','assembly','zoom','mode'].forEach(s=>uniforms[s]=gl.getUniformLocation(program,s));
    baseDensity=compact.matches?36000:100000;density=baseDensity;data=makeCloud(baseDensity);data.infrastructure=makeInfrastructure();
    buffers=[buffer(data.particles),buffer(data.lineData),buffer(data.nodeData),buffer(data.infrastructure.mesh),buffer(data.infrastructure.lines),buffer(data.infrastructure.packets)];
    ready=true;controls();

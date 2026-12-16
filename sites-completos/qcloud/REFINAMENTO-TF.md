@@ -26,3 +26,6 @@ Direção C escolhida pelo usuário: nuvem volumétrica em partículas acima de 
 
 ## Cloud híbrido — V3
 Removido botão/modal de exploração. Canvas transparente com overscan de 50% horizontal e 70% vertical no desktop (adaptado à viewport mobile), dimensionamento da projeção pela área original, proteção de enquadramento por limites 3D projetados e chips acima do canvas. Mouse tracking e arraste mantidos; copy e demais seções preservadas. Sintaxe e enquadramento matemático verificados em 1440 orientações/formatos; inspeção visual no navegador pendente.
+
+## Revisão de feedback visual — 16/12/2026
+Correção dos CTAs internos: contraste e quebra de linha, cards sem overflow e rótulos de categorias realocados para os cards corretos. Guia de migração da Home convertido em timeline vertical com introdução sticky no desktop; listas de etapas internas adotam o mesmo padrão com linha contínua e destaque conforme scroll. Sem novos textos promocionais. Hero híbrida V4: canvas enquadrado dentro da área disponível, projeção centralizada e margem de segurança calculada por pose, sem overscan lateral; chips permanecem em camada superior. Sintaxe JS e 3276 combinações de enquadramento validadas matematicamente; renderização visual no navegador ainda não conferida.

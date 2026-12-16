@@ -184,7 +184,7 @@ if('IntersectionObserver' in window){
   const revealSelector=[
     '.section-heading','.home-block.section > .shell > h2','.home-block.section > .shell > p',
     '.copy-section > .shell > p','.home-split > div:first-child','.tf-portal-copy',
-    '.card-grid > .card','.check-grid > li','.home-checks > li','.steps > li',
+    '.card-grid > .card','.check-grid > li','.home-checks > li',
     '.home-logos > img','.copy-logos > img','.solution-grid > .solution-card',
     '.home-faq > details','.copy-faq > details','.copy-table-wrap','.copy-portal',
     '.contact-grid > div:first-child','.contact-form','.legal-layout section',
@@ -392,4 +392,26 @@ document.addEventListener('visibilitychange',resetMotion);
     form.closest('.contact-grid')?.classList.add('qc-wizard-layout');
     show(0,{focus:false,motion:false});
   }
+})();
+
+
+/* Timeline progress follows the viewport, never hides content. */
+(()=>{
+ const lists=[...document.querySelectorAll('main .home-steps,main .copy-steps')];if(!lists.length)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ let frame=0;
+ const update=()=>{
+   frame=0;
+   for(const list of lists){
+     const rect=list.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;
+     const items=[...list.children].filter(el=>el.tagName==='LI');if(!items.length)continue;
+     let active=0;const cursor=innerHeight*.61;
+     items.forEach((el,i)=>{if(el.getBoundingClientRect().top<cursor)active=i});
+     items.forEach((el,i)=>{el.classList.toggle('qc-step-seen',i<=active);el.classList.toggle('qc-step-current',i===active)});
+   }
+ };
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);if(!reduce.matches&&e.target.animate)e.target.animate([{opacity:.65,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:420,easing:'cubic-bezier(.22,.78,.2,1)'})}queue()},{threshold:.15});lists.forEach(l=>[...l.children].forEach(el=>io.observe(el)))}
+ queue();
 })();
