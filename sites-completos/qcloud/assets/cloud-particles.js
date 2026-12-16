@@ -277,12 +277,11 @@ void main(){
 let gl=null,program=null,buffers=[],uniforms={},data=null,raf=0,ready=false,failed=false,visible=false;
 let width=0,height=0,dpr=1,density=0,baseDensity=0,t=0,elapsed=0,last=0,frameAvg=16,checkAt=0;
 let mx=0,my=0,lightX=0,lightY=0,yaw=-.57,pitch=.30,goalYaw=-.57,goalPitch=.30,zoom=1,goalZoom=1,drag=null,manual=false;
-let modal=null,modalHome=null,modalOpen=false,explore=null,sceneObserver=null;
+let sceneObserver=null;
 function fail(){
   failed=true;ready=false;cancelAnimationFrame(raf);raf=0;
   stage.classList.remove('qc-cloud-live');
-  if(explore)explore.hidden=true;
-  if(modal?.open)modal.close();
+
 }
 function shader(type,src){
  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -305,15 +304,28 @@ function drawPart(i,mode,count,primitive){
  for(let a=0;a<3;a++){gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,a*12)}
  gl.uniform1i(uniforms.mode,mode);gl.drawArrays(primitive,0,count);
 }
+
+/* Keep the original model size inside an overscanned framebuffer.
+   Project a conservative scene box to protect every orientation from clipping. */
+function fitScene(m,w,h,preferred,pixel){
+ let ex=0,ey=0;
+ for(const x of [-2.10,2.10])for(const y of [-1.39,2.25])for(const z of [-1.43,1.43]){
+   const vx=m[0]*x+m[3]*y+m[6]*z,vy=m[1]*x+m[4]*y+m[7]*z,vz=m[2]*x+m[5]*y+m[8]*z;
+   const f=7.8/(7.8-vz);
+   ex=Math.max(ex,Math.abs(vx*f));ey=Math.max(ey,Math.abs(vy*f));
+ }
+ return Math.max(1,Math.min(preferred,(w*.5-12*pixel)/Math.max(ex,.01),(h*.5-12*pixel)/Math.max(ey,.01)));
+}
+
 function draw(){
  if(!width||!height||!gl||gl.isContextLost())return false;
  gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.enable(gl.BLEND);
  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
- gl.uniformMatrix3fv(uniforms.model,false,matrix(yaw,pitch));
+ const pose=matrix(yaw,pitch);gl.uniformMatrix3fv(uniforms.model,false,pose);
  gl.uniform2f(uniforms.resolution,width,height);
  gl.uniform2f(uniforms.pointer,lightX,lightY);
- gl.uniform1f(uniforms.scale,Math.min(width/5.15,height/3.85));
+ const preferred=Math.min(stage.clientWidth*dpr/5.15,stage.clientHeight*dpr/3.85);gl.uniform1f(uniforms.scale,fitScene(pose,width,height,preferred,dpr));
  gl.uniform1f(uniforms.zoom,zoom);gl.uniform1f(uniforms.dpr,dpr);
  gl.uniform1f(uniforms.time,t);gl.uniform1f(uniforms.assembly,reduce.matches?1:Math.min(1,elapsed/2.15));
  drawPart(3,3,data.infrastructure.mesh.length/9,gl.TRIANGLES);
@@ -324,7 +336,7 @@ function draw(){
  drawPart(4,4,data.infrastructure.lines.length/9,gl.LINES);drawPart(5,5,data.infrastructure.packets.length/9,gl.POINTS);
  gl.depthMask(true);gl.disable(gl.BLEND);return true;
 }
-function active(){return ready&&!failed&&!document.hidden&&(visible||modalOpen)}
+function active(){return ready&&!failed&&!document.hidden&&visible}
 function frame(now){
  raf=0;if(!active())return;
  const dt=last?clamp((now-last)/1000,.001,.05):.016;last=now;
@@ -337,7 +349,7 @@ function frame(now){
    lightX+=(mx-lightX)*a;lightY+=(my-lightY)*a;
    if(elapsed>3&&t-checkAt>2.1){checkAt=t;if(frameAvg>25)density=Math.max(compact.matches?16000:30000,Math.floor(density*.8/1000)*1000);else if(frameAvg<18.4)density=Math.min(baseDensity,density+4000)}
  }else{elapsed=2.15;t=0;yaw=goalYaw;pitch=goalPitch;zoom=goalZoom;lightX=mx;lightY=my}
- if(draw()&&!stage.classList.contains('qc-cloud-live')){stage.classList.add('qc-cloud-live');if(explore)explore.hidden=false}
+ if(draw()&&!stage.classList.contains('qc-cloud-live'))stage.classList.add('qc-cloud-live');
  if(!reduce.matches)raf=requestAnimationFrame(frame);
 }
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
@@ -351,29 +363,15 @@ function pointer(e){
  start();
 }
 function controls(){
- explore=stage.querySelector('.qc-cloud-explore');
- hero.addEventListener('pointermove',e=>{if(modalOpen||drag||e.pointerType==='touch'||reduce.matches)return;const b=hero.getBoundingClientRect();mx=clamp((e.clientX-b.left)/Math.max(1,b.width)*2-1,-1,1);my=clamp(1-(e.clientY-b.top)/Math.max(1,b.height)*2,-1,1);start()},{passive:true});
- hero.addEventListener('pointerleave',()=>{if(!modalOpen&&!drag&&!manual){mx=my=0;start()}},{passive:true});
- canvas.addEventListener('pointerdown',e=>{if(e.button!==0||(!modalOpen&&e.pointerType==='touch'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};manual=true;canvas.setPointerCapture(e.pointerId);canvas.classList.add('qc-dragging')});
+ hero.addEventListener('pointermove',e=>{if(drag||e.pointerType==='touch'||reduce.matches)return;const b=hero.getBoundingClientRect();mx=clamp((e.clientX-b.left)/Math.max(1,b.width)*2-1,-1,1);my=clamp(1-(e.clientY-b.top)/Math.max(1,b.height)*2,-1,1);start()},{passive:true});
+ hero.addEventListener('pointerleave',()=>{if(!drag&&!manual){mx=my=0;start()}},{passive:true});
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0||e.pointerType==='touch')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};manual=true;canvas.setPointerCapture(e.pointerId);canvas.classList.add('qc-dragging')});
  canvas.addEventListener('pointermove',pointer,{passive:true});
- function end(e){if(drag&&drag.id===e.pointerId){drag=null;canvas.classList.remove('qc-dragging');if(!modalOpen){manual=false;mx=my=0}start()}}
+ function end(e){if(drag&&drag.id===e.pointerId){drag=null;canvas.classList.remove('qc-dragging');manual=false;mx=my=0;start()}}
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,end);
- canvas.addEventListener('pointerleave',()=>{if(!drag&&!modalOpen){mx=my=0;start()}},{passive:true});
- if(!explore||typeof HTMLDialogElement==='undefined'||!('showModal' in HTMLDialogElement.prototype)){explore=null;return;}
- modal=document.createElement('dialog');modal.className='qc-cloud-dialog';modal.setAttribute('aria-label','Exploração da nuvem 3D');
- modal.innerHTML='<div class="qc-cloud-modal-head"><strong>QCloud 3D</strong><button type="button" data-cloud-close aria-label="Fechar visualização">×</button></div><div class="qc-cloud-modal-view"></div><div class="qc-cloud-modal-controls"><button type="button" data-cloud-action="left" aria-label="Girar à esquerda">←</button><button type="button" data-cloud-action="right" aria-label="Girar à direita">→</button><button type="button" data-cloud-action="out" aria-label="Diminuir zoom">−</button><button type="button" data-cloud-action="in" aria-label="Aumentar zoom">+</button><button type="button" data-cloud-action="reset">Restaurar</button></div>';
- document.body.append(modal);modalHome=document.createComment('cloud-canvas');canvas.before(modalHome);
- explore.addEventListener('click',()=>{
-   if(failed)return;modalOpen=true;manual=true;modal.querySelector('.qc-cloud-modal-view').append(canvas);modal.showModal();resize();start();
- });
- modal.querySelector('[data-cloud-close]').addEventListener('click',()=>modal.close());
- modal.addEventListener('close',()=>{modalOpen=false;modalHome.after(canvas);reset();resize();explore.focus({preventScroll:true})});
- modal.addEventListener('click',e=>{const b=e.target.closest('[data-cloud-action]');if(!b)return;manual=true;
-   const k=b.dataset.cloudAction;if(k==='left')goalYaw-=.3;if(k==='right')goalYaw+=.3;if(k==='in')goalZoom=clamp(goalZoom*1.16,.65,1.65);if(k==='out')goalZoom=clamp(goalZoom/1.16,.65,1.65);if(k==='reset')reset();start()
- });
- modal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual=true;goalYaw+=(e.key==='ArrowRight'?.25:-.25);start()}});
- canvas.addEventListener('wheel',e=>{if(!modalOpen)return;e.preventDefault();goalZoom=clamp(goalZoom*Math.exp(-e.deltaY*.001),.65,1.65);start()},{passive:false});
+ canvas.addEventListener('pointerleave',()=>{if(!drag){mx=my=0;start()}},{passive:true});
 }
+
 function init(){
  if(ready||failed)return;
  try{
@@ -394,7 +392,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
 document.addEventListener('visibilitychange',()=>{document.hidden?stop():start()});
 reduce.addEventListener('change',()=>{stop();reset();start()});
 if('IntersectionObserver' in window){
- sceneObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){if(!ready&&!failed){if('requestIdleCallback' in window)requestIdleCallback(init,{timeout:450});else setTimeout(init,0)}else start()}else if(!modalOpen)stop()},{rootMargin:'100px'});
+ sceneObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){if(!ready&&!failed){if('requestIdleCallback' in window)requestIdleCallback(init,{timeout:450});else setTimeout(init,0)}else start()}else stop()},{rootMargin:'100px'});
  sceneObserver.observe(stage);
 }else{visible=true;setTimeout(init,0)}
 })();

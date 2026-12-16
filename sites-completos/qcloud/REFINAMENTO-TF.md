@@ -23,3 +23,6 @@ Referências técnicas consultadas: Neural Form V4 (renderer.js, app.js; matriz 
 
 ## Cloud 3D híbrido — V2
 Direção C escolhida pelo usuário: nuvem volumétrica em partículas acima de infraestrutura sólida procedural. Três racks com chassis, unidades, LEDs e ventilação; plataforma multicamada chanfrada, processador central, circuitos e trilhas com pacotes luminosos animados em 3D. Mesmo renderizador WebGL local, iluminação, montagem, modal e fallback da V1. Geometria sólida de 2940 triângulos, 110 segmentos e 1248 amostras de fluxo; dados finitos e sintaxe JS validados. A composição é conceitual, não representa uma topologia verificada. Copy, links e demais páginas preservados. Renderização e desempenho em navegador real ainda não validados.
+
+## Cloud híbrido — V3
+Removido botão/modal de exploração. Canvas transparente com overscan de 50% horizontal e 70% vertical no desktop (adaptado à viewport mobile), dimensionamento da projeção pela área original, proteção de enquadramento por limites 3D projetados e chips acima do canvas. Mouse tracking e arraste mantidos; copy e demais seções preservadas. Sintaxe e enquadramento matemático verificados em 1440 orientações/formatos; inspeção visual no navegador pendente.
