@@ -742,12 +742,12 @@
         "formulario",
         "webp"
       ],
-      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex. V4.1: entrada estável, sem animação tardia na hero nem alteração de opacidade nos reveals; fontes pré-carregadas sem troca tardia. V4.2: quatro fotografias institucionais locais; hero, retrato e galeria atualizados, copy preservada.",
-      "updatedTree": "c0c62ca4752a62ef26894006689df0ba7a394b72",
+      "notes": "V4 aprovada. Desenvolvimento front-end concluído, sem automações ou captação real por decisão do solicitante. Galeria oficial sob demanda com fallback, avaliação pública consultada em 15/12/2026, rascunho de privacidade, localização, formulários demonstrativos com redirecionamento para obrigado e noindex. V4.1: entrada estável, sem animação tardia na hero nem alteração de opacidade nos reveals; fontes pré-carregadas sem troca tardia. V4.2: quatro fotografias institucionais locais; hero, retrato e galeria atualizados, copy preservada. V4.3: hero original restaurada e fotografias oficiais de contexto nos três cards.",
+      "updatedTree": "01afc105bdd942a47e7ccc9c2c17875a5c1124f9",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/romano.md",
-        "sourceTree": "c0c62ca4752a62ef26894006689df0ba7a394b72",
-        "sourceCommit": "5f580b796dcbe38f86596ffd45e692e131fe2d99",
+        "sourceTree": "01afc105bdd942a47e7ccc9c2c17875a5c1124f9",
+        "sourceCommit": "c168e7396ae0d1a1354f3783156e7cb8cfff3a1a",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
