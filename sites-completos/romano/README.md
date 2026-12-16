@@ -22,3 +22,6 @@ Imagem ilustrativa do almoço em família substituída pela revisão aprovada pe
 
 ## V4.6
 Terceiro card atualizado por solicitação explícita do solicitante: caso de protocolo do acervo, versão ampliada não generativa, WebP 1600×1600, sem reconstrução dos dentes e sem recorte da comparação. Os outros cards e a copy permanecem inalterados. A autorização documental do paciente e a validação do responsável técnico não foram verificadas nesta etapa; a biblioteca continua demonstrativa.
+
+## V4.7 — Google Maps reviews
+Integração opt-in, sem scraper, com Place Details (New), endpoint fixo `/api/romano-reviews/`, atribuição e link de origem, sem persistência dos resultados. O perfil da V4 é identificado pelo Place ID anteriormente utilizado; o link curto fornecido não foi resolvido no ambiente de consulta. Para ativar, o responsável configura `ROMANO_GOOGLE_PLACES_API_KEY` e `ROMANO_GOOGLE_REVIEWS_ENABLED=true` na Vercel após habilitar Places API (New), billing, restringir a chave à API, estabelecer quotas e proteção contra abuso. Até lá o endpoint retorna 503 e a seção mantém o link existente. Sem cobrança ativada. A consulta ocorre somente mediante clique.
