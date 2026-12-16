@@ -56,3 +56,6 @@ Recuperados cinco WebP originais de gefersongilas-debug/ouze, commit 9f99dbb74d1
 
 ## V33 — restaurar banners originais nas duas variantes
 Hero desktop hero-noite.webp e mobile hero-mobile.webp, enquadramento, degradê e legenda originais V31 restaurados. A retoma JS V27 original (alternância Dia/Noite com dia-mobile.webp e hero-dia.webp); B permanece sem seletor, conforme copy. Nova copy e restante de ambas as páginas preservados byte a byte. Preloads restaurados. CSS mantém apenas adaptações de tipografia e CTAs necessárias à nova copy, sem sobrepor geometria da imagem original. Conferência estática, sem render em navegador.
+
+## V34 — somente versão A
+Por solicitação do usuário, a variante B foi removida das rotas públicas e do build. A permanece exatamente como V33: banner original desktop/mobile, copy atualizada exclusivamente na hero, layout e conteúdo das demais seções preservados. Entrega incremental para o cliente contém apenas lp02/index.html e lp02/css/site-copy-a33.css; HTML fora da hero e da referência de CSS idêntico ao repositório do cliente, JS e imagens existentes preservados. Validação estática dos caminhos absolutos /lp02/; formulário demonstrativo permanece como antes.

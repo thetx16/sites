@@ -133,6 +133,3 @@ mkdir -p portfolio/lp-trasfouse
 cp lp-trasfouse/index.html portfolio/lp-trasfouse/
 for item in assets css js; do cp -R "lp-trasfouse/$item" portfolio/lp-trasfouse/; done
 
-# OUZE B — copy validation, shared runtime assets.
-mkdir -p portfolio/lp-trasfouse/b
-cp lp-trasfouse/b/index.html portfolio/lp-trasfouse/b/
