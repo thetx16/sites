@@ -2,8 +2,8 @@
 
 - ID: romano
 - Referência de modelagem: fastnet (árvore 2ddae4a4023de66635d358665eb6c7988fb167ec).
-- Árvore analisada: c21a9d41bf623165baa8b2837ff128177f69d814
-- Commit de origem: 63ffcd79614adc2d5360803544600481bd3fb929
+- Árvore analisada: c0c62ca4752a62ef26894006689df0ba7a394b72
+- Commit de origem: 5f580b796dcbe38f86596ffd45e692e131fe2d99
 - Prévia: /sites-completos/romano/
 - Perfil: dinâmico leve, HTML/CSS/JS nativos.
 
@@ -35,3 +35,6 @@ Galeria externa sob demanda com tratamento de erro, nota pública com data de co
 
 ## V4.1 — Correção de estabilidade visual
 Hero estática desde a primeira renderização, reveal por deslocamento sem opacidade após primeira rolagem, font-display optional com preload, fundo de carregamento e versão de cache CSS/JS. Validação visual em navegador ainda necessária; não foram medidos CLS ou LCP.
+
+## V4.2 — Acervo institucional
+Hero com fotografia vertical da equipe enquadrada à direita no desktop e no topo no mobile, retrato profissional e galeria de recepção e fachada. Quatro JPEGs locais, preload de hero e lazy loading nas demais; sem conteúdo de casos clínicos. Mantida a correção de entrada estável. Copy preservada.
