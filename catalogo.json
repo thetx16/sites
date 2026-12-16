@@ -794,7 +794,8 @@
       "legacyPreview": "/qcloud/",
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
-      "status": "prévia",
+      "status": "existente",
+      "projectStatus": "em-construcao",
       "tags": [
         "cloud",
         "qcloud",
