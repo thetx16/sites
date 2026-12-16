@@ -19,3 +19,6 @@ Data: 2026-12-15. Natureza: retrospectiva de protótipos e especificação do pi
 
 ## Próxima ação
 Aplicar a skill skills/tf-character-3d-motion-hub/SKILL.md, concluir etapa 02 em serviço ou GPU compatível e obter GLB sólido. Só então validar geometria e decidir escultura/retopologia. O site atual permanece experimental, sem alteração por este estudo.
+
+## Implementação Colab — 15/12/2026
+A alternativa de notebook passou de proposta a código registrado em `skills/tf-character-3d-motion-hub/colab/hunyuan3d-2mv.ipynb` (commit e079930ebe2cf5f0922e536c59cd947e18c35064). Estrutura JSON e recursos declarados conferidos por leitura de volta. Teste local isolado de topologia sobre cubo GLB sintético: fechado, 12 triângulos, sem bordas abertas/não manifold. Inferência CUDA, instalação completa, textura e validação anatômica do ZIKI permanecem pendentes. O site e as estatísticas de padrões de projetos publicados não foram alterados por esta entrega de infraestrutura. Próxima ação: executar no Colab com GPU compatível e trazer GLB, auditoria e prévia sólida.
