@@ -4,3 +4,6 @@ Referência Fastnet (`fastnet`, árvore `2ddae4a4023de66635d358665eb6c7988fb167e
 
 ## Preparação comercial — V3.1
 Localização conferida no site institucional e contato preservado conforme solicitação anterior. Horário de sexta-feira divergente entre materiais: não inserido até confirmação. Link de política institucional localizado, conteúdo indisponível na consulta: pendente de validação. Formulários permanecem demonstrativos; produção exige endpoint autorizado, contrato de campos e resposta, tratamento de falhas e teste de recebimento com equipe responsável. Não expor segredos em código público. Não ativar indexação ou transmissão de dados na biblioteca.
+
+## V4 — Escopo de desenvolvimento concluído
+V4 aprovada: galeria oficial sob demanda com fallback, nota pública consultada em 15/12/2026, rascunho de privacidade em rota própria. Por decisão do solicitante, CRM, n8n, webhook, rastreamento e automações estão fora do escopo. Formulários demonstrativos validam os campos e redirecionam localmente para obrigado/; não armazenam nem transmitem dados. Biblioteca mantém noindex. Site concluído como entrega front-end, não como operação de captação. Horário de sexta-feira omitido, fotos externas sujeitas a disponibilidade e política identificada como rascunho.
