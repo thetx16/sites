@@ -7,3 +7,6 @@ Localização conferida no site institucional e contato preservado conforme soli
 
 ## V4 — Escopo de desenvolvimento concluído
 V4 aprovada: galeria oficial sob demanda com fallback, nota pública consultada em 15/12/2026, rascunho de privacidade em rota própria. Por decisão do solicitante, CRM, n8n, webhook, rastreamento e automações estão fora do escopo. Formulários demonstrativos validam os campos e redirecionam localmente para obrigado/; não armazenam nem transmitem dados. Biblioteca mantém noindex. Site concluído como entrega front-end, não como operação de captação. Horário de sexta-feira omitido, fotos externas sujeitas a disponibilidade e política identificada como rascunho.
+
+## V4.1 — Estabilidade no carregamento
+Removida a animação tardia de entrada da hero. Reveals abaixo da dobra só após scroll e sem variação de opacidade. Fontes locais pré-carregadas com font-display optional para evitar troca tardia; em conexão muito lenta pode permanecer a fonte de fallback até nova visita. Fundo de carregamento coerente, imagem prioritária e versionamento dos arquivos CSS/JS. Formulários, conteúdo, assets e demais interações preservados.
