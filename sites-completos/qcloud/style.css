@@ -216,3 +216,44 @@ body :is(.section:not(.home-block),.not-found) .solution-card:active{background:
 /* Componentes editoriais da revisão de copy QCloud */
 .copy-section .shell>p{max-width:79ch;color:#c4d0d7;font-size:1.07rem;margin-bottom:20px}.copy-section .section-heading{margin-bottom:26px}.copy-section .card-grid{margin:24px 0}.copy-section .card .check-grid{grid-template-columns:1fr;gap:8px;margin:14px 0}.copy-section .card .check-grid li{padding:10px 12px 10px 34px;background:#0b0d102c}.copy-section .card .check-grid li:before{left:12px}.copy-section .card .button{white-space:normal}.copy-subcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:stretch}.copy-subcard{display:flex;flex-direction:column;gap:8px}.copy-subcard .section-action{margin-top:auto;padding-top:12px}.copy-minor-heading{margin:24px 0 14px;color:#7fecfe}.copy-price{font-weight:700;color:#7fecfe!important}.copy-actions{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}.copy-table-wrap{overflow-x:auto;max-width:100%;margin:24px 0;border:1px solid #30414a;border-radius:14px}.copy-table{width:100%;border-collapse:collapse;min-width:540px;line-height:1.5;color:#cfd9df;background:#15181d}.copy-table th,.copy-table td{border-bottom:1px solid #303640;text-align:left;vertical-align:top;padding:17px 19px;font-size:.96rem}.copy-table th{color:#f2f5f7;font-weight:600;background:#1a2830}.copy-table tr:last-child td,.copy-table tr:last-child th{border-bottom:0}.copy-table td:last-child{min-width:160px}.copy-faq{max-width:940px;margin:18px 0}.copy-faq details{background:#151e26;border:1px solid #283a44;border-radius:12px;padding:0 20px;margin:10px 0;color:#f2f5f7}.copy-faq details[open]{border-color:#02ddfe60}.copy-faq summary{padding:18px 0;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;font:600 1.06rem/1.4 "Exo 2",Arial,sans-serif}.copy-faq summary::-webkit-details-marker{display:none}.copy-faq summary:after{content:"+";font-size:1.5rem;color:#02ddfe}.copy-faq details[open] summary:after{content:"−"}.copy-faq p{color:#b4c1cb;margin:0 0 18px}.copy-quote{font-family:"Exo 2",Arial,sans-serif;font-size:1.1rem;margin:18px 0;border-left:3px solid #02ddfe;padding:12px 18px}.copy-logos{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;padding:22px;border-radius:12px;margin:22px 0}.copy-logos img{max-width:105px;max-height:55px;object-fit:contain}.copy-portal{margin:24px 0;max-width:800px}.copy-portal img{width:100%;border:1px solid #30414a;border-radius:15px}.copy-review small{font-size:.72em;display:inline-block;border:1px solid #a27320;color:#352300;background:#ffdc87;border-radius:5px;padding:2px 6px;line-height:1.4;margin:3px 0 3px 4px;vertical-align:middle}.footer-pending{display:block;font-size:.84rem;margin-bottom:8px}.copy-page .contact-grid>div .check-grid{grid-template-columns:1fr}.copy-page .contact-grid>div .check-grid li{background:#15181d;color:#e6edf0;border-color:#30414a}.copy-contact select{width:100%}.copy-page .steps{grid-template-columns:repeat(var(--step-count,4),minmax(0,1fr))}.copy-page .legal-layout .check-grid{grid-template-columns:1fr}.copy-page .campaign-cta{margin-left:auto}.copy-differentials{margin-top:16px;margin-bottom:0;font-weight:600}.copy-page .hero-media>img{object-fit:contain}.copy-page .stats>div{min-width:0}.copy-page .stats strong{overflow-wrap:anywhere}
 @media(max-width:950px){.copy-page .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.copy-page .steps,.copy-section .card-grid{grid-template-columns:1fr}.copy-table th,.copy-table td{padding:12px}.copy-faq details{padding:0 14px}.copy-page .stats{grid-template-columns:1fr}.copy-logos{justify-content:center;gap:18px}.copy-logos img{max-width:78px}.copy-page .campaign-cta{font-size:.78rem;padding:8px 12px;min-height:42px}.copy-page .site-header .brand img{max-width:140px}.copy-review small{margin-left:0}}
+
+
+/* QCloud motion system — no hidden-on-load content or color overrides. */
+:root{--tf-motion-ease:cubic-bezier(.22,.78,.2,1);--tf-motion-fast:180ms;--tf-motion-ui:280ms}
+html{scroll-behavior:smooth;scroll-padding-top:108px}
+.tf-qcloud-home{scroll-margin-top:0}
+#main [id]{scroll-margin-top:12px}
+.tf-parallax-active{translate:var(--tf-par-x,0px) var(--tf-par-y,0px);transition:translate 160ms cubic-bezier(.2,.65,.3,1)}
+body .button,body .header-cta,body .menu-toggle,body .solution-card{transition:background-color var(--tf-motion-fast) ease,color var(--tf-motion-fast) ease,border-color var(--tf-motion-fast) ease,transform var(--tf-motion-ui) var(--tf-motion-ease),box-shadow var(--tf-motion-ui) var(--tf-motion-ease)}
+body :is(.button,.header-cta,.menu-toggle,.solution-card,.text-link,.nav-group>button).tf-pressed{scale:.975}
+body .text-link{transition:color var(--tf-motion-fast) ease,text-decoration-color var(--tf-motion-fast) ease,scale var(--tf-motion-fast) ease}
+body .card,body .check-grid>li,body .steps>li{transition:transform var(--tf-motion-ui) var(--tf-motion-ease),border-color var(--tf-motion-fast) ease,box-shadow var(--tf-motion-ui) var(--tf-motion-ease),background-color var(--tf-motion-fast) ease}
+body .card-mark{transition:transform var(--tf-motion-ui) var(--tf-motion-ease)}
+body .home-faq details,body .copy-faq details{transition:border-color var(--tf-motion-fast) ease,background-color var(--tf-motion-fast) ease}
+body .home-faq summary,body .copy-faq summary{transition:color var(--tf-motion-fast) ease}
+body .home-faq summary:after,body .copy-faq summary:after{transition:transform var(--tf-motion-ui) var(--tf-motion-ease),color var(--tf-motion-fast) ease}
+body .copy-faq details[open] summary:after{transform:rotate(180deg)}
+body .nav-group .chev{transition:transform var(--tf-motion-fast) var(--tf-motion-ease)}
+body .nav-group.open .chev,body .nav-group:focus-within .chev{transform:rotate(225deg);margin-top:4px}
+body .nav-menu a,body .mobile-nav a,body .desktop-nav>a{transition:color var(--tf-motion-fast) ease,background-color var(--tf-motion-fast) ease}
+body .nav-menu{transform-origin:top left}
+body .contact-form :is(input,textarea,select){transition:border-color var(--tf-motion-fast) ease,box-shadow var(--tf-motion-fast) ease}
+body .copy-table tr{transition:background-color var(--tf-motion-fast) ease}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body .card:has(a[href]):hover .card-mark{transform:translateY(-2px)}
+  body .card:has(a[href]):focus-within{border-color:#02ddfe}
+  body .section:not(.home-block) .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -24px #02ddfe40}
+  body .home-faq summary:hover,body .copy-faq summary:hover{color:#7fecfe}
+  body .nav-group:hover .nav-menu,body .nav-group.open .nav-menu,body .nav-group:focus-within .nav-menu{animation:tf-menu-enter 190ms var(--tf-motion-ease) both}
+  body .copy-table tr:hover td{background:#1a262e}
+  body .copy-logos img,body .home-logos img{transition:transform var(--tf-motion-ui) var(--tf-motion-ease),opacity var(--tf-motion-ui) ease}
+  body .copy-logos img:hover,body .home-logos img:hover{transform:translateY(-3px);opacity:1}
+  body .section:not(.home-block) .check-grid>li:hover{border-color:#038c8c;transform:translateY(-1px)}
+}
+@keyframes tf-menu-enter{from{opacity:.65;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media(max-width:950px){html{scroll-padding-top:100px}.tf-parallax-active{translate:none;transition:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body :is(.button,.header-cta,.menu-toggle,.solution-card,.card,.card-mark,.check-grid>li,.steps>li,.nav-menu,.nav-menu a,.mobile-nav a,.desktop-nav>a,.text-link,.home-faq details,.copy-faq details,.home-faq summary,.copy-faq summary,.contact-form input,.contact-form textarea,.contact-form select,.copy-logos img,.home-logos img,.tf-parallax-active){transition:none!important;animation:none!important;translate:none!important;scale:none!important}
+  body .tf-cloud-core,body .tf-data-lines{animation:none!important}
+}
