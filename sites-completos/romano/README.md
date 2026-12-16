@@ -19,3 +19,6 @@ Hero original desktop/mobile e gradientes anteriores restaurados. Três cards us
 
 ## V4.5
 Imagem ilustrativa do almoço em família substituída pela revisão aprovada pelo solicitante, com tons naturais e correção visual das mãos. WebP 1440 × 732, 146340 bytes, lazy loading; mantém o recorte 4:3 do card sem alterar layout, copy ou demais imagens.
+
+## V4.6
+Terceiro card atualizado por solicitação explícita do solicitante: caso de protocolo do acervo, versão ampliada não generativa, WebP 1600×1600, sem reconstrução dos dentes e sem recorte da comparação. Os outros cards e a copy permanecem inalterados. A autorização documental do paciente e a validação do responsável técnico não foram verificadas nesta etapa; a biblioteca continua demonstrativa.
