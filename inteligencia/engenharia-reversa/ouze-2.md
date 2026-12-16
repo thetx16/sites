@@ -2,8 +2,8 @@
 
 - ID: `ouze-2` — LP11, variação V2 (pacote V8), finalizada conforme confirmação do usuário.
 - Fonte: `sites-completos/ouze-2/`
-- Commit de origem: `069fc1a90978710ba5e14d9672d62ef86a4b07bd`
-- Árvore: `c184cbddcc46184d9f00884555a3e12cb8b93929`
+- Commit de origem: `7251ac971461771aa2d89985d55a9aa9faada6ec`
+- Árvore: `b7dc075d6091c0c71b385aabdcb7cf0437d41feb`
 - Prévia: https://sites-five-opal.vercel.app/sites-completos/ouze-2/
 - Referência estrutural: Fastnet. Efeitos selecionados: Trier Wailer, New Moblly CTA, Cards Holofote e OUZE.
 
@@ -91,3 +91,6 @@ CTA de orçamento do cabeçalho oculto até 900px, mantendo modo dia/noite, menu
 A: somente hero alterada, título, subtítulo, dois CTAs, linha de prova e faixa de segmentos conforme arquivo; foto noturna Pompéia existente no portfólio, tema Dia/Noite permanece sem trocar esta foto. Todo o HTML após hero preservado byte a byte. CSS apenas escopado na hero, preload ajustado. B: ordem das 13 seções do documento (menu + 12 seções), sem narrativa de quatro estados, sem preço mínimo fora do formulário, sem modo Dia/Noite ou WhatsApp flutuante; quatro cards de segmentos, desenho vetorial movido ao projeto 3D, comparador arrastável Maranatha com os arquivos originais de projeto 3D e obra entregue do repositório do cliente, sete obras com fotos do repositório do cliente, seis serviços com CTA, diferenciais, processo, três slots de depoimentos pendentes, formulário demonstrativo em duas etapas com unidades condicional, sete FAQs, fechamento e rodapé. Pendências editoriais explícitas; nenhuma prova ou garantia inventada. Não cria páginas por anúncio nesta revisão. B sem envio real, confirmação prevista registrada no template. Prévia noindex. Validação estática: JS parseável, IDs únicos, âncoras válidas, 12 sections; visual e PSI não medidos.
 
 Recuperados cinco WebP originais de gefersongilas-debug/ouze, commit 9f99dbb74d1ff5013ca2445eeaefcb65e852ffd3, com hashes conferidos. O par Maranatha já constava do comparador na página principal do cliente; adaptação com range nativo. Autorização de uso comercial, confirmação de métricas, garantia, prazo, cobrança do 3D e depoimentos permanecem pendentes. Não houve modificação no repositório do cliente.
+
+## V33 — restaurar banners originais nas duas variantes
+Hero desktop hero-noite.webp e mobile hero-mobile.webp, enquadramento, degradê e legenda originais V31 restaurados. A retoma JS V27 original (alternância Dia/Noite com dia-mobile.webp e hero-dia.webp); B permanece sem seletor, conforme copy. Nova copy e restante de ambas as páginas preservados byte a byte. Preloads restaurados. CSS mantém apenas adaptações de tipografia e CTAs necessárias à nova copy, sem sobrepor geometria da imagem original. Conferência estática, sem render em navegador.
