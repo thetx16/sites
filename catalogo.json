@@ -780,6 +780,36 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "cerebro-3d-particulas",
+      "title": "Neural Form — Cérebro 3D em partículas",
+      "category": "efeitos/efeitos-3d",
+      "path": "efeitos/efeitos-3d/cerebro-3d-particulas",
+      "preview": "/efeitos/efeitos-3d/cerebro-3d-particulas/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, WebGL e GLSL",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "3d",
+        "particulas",
+        "point-cloud",
+        "webgl",
+        "glsl",
+        "mouse-tracking",
+        "dynamic-lighting",
+        "modelagem-procedural",
+        "rotacao-3-eixos",
+        "densidade-adaptativa"
+      ],
+      "notes": "V1: escultura neural procedural em 3D com hemisférios, sulcos, cerebelo e tronco estilizados. Motor BALY V2 adaptado; 330 mil pontos finitos verificados; validação visual em navegador pendente. Não é modelo clínico.",
+      "technicalStudy": {
+        "path": "efeitos/efeitos-3d/cerebro-3d-particulas/README.md",
+        "scope": "point-cloud-procedural-cerebro-webgl",
+        "status": "em-validacao",
+        "version": 1
+      }
     }
   ],
   "categories": [
