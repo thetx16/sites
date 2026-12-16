@@ -645,15 +645,18 @@
         "pan",
         "zoom",
         "amostragem-superficie",
-        "densidade-adaptativa"
+        "densidade-adaptativa",
+        "silhouette-particle-assembly",
+        "low-discrepancy-sampling",
+        "interactive-control-panel"
       ],
-      "notes": "Piloto conceitual V1 inspirado em avatar-particulas. Geometria procedural de revolução e textura aproximada de quatro fotografias; 66 mil pontos XYZ/normais/RGB. Tracking, giro, iluminação, montagem e dispersão implementados; sem morph entre objetos. Dimensões estimadas, validação visual e WebGL em hardware real pendentes. V2: amostragem real do GLB em até 330 mil pontos, rotação livre horizontal/vertical/lateral, deslocamento e zoom, controle de densidade e pontos, presets de vistas, interação por mouse e toque. Ainda em validação.",
+      "notes": "V3: malha GLB original aproximada preservada; até 500 mil amostras de superfície de baixa discrepância com interpolação de normais quando disponíveis e textura bilinear. Montagem pela silhueta volumétrica expandida, 2,25 s, sem anel. Controles agrupados com modos de arraste, zoom, brilho, sliders personalizados e reset. Densidade inicial desktop 330k/mobile 120k, adaptativa. Validação visual GPU pendente; proporções e rótulo ainda estimados.",
       "sourcePath": "secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md",
       "technicalStudy": {
         "path": "efeitos/efeitos-3d/baly-3d-particulas/README.md",
         "scope": "piloto-modelagem-procedural-textura-fotografica-point-cloud-webgl",
         "status": "em-validacao",
-        "version": 2
+        "version": 3
       }
     },
     {
@@ -773,7 +776,7 @@
         "oclusao-ambiente",
         "canvas"
       ],
-      "notes": "V4 com até 500 mil partículas, rotação livre, zoom, pulso, dispersão e corte interativo. A superfície usa 12 estruturas de BodyParts3D via OrganUI (CC BY 4.0). O volume central é estimado. Inclui alternativa em Canvas.",
+      "notes": "V4 com até 500 mil partículas, rotação livre, zoom, pulso, dispersão e corte interativo. A superfície usa 12 estruturas de BodyParts3D via OrganUI (CC BY 4.0). O volume central é estimado. Inclui alternativa em Canvas. Painel de ajustes refinado: sliders com preenchimento dinâmico, valores visíveis, agrupamento e switch de luz; modelo original preservado.",
       "technicalStudy": {
         "path": "efeitos/efeitos-3d/cerebro-3d-particulas/README.md",
         "scope": "point-cloud-volumetrica-bodyparts3d-webgl-canvas",

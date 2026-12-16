@@ -45,14 +45,15 @@ function setPulse(v){pulsing=v;$('pulse').setAttribute('aria-pressed',String(v))
 function setCut(val){
  cut=Number(val);$('slice').value=cut;$('section').value=cut;
  $('cut').setAttribute('aria-pressed',String(cut>0));$('cutbar').hidden=!cut||!$('settings').hidden;
- $('sectionVal').value=cut+'%';$('sliceVal').value=cut+'%';
+ $('sectionVal').value=cut+'%';$('sliceVal').value=cut+'%';paintRange($('slice'));paintRange($('section'));
  if(cut&&scattered)setSpread(false);start();
 }
+function paintRange(el){el.style.setProperty('--fill',((Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100)+'%')}
 function values(){
  for(const key of ['size','glow','tilt','amount']){
   const x=Number($(key).value);$(key+'Val').value=key==='amount'?fmt(x):x+(key==='tilt'?'°':'%');
  }
- if(data)$('count').textContent=fmt(+$('amount').value)+' pontos';
+ for(const key of ['amount','size','glow','slice','tilt','section'])paintRange($(key));$('sliceVal').value=cut+'%';$('sectionVal').value=cut+'%';if(data)$('count').textContent=fmt(+$('amount').value)+' pontos';
  start();
 }
 function panel(value){
@@ -155,7 +156,7 @@ function fail(error){
  $('error').textContent='O modelo 3D não carregou. Recarregue a página para tentar novamente.';$('error').hidden=false;console.error(error)
 }
 async function init(){
- controls();$('track').checked=!reduced.matches;
+ controls();$('track').checked=!reduced.matches;values();
  const res=await fetch('cortex.bin');
  if(!res.ok)throw Error('Sem modelo');
  data=unpack(await res.arrayBuffer());
