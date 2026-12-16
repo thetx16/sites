@@ -128,3 +128,87 @@ body:not(.tf-qcloud-home) .section:not(.home-block) .card{background:linear-grad
 body:not(.tf-qcloud-home) .button:not(.button-ghost):not(.button-outline){border-radius:999px;padding-inline:24px}
 body:not(.tf-qcloud-home) .hero-media>img{box-shadow:0 30px 80px -38px #02ddfe55}
 body:not(.tf-qcloud-home) .contact-form{border-radius:20px}
+
+
+/* QCloud — sistema de estados interativos.
+   Cor de fundo e texto são resolvidas pelo mesmo conjunto de tokens,
+   inclusive hover, foco, active e visited. As regras de layout da Home ficam intactas. */
+:root{
+  --cta-bg:#02ddfe;--cta-fg:#0b0d10;--cta-hover:#7fecfe;--cta-active:#00b9d4;
+  --cta-dark-bg:#0b0d10;--cta-dark-fg:#ffffff;--cta-dark-hover:#25343e;--cta-dark-active:#101b23;
+  --cta-link-light:#026f6f;--cta-link-light-hover:#024f50;
+  --cta-link-dark:#7fecfe;--cta-link-dark-hover:#d9faff;
+}
+body .button{
+  --button-bg:var(--cta-bg);--button-fg:var(--cta-fg);--button-border:var(--cta-bg);
+  --button-hover-bg:var(--cta-hover);--button-hover-fg:var(--cta-fg);--button-hover-border:var(--cta-hover);
+  --button-active-bg:var(--cta-active);--button-active-fg:var(--cta-fg);--button-active-border:var(--cta-active);
+  background:var(--button-bg);color:var(--button-fg);border-color:var(--button-border);
+  text-decoration:none;border-radius:999px;transition:background-color .18s,color .18s,border-color .18s,transform .18s;
+}
+body .button:visited{color:var(--button-fg)}
+/* Inverse is intentional only on the light cyan Portal section. FAQ remains primary. */
+body.tf-qcloud-home #portal .button{
+  --button-bg:var(--cta-dark-bg);--button-fg:var(--cta-dark-fg);--button-border:var(--cta-dark-bg);
+  --button-hover-bg:var(--cta-dark-hover);--button-hover-fg:var(--cta-dark-fg);--button-hover-border:var(--cta-dark-hover);
+  --button-active-bg:var(--cta-dark-active);--button-active-fg:var(--cta-dark-fg);--button-active-border:var(--cta-dark-active);
+}
+body .button.button-ghost{
+  --button-bg:transparent;--button-fg:#ffffff;--button-border:#a9b1ba;
+  --button-hover-bg:#25343e;--button-hover-fg:#ffffff;--button-hover-border:#7fecfe;
+  --button-active-bg:#18262f;--button-active-fg:#ffffff;--button-active-border:#7fecfe;
+}
+body .button.button-outline{
+  --button-bg:transparent;--button-fg:var(--cta-link-light);--button-border:var(--cta-link-light);
+  --button-hover-bg:#e3fbff;--button-hover-fg:var(--cta-link-light-hover);--button-hover-border:var(--cta-link-light-hover);
+  --button-active-bg:#bfeef0;--button-active-fg:var(--cta-link-light-hover);--button-active-border:var(--cta-link-light-hover);
+}
+body :is(.section:not(.home-block),.not-found,.hero,.contact-section,.legal-hero) .button.button-outline{
+  --button-fg:var(--cta-link-dark);--button-border:var(--cta-link-dark);
+  --button-hover-bg:#25343e;--button-hover-fg:var(--cta-link-dark-hover);--button-hover-border:var(--cta-link-dark-hover);
+  --button-active-bg:#18262f;--button-active-fg:var(--cta-link-dark-hover);--button-active-border:var(--cta-link-dark-hover);
+}
+body .contact-form .button.button-outline{
+  --button-fg:var(--cta-link-light);--button-border:var(--cta-link-light);
+  --button-hover-bg:#e3fbff;--button-hover-fg:var(--cta-link-light-hover);--button-hover-border:var(--cta-link-light-hover);
+  --button-active-bg:#bfeef0;--button-active-fg:var(--cta-link-light-hover);--button-active-border:var(--cta-link-light-hover);
+}
+/* Shared state selectors also outrank the previous contextual hover rules. */
+body :is(.home-block,.section:not(.home-block),.not-found,.hero,.contact-section,.legal-hero) .button:is(:hover,:focus-visible),
+body .button:is(:hover,:focus-visible){
+  background:var(--button-hover-bg);color:var(--button-hover-fg);border-color:var(--button-hover-border);
+}
+body.tf-qcloud-home #portal .button:is(:hover,:focus-visible){
+  background:var(--button-hover-bg);color:var(--button-hover-fg);border-color:var(--button-hover-border);
+}
+body :is(.home-block,.section:not(.home-block),.not-found,.hero,.contact-section,.legal-hero) .button:active,
+body .button:active,body.tf-qcloud-home #portal .button:active{
+  background:var(--button-active-bg);color:var(--button-active-fg);border-color:var(--button-active-border);transform:none;
+}
+body .button:is(:disabled,[aria-disabled="true"]){
+  background:#d4dbe1;color:#47515b;border-color:#d4dbe1;cursor:not-allowed;transform:none;
+}
+body .tf-qcloud-home .button:focus-visible,
+body :is(.button,.header-cta,.menu-toggle,.solution-card,.text-link):focus-visible{
+  outline:2px solid #ffffff;outline-offset:3px;box-shadow:0 0 0 7px #0b0d10;
+}
+/* The dark CTA has a contrasting cyan arrow disc; primary keeps its original dark disc. */
+body.tf-qcloud-home #portal .button:after{
+  background-color:#155561;
+}
+body .header-cta,body .header-cta:visited{background:transparent;color:#7fecfe;border-color:#7fecfe}
+body .header-cta:is(:hover,:focus-visible){background:#7fecfe;color:#0b0d10;border-color:#7fecfe}
+body .header-cta:active{background:#00b9d4;color:#0b0d10;border-color:#00b9d4}
+body .menu-toggle{color:#f2f5f7;border-color:#84939f}
+body .menu-toggle:is(:hover,:focus-visible){background:#25343e;color:#ffffff;border-color:#7fecfe}
+body .menu-toggle:active{background:#18262f;color:#ffffff}
+body a.text-link,body a.text-link:visited{color:var(--cta-link-light)}
+body a.text-link:is(:hover,:focus-visible){color:var(--cta-link-light-hover);text-decoration:underline}
+body :is(.section:not(.home-block),.not-found,.hero,.contact-section,#solucoes) a.text-link,
+body :is(.section:not(.home-block),.not-found,.hero,.contact-section,#solucoes) a.text-link:visited{color:var(--cta-link-dark)}
+body :is(.section:not(.home-block),.not-found,.hero,.contact-section,#solucoes) a.text-link:is(:hover,:focus-visible){color:var(--cta-link-dark-hover);text-decoration:underline}
+body .solution-card:is(:hover,:focus-visible){border-color:#038c8c}
+body :is(.section:not(.home-block),.not-found) .solution-card:is(:hover,:focus-visible){background:#25343e;color:#ffffff;border-color:#7fecfe}
+body :is(.section:not(.home-block),.not-found) .solution-card:active{background:#18262f;color:#ffffff}
+@media(hover:none),(pointer:coarse){body .button:hover,body .solution-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body .button,body .header-cta,body .solution-card{transition:none!important;transform:none!important}}
