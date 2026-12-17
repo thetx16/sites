@@ -93,6 +93,10 @@ mkdir -p portfolio/gigante-hidrotec
 cp "$src/gigante-hidrotec/index.html" portfolio/gigante-hidrotec/
 cp -R "$src/gigante-hidrotec/assets" portfolio/gigante-hidrotec/
 
+# Publish TF CRM V02 (demonstration runtime only).
+mkdir -p portfolio/tf-crm
+cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos
