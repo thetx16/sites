@@ -822,10 +822,13 @@
         "configurador",
         "mobiliario",
         "cronograma",
-        "interatividade"
+        "interatividade",
+        "mapa-mental",
+        "insumos",
+        "criterios-de-aceite"
       ],
-      "updatedTree": "f7d1445394282135d0300054a3208623831c5d92",
-      "notes": "Planejamento de quatro entregas semanais para a evolução do Studio 3D. V11 de publicação."
+      "updatedTree": "4937a4c347176a24019bde53188dcf869db1efda",
+      "notes": "V12: guia de implementação de quatro entregas semanais, mapa mental interativo, fichas de insumos e critérios de aceite."
     }
   ],
   "categories": [

@@ -1,5 +1,5 @@
 # New Moblly — Playbook de execução
 
-Versão V11 de publicação, material de apresentação do planejamento de evolução do configurador. HTML, CSS e JavaScript estáticos, WebP local e favicon SVG. Quatro entregas semanais, navegação interativa, checklist e progresso local. Sem dependências de build próprias; miniaturas de produtos externas com fallback.
+V12: guia de implementação, com mapa mental navegável, quatro fichas de materiais, nove etapas, 32 ações de acompanhamento e critérios de aceite por entrega. HTML, CSS e JavaScript estáticos, WebP local e favicon SVG. A estrutura visual e os recursos interativos da V11 foram preservados. O novo checklist usa armazenamento local versionado; o progresso anterior não é migrado automaticamente. Miniaturas externas mantêm fallback.
 
-Origem: pacote V11 aprovado para publicação pelo solicitante. A rota é independente do Studio 3D e da LP existentes. Não contém as gravações ou transcrições dos vídeos. Assets utilizados no material original fornecido; não implica licença de redistribuição para outros projetos.
+Origem: revisão V12 do playbook solicitado pelo usuário. Rota independente da LP e do Studio 3D, que não foram alterados. Não contém gravações ou transcrições dos vídeos. Assets do material original fornecido; não implica licença para outros projetos.
