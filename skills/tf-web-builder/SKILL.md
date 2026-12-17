@@ -51,6 +51,14 @@ Oriente geração de cada asset escolhido com prompt específico se útil. Não 
 Apresente plano conciso quando houver decisões relevantes. Execute se autorizado. Construa base funcional responsiva, depois acrescente assets e efeitos progressivamente. Use tokens, CSS isolado, módulos JS e dependências sem duplicação. Priorize LCP, CLS, INP, carregamento sob demanda, fallback, teclado e reduced-motion. Preserve URLs, IDs e integrações existentes conforme escopo. Não altere referências originais. Refine incrementalmente.
 Teste com recursos disponíveis: console, navegação, desktop/mobile, links, contraste, formulários sem disparar leads reais, SEO e desempenho quando mensurável. Distinga testes realizados dos pendentes.
 
+## 5.1 Padrão obrigatório de formulários de landing pages
+- Todo formulário novo ou revisado deve ter rótulos visíveis, placeholders exemplificativos, tipos de campo semânticos, autocomplete, inputmode, required e limites coerentes com o dado solicitado. Placeholder não substitui label.
+- Telefone brasileiro: máscara progressiva para fixo (00) 0000-0000 e celular (00) 00000-0000, aceitar colagem e +55, validar DDD e quantidade de dígitos; não aceitar valores incompletos.
+- Cidade: seletor de cidades pertinentes à área atendida, opção inicial sem valor e opção Outra cidade com campo complementar obrigatório quando selecionada; quando o escopo exigir cobertura nacional, usar catálogo oficial pesquisável. Nunca limitar silenciosamente o público.
+- Aplicar seletores, máscaras e validações pertinentes a todos os demais campos (e-mail, CEP, CPF/CNPJ, datas etc. somente quando necessários). Validar também no destino da integração; não coletar dados excessivos.
+- Preservar nomes das chaves combinadas com a automação, usar POST, bloquear duplo envio, exibir estado de carregamento e erro acessível, redirecionar à página de obrigado somente após resposta de sucesso. Preferir integração same-origin/proxy quando a hospedagem suportar, preservando rotas existentes; nunca reutilizar webhooks de outro cliente.
+- Conferir teclado mobile, foco, contraste, placeholders, seleção, erros, campos condicionais, payload e sucesso/falha em ambiente de teste sem enviar leads reais. Declarar quando integração real, privacidade ou hospedagem ainda não foram validadas.
+
 ## 6. Entrega
 Entregue código organizado, ZIP versionado ou somente arquivos modificados conforme pedido. Publique no projeto correto se autorizado e confirme status real. Declare assets faltantes e validações pendentes. Registre no projeto de destino as referências aplicadas.
 
