@@ -946,11 +946,11 @@
       ],
       "origin": "thetx16/Gigante_Hidrotec",
       "sourceCommit": "a84df361198eb98b693b9bfc2a57fceaac6066c3",
-      "notes": "Resgate da revisão posterior à V3 do chat; V4 com motion progressivo, hero responsiva prioritária, carrossel pausável e interações desktop. Copy e contatos preservados.",
+      "notes": "V5: estabilidade na primeira pintura, smooth scroll, tracking sem mudança de escala tardia, hero responsiva prioritária e carrossel pausável. Copy e contatos preservados.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gigante-hidrotec.md",
-        "sourceTree": "b0f0a4a35763abe3a86dfd9e20e2f9d76b5ae2d0",
-        "sourceCommit": "f4309e5aba866e7e507fb782cb74cb892c0e8a33",
+        "sourceTree": "bee49b4489a435b972f594f398280c9d1fe23140",
+        "sourceCommit": "eb548943009f5886359c4cdeb880d180a45a72b6",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
