@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-18 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+19 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -24,6 +24,8 @@
 | [`romano`](romano.md) | Dinâmico leve | Hero fotográfica, jornada de cinco etapas, cards de tratamentos, FAQ sticky e formulários demonstrativos. |
 
 | [`gem-voyage`](gem-voyage.md) | Dinâmico leve | Turismo, hero panorâmica, serviços, destinos e formulário de três etapas. |
+
+| [`gigante-hidrotec`](gigante-hidrotec.md) | Estrutural | Serviços locais, hero fotográfica adaptativa, faixa de qualificações e cards de serviços. |
 
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.

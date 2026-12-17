@@ -919,6 +919,37 @@
         "spotify"
       ],
       "notes": "No Reel, barras luminosas mudam de cor, viram arcos e formam o símbolo, que gira e revela o nome. Aqui, os arcos envolvem o SVG e o nome aparece na página."
+    },
+    {
+      "id": "gigante-hidrotec",
+      "title": "Gigante Hidrotec — Serviços hidráulicos",
+      "category": "sites-completos",
+      "path": "sites-completos/gigante-hidrotec",
+      "preview": "/sites-completos/gigante-hidrotec/",
+      "legacyPreview": "/gigante-hidrotec/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "hidraulica",
+        "servicos-locais",
+        "hero",
+        "responsividade",
+        "cards",
+        "whatsapp",
+        "webp"
+      ],
+      "origin": "thetx16/Gigante_Hidrotec",
+      "sourceCommit": "a84df361198eb98b693b9bfc2a57fceaac6066c3",
+      "notes": "Resgate da revisão posterior à V3 do chat, com hero desktop/mobile e fotos institucionais. Cópia fiel do runtime original.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/gigante-hidrotec.md",
+        "sourceTree": "180b2c016a7bb91388ba350e7e31a3b9434a4a46",
+        "sourceCommit": "a84df361198eb98b693b9bfc2a57fceaac6066c3",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [

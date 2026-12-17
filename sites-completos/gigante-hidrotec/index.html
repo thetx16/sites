@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gigante Hidrotec | Serviços Hidráulicos em Chapecó</title>
+  <meta name="description" content="Serviços hidráulicos, caça-vazamentos, desentupimentos, limpeza de caixa d'água e serviços elétricos com atendimento no local em Chapecó - SC." />
+  <meta name="theme-color" content="#03244D" />
+  <meta property="og:title" content="Gigante Hidrotec | Serviços Hidráulicos em Chapecó" />
+  <meta property="og:description" content="Problemas hidráulicos? A Gigante resolve. Fale pelo WhatsApp e solicite atendimento em Chapecó." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --navy:#03244D;
+      --navy-2:#082D5C;
+      --blue:#1B319A;
+      --graphite:#424345;
+      --muted:#6B7280;
+      --light:#F4F6F8;
+      --line:#E6EAF0;
+      --white:#FFFFFF;
+      --wa:#25D366;
+      --radius-xl:32px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --shadow:0 18px 55px rgba(3,36,77,.12);
+      --container:min(1200px,calc(100% - 40px));
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Sora",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      color:var(--graphite);
+      background:#fff;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    .container{width:var(--container);margin-inline:auto}
+    .eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+    .section{padding:92px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:34px}
+    .section-head h2{margin:8px 0 0;color:var(--navy);font-size:clamp(2rem,4vw,3.45rem);line-height:1.02;letter-spacing:-.05em;max-width:720px}
+    .section-head p{margin:0;color:var(--muted);max-width:480px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;transition:.2s ease;border:1px solid transparent}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(27,49,154,.24)}
+    .btn-primary:hover{background:#14287f}
+    .btn-white{background:#fff;color:var(--navy)}
+    .btn-outline{border-color:rgba(255,255,255,.42);color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+    .icon{width:20px;height:20px;flex:0 0 20px}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,234,240,.8)}
+    .header-inner{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:center;flex:0 0 auto}
+    .brand img{width:230px;height:auto}
+    .nav{display:flex;align-items:center;gap:28px;font-size:.94rem;font-weight:700;color:#435066;text-transform:uppercase}
+    .nav a:hover{color:var(--blue)}
+    #mobileNav a{text-transform:uppercase}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .phone-pill{display:flex;align-items:center;gap:8px;padding:0 18px;height:50px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;line-height:1.2;white-space:nowrap}
+    .header-actions .btn{line-height:1.2}
+    .menu-toggle{display:none;border:0;background:var(--light);width:46px;height:46px;border-radius:14px;color:var(--navy)}
+
+    /* Hero */
+    .hero-wrap{padding:18px 0 0}
+    .hero{
+      width:var(--container);min-height:650px;margin:auto;border-radius:var(--radius-xl);overflow:hidden;position:relative;
+      background:linear-gradient(90deg,rgba(3,20,43,.88) 0%,rgba(3,20,43,.68) 43%,rgba(3,20,43,.16) 72%),url('assets/hero-gigante-hidrotec.webp') center 53%/cover no-repeat;
+      box-shadow:var(--shadow)
+    }
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(3,20,43,.3));pointer-events:none}
+    .hero-content{position:relative;z-index:2;padding:104px 72px 70px;max-width:700px;color:#fff}
+    .hero .eyebrow{color:#B9C9FF}
+    .hero h1{font-size:clamp(2.8rem,4.8vw,4.5rem);line-height:.94;letter-spacing:-.065em;margin:14px 0 22px;max-width:650px;color:#fff}
+    .hero p{font-size:1.13rem;margin:0 0 28px;max-width:460px;color:rgba(255,255,255,.88)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Qualification strip */
+    .qual-strip{width:min(1120px,calc(100% - 72px));margin:-35px auto 0;position:relative;z-index:8;background:#fff;border-radius:22px;box-shadow:0 18px 45px rgba(3,36,77,.15);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+    .qual-item{display:flex;align-items:center;gap:12px;padding:22px 24px;border-right:1px solid var(--line)}
+    .qual-item:last-child{border-right:0}
+    .qual-icon{width:42px;height:42px;border-radius:13px;background:#EDF1FF;color:var(--blue);display:grid;place-items:center;flex:0 0 42px}
+    .qual-icon svg{width:21px;height:21px}
+    .qual-item strong{display:block;color:var(--navy);font-size:.95rem;line-height:1.2}
+    .qual-item span{display:block;margin-top:4px;font-size:.78rem;line-height:1.25;color:var(--muted)}
+    .qual-item:nth-child(3) span{white-space:nowrap}
+
+    /* Services */
+    .services{margin-top:72px;background:var(--navy);color:#fff;border-radius:var(--radius-xl);width:var(--container);margin-inline:auto;padding:72px}
+    .services .eyebrow{color:#9FB1FF}
+    .services .section-head{margin-bottom:38px}
+    .services .section-head h2{color:#fff;max-width:580px}
+    .services .section-head p{color:#C8D3E2}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:28px;min-height:245px;display:flex;flex-direction:column;transition:.25s ease}
+    .service-card:hover{background:rgba(255,255,255,.11);transform:translateY(-4px)}
+    .service-icon{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--blue);display:grid;place-items:center;margin-bottom:26px}
+    .service-icon svg{width:27px;height:27px}
+    .service-card h3{margin:0 0 9px;color:#fff;font-size:1.32rem;letter-spacing:-.02em}
+    .service-card p{margin:0;color:#C8D3E2;font-size:.94rem}
+    .service-link{margin-top:auto;padding-top:22px;color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:8px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:68px;align-items:center}
+    .about-photo{position:relative}
+    .about-carousel{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:28px;box-shadow:var(--shadow)}
+    .about-carousel-track{height:100%;display:flex;animation:about-carousel 9s ease-in-out infinite}
+    .about-carousel img{width:100%;height:100%;flex:0 0 100%;object-fit:cover}
+    @keyframes about-carousel{0%,22.22%{transform:translateX(0)}33.33%,55.55%{transform:translateX(-100%)}66.66%,88.88%{transform:translateX(-200%)}99.99%{transform:translateX(-300%)}100%{transform:translateX(0)}}
+    .about-chip{position:absolute;left:-20px;bottom:34px;background:var(--navy);color:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 18px 45px rgba(3,36,77,.25);max-width:235px}
+    .about-chip strong{display:block;font-size:1.1rem}
+    .about-chip span{font-size:.84rem;color:#C8D3E2}
+    .about-copy h2{font-size:clamp(2.15rem,4vw,3.6rem);line-height:1.03;letter-spacing:-.05em;color:var(--navy);margin:10px 0 20px}
+    .about-copy p{color:var(--muted);font-size:1.02rem;margin:0 0 24px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}
+    .fact{padding:18px 16px;background:var(--light);border-radius:16px}
+    .fact strong{display:block;color:var(--navy);font-size:1rem}
+    .fact span{display:block;margin-top:3px;color:var(--muted);font-size:.8rem;line-height:1.25}
+
+    /* Process */
+    .process-section{background:var(--light)}
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+    .step-num{font-size:.78rem;font-weight:900;color:var(--blue);letter-spacing:.08em}
+    .step h3{margin:18px 0 8px;color:var(--navy);font-size:1.25rem;line-height:1.2}
+    .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+    /* CTA */
+    .cta-section{padding:88px 0}
+    .cta-box{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--blue),var(--navy));border-radius:32px;padding:60px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:38px}
+    .cta-box::after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:-120px;top:-160px;border:60px solid rgba(255,255,255,.08)}
+    .cta-copy{position:relative;z-index:2;max-width:700px}
+    .cta-copy .eyebrow{color:#C7D2FF}
+    .cta-box h2{font-size:clamp(2.15rem,4vw,3.6rem);letter-spacing:-.05em;line-height:1.02;margin:8px 0 14px;color:#fff}
+    .cta-box p{margin:0;color:#DCE5F2;max-width:600px}
+    .cta-action{position:relative;z-index:2;flex:0 0 auto}
+
+    /* Footer */
+    footer{background:#021C3B;color:#D9E2EF;padding:54px 0 30px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .7fr .8fr;gap:48px;align-items:start}
+    .footer-logo{display:inline-block;margin-bottom:18px}
+    .footer-logo img{width:210px}
+    footer p{color:#AFC0D4;max-width:430px;margin:0}
+    footer h4{color:#fff;margin:0 0 14px}
+    .footer-links{display:grid;gap:9px;color:#AFC0D4}
+    .copyright{margin-top:38px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;font-size:.82rem;color:#8EA4BD}
+
+    /* WhatsApp */
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:60;width:76px;height:76px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;box-shadow:0 15px 35px rgba(37,211,102,.35);transition:.2s ease}
+    .whatsapp-float:hover{transform:translateY(-3px) scale(1.03)}
+    .whatsapp-float img{width:38px;height:38px;filter:brightness(0) invert(1)}
+
+    @media(max-width:1050px){
+      .nav{display:none}.menu-toggle{width:60px;height:60px;display:grid;place-items:center;background:var(--blue);color:#fff}.menu-toggle .icon{width:24px;height:24px}.phone-pill,.header-actions .btn{display:none}
+      .hero{min-height:620px}.hero-content{padding:90px 50px}
+      .qual-strip{grid-template-columns:repeat(2,1fr)}.qual-item:nth-child(2){border-right:0}.qual-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .services{padding:56px 38px}.service-grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{gap:42px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      :root{--container:calc(100% - 28px)}
+      .section{padding:68px 0}.header-inner{padding:20px 0}.brand img{width:190px}
+      .hero-wrap{padding-top:10px}.hero{min-height:680px;border-radius:24px;background:linear-gradient(180deg,transparent 0%,transparent 42%,rgba(3,20,43,.82) 64%,#03142B 100%),url('assets/hero-mobile.webp') center/cover no-repeat;background-size:cover,cover;background-position:center,50% top;display:flex;align-items:end}
+      .hero-content{padding:270px 24px 34px;max-width:none}.hero h1{font-size:clamp(2.35rem,10vw,3.5rem);max-width:540px}.hero p{font-size:1rem}.hero-actions .btn{width:100%}
+      .qual-strip{width:calc(100% - 44px);margin-top:-18px;grid-template-columns:1fr}.qual-item{border-right:0!important;border-bottom:1px solid var(--line)!important;padding:16px 18px}.qual-item:last-child{border-bottom:0!important}.qual-item span{display:none}
+      .services{margin-top:52px;padding:44px 18px;border-radius:24px}.section-head{display:block;margin-bottom:26px}.section-head p{margin-top:14px}.service-grid{grid-template-columns:1fr}.service-card{min-height:220px}
+      .about-grid{grid-template-columns:1fr}.about-photo{order:2}.about-chip{left:14px;bottom:18px}.facts{grid-template-columns:1fr}.about-copy{order:1}
+      .process-grid{grid-template-columns:1fr}
+      .cta-box{display:block;padding:40px 24px}.cta-action{margin-top:28px}.cta-action .btn{width:100%}
+      .footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.copyright{display:block}.copyright span{display:block;margin-top:8px}
+    }
+    @media(max-width:390px){.brand img{width:168px}.menu-toggle{width:42px;height:42px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Gigante Hidrotec - início"><img src="assets/logo-topo-gigante-hidrotec.webp" alt="Gigante Hidrotec"></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#como-funciona">Como funciona</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Gigante%20Hidrotec%20e%20preciso%20de%20atendimento%20em%20Chapec%C3%B3." target="_blank" rel="noopener">Solicitar atendimento</a>
+        <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('mobileNav').hidden=!document.getElementById('mobileNav').hidden">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" hidden style="border-top:1px solid #E6EAF0;background:#fff;padding:14px 20px 18px">
+      <div class="container" style="display:grid;gap:12px;font-weight:800;color:#03244D"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#como-funciona">Como funciona</a><a href="#contato">Contato</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero-wrap">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Problemas hidráulicos? O Gigante resolve.</h1>
+          <p>Serviços hidráulicos, caça-vazamentos e desentupimentos com atendimento no local em Chapecó.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Gigante%20Hidrotec%20e%20preciso%20de%20atendimento%20em%20Chapec%C3%B3." target="_blank" rel="noopener">
+              Solicitar atendimento
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="qual-strip" aria-label="Diferenciais">
+        <div class="qual-item"><div class="qual-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><strong>Atendimento no local</strong><span>Vamos até você</span></div></div>
+        <div class="qual-item"><div class="qual-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v6M17 3v6M5 9h14v12H5z"/><path d="M9 14h6"/></svg></div><div><strong>Chapecó e região</strong><span>Atendimento local</span></div></div>
+        <div class="qual-item"><div class="qual-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15c2-2 3-6 3-10h10c0 4 1 8 3 10"/><path d="M3 19h18M9 9h6"/></svg></div><div><strong>Soluções hidráulicas</strong><span>Reparos e limpeza</span></div></div>
+        <div class="qual-item"><div class="qual-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M7 7l5-5 5 5M7 17l5 5 5-5"/></svg></div><div><strong>+10 anos</strong><span>de experiência</span></div></div>
+      </div>
+    </section>
+
+    <section id="servicos" class="services">
+      <div class="section-head">
+        <div><div class="eyebrow">Nossos serviços</div><h2>Soluções para sua casa ou empresa</h2></div>
+        <p>Do vazamento ao desentupimento, conte com a Gigante Hidrotec para cuidar do problema.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h8v4H8v5H4zM12 9h4a4 4 0 0 1 4 4v3"/><path d="M18 16h4v4h-4z"/></svg></div><h3>Serviços hidráulicos</h3><p>Instalações, reparos e manutenção hidráulica para diferentes necessidades do imóvel.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20de%20um%20servi%C3%A7o%20hidr%C3%A1ulico.">Solicitar atendimento →</a></article>
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h7V5h5v7h6"/><path d="M10 12v7h5v-7"/></svg></div><h3>Encanamento</h3><p>Reparos, instalações, substituições e manutenção em encanamentos e conexões.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20de%20atendimento%20para%20encanamento.">Falar com a Gigante →</a></article>
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/><circle cx="12" cy="14" r="2"/></svg></div><h3>Caça-vazamentos</h3><p>Identificação de vazamentos para ajudar a localizar a origem do problema no imóvel.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20identificar%20um%20vazamento.">Preciso localizar um vazamento →</a></article>
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M6 5v6a6 6 0 0 0 12 0V5"/><path d="M8 19h8"/></svg></div><h3>Desentupimentos</h3><p>Soluções para pias, ralos, vasos sanitários, tubulações e outros pontos com obstrução.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20de%20um%20servi%C3%A7o%20de%20desentupimento.">Solicitar desentupimento →</a></article>
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14v12H5zM7 4h10v3"/><path d="M9 11h6M9 15h6"/></svg></div><h3>Limpeza de caixa d'água</h3><p>Limpeza do reservatório para manter a caixa d'água em boas condições de uso.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20de%20limpeza%20de%20caixa%20d%27%C3%A1gua.">Solicitar limpeza →</a></article>
+        <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></div><h3>Serviços elétricos</h3><p>Atendimento para reparos e outras necessidades elétricas do imóvel.</p><a class="service-link" target="_blank" rel="noopener" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Preciso%20de%20um%20servi%C3%A7o%20el%C3%A9trico.">Solicitar atendimento →</a></article>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <div class="about-carousel" aria-label="Fotos dos serviços da Gigante Hidrotec">
+            <div class="about-carousel-track">
+              <img src="assets/equipamentos-gigante.webp" alt="Equipamentos de trabalho da Gigante Hidrotec" loading="lazy">
+              <img src="assets/carro-gigante.webp" alt="Veículo da Gigante Hidrotec" loading="lazy">
+              <img src="assets/equipe-gigante.webp" alt="Profissional da Gigante Hidrotec com os equipamentos de trabalho" loading="lazy">
+              <img src="assets/equipamentos-gigante.webp" alt="" aria-hidden="true" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Atendimento local</div>
+          <h2>Precisou de solução hidráulica em Chapecó? Chame a Gigante.</h2>
+          <p>Vazamentos, entupimentos e outros problemas hidráulicos podem causar transtornos no dia a dia. Entre em contato, explique o que está acontecendo e solicite atendimento no local.</p>
+          <a class="btn btn-primary" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Gigante%20Hidrotec%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener">Falar com a Gigante Hidrotec</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section process-section">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Como funciona</div><h2>É simples solicitar atendimento</h2></div><p>Fale diretamente com a equipe e informe o que está acontecendo no imóvel.</p></div>
+        <div class="process-grid">
+          <article class="step"><div class="step-num">01 • CONTATO</div><h3>Fale pelo WhatsApp</h3><p>Conte rapidamente qual é o problema e qual serviço você precisa.</p></article>
+          <article class="step"><div class="step-num">02 • INFORMAÇÕES</div><h3>Envie fotos, se necessário</h3><p>Fotos ou vídeos podem ajudar na primeira compreensão da situação.</p></article>
+          <article class="step"><div class="step-num">03 • ATENDIMENTO</div><h3>Combinamos o atendimento</h3><p>Alinhamos o atendimento no local de acordo com a necessidade apresentada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="cta-section">
+      <div class="container cta-box">
+        <div class="cta-copy"><div class="eyebrow">Gigante Hidrotec</div><h2>Problema hidráulico? Fale agora pelo WhatsApp.</h2><p>Atendimento no local em Chapecó. Explique o que está acontecendo e solicite seu atendimento.</p></div>
+        <div class="cta-action"><a class="btn btn-white" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Gigante%20Hidrotec%20e%20preciso%20de%20atendimento%20em%20Chapec%C3%B3." target="_blank" rel="noopener">Chamar no WhatsApp <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="footer-logo" href="#inicio"><img src="assets/logo-branca.webp" alt="Gigante Hidrotec"></a><p>Serviços hidráulicos, caça-vazamentos, desentupimentos, limpeza de caixa d'água e serviços elétricos em Chapecó - SC.</p></div>
+        <div><h4>Serviços</h4><div class="footer-links"><a href="#servicos">Serviços hidráulicos</a><a href="#servicos">Caça-vazamentos</a><a href="#servicos">Desentupimentos</a><a href="#servicos">Limpeza de caixa d'água</a></div></div>
+        <div><h4>Contato</h4><div class="footer-links"><a href="tel:+5549999036114">(49) 99903-6114</a><span>Chapecó • SC</span><span>@gigante_hidrotec</span></div></div>
+      </div>
+      <div class="copyright"><div>© <span id="year"></span> Gigante Hidrotec. Todos os direitos reservados.</div><span>Chapecó • Santa Catarina</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5549999036114?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Gigante%20Hidrotec%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener" aria-label="Chamar Gigante Hidrotec no WhatsApp">
+    <img src="assets/whatsapp.svg" alt="" aria-hidden="true" />
+  </a>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

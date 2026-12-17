@@ -88,6 +88,11 @@ rm -f portfolio/qcloud/v2/generate.cjs portfolio/qcloud/v2/README.md
 node "$src/qcloud/assets/opening/apply-opening.cjs" portfolio/qcloud
 rm -f portfolio/qcloud/assets/opening/apply-opening.cjs portfolio/qcloud/assets/opening/opening.css
 
+# Publish Gigante Hidrotec (runtime only).
+mkdir -p portfolio/gigante-hidrotec
+cp "$src/gigante-hidrotec/index.html" portfolio/gigante-hidrotec/
+cp -R "$src/gigante-hidrotec/assets" portfolio/gigante-hidrotec/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos
