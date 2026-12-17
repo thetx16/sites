@@ -18,3 +18,8 @@ html.qc-opening-active #qc-opening{display:flex}
 .qco-particles{z-index:2}
 .qco-mark svg{filter:drop-shadow(0 0 19px #02ddfe28)}
 #qc-opening.qco-revealing .qco-skip{opacity:0;pointer-events:none;transition:opacity .25s}
+
+/* Optional opening studies: luminous energy and fluid vector ribbons. */
+.qco-trace-pulse{filter:drop-shadow(0 0 13px #02ddfe) drop-shadow(0 0 23px #7fecfe)}
+.qco-trace-head{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #02ddfe)}
+.qco-morph-ribbon{filter:drop-shadow(0 0 12px #02ddfe30)}

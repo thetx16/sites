@@ -44,3 +44,6 @@ SVG vertical aprovado (arquivo Potrace original, duas cores, viewBox 2048×1901)
 
 ## Refinamento da abertura — zoom cinematográfico
 V1 desenho e V2 partículas preservados. Removidos piso, linha horizontal de luz, sweep e retorno de escala. A abertura usa SVG mask com janela no interior da nuvem: o site real atrás do overlay aparece pela janela e cresce até ocupar toda a viewport. Movimento monotônico com escala logarítmica e easing, duração 1,25s para a revelação; total ~3,0–3,2s. Logo vetorial original intacta; janela interna é uma geometria auxiliar. Luz ambiente difusa, sem flash. Mantidos Escape, pular, movimento reduzido e watchdog. Sintaxe validada; renderização visual não testada nesta etapa.
+
+## Aberturas alternativas 03 e 04
+Light Trace (?intro=trace): feixes percorrem contornos reais, trilha luminosa e preenchimento. Fluid Morph (?intro=morph): deformação dos pontos dos três contornos originais do símbolo em fitas fluidas, convergência e substituição pelo SVG exato; lettering surge separadamente. Ambas usam a revelação cinematográfica já existente. Rotas /abertura-03/ e /abertura-04/ redirecionam para a Home Light com o modo de teste. Aberturas padrão V1 e V2 permanecem iguais. Implementação SVG/WAAPI/RAF nativa sem dependências extras; sintaxe validada, revisão visual pendente.
