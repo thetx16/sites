@@ -122,3 +122,37 @@ body.qc-v2.tf-qcloud-home.qc-enterprise #ambiente{padding-top:calc(clamp(64px,7.
  body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-scene{transform:none!important}
  body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-frame{border-radius:24px!important}
 }
+
+/* Full bleed v4 — approved corridor photograph, balanced text and stronger cinematic contraction. */
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio.qc-enterprise-hero{padding:0;background:#fff}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-scene{width:100%;transform-origin:50% 100%;transform:scale(var(--qc-frame-scale,1));}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-frame{border-radius:var(--qc-frame-radius,0px);box-shadow:0 24px 60px -42px #06131e85}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-art{inset:0;height:100%}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-art img{object-fit:cover;object-position:66% center}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-art:after{background:linear-gradient(90deg,#030a13ed 0%,#030a13e6 20%,#030a13c7 37%,#030a1363 56%,#030a1314 78%,transparent 100%),linear-gradient(0deg,#030a13e8 0%,#030a1352 28%,transparent 60%),linear-gradient(180deg,#030a1366 0%,transparent 24%)}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-hero-inner{width:min(calc(100% - 112px),1320px);min-height:max(680px,100svh);padding:118px 0 116px;justify-content:center}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main{width:min(100%,900px);max-width:900px}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main h1{max-width:100%;font-size:clamp(3rem,4.9vw,5.1rem);font-weight:650;letter-spacing:-.045em;line-height:1.045;margin:22px 0 24px;text-wrap:initial}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main h1 span{display:block;color:#65e9fa}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-base{display:grid;gap:26px;max-width:620px}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main .qc-enterprise-base>p{max-width:58ch;color:#f0f6f9!important;font-size:clamp(1rem,1.24vw,1.125rem);line-height:1.65;text-shadow:0 2px 14px #02070db3}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-base .hero-actions{margin:0}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-illustrative{bottom:78px}
+body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-differentials{width:min(calc(100% - 112px),1320px)}
+@media(max-width:1080px){
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-hero-inner{width:calc(100% - 64px);min-height:max(700px,100svh);padding:114px 0 132px}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main h1{font-size:clamp(2.9rem,5.8vw,4.45rem)}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-differentials{width:calc(100% - 64px)}
+}
+@media(max-width:720px){
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-scene{width:100%;transform-origin:50% 0}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-hero-inner{width:calc(100% - 44px);min-height:max(670px,100svh);padding:clamp(220px,43svh,360px) 0 62px;justify-content:flex-end}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-art img{object-position:72% center;transform:none}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-art:after{background:linear-gradient(0deg,#030a13fa 0%,#030a13e8 28%,#030a13b0 52%,#030a1330 76%,transparent 100%),linear-gradient(180deg,#030a1370,transparent 35%)}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main h1{font-size:clamp(2.3rem,8.9vw,3.75rem);max-width:none;margin:16px 0 20px;letter-spacing:-.04em}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main h1 span{display:block}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-base{gap:22px}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-main .qc-enterprise-base>p{font-size:.98rem}
+ body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-differentials{width:calc(100% - 28px)}
+}
+@media(prefers-reduced-motion:reduce){body.qc-v2.tf-qcloud-home.qc-enterprise #inicio .qc-enterprise-frame{border-radius:0!important}}

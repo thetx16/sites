@@ -7,3 +7,6 @@
 | Marca horizontal | assets/logo-horizontal.webp | 800×213 | Derivação WebP da logo oficial branco e azul do material institucional. |
 
 Master real de 1672×941, não 2560×1440; nenhuma instalação da imagem é apresentada como real. Hero com HTML semântico e copy original. CTA, links e ícones de benefícios da Home V2 mantidos. Imagem desktop 135214 bytes, mobile 117860 bytes e logo 24390 bytes.
+
+## Revisão — imagem escolhida pelo cliente
+`assets/hero-corredor.webp`: original 1945×809, 157388 bytes, sem reprocessamento; substitui as duas variantes anteriores na Hero. Mobile usa recorte CSS do mesmo original. Assets anteriores mantidos no repositório para histórico, sem carregamento na V3.
