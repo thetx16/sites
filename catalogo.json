@@ -837,16 +837,26 @@
       "path": "efeitos/animacoes-de-logos/logo-corte-diagonal",
       "preview": "/efeitos/animacoes-de-logos/logo-corte-diagonal/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
       "status": "existente",
       "tags": [
         "logo",
         "svg",
         "abertura",
         "animação",
-        "strix"
+        "strix",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
       ],
-      "notes": "Duas metades da marca deslizam em sentidos opostos e se encaixam. A mesma diagonal abre a página. Funciona bem com símbolos angulares."
+      "notes": "V2: Encaixe das três peças reais nos eixos naturais da marca; sem corte artificial. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
     },
     {
       "id": "logo-traco-continuo",
@@ -855,16 +865,26 @@
       "path": "efeitos/animacoes-de-logos/logo-traco-continuo",
       "preview": "/efeitos/animacoes-de-logos/logo-traco-continuo/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
       "status": "existente",
       "tags": [
         "logo",
         "svg",
         "abertura",
         "animação",
-        "meta"
+        "meta",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
       ],
-      "notes": "Uma curva em oito se desenha e cede lugar à marca. Para desenhar a própria logo, substitua o caminho do oito por um traço central do seu SVG."
+      "notes": "V2: Traçado dos contornos reais com preenchimento por comprimento e hierarquia. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
     },
     {
       "id": "logo-entrada-sequencial",
@@ -873,16 +893,26 @@
       "path": "efeitos/animacoes-de-logos/logo-entrada-sequencial",
       "preview": "/efeitos/animacoes-de-logos/logo-entrada-sequencial/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
       "status": "existente",
       "tags": [
         "logo",
         "svg",
         "abertura",
         "animação",
-        "tilly"
+        "tilly",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
       ],
-      "notes": "Cinco recortes sobem em sequência e se alinham. Em um lettering, agrupe cada letra separadamente para evitar cortes no meio dos caracteres."
+      "notes": "V2: Aba superior, haste principal e aba interna se encaixam em direções próprias. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
     },
     {
       "id": "logo-faixas-de-luz",
@@ -891,16 +921,26 @@
       "path": "efeitos/animacoes-de-logos/logo-faixas-de-luz",
       "preview": "/efeitos/animacoes-de-logos/logo-faixas-de-luz/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
       "status": "existente",
       "tags": [
         "logo",
         "svg",
         "abertura",
         "animação",
-        "netflix"
+        "netflix",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
       ],
-      "notes": "No Reel, o N se forma, uma haste se aproxima e vira um campo de linhas coloridas. Aqui, uma faixa central se expande e as linhas se afastam para revelar o site."
+      "notes": "V2: Faixas luminosas percorrem cada peça no seu eixo, confinadas ao contorno SVG. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
     },
     {
       "id": "logo-pulso-e-orbita",
@@ -909,16 +949,26 @@
       "path": "efeitos/animacoes-de-logos/logo-pulso-e-orbita",
       "preview": "/efeitos/animacoes-de-logos/logo-pulso-e-orbita/",
       "entry": "index.html",
-      "stack": "HTML, CSS e JavaScript",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
       "status": "existente",
       "tags": [
         "logo",
         "svg",
         "abertura",
         "animação",
-        "spotify"
+        "spotify",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
       ],
-      "notes": "No Reel, barras luminosas mudam de cor, viram arcos e formam o símbolo, que gira e revela o nome. Aqui, os arcos envolvem o SVG e o nome aparece na página."
+      "notes": "V2: As peças percorrem arcos de entrada; a energia acompanha seus próprios contornos. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
     },
     {
       "id": "gigante-hidrotec",
@@ -987,6 +1037,137 @@
         "sourceCommit": "1275ba48736c0109ec21df34eddaa5bd8b6b33be",
         "scope": "mapa-estatico-layout-motion-kanban-persistencia-desktop-mobile",
         "version": 2
+      }
+    },
+    {
+      "id": "logo-desenho-vetorial",
+      "title": "Desenho vetorial",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-desenho-vetorial",
+      "preview": "/efeitos/animacoes-de-logos/logo-desenho-vetorial/",
+      "entry": "index.html",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
+      ],
+      "notes": "V2: O símbolo se desenha por hierarquia real, com preenchimento individual. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
+    },
+    {
+      "id": "logo-particulas",
+      "title": "Construção em partículas",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-particulas",
+      "preview": "/efeitos/animacoes-de-logos/logo-particulas/",
+      "entry": "index.html",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
+      ],
+      "notes": "V2: Cada nuvem nasce da silhueta ampliada da sua peça e converge ao preenchimento original. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
+    },
+    {
+      "id": "logo-light-trace",
+      "title": "Light Trace",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-light-trace",
+      "preview": "/efeitos/animacoes-de-logos/logo-light-trace/",
+      "entry": "index.html",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
+      ],
+      "notes": "V2: Cabeça luminosa e cauda seguem o comprimento de cada contorno real. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
+    },
+    {
+      "id": "logo-fluid-morph",
+      "title": "Fluid Morph",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-fluid-morph",
+      "preview": "/efeitos/animacoes-de-logos/logo-fluid-morph/",
+      "entry": "index.html",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "anatomia-svg",
+        "motion-design",
+        "modelagem-por-pecas",
+        "reduced-motion"
+      ],
+      "notes": "V2: Os contornos reais se deformam e voltam ao SVG intacto, sem trocar a geometria final. Geometria original TF, modelo explícito por peça; sem máscaras de recorte arbitrário. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "anatomia-svg-trajetorias-contornos-particulas-morph",
+        "version": 2,
+        "status": "em-validacao"
+      }
+    },
+    {
+      "id": "logo-tf-motion-lab",
+      "title": "TF Motion Lab — 9 aberturas",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-tf-motion-lab",
+      "preview": "/efeitos/animacoes-de-logos/logo-tf-motion-lab/",
+      "entry": "index.html",
+      "stack": "SVG, CSS, JavaScript e Canvas 2D",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "anatomia-svg",
+        "motion-design",
+        "particulas",
+        "light-trace",
+        "fluid-morph"
+      ],
+      "notes": "V2: laboratório de nove aberturas, seleção, replay, velocidade e tela cheia; modelo de três peças da TF com trajetórias específicas. Não é template de troca de logo. Validação visual pendente.",
+      "technicalStudy": {
+        "path": "inteligencia/estudos/animacoes-logo-svg.md",
+        "scope": "modelagem-anatomica-de-logo",
+        "version": 2,
+        "status": "em-validacao"
       }
     }
   ],

@@ -17,3 +17,5 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [Avatar em partículas — engenharia reversa e pipeline](../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md): shaders, iluminação, tracking, contrato binário, reconstrução de assets e morph por scroll. Estudo de referência, não registro estatístico de projeto concluído.
 
 - [Character 3D & Motion Hub](estudos/character-3d-motion-hub.md): histórico ZIKI, gates anatômicos e pipeline Colab; infraestrutura implementada, inferência GPU pendente. Não contabilizar como nova entrega de site.
+
+- [Animações de logo por anatomia SVG](estudos/animacoes-logo-svg.md): modelagem por peças, eixos, contornos, partículas, Light Trace e morph; referência técnica obrigatória para aberturas. Estudo de biblioteca, não registro de aprovação de projeto.

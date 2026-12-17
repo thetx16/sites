@@ -1,7 +1,4 @@
-# Traço contínuo
+# Traço contínuo — V2
+Traçado dos contornos reais com preenchimento por comprimento e hierarquia.
 
-Uma curva em oito se desenha e cede lugar à marca. Para desenhar a própria logo, substitua o caminho do oito por um traço central do seu SVG.
-
-Abra index.html e clique em Repetir. Para integrar, troque o argumento de setLogo pela URL do seu SVG claro, substitua #home pelo conteúdo e remova o botão #replay. Duração de 1,81 s. Respeita prefers-reduced-motion na abertura automática.
-
-HTML, CSS e Web Animations API sem dependências externas. Código e símbolo de demonstração próprios. Estudo livre associado a Meta (@mid_nightdesigner). Sem ativos da marca ou licença adicional concedida.
+Implementação compartilhada: ../logo-tf-motion-lab/motion.js; mapa geométrico em ../logo-tf-motion-lab/logo-model.json. Demonstração da logo TF. Para outra marca, redefinir explicitamente as peças/eixos, ritmo e trajetória. Não usar recortes genéricos. Acessibilidade: replay, skip, reduced motion e fallback. Origem conceitual: Meta · contornos. Validação visual pendente.
