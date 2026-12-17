@@ -50,6 +50,7 @@ const dimensions=url=>{
  if(!fs.existsSync(p))return null;
  return webpSize(fs.readFileSync(p));
 };
+let placeholderCount=0;
 const docs={};
 for(const p of routes){
  const old=fs.readFileSync(path.join(src,p),'utf8');
@@ -82,12 +83,24 @@ for(const p of routes){
  h=h.replace(/<section class="section(?: section-soft)? copy-section" id="(quem-esta-por-tras-da-qcloud|quem-acompanha-o-seu-backup|quem-acompanha-o-ambiente|voce-vende-nos-operamos)">/g,'<section class="section copy-section v2-dark" id="$1">');
  if(norm(h)!==norm(old))throw Error('Copy mismatch '+p);
 
+
+ // Only provisional technical illustrations are replaced. Keep commercial copy,
+ // approved photographs, product captures, logos and functional icons.
+ const placeholder=(extra='')=>'<figure class="qc-image-placeholder'+(extra?' '+extra:'')+'" role="img" aria-label="Espaço reservado para imagem"><span class="qc-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><circle cx="17" cy="18" r="3.5"/><path d="m7 34 10-10 8 7 7-9 10 12"/></svg></span><span class="qc-placeholder-label" aria-hidden="true">Imagem</span></figure>';
+ if(p==='index.html'){
+   const diagram=/<div class="home-architecture" role="img" aria-label="Composição ilustrativa de arquitetura cloud"><div class="cloud-symbol">QCloud<\/div><div class="art-connect"><\/div><div class="arch-nodes"><span>Sistemas<\/span><span>Aplicações<\/span><span>Operação<\/span><\/div><\/div>/;
+   if(!diagram.test(h))throw Error('Home placeholder: missing architecture diagram');
+   h=h.replace(diagram,placeholder('qc-placeholder-architecture'));placeholderCount++;
+ }
+ h=h.replace(/<figure class="v2-art"[^>]*>[\s\S]*?<\/figure>(?:<span class="media-caption">[\s\S]*?<\/span>)?/g,()=>{placeholderCount++;return placeholder()});
+ h=h.replace(/<div class="abstract-art" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/div>/g,()=>{placeholderCount++;return placeholder()});
+
  if(h.includes('<main')){
   h=prep.page(h,dimensions);
   if(!h.includes('as="font"')&&h.includes('style.css'))h=h.replace('</head>','<link rel="preload" href="'+base+'assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin></head>');
   h=h.replace(/<script\b[^>]*src="[^"]*\/v2\/main\.js[^"]*"[^>]*><\/script>/,m=>'<script src="'+v2+'assets/vendor/gsap.min.js" defer></script><script src="'+v2+'assets/vendor/ScrollToPlugin.min.js" defer></script>'+m);
  }
- h=h.replace(/(v2\/(?:style\.css|main\.js))\?v=2-02"/g,'$1?v=2-03"');
+ h=h.replace(/(v2\/(?:style\.css|main\.js))\?v=2-02"/g,'$1?v=2-04"');
  docs[p]=h;
 }
 let links=0,missing=[];
@@ -109,8 +122,9 @@ for(const [p,h] of Object.entries(docs)){const target=path.join(out,p);fs.mkdirS
 fs.writeFileSync(path.join(out,'main.js'),main);
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 // V2 uses a static hero photograph; no WebGL runtime is published.
-fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing,prerender:prep.counts},null,2));
+fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing,prerender:prep.counts,placeholderCount},null,2));
 fs.rmSync(src,{recursive:true,force:true});
 for(const file of ['prepare.cjs','runtime.js'])fs.rmSync(path.join(out,file),{force:true});
+console.log('[QCloud V2] Placeholders: '+placeholderCount);
 console.log('[QCloud V2] Stable first paint: '+JSON.stringify(prep.counts));
 console.log('[QCloud V2] '+routes.length+' routes; '+links+' validated links; '+missing.length+' pre-existing unresolved targets');

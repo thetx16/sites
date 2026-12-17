@@ -50,3 +50,12 @@ body.qc-v2 .v2-art svg{aspect-ratio:520/340}
 body.qc-v2 .home-photo{background:#eaf7f8}
 body.qc-v2 .footer-logo{height:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.qc-v2 *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* V2 asset slots: neutral placeholders instead of provisional diagrams. */
+.qc-image-placeholder{width:100%;min-width:0;margin:0;aspect-ratio:16/10;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px dashed #a9bdc4;border-radius:18px;background:#f3f6f7;color:#607983;box-shadow:none;overflow:hidden}
+.qc-placeholder-icon{display:grid;place-items:center;width:56px;height:56px}
+.qc-placeholder-icon svg{width:48px;height:48px;display:block}
+.qc-placeholder-label{font:600 .85rem/1.4 "Exo 2",Arial,sans-serif;letter-spacing:.02em}
+#ambiente .qc-placeholder-architecture{min-height:290px}
+#solucoes .home-solutions>.card:first-child .qc-image-placeholder{margin-top:auto;aspect-ratio:16/8;min-height:140px;background:#17313b;border-color:#48636e;color:#b9cbd2;border-radius:12px}
+@media(max-width:520px){.qc-image-placeholder{min-height:160px;border-radius:14px}#ambiente .qc-placeholder-architecture{min-height:200px}}

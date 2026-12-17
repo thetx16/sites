@@ -9,3 +9,6 @@ Versão vetorial baseada na logo horizontal oficial presente no ZIP instituciona
 
 ## Estabilidade visual e GSAP — V2
 Ícones e wizard renderizados no build; dimensões WebP e preload de fonte, font-display optional. GSAP e ScrollToPlugin locais (blobs da biblioteca OUZE), wheel suave em mouse convencional; touch/trackpad/teclado nativos. Removidos reveals com redução de opacidade e parallax no carregamento; movimento leve em cards fora da viewport, FAQ e transições do formulário preservados. Copy original validada antes do pré-render. V1 intacta. Teste visual e CLS em navegador ainda pendentes.
+
+## Curadoria V2 — placeholders de imagem
+Substituição do diagrama de arquitetura da Home e das ilustrações técnicas provisórias (v2-art e abstract-art) por espaços neutros de imagem, com dimensões estáveis. Preservados Hero fotográfica, imagens reais, capturas de produto, logotipos, iconografia funcional e copy comercial. Removidos apenas textos e legendas pertencentes às representações substituídas. V1 intacta.
