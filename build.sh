@@ -108,6 +108,16 @@ mkdir -p portfolio/forno-vivo
 cp "$src/forno-vivo/index.html" "$src/forno-vivo/robots.txt" "$src/forno-vivo/CREDITOS.txt" "$src/forno-vivo/LICENCA.txt" portfolio/forno-vivo/
 for item in css js img; do cp -R "$src/forno-vivo/$item" portfolio/forno-vivo/; done
 
+# BlackTech AI — complete site
+mkdir -p portfolio/black-tech
+cp "$src/black-tech/index.html" portfolio/black-tech/
+cp -R "$src/black-tech/assets" portfolio/black-tech/
+
+# Flutuantes Glass — standalone benefits section
+mkdir -p portfolio/secoes/beneficios/flutuantes-glass
+cp secoes/beneficios/flutuantes-glass/index.html portfolio/secoes/beneficios/flutuantes-glass/
+cp -R secoes/beneficios/flutuantes-glass/assets portfolio/secoes/beneficios/flutuantes-glass/
+
 mkdir -p portfolio/sites-completos
 for d in portfolio/*/; do
   name=${d%/}

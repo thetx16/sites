@@ -998,6 +998,44 @@
       ],
       "origin": "Upward Academy — template UPW-FORNO-Z3P8 fornecido pelo usuário",
       "notes": "Publicação na biblioteca autorizada pelo usuário, com créditos e licença originais preservados. Conteúdo demonstrativo."
+    },
+    {
+      "id": "black-tech",
+      "title": "BlackTech AI",
+      "category": "sites-completos",
+      "path": "sites-completos/black-tech",
+      "preview": "/sites-completos/black-tech/",
+      "legacyPreview": "/black-tech/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript",
+      "status": "existente",
+      "tags": [
+        "inteligencia-artificial",
+        "automacao",
+        "landing-page",
+        "dark",
+        "glassmorphism",
+        "hero"
+      ],
+      "notes": "Importação do ZIP Black Tech fornecido pelo usuário, mantendo a estrutura e os assets originais."
+    },
+    {
+      "id": "flutuantes-glass",
+      "title": "Flutuantes Glass — Aura Botanicals",
+      "category": "secoes/beneficios",
+      "path": "secoes/beneficios/flutuantes-glass",
+      "preview": "/secoes/beneficios/flutuantes-glass/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, SVG",
+      "status": "existente",
+      "tags": [
+        "beneficios",
+        "glassmorphism",
+        "cards-flutuantes",
+        "botanicos",
+        "animacao-svg"
+      ],
+      "notes": "Importação do ZIP Flutuantes Glass fornecido pelo usuário. Seção de quatro pilares, preservada como referência independente."
     }
   ],
   "categories": [
@@ -1014,7 +1052,7 @@
     {
       "id": "secoes/beneficios",
       "path": "secoes/beneficios",
-      "status": "a-alimentar"
+      "status": "existente"
     },
     {
       "id": "secoes/galerias",
