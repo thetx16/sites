@@ -2,30 +2,59 @@
 (()=>{'use strict';
 const root=document.documentElement,overlay=document.getElementById('qc-opening');
 if(!overlay||!root.classList.contains('qc-opening-active'))return;
-const mark=overlay.querySelector('.qco-mark'),svg=mark.querySelector('svg'),fill=svg.querySelector('.qco-fill'),outline=svg.querySelector('.qco-outline'),canvas=overlay.querySelector('canvas'),sweep=overlay.querySelector('.qco-sweep'),skip=overlay.querySelector('button'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const mark=overlay.querySelector('.qco-mark'),svg=mark.querySelector('svg'),fill=svg.querySelector('.qco-fill'),outline=svg.querySelector('.qco-outline'),canvas=overlay.querySelector('canvas'),skip=overlay.querySelector('button'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const mode=root.dataset.qcOpening||overlay.dataset.mode;
-let raf=0,finished=false,timers=[],animations=[],cleanup=[];
+let raf=0,zoomRaf=0,finished=false,timers=[],animations=[],cleanup=[];
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
 function animate(el,frames,opts){const a=el.animate(frames,{fill:'forwards',...opts});animations.push(a);return a}
-function end(glint=false){
- if(finished)return;finished=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);animations.forEach(a=>{try{a.cancel()}catch{}});cleanup.forEach(f=>f());
- // Set final logo before fade, so canceled animations cannot flash blank.
- fill.style.opacity='1';outline.style.opacity='0';canvas.style.opacity='0';mark.style.transform='scale(1.08)';sweep.style.opacity='0';
- if(glint&&!reduce.matches){const light=document.createElement('div');light.className='qco-site-glint';light.setAttribute('aria-hidden','true');document.body.append(light);setTimeout(()=>light.remove(),1050)}
- overlay.classList.add('qco-exit');overlay.inert=true;
- root.classList.remove('qc-opening-active');
- // Keep fade visible without keeping focus or blocking interaction.
- overlay.style.display='flex';setTimeout(()=>overlay.remove(),620);
+
+function end(revealed=false){
+ if(finished)return;finished=true;cancelAnimationFrame(raf);cancelAnimationFrame(zoomRaf);timers.forEach(clearTimeout);cleanup.forEach(f=>f());
+ // Never reset the mark scale or bring the filled logo back after the reveal.
+ if(revealed||reduce.matches){root.classList.remove('qc-opening-active');overlay.remove();return}
+ overlay.style.display='flex';overlay.classList.add('qco-exit');overlay.inert=true;root.classList.remove('qc-opening-active');
+ setTimeout(()=>{animations.forEach(a=>{try{a.cancel()}catch{}});overlay.remove()},620);
 }
-const cancel=()=>end(false),onKey=e=>{if(e.key==='Escape')cancel()},onReduce=e=>{if(e.matches)cancel()};
+const cancel=()=>end(false),onKey=e=>{if(e.key==='Escape')cancel()},onReduce=e=>{if(e.matches)end(true)};
 skip.addEventListener('click',cancel);document.addEventListener('keydown',onKey);reduce.addEventListener('change',onReduce);cleanup.push(()=>document.removeEventListener('keydown',onKey),()=>reduce.removeEventListener('change',onReduce));
-window.addEventListener('pagehide',cancel,{once:true});cleanup.push(()=>window.removeEventListener('pagehide',cancel));
-if(reduce.matches||!mark.animate){end();return}
+window.addEventListener('pagehide',()=>end(true),{once:true});
+if(reduce.matches||!mark.animate){end(true);return}
 function finishAt(ms){
- later(()=>{fill.style.opacity='1';outline.style.opacity='0';canvas.style.opacity='0';
- animate(mark,[{transform:'scale(.92)'},{transform:'scale(1.11)'}],{duration:530,easing:'cubic-bezier(.22,.78,.2,1)'});
- animate(sweep,[{transform:'translateX(-85%) rotate(-22deg)',opacity:0},{opacity:.8,offset:.47},{transform:'translateX(85%) rotate(-22deg)',opacity:0}],{duration:670,easing:'ease-in-out'});
- later(()=>end(true),590);
+ later(()=>{
+  fill.style.opacity='1';outline.style.opacity='0';canvas.style.opacity='0';
+  animations.forEach(a=>{try{a.cancel()}catch{}});animations=[];
+  overlay.classList.add('qco-revealing');
+  const veil=overlay.querySelector('.qco-veil'),hole=veil.querySelector('.qco-aperture');
+  // This is the interior of the cloud symbol, not a screenshot or a duplicate page.
+  // Keep the exact approved vector visible around the aperture at the beginning.
+  const ax=1040,ay=670,duration=1250,started=performance.now();
+  let geometry;
+  function measure(){
+   mark.style.transform='scale(.92)';
+   const m=mark.getBoundingClientRect(),o=overlay.getBoundingClientRect();
+   const w=o.width,h=o.height,k=m.width/2048,cx=m.left-o.left+ax*k,cy=m.top-o.top+ay*k;
+   veil.setAttribute('viewBox','0 0 '+w+' '+h);
+   // A conservative circle fully inside the cloud aperture guarantees all four corners are revealed.
+   const corner=Math.max(Math.hypot(cx,cy),Math.hypot(w-cx,cy),Math.hypot(cx,h-cy),Math.hypot(w-cx,h-cy));
+   geometry={k,cx,cy,target:Math.max(8,corner/(k*235)*1.18)};
+  }
+  measure();
+  const ease=t=>t*t*(3-2*t),clamp=t=>Math.min(1,Math.max(0,t));
+  function frame(now){
+   if(finished)return;
+   const t=clamp((now-started)/duration),e=ease(t),g=geometry;
+   // Logarithmic scale progression gives a single, cinematic forward camera move.
+   const zoom=Math.exp(Math.log(g.target)*e),s=g.k*zoom;
+   hole.setAttribute('transform','translate('+g.cx+' '+g.cy+') scale('+s+') translate('+(-ax)+' '+(-ay)+')');
+   hole.setAttribute('opacity',String(ease(clamp(t/.20))));
+   mark.style.transform='scale('+(.92*zoom)+')';
+   mark.style.opacity=String(1-ease(clamp((t-.17)/.42)));
+   if(t<1)zoomRaf=requestAnimationFrame(frame);
+   else end(true);
+  }
+  zoomRaf=requestAnimationFrame(frame);
+  // On orientation changes, exit cleanly rather than jump backwards.
+  window.addEventListener('resize',cancel,{once:true});cleanup.push(()=>window.removeEventListener('resize',cancel));
  },ms);
 }
 function draw(){
@@ -78,5 +107,5 @@ function particles(){
 }
 try{mode==='particles'?particles():draw()}catch(e){console.warn('QCloud opening:',e);end(false)}
 // Local and head watchdogs ensure no animation can block the site.
-later(()=>end(false),3900);
+later(()=>end(false),4800);
 })();
