@@ -13,3 +13,6 @@ Imagem original fornecida pelo usuário (1945×809, WebP, 157388 bytes) preserva
 
 ## Composição tipográfica e Portal sticky
 Título da Hero em quatro linhas conforme anexo: Cloud / privada para / operações / críticas, branco nas duas primeiras e ciano nas últimas. Copy e CTA empilhados, contraste preservado; imagem original e redução cinematográfica v4 mantidas. Captura do Portal fixa durante a rolagem de sua própria seção via position:sticky com offset de 112px e grid com altura suficiente para percurso. Sem pin global, sem alteração do restante da copy ou imagem. Mobile e telas baixas mantêm fluxo natural. CSS v5. Sintaxe validada; inspeção visual no site publicado pendente.
+
+## Contração Hero calibrada pela Trier Wailer
+Referência efetivamente consultada: `sites-completos/triwailer/index.html`, `tw-cinematic-scroll-v9-js`: cardInset 8% desktop / 4% mobile, cardScale 0,842 / 0,922, raios 28 / 18 px. QCloud usa os mesmos limites de escala, easing seno desktop, percurso 0,72 altura da viewport desktop, 0,43 mobile sem touch e 0,75 touch, preservando scroll nativo, origem inferior e faixa de diferenciais. Não importa pin nem código/ativos alheios; mantém demais elementos. Cache JS v5.

@@ -20,7 +20,7 @@ let html=src.replace(oldHero,hero).replace(/(<body class="[^"]*)"/,'$1 qc-enterp
 if(!html.includes('qc-enterprise"'))throw Error('Enterprise body class absent');
 html=html.replace(/(<a class="brand"[^>]*>)<img\b[^>]*>(<\/a>)/,(_,a,z)=>a+'<img src="'+asset('logo-horizontal.webp')+'" alt="QCloud" width="800" height="213">'+z);
 html=html.replace(/href="\/sites-completos\/qcloud\/v2\/"/g,'href="'+v3+'"');
-html=html.replace('</head>','<link rel="stylesheet" href="'+v3+'hero.css?v=5"><script defer src="'+v3+'hero-motion.js?v=4"></script></head>');
+html=html.replace('</head>','<link rel="stylesheet" href="'+v3+'hero.css?v=5"><script defer src="'+v3+'hero-motion.js?v=5"></script></head>');
 // The entire source below the hero must remain byte-identical; only home-link targets are adjusted.
 const tail=x=>x.slice(x.indexOf('</section>',x.indexOf('id="inicio"'))+10).replace(/href="\/sites-completos\/qcloud\/v[23]\/"/g,'href="home"');
 if(tail(src)!==tail(html))throw Error('Enterprise changed content outside hero');
