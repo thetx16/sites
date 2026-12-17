@@ -80,6 +80,10 @@ done
 # Apply QCloud image curation only when the optimized assets are available.
 node "$src/qcloud/apply-curadoria.cjs" portfolio/qcloud
 
+# QCloud V2 comparison site: immutable snapshot, isolated output.
+node "$src/qcloud/v2/generate.cjs" portfolio/qcloud/v2
+rm -f portfolio/qcloud/v2/generate.cjs portfolio/qcloud/v2/README.md
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos
