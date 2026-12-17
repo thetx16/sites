@@ -2,16 +2,34 @@
   "schemaVersion": 1,
   "id": "p-e42d8f91",
   "status": "publicado",
-  "nivel": "estrutural",
+  "nivel": "dinamico",
   "stack": [
     "html",
     "css",
-    "javascript"
+    "javascript",
+    "gsap",
+    "svg"
   ],
   "concluidoEm": "2026-12-16",
-  "atualizadoEm": "2026-12-16",
+  "atualizadoEm": "2026-12-17",
   "publicadoEm": "2026-12-16",
-  "referencias": [],
+  "referencias": [
+    {
+      "id": "fastnet",
+      "uso": "hero",
+      "commit": "1f8cbd3f37af08005f5883b97010ac50ee679038"
+    },
+    {
+      "id": "vertice-motors",
+      "uso": "layout",
+      "commit": "1f8cbd3f37af08005f5883b97010ac50ee679038"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "card",
+      "commit": "1f8cbd3f37af08005f5883b97010ac50ee679038"
+    }
+  ],
   "padroes": [
     {
       "id": "navegacao-compartilhada",
@@ -24,18 +42,68 @@
     {
       "id": "formulario-mailto",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-fotografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-art-direction-mobile",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "parallax-suave",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-pointer",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "bento-grid",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-pill",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seta-svg-canonica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "dialog-imagem",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-progress-raf",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "copy-preservada",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
     "logo",
     "foto",
     "webp",
-    "fonte"
+    "fonte",
+    "svg",
+    "icones"
   ],
   "revisoes": [
     {
       "data": "2026-12-16",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "refinamento-visual"
     }
   ]
 }
