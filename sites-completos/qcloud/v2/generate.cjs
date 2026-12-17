@@ -41,6 +41,15 @@ try{
  heroPhoto=v2+'assets/hero-datacenter.webp';console.log('[QCloud V2] Hero stock photo cached locally: '+file.length+' bytes');
 }catch(e){fs.rmSync(stockPath,{force:true});console.log('[QCloud V2] Hero uses original stock CDN URL');}
 
+
+const {createPreparer,webpSize}=require('./prepare.cjs');
+const prep=createPreparer(fs.readFileSync(path.join(src,'main.js'),'utf8'));
+const dimensions=url=>{
+ if(!url.startsWith(base)||!url.endsWith('.webp'))return null;
+ const p=path.join(path.dirname(out),url.slice(base.length));
+ if(!fs.existsSync(p))return null;
+ return webpSize(fs.readFileSync(p));
+};
 const docs={};
 for(const p of routes){
  const old=fs.readFileSync(path.join(src,p),'utf8');
@@ -72,6 +81,13 @@ for(const p of routes){
  // A few technical bands have contrasting surfaces; no new content or section reordering.
  h=h.replace(/<section class="section(?: section-soft)? copy-section" id="(quem-esta-por-tras-da-qcloud|quem-acompanha-o-seu-backup|quem-acompanha-o-ambiente|voce-vende-nos-operamos)">/g,'<section class="section copy-section v2-dark" id="$1">');
  if(norm(h)!==norm(old))throw Error('Copy mismatch '+p);
+
+ if(h.includes('<main')){
+  h=prep.page(h,dimensions);
+  if(!h.includes('as="font"')&&h.includes('style.css'))h=h.replace('</head>','<link rel="preload" href="'+base+'assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin></head>');
+  h=h.replace(/<script\b[^>]*src="[^"]*\/v2\/main\.js[^"]*"[^>]*><\/script>/,m=>'<script src="'+v2+'assets/vendor/gsap.min.js" defer></script><script src="'+v2+'assets/vendor/ScrollToPlugin.min.js" defer></script>'+m);
+ }
+ h=h.replace(/(v2\/(?:style\.css|main\.js))\?v=2-02"/g,'$1?v=2-03"');
  docs[p]=h;
 }
 let links=0,missing=[];
@@ -86,15 +102,15 @@ for(const [p,h] of Object.entries(docs)){
   if(!docs[dest]||hash&&!docs[dest].includes('id="'+hash+'"'))missing.push({p,href});else links++;
  }
 }
-let main=fs.readFileSync(path.join(src,'main.js'),'utf8');
-const a=main.indexOf('// Scroll easing: only conventional wheel steps.'),z=main.indexOf('// Safe, individually staggered scroll reveals.',a);
-if(a>=0&&z>a)main=main.slice(0,a)+'const stopWheel=()=>{};\n'+main.slice(z);
+let main=fs.readFileSync(path.join(__dirname,'runtime.js'),'utf8');
 main+='\nif("IntersectionObserver" in window){const v2Observer=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll(".flow,.blink").forEach(n=>n.style.animationPlayState=e.isIntersecting?"running":"paused")));document.querySelectorAll(".v2-art").forEach(el=>v2Observer.observe(el));}\n';
 new Function(main);
 for(const [p,h] of Object.entries(docs)){const target=path.join(out,p);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,h)}
 fs.writeFileSync(path.join(out,'main.js'),main);
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 // V2 uses a static hero photograph; no WebGL runtime is published.
-fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing},null,2));
+fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing,prerender:prep.counts},null,2));
 fs.rmSync(src,{recursive:true,force:true});
+for(const file of ['prepare.cjs','runtime.js'])fs.rmSync(path.join(out,file),{force:true});
+console.log('[QCloud V2] Stable first paint: '+JSON.stringify(prep.counts));
 console.log('[QCloud V2] '+routes.length+' routes; '+links+' validated links; '+missing.length+' pre-existing unresolved targets');
