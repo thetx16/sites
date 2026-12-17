@@ -996,11 +996,11 @@
       ],
       "origin": "thetx16/Gigante_Hidrotec",
       "sourceCommit": "a84df361198eb98b693b9bfc2a57fceaac6066c3",
-      "notes": "V5: estabilidade na primeira pintura, smooth scroll, tracking sem mudança de escala tardia, hero responsiva prioritária e carrossel pausável. Copy e contatos preservados.",
+      "notes": "V5: estabilidade na primeira pintura, smooth scroll, tracking sem mudança de escala tardia, hero responsiva prioritária e carrossel automático com pausa por visibilidade. Copy e contatos preservados.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gigante-hidrotec.md",
-        "sourceTree": "bee49b4489a435b972f594f398280c9d1fe23140",
-        "sourceCommit": "eb548943009f5886359c4cdeb880d180a45a72b6",
+        "sourceTree": "8b4cf57cbb1aea3e3c3a2c48ef3cddfada954599",
+        "sourceCommit": "942e2c2fe209c710f4061dfe3f7bf21317ab53c1",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
