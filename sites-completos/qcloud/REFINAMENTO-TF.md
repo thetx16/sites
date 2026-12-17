@@ -47,3 +47,6 @@ V1 desenho e V2 partículas preservados. Removidos piso, linha horizontal de luz
 
 ## Aberturas alternativas 03 e 04
 Light Trace (?intro=trace): feixes percorrem contornos reais, trilha luminosa e preenchimento. Fluid Morph (?intro=morph): deformação dos pontos dos três contornos originais do símbolo em fitas fluidas, convergência e substituição pelo SVG exato; lettering surge separadamente. Ambas usam a revelação cinematográfica já existente. Rotas /abertura-03/ e /abertura-04/ redirecionam para a Home Light com o modo de teste. Aberturas padrão V1 e V2 permanecem iguais. Implementação SVG/WAAPI/RAF nativa sem dependências extras; sintaxe validada, revisão visual pendente.
+
+## Aberturas — ampliação e seleção final
+Light Trace e partículas selecionadas. Logo inicial ampliada de max 310px/33vh para 480px/51vh no desktop e até 360px/45vh no mobile, mantendo proporções originais. Light Trace: trilha e núcleo luminosos reforçados. Partículas: amostragem 440×408, até 7000 desktop/3300 mobile, distribuição mais ampla. Zoom cinematográfico mantido. V1 padrão Light Trace; V2 padrão partículas. URL antiga ?intro=draw e ?intro=morph direcionam ao Light Trace; rota de validação Fluid Morph removida. Desenho simples mantido somente como fallback técnico sem Canvas. Sintaxe validada; inspeção visual em navegador pendente.

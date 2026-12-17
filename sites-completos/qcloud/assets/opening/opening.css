@@ -1,7 +1,7 @@
 
 #qc-opening{display:none;position:fixed;inset:0;z-index:2147483000;isolation:isolate;overflow:hidden;background:transparent;color:#fff;align-items:center;justify-content:center;opacity:1;pointer-events:auto;transition:opacity .58s cubic-bezier(.22,.78,.2,1)}
 html.qc-opening-active #qc-opening{display:flex}
-.qco-mark{width:min(43vw,33vh,310px);aspect-ratio:2048/1901;position:relative;transform:scale(.92);will-change:transform;pointer-events:none;flex:none}
+.qco-mark{width:min(56vw,51vh,480px);aspect-ratio:2048/1901;position:relative;transform:scale(.92);will-change:transform;pointer-events:none;flex:none}
 .qco-mark svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 13px #02ddfe30)}
 .qco-fill{opacity:0}
 .qco-outline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9;filter:drop-shadow(0 0 16px #6beeff);opacity:0}
@@ -9,7 +9,7 @@ html.qc-opening-active #qc-opening{display:flex}
 .qco-skip{position:absolute;z-index:4;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));padding:10px 16px;border:1px solid #779ba980;border-radius:8px;background:#0a1925dd;color:#e5f7fd;font:500 13px/1.4 Arial,sans-serif;cursor:pointer}
 .qco-skip:hover,.qco-skip:focus-visible{background:#173440;border-color:#7fecfe;outline:2px solid #7fecfe;outline-offset:3px}
 #qc-opening.qco-exit{opacity:0;pointer-events:none}
-@media(max-width:650px){.qco-mark{width:min(57vw,32vh,280px)}.qco-skip{right:16px;bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(max-width:650px){.qco-mark{width:min(76vw,45vh,360px)}.qco-skip{right:16px;bottom:max(18px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){html.qc-opening-active #qc-opening{display:none!important}}
 
 /* Real site visible through an expanding cloud-shaped aperture. No floor, horizon or flash. */
@@ -19,7 +19,6 @@ html.qc-opening-active #qc-opening{display:flex}
 .qco-mark svg{filter:drop-shadow(0 0 19px #02ddfe28)}
 #qc-opening.qco-revealing .qco-skip{opacity:0;pointer-events:none;transition:opacity .25s}
 
-/* Optional opening studies: luminous energy and fluid vector ribbons. */
-.qco-trace-pulse{filter:drop-shadow(0 0 13px #02ddfe) drop-shadow(0 0 23px #7fecfe)}
-.qco-trace-head{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #02ddfe)}
-.qco-morph-ribbon{filter:drop-shadow(0 0 12px #02ddfe30)}
+/* Light Trace: luminous energy along the original contours. */
+.qco-trace-pulse{filter:drop-shadow(0 0 17px #02ddfe) drop-shadow(0 0 28px #7fecfe)}
+.qco-trace-head{filter:drop-shadow(0 0 15px #fff) drop-shadow(0 0 30px #02ddfe)}

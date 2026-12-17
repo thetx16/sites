@@ -23,7 +23,7 @@ function finishAt(ms){
  later(()=>{
   fill.style.opacity='1';outline.style.opacity='0';canvas.style.opacity='0';
   animations.forEach(a=>{try{a.cancel()}catch{}});animations=[];
-  svg.querySelectorAll('.qco-trace-layer,.qco-morph-layer,.qco-morph-word').forEach(el=>el.remove());
+  svg.querySelectorAll('.qco-trace-layer').forEach(el=>el.remove());
   overlay.classList.add('qco-revealing');
   const veil=overlay.querySelector('.qco-veil'),hole=veil.querySelector('.qco-aperture');
   // This is the interior of the cloud symbol, not a screenshot or a duplicate page.
@@ -76,16 +76,16 @@ function draw(){
  finishAt(1760);
 }
 function particles(){
- const ctx=canvas.getContext('2d',{alpha:true}),sample=document.createElement('canvas');sample.width=340;sample.height=316;const sc=sample.getContext('2d',{willReadFrequently:true});
+ const ctx=canvas.getContext('2d',{alpha:true}),sample=document.createElement('canvas');sample.width=440;sample.height=408;const sc=sample.getContext('2d',{willReadFrequently:true});
  if(!ctx||!sc||typeof Path2D==='undefined'){draw();return}
- sc.scale(340/2048,316/1901);
+ sc.scale(440/2048,408/1901);
  for(const p of fill.querySelectorAll('path')){sc.fillStyle=p.getAttribute('fill');sc.fill(new Path2D(p.getAttribute('d')),'evenodd')}
- const data=sc.getImageData(0,0,340,316).data;
+ const data=sc.getImageData(0,0,440,408).data;
  let seed=1369;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const candidates=[];for(let y=1;y<316;y+=2)for(let x=1;x<340;x+=2){const k=(y*340+x)*4;if(data[k+3]>180)candidates.push([x/340,y/316,data[k]>160?1:0])}
+ const candidates=[];for(let y=1;y<408;y+=2)for(let x=1;x<440;x+=2){const k=(y*440+x)*4;if(data[k+3]>180)candidates.push([x/440,y/408,data[k]>160?1:0])}
  if(!candidates.length){draw();return}
- const mobile=innerWidth<650,n=Math.min(candidates.length,mobile?2300:4600),points=[];
- for(let i=0;i<n;i++){const j=Math.floor(rnd()*candidates.length),p=candidates[j];candidates[j]=candidates[candidates.length-1];candidates.pop();const angle=rnd()*Math.PI*2,dist=.2+rnd()*.95;points.push({x:p[0],y:p[1],white:p[2],dx:Math.cos(angle)*dist,dy:Math.sin(angle)*dist,delay:rnd()*.22+(p[1]>.8?.13:0),r:.45+rnd()*1.1,phase:rnd()*6.28})}
+ const mobile=innerWidth<650,n=Math.min(candidates.length,mobile?3300:7000),points=[];
+ for(let i=0;i<n;i++){const j=Math.floor(rnd()*candidates.length),p=candidates[j];candidates[j]=candidates[candidates.length-1];candidates.pop();const angle=rnd()*Math.PI*2,dist=.25+rnd()*1.05;points.push({x:p[0],y:p[1],white:p[2],dx:Math.cos(angle)*dist,dy:Math.sin(angle)*dist,delay:rnd()*.22+(p[1]>.8?.13:0),r:.5+rnd()*1.3,phase:rnd()*6.28})}
  let w=0,h=0,dpr=1,bounds;
  function resize(){w=overlay.clientWidth;h=overlay.clientHeight;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const a=mark.getBoundingClientRect(),b=overlay.getBoundingClientRect();bounds={x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}}
  resize();window.addEventListener('resize',resize,{passive:true});cleanup.push(()=>window.removeEventListener('resize',resize));
@@ -107,7 +107,7 @@ function particles(){
  finishAt(1930);
 }
 
-/* Two independent studies. Original draw and particles modes remain untouched. */
+/* Light Trace — original vector contours. */
 function lightTrace(){
  const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
  const layer=make('g',{'class':'qco-trace-layer'});svg.append(layer);
@@ -115,9 +115,9 @@ function lightTrace(){
  for(const p of fill.querySelectorAll('path')){
   for(const d of p.getAttribute('d').match(/M[^M]+/g)||[]){
    const group=make('g',{}),color=p.getAttribute('fill');
-   const wire=make('path',{d,fill:'none',stroke:color,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.72});
-   const pulse=make('path',{d,fill:'none',stroke:color,'stroke-width':18,'stroke-linecap':'round','class':'qco-trace-pulse'});
-   const head=make('circle',{r:9,fill:'#ffffff','class':'qco-trace-head'});
+   const wire=make('path',{d,fill:'none',stroke:color,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.72});
+   const pulse=make('path',{d,fill:'none',stroke:color,'stroke-width':23,'stroke-linecap':'round','class':'qco-trace-pulse'});
+   const head=make('circle',{r:12,fill:'#ffffff','class':'qco-trace-head'});
    group.append(wire,pulse,head);layer.append(group);
    const len=wire.getTotalLength(),box=wire.getBBox();
    if(!len){group.remove();continue}
@@ -148,57 +148,7 @@ function lightTrace(){
  animate(layer,[{opacity:1},{opacity:0}],{duration:380,delay:1380,easing:'ease-out'});
  finishAt(1780);
 }
-function fluidMorph(){
- const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el};
- const layer=make('g',{'class':'qco-morph-layer'}),word=make('g',{'class':'qco-morph-word'});svg.append(layer,word);
- const ribbons=[];
- // Sample each actual logo contour, then deform its points into moving ribbons.
- // Final frame is the original approved SVG, not the sampled approximation.
- for(const p of fill.querySelectorAll('path')){
-  const color=p.getAttribute('fill'),words=[];
-  for(const d of p.getAttribute('d').match(/M[^M]+/g)||[]){
-   const sample=make('path',{d,fill:'none',visibility:'hidden'});layer.append(sample);
-   const box=sample.getBBox(),len=sample.getTotalLength();
-   if(!len){sample.remove();continue}
-   if(box.y>1500){words.push(d);sample.remove();continue}
-   const count=Math.max(140,Math.min(440,Math.ceil(len/9))),points=[];
-   for(let i=0;i<count;i++){const q=sample.getPointAtLength(len*i/count);points.push([q.x,q.y])}
-   sample.remove();
-   const path=make('path',{fill:color,'fill-rule':'evenodd','stroke-linejoin':'round','class':'qco-morph-ribbon',opacity:0});
-   layer.append(path);ribbons.push({path,points,color,dir:color.toUpperCase()==='#FFFFFF'?-1:1,cx:box.x+box.width/2,cy:box.y+box.height/2,phase:ribbons.length*1.13});
-  }
-  if(words.length)word.append(make('path',{d:words.join(' '),fill:color,'fill-rule':'evenodd'}));
- }
- const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>t*t*(3-2*t),start=performance.now();
- word.style.opacity='0';
- function frame(now){
-  if(finished)return;
-  const elapsed=now-start,t=clamp(elapsed/1680),e=smooth(t),remain=1-e;
-  for(const r of ribbons){
-   const angle=r.dir*remain*1.16+Math.sin(t*Math.PI)*.24*r.dir,cos=Math.cos(angle),sin=Math.sin(angle);
-   const sx=1-.46*remain,sy=1-.63*remain;
-   const dx=r.dir*remain*660,dy=Math.sin(r.phase+1)*remain*390;
-   let d='';
-   for(let i=0;i<r.points.length;i++){
-    const [x,y]=r.points[i],u=(x-r.cx)*sx,v=(y-r.cy)*sy;
-    const wave=Math.sin(i/r.points.length*Math.PI*4+r.phase+t*5)*remain*150;
-    const xx=r.cx+u*cos-v*sin+dx,yy=r.cy+u*sin+v*cos+dy+wave;
-    d+=(i?'L':'M')+xx.toFixed(1)+' '+yy.toFixed(1);
-   }
-   r.path.setAttribute('d',d+'Z');
-   r.path.setAttribute('opacity',String(smooth(clamp(t/.2))));
-  }
-  word.style.opacity=String(smooth(clamp((t-.48)/.38)));
-  word.setAttribute('transform','translate(0 '+(1-smooth(clamp((t-.48)/.38)))*95+')');
-  if(t<1)raf=requestAnimationFrame(frame);
- }
- raf=requestAnimationFrame(frame);
- animate(fill,[{opacity:0},{opacity:1}],{duration:310,delay:1500,easing:'ease-in-out'});
- animate(layer,[{opacity:1},{opacity:0}],{duration:310,delay:1500,easing:'ease-in-out'});
- later(()=>animate(word,[{opacity:1},{opacity:0}],{duration:310,easing:'ease-in-out'}),1500);
- finishAt(1880);
-}
-try{if(mode==='trace')lightTrace();else if(mode==='morph')fluidMorph();else if(mode==='particles')particles();else draw()}catch(e){console.warn('QCloud opening:',e);end(false)}
+try{if(mode==='particles')particles();else lightTrace()}catch(e){console.warn('QCloud opening:',e);end(false)}
 // Local and head watchdogs ensure no animation can block the site.
 later(()=>end(false),4800);
 })();
