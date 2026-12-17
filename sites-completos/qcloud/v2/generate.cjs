@@ -95,6 +95,7 @@ for(const p of routes){
  h=h.replace(/<figure class="v2-art"[^>]*>[\s\S]*?<\/figure>(?:<span class="media-caption">[\s\S]*?<\/span>)?/g,()=>{placeholderCount++;return placeholder()});
  h=h.replace(/<div class="abstract-art" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/div>/g,()=>{placeholderCount++;return placeholder()});
 
+ if(p==='index.html')h=require('./home-tf.cjs')(h);
  if(h.includes('<main')){
   h=prep.page(h,dimensions);
   if(!h.includes('as="font"')&&h.includes('style.css'))h=h.replace('</head>','<link rel="preload" href="'+base+'assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin></head>');
@@ -124,7 +125,7 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 // V2 uses a static hero photograph; no WebGL runtime is published.
 fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing,prerender:prep.counts,placeholderCount},null,2));
 fs.rmSync(src,{recursive:true,force:true});
-for(const file of ['prepare.cjs','runtime.js'])fs.rmSync(path.join(out,file),{force:true});
+for(const file of ['prepare.cjs','runtime.js','home-tf.cjs'])fs.rmSync(path.join(out,file),{force:true});
 console.log('[QCloud V2] Placeholders: '+placeholderCount);
 console.log('[QCloud V2] Stable first paint: '+JSON.stringify(prep.counts));
 console.log('[QCloud V2] '+routes.length+' routes; '+links+' validated links; '+missing.length+' pre-existing unresolved targets');
