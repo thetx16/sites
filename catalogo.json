@@ -738,10 +738,11 @@
         "faq",
         "responsividade"
       ],
-      "notes": "Prévia demonstrativa. Contato WhatsApp, masters HD, fotos reais e validação comercial pendentes.",
+      "notes": "Prévia demonstrativa com hero HD e imagens ilustrativas nos destinos e CTA final. Contato WhatsApp, fotos reais e validação comercial pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gem-voyage.md",
-        "sourceTree": "b3f4131a55deacad726c52e52beb444db69678a4",
+        "sourceTree": "9a1694f5fb5a14271532a7fdf627be895781dff8",
+        "sourceCommit": "9973a6cc16ab3690d70b4485bdb4e588abd44b84",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
