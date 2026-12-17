@@ -1,8 +1,9 @@
 // Generate dates for the exact deployed version, never for the library as a whole.
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const catalog = JSON.parse(fs.readFileSync('catalogo.json', 'utf8'));
-for(const r of catalog.references){if(/^[a-z0-9_-]+$/i.test(r.id)&&fs.existsSync('biblioteca/miniaturas/'+r.id+'.webp'))r.thumbnail='/miniaturas/'+r.id+'.webp';}
+for(const r of catalog.references){if(/^[a-z0-9_-]+$/i.test(r.id)&&fs.existsSync('biblioteca/miniaturas/'+r.id+'.webp')){r.thumbnail='/miniaturas/'+r.id+'.webp';r.thumbnailVersion=crypto.createHash('sha256').update(fs.readFileSync('biblioteca/miniaturas/'+r.id+'.webp')).digest('hex').slice(0,12)}else{delete r.thumbnail;delete r.thumbnailVersion}}
 function git(...args) {
   try { return execFileSync('git', args, {encoding:'utf8',stdio:['ignore','pipe','ignore'],timeout:5000}).trim(); }
   catch { return ''; }
@@ -42,4 +43,4 @@ async function update(r) {
   r.updatedAt = valid(baseline) ? baseline : null;
   r.dateVerified = false;
 }
-(async()=>{await Promise.all(catalog.references.map(update));fs.mkdirSync('portfolio',{recursive:true});fs.writeFileSync('portfolio/catalogo.json',JSON.stringify(catalog,null,2)+'\n');console.log('Reference dates:',catalog.references.filter(r=>r.dateVerified).length+'/'+catalog.references.length+' verified');})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{await Promise.all(catalog.references.map(update));fs.mkdirSync('portfolio',{recursive:true});fs.writeFileSync('portfolio/catalogo.json',JSON.stringify(catalog,null,2)+'\n');const active=catalog.references.filter(r=>r.status==='existente');const fields=['id','title','category','path','preview','tags','status','projectStatus','updatedAt','dateVerified','thumbnail','thumbnailVersion'];const boot={categories:catalog.categories,references:active.map(r=>Object.fromEntries(fields.filter(k=>r[k]!==undefined).map(k=>[k,r[k]])))};const compact=JSON.stringify(boot).replace(/</g,'\\u003c');let html=fs.readFileSync('portfolio/index.html','utf8');const preloads=active.slice(0,4).filter(r=>r.thumbnail).map((r,i)=>'<link rel="preload" as="image" href="'+r.thumbnail+'?v='+r.thumbnailVersion+'" fetchpriority="'+(i<2?'high':'auto')+'">').join('');html=html.replace('<!-- TF_PRELOAD_POSTERS -->',preloads).replace('<!-- TF_CATALOG_BOOT -->','<script type="application/json" id="catalog-boot">'+compact+'</script>');fs.writeFileSync('portfolio/index.html',html);console.log('Poster coverage:',active.filter(r=>r.thumbnail).length+'/'+active.length);console.log('Reference dates:',catalog.references.filter(r=>r.dateVerified).length+'/'+catalog.references.length+' verified');})().catch(e=>{console.error(e);process.exitCode=1});

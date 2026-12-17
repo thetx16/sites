@@ -168,6 +168,8 @@ for file in motion.js motion.css logo-model.json; do
   cp "efeitos/animacoes-de-logos/logo-tf-motion-lab/$file" "portfolio/efeitos/animacoes-de-logos/logo-tf-motion-lab/$file"
 done
 
+node --check biblioteca/biblioteca.js
+node --check biblioteca/update-dates.cjs
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.
