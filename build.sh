@@ -162,6 +162,11 @@ for dir in efeitos/animacoes-de-logos/logo-*; do
   cp "$dir/index.html" "portfolio/$dir/"
 done
 
+# Shared anatomy-aware logo motion runtime; preserve individual paths.
+for file in motion.js motion.css logo-model.json; do
+  cp "efeitos/animacoes-de-logos/logo-tf-motion-lab/$file" "portfolio/efeitos/animacoes-de-logos/logo-tf-motion-lab/$file"
+done
+
 node biblioteca/update-dates.cjs
 
 # Preview standalone campaign landing page, only its runtime.

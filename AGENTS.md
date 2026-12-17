@@ -21,3 +21,5 @@
 13. Para partículas, point clouds, hologramas, tracking e morphing, consulte o technicalStudy.path da referência avatar-particulas no catálogo e a seção 9 da skill TFBuilder. Distinga o que existe no código das extensões propostas; não trate geração 3D como disponível sem verificar ferramentas e compute.
 
 14. Para personagem 3D real, reconstrução multiview, rigging, animações faciais/corporais e Motion Hub, use `skills/tf-character-3d-motion-hub/SKILL.md` e consulte `inteligencia/estudos/character-3d-motion-hub.md`. A validação anatômica do modelo sólido é pré-requisito de animações e partículas. Preserve versões rejeitadas como histórico, não como modelos aprovados. Não substitua reconstrução bloqueada por 2.5D sem autorização explícita.
+
+15. Para animações de logo e abertura, siga a seção 11 do TFBuilder e o estudo `inteligencia/estudos/animacoes-logo-svg.md`: mapear anatomia real do SVG, modelar trajetórias por peça, preservar o vetor final. Não usar cortes arbitrários nem apenas trocar logo de template.

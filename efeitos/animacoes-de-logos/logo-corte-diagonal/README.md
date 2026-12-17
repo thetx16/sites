@@ -1,7 +1,4 @@
-# Corte diagonal
+# Corte diagonal — V2
+Encaixe das três peças reais nos eixos naturais da marca; sem corte artificial.
 
-Duas metades da marca deslizam em sentidos opostos e se encaixam. A mesma diagonal abre a página. Funciona bem com símbolos angulares.
-
-Abra index.html e clique em Repetir. Para integrar, troque o argumento de setLogo pela URL do seu SVG claro, substitua #home pelo conteúdo e remova o botão #replay. Duração de 1,81 s. Respeita prefers-reduced-motion na abertura automática.
-
-HTML, CSS e Web Animations API sem dependências externas. Código e símbolo de demonstração próprios. Estudo livre associado a Strix (@mid_nightdesigner). Sem ativos da marca ou licença adicional concedida.
+Implementação compartilhada: ../logo-tf-motion-lab/motion.js; mapa geométrico em ../logo-tf-motion-lab/logo-model.json. Demonstração da logo TF. Para outra marca, redefinir explicitamente as peças/eixos, ritmo e trajetória. Não usar recortes genéricos. Acessibilidade: replay, skip, reduced motion e fallback. Origem conceitual: Strix · encaixe. Validação visual pendente.
