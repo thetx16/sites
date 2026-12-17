@@ -1,0 +1,15 @@
+FORNO VIVO · PIZZARIA NAPOLITANA — como usar esta página
+Template UPW-FORNO-Z3P8 · licença __UPW_LICENCA__ · © 2026 Upward Academy
+
+1. ABRIR: dê dois cliques em index.html. Funciona sem instalar nada.
+2. WHATSAPP: abra js/main.js e troque o número em NEGOCIO.whatsapp (só números, com 55 e DDD).
+   As mensagens de cada botão (pedido, delivery, reserva) estão no index.html, no atributo data-whatsapp.
+3. TEXTOS E PREÇOS: estão todos no index.html. O cardápio fica na seção "Cardápio"; os preços são de exemplo.
+   Endereço, horários e Instagram ficam na seção "Endereço e horário".
+4. CORES E FONTES: no começo de css/estilo.css (bloco :root). A cor de destaque é --brasa.
+5. FOTOS: ficam em img/. Para trocar, salve a sua com o mesmo nome (ex.: img/margherita.webp e img/margherita-800.webp).
+   No celular, o topo usa img/fatia-800.webp (foto vertical). Use fotos reais da sua pizzaria sempre que puder.
+6. DEPOIMENTOS: são exemplos. Troque pelos de clientes reais antes de publicar.
+7. PUBLICAR: envie a pasta inteira para a sua hospedagem (Hostinger, Netlify, Vercel...).
+
+Criada por Upward Academy · https://app.upwardacademy.com.br/app/templates

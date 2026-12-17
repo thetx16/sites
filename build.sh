@@ -103,6 +103,11 @@ cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/
 
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
+# Forno Vivo — authorized reference, credits preserved.
+mkdir -p portfolio/forno-vivo
+cp "$src/forno-vivo/index.html" "$src/forno-vivo/robots.txt" "$src/forno-vivo/CREDITOS.txt" "$src/forno-vivo/LICENCA.txt" portfolio/forno-vivo/
+for item in css js img; do cp -R "$src/forno-vivo/$item" portfolio/forno-vivo/; done
+
 mkdir -p portfolio/sites-completos
 for d in portfolio/*/; do
   name=${d%/}

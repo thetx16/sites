@@ -1,0 +1,3 @@
+# Forno Vivo · UPW-FORNO-Z3P8 · licença __UPW_LICENCA__
+User-agent: *
+Allow: /

@@ -1,0 +1,343 @@
+<!--
+  Forno Vivo · Pizzaria napolitana — template de página criado por Upward Academy.
+  © 2026 Upward Academy · UPW-FORNO-Z3P8 · licença __UPW_LICENCA__
+  Uso e adaptação para clientes finais permitidos; revenda e redistribuição proibidas (LICENCA.txt).
+  https://app.upwardacademy.com.br/app/templates
+-->
+<!doctype html>
+<html lang="pt-BR" data-upw="UPW-FORNO-Z3P8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forno Vivo · Pizza napolitana no forno a lenha</title>
+  <meta name="description" content="Pizza napolitana de fermentação lenta, assada em 90 segundos no forno a lenha. Peça pelo WhatsApp ou reserve sua mesa na Forno Vivo.">
+  <meta name="author" content="Upward Academy">
+  <meta name="copyright" content="© 2026 Upward Academy">
+  <meta name="upw-template" content="UPW-FORNO-Z3P8">
+  <meta name="upw-licenca" content="__UPW_LICENCA__">
+  <meta property="og:title" content="Forno Vivo · Pizza napolitana no forno a lenha">
+  <meta property="og:description" content="Massa de 48 horas, forno a 450 °C e delivery pelo WhatsApp.">
+  <meta property="og:image" content="img/margherita.webp">
+  <meta name="theme-color" content="#0e0a08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230e0a08'/%3E%3Cpath d='M32 10c3 9 13 13 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 1 4 3 6 5 6-2-6 0-12 2-17Z' fill='%23ff5b1f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/margherita.webp" media="(min-width: 701px)">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Forno Vivo · Pizzaria napolitana","creator":{"@type":"Organization","name":"Upward Academy","url":"https://app.upwardacademy.com.br/app/templates"},"copyrightHolder":{"@type":"Organization","name":"Upward Academy"},"identifier":"UPW-FORNO-Z3P8"}
+  </script>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="topo__barra">
+    <a class="marca" href="#inicio" aria-label="Forno Vivo, voltar ao início">
+      <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.6 4.6 6.6 6.6 6.6 12.7a6.6 6.6 0 0 1-13.2 0c0-3.6 2-5.1 3-7.1.5 2 1.5 3 2.6 3-1-3 0-6.1 1-8.6Z"/></svg>
+      <span>Forno Vivo</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#massa">A massa</a>
+      <a href="#casa">A casa</a>
+      <a href="#pedir">Delivery</a>
+      <a href="#endereco">Endereço</a>
+    </nav>
+    <a class="botao botao--brasa botao--pequeno topo__cta" href="#" aria-label="Pedir agora pelo WhatsApp" data-whatsapp="Olá! Quero fazer um pedido na Forno Vivo.">
+      <span>Pedir agora</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+    </a>
+    <button class="topo__abrir" id="abrir" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__quadro">
+      <picture class="hero__foto">
+        <source media="(max-width: 700px)" srcset="img/fatia-800.webp">
+        <img src="img/margherita.webp" srcset="img/margherita-800.webp 800w, img/margherita.webp 1600w" sizes="100vw" width="1600" height="1066" fetchpriority="high" alt="Pizza margherita napolitana com borda tostada, manjericão fresco e tomatinhos, vista de cima">
+      </picture>
+      <div class="hero__veu" aria-hidden="true"></div>
+
+      <div class="hero__conteudo">
+        <div class="hero__tags surge">
+          <span class="tag tag--viva"><i></i>Aberto hoje · 18h às 23h30</span>
+          <span class="tag">Forno a lenha · 450 °C</span>
+        </div>
+        <h1 class="hero__titulo surge">
+          <span class="hero__linha">Massa viva,</span>
+          <span class="hero__linha hero__linha--serif">fogo alto.</span>
+        </h1>
+        <div class="hero__base surge">
+          <p class="hero__lead">Pizza napolitana de fermentação lenta, aberta na mão e assada em 90 segundos na lenha. No salão, no balcão ou na sua casa.</p>
+          <div class="hero__acoes">
+            <a class="botao botao--brasa" href="#" data-whatsapp="Olá! Quero fazer um pedido de delivery na Forno Vivo.">
+              <span>Pedir pelo WhatsApp</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+            </a>
+            <a class="botao botao--vidro" href="#cardapio"><span>Ver o cardápio</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__ficha surge" aria-hidden="true">
+        <span class="mono">Nº 01 · a da casa</span>
+        <strong>Margherita DOP</strong>
+        <span>San Marzano, fior di latte, manjericão</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAIXA ============ -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa__trilho">
+      <span>Margherita</span><span class="faixa__serif">48 h de fermentação</span><span>Diavola</span><span class="faixa__serif">forno a lenha</span><span>Quattro formaggi</span><span class="faixa__serif">90 segundos</span><span>Calzone</span><span class="faixa__serif">delivery até 23h</span>
+      <span>Margherita</span><span class="faixa__serif">48 h de fermentação</span><span>Diavola</span><span class="faixa__serif">forno a lenha</span><span>Quattro formaggi</span><span class="faixa__serif">90 segundos</span><span>Calzone</span><span class="faixa__serif">delivery até 23h</span>
+    </div>
+  </div>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section class="secao" id="cardapio">
+    <div class="wrap">
+      <div class="cabeca cabeca--lado">
+        <div>
+          <span class="tag tag--escura"><i></i>Cardápio</span>
+          <h2 class="titulo-l">Doze pizzas,<br><em>nenhuma pressa.</em></h2>
+        </div>
+        <p class="cabeca__texto">Todas com 35 cm, massa de 48 horas e borda alta. Preços de exemplo: ajuste no arquivo antes de publicar.</p>
+      </div>
+
+      <div class="cardapio">
+        <article class="cardapio__grupo revela">
+          <header class="cardapio__topo"><h3>Vermelhas</h3><span class="mono">com molho San Marzano</span></header>
+          <ul class="pizzas">
+            <li><div><b>Margherita</b><span>Fior di latte, manjericão, azeite extravirgem</span></div><em>R$ 62</em></li>
+            <li><div><b>Marinara</b><span>Alho, orégano siciliano, azeite. Sem queijo</span></div><em>R$ 48</em></li>
+            <li><div><b>Diavola</b><span>Salame picante, fior di latte, mel de pimenta</span></div><em>R$ 74</em></li>
+            <li><div><b>Calabresa da casa</b><span>Linguiça defumada artesanal, cebola roxa</span></div><em>R$ 69</em></li>
+          </ul>
+        </article>
+
+        <article class="cardapio__grupo cardapio__grupo--destaque revela">
+          <header class="cardapio__topo"><h3>Da casa</h3><span class="mono">receitas do forno</span></header>
+          <ul class="pizzas">
+            <li><div><b>Forno Vivo</b><span>Tomatinhos assados, burrata, pesto de manjericão</span></div><em>R$ 86</em></li>
+            <li><div><b>Parma e rúcula</b><span>Presunto cru, rúcula, lascas de grana padano</span></div><em>R$ 84</em></li>
+            <li><div><b>Abobrinha e limão</b><span>Fior di latte, abobrinha tostada, raspas de limão-siciliano</span></div><em>R$ 72</em></li>
+            <li><div><b>Calzone</b><span>Ricota, salame, fior di latte. Às quintas</span></div><em>R$ 78</em></li>
+          </ul>
+        </article>
+
+        <article class="cardapio__grupo revela">
+          <header class="cardapio__topo"><h3>Brancas e doces</h3><span class="mono">sem molho de tomate</span></header>
+          <ul class="pizzas">
+            <li><div><b>Quattro formaggi</b><span>Gorgonzola, fontina, parmesão, fior di latte</span></div><em>R$ 79</em></li>
+            <li><div><b>Funghi</b><span>Cogumelos salteados, creme de parmesão, tomilho</span></div><em>R$ 76</em></li>
+            <li><div><b>Mortadela e pistache</b><span>Mortadela, stracciatella, pistache moído</span></div><em>R$ 82</em></li>
+            <li><div><b>Nutella e morango</b><span>Massa fina, creme de avelã, morangos frescos</span></div><em>R$ 58</em></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A MASSA ============ -->
+  <section class="secao secao--massa" id="massa">
+    <div class="wrap massa">
+      <div class="massa__texto">
+        <span class="tag tag--escura"><i></i>A massa</span>
+        <p class="massa__numero"><strong class="conta" data-ate="48">0</strong><span>horas</span></p>
+        <h2 class="titulo-l">O segredo é <em>esperar.</em></h2>
+        <p>Farinha tipo 00, água, sal e um fermento natural que a gente alimenta todo dia. A massa descansa 48 horas na geladeira antes de ser aberta na mão, sem rolo, para o ar ficar na borda.</p>
+        <p>Depois vai para a cúpula de tijolo a 450 °C. Em 90 segundos a borda estufa, ganha as pintinhas de leopardo e o miolo fica macio.</p>
+        <ul class="fatos">
+          <li><strong class="conta" data-ate="450">0</strong><span>°C no forno a lenha</span></li>
+          <li><strong class="conta" data-ate="90">0</strong><span>segundos de forno</span></li>
+          <li><strong class="conta" data-ate="35">0</strong><span>cm de pizza inteira</span></li>
+        </ul>
+      </div>
+      <div class="massa__fotos">
+        <figure class="massa__grande revela">
+          <img src="img/massa-800.webp" srcset="img/massa-800.webp 800w, img/massa.webp 1600w" sizes="(max-width: 900px) 92vw, 44vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Mãos abrindo a massa de pizza sobre a bancada coberta de farinha">
+        </figure>
+        <figure class="massa__pequena revela">
+          <img src="img/abrindo-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Pizzaiolo pressionando o disco de massa na bancada, com as bolinhas de massa descansando ao fundo">
+          <figcaption class="mono">bolinhas de 260 g · abertas na hora</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENTO DA CASA ============ -->
+  <section class="secao" id="casa">
+    <div class="wrap">
+      <div class="cabeca">
+        <span class="tag tag--escura"><i></i>A casa</span>
+        <h2 class="titulo-l">Tudo gira em<br>volta do <em>forno.</em></h2>
+      </div>
+
+      <div class="bento">
+        <figure class="bento__card bento__card--foto bento--forno revela">
+          <img src="img/forno-800.webp" srcset="img/forno-800.webp 800w, img/forno.webp 1600w" sizes="(max-width: 900px) 92vw, 48vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Pizza entrando no forno com a pá, com o fogo aceso ao fundo">
+          <figcaption><span class="mono">01 · o forno</span><strong>Cúpula de tijolo refratário, lenha de eucalipto e 450 °C desde as 17h.</strong></figcaption>
+        </figure>
+        <figure class="bento__card bento__card--foto bento--pizzaiolo revela">
+          <img src="img/pizzaiolo-800.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Pizzaiolo cortando pizzas no balcão da cozinha aberta">
+          <figcaption><span class="mono">02 · balcão aberto</span><strong>Você vê sua pizza nascer.</strong></figcaption>
+        </figure>
+        <div class="bento__card bento__card--brasa bento--calzone revela">
+          <span class="mono">Toda quinta</span>
+          <strong>Noite do calzone</strong>
+          <p>Recheio de ricota e salame, dobrado e assado na hora.</p>
+        </div>
+        <div class="bento__card bento--vinho revela">
+          <span class="mono">Para acompanhar</span>
+          <strong>Vinhos naturais e chope artesanal</strong>
+          <p>Carta curta, escolhida para pizza.</p>
+        </div>
+        <figure class="bento__card bento__card--foto bento--fatia revela">
+          <img src="img/fatia-800.webp" width="800" height="1422" loading="lazy" decoding="async" alt="Fatia de pizza quente sendo levantada, com o queijo derretido esticando">
+          <figcaption><span class="mono">03</span><strong>Queijo que estica.</strong></figcaption>
+        </figure>
+        <figure class="bento__card bento__card--foto bento--salao revela">
+          <img src="img/salao-800.webp" srcset="img/salao-800.webp 800w, img/salao.webp 1600w" sizes="(max-width: 900px) 92vw, 48vw" width="1600" height="1138" loading="lazy" decoding="async" alt="Salão da pizzaria cheio, com luminárias pendentes e janelas grandes">
+          <figcaption><span class="mono">04 · o salão</span><strong>70 lugares e mesa comprida para grupos.</strong></figcaption>
+        </figure>
+        <div class="bento__card bento__card--claro bento--doce revela">
+          <span class="mono">Sobremesa</span>
+          <strong>Tiramisù da nonna</strong>
+          <p>Feito de manhã, servido na taça.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DELIVERY / RESERVA ============ -->
+  <section class="secao secao--pedir" id="pedir">
+    <div class="wrap">
+      <div class="pedir">
+        <div class="pedir__texto">
+          <span class="tag"><i></i>Delivery e reservas</span>
+          <h2 class="titulo-l">Em casa <em>ou</em><br>à nossa mesa.</h2>
+          <p class="pedir__lead">Tudo pelo WhatsApp, falando com gente de verdade. Mande o pedido ou o número de pessoas e a gente responde em minutos.</p>
+
+          <div class="opcoes">
+            <article class="opcao">
+              <span class="opcao__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 19a1.8 1.8 0 1 0 0-.1M17.5 19a1.8 1.8 0 1 0 0-.1"/></svg></span>
+              <h3>Delivery</h3>
+              <p>Até 5 km da pizzaria, de 18h às 23h. Chega em 35 a 50 minutos, na caixa que segura o calor.</p>
+              <a class="botao botao--brasa" href="#" data-whatsapp="Olá! Quero pedir delivery na Forno Vivo. Meu endereço é:">
+                <span>Fazer pedido</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+              </a>
+            </article>
+            <article class="opcao">
+              <span class="opcao__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></span>
+              <h3>Reserva</h3>
+              <p>Mesas de 2 a 12 pessoas, de terça a domingo. Para aniversários, a gente separa a mesa comprida.</p>
+              <a class="botao botao--vidro" href="#" data-whatsapp="Olá! Quero reservar uma mesa na Forno Vivo. Somos __ pessoas, no dia __ às __.">
+                <span>Reservar mesa</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+              </a>
+            </article>
+          </div>
+        </div>
+        <figure class="pedir__foto revela">
+          <img src="img/servindo-800.webp" srcset="img/servindo-800.webp 800w, img/servindo.webp 1600w" sizes="(max-width: 900px) 92vw, 40vw" width="1600" height="2400" loading="lazy" decoding="async" alt="Pá de servir levantando uma fatia de pizza com queijo derretido">
+          <figcaption class="pedir__selo"><strong>35–50</strong><span>minutos até a sua porta</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section class="secao" id="depoimentos">
+    <div class="wrap">
+      <div class="cabeca cabeca--lado">
+        <div>
+          <span class="tag tag--escura"><i></i>Quem já provou</span>
+          <h2 class="titulo-l">A borda <em>fala por si.</em></h2>
+        </div>
+        <p class="cabeca__texto">Depoimentos de exemplo: troque pelos dos seus clientes antes de publicar.</p>
+      </div>
+      <div class="depoimentos">
+        <blockquote class="depo revela">
+          <p>“A margherita mais parecida com a que comi em Nápoles. A borda é leve, quase não pesa.”</p>
+          <footer><span class="depo__avatar" aria-hidden="true">JM</span><span><b>Juliana M.</b>cliente de exemplo</span></footer>
+        </blockquote>
+        <blockquote class="depo revela">
+          <p>“Pedi delivery numa sexta chuvosa e a pizza chegou quente e com a borda ainda crocante.”</p>
+          <footer><span class="depo__avatar" aria-hidden="true">RB</span><span><b>Rodrigo B.</b>cliente de exemplo</span></footer>
+        </blockquote>
+        <blockquote class="depo revela">
+          <p>“Fizemos o aniversário na mesa comprida. Atendimento atento e o tiramisù fechou a noite.”</p>
+          <footer><span class="depo__avatar" aria-hidden="true">CA</span><span><b>Camila A.</b>cliente de exemplo</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENDEREÇO ============ -->
+  <section class="secao secao--endereco" id="endereco">
+    <div class="wrap endereco">
+      <div class="endereco__texto">
+        <span class="tag tag--escura"><i></i>Endereço e horário</span>
+        <h2 class="titulo-l">O forno acende<br>às <em>17h.</em></h2>
+        <dl class="dados">
+          <div><dt>Endereço</dt><dd data-info="endereco">Rua das Laranjeiras, 000 · Centro · Sua Cidade · UF</dd></div>
+          <div><dt>Salão</dt><dd>Terça a domingo, 18h às 23h30<br>Segunda fechado</dd></div>
+          <div><dt>Delivery</dt><dd>Terça a domingo, 18h às 23h · raio de 5 km</dd></div>
+          <div><dt>Contato</dt><dd><a href="#" data-whatsapp="Olá! Tenho uma dúvida sobre a Forno Vivo." data-info="telefone">(11) 90000-0000</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">@fornovivo.pizza</a></dd></div>
+        </dl>
+        <div class="hero__acoes">
+          <a class="botao botao--brasa" href="#" data-whatsapp="Olá! Quero falar com a Forno Vivo.">
+            <span>Falar no WhatsApp</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+          </a>
+          <a class="botao botao--vidro" href="https://maps.google.com/?q=Rua+das+Laranjeiras" target="_blank" rel="noopener"><span>Abrir no mapa</span></a>
+        </div>
+      </div>
+      <div class="mapa revela" role="img" aria-label="Mapa ilustrativo com a localização da pizzaria e o raio de entrega de 5 km">
+        <div class="mapa__ruas" aria-hidden="true"></div>
+        <div class="mapa__raio" aria-hidden="true"></div>
+        <div class="mapa__pino" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3c1.6 4.6 6.6 6.6 6.6 12.7a6.6 6.6 0 0 1-13.2 0c0-3.6 2-5.1 3-7.1.5 2 1.5 3 2.6 3-1-3 0-6.1 1-8.6Z"/></svg></div>
+        <span class="mapa__rotulo mapa__rotulo--a mono">R. das Laranjeiras</span>
+        <span class="mapa__rotulo mapa__rotulo--b mono">raio de entrega · 5 km</span>
+        <div class="mapa__ficha">
+          <span class="tag tag--viva"><i></i>Aberto hoje</span>
+          <strong>18h — 23h30</strong>
+          <span class="mono">terça a domingo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" data-upw="UPW-FORNO-Z3P8">
+  <div class="wrap rodape__grade">
+    <div class="rodape__marca">
+      <a class="marca" href="#inicio">
+        <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.6 4.6 6.6 6.6 6.6 12.7a6.6 6.6 0 0 1-13.2 0c0-3.6 2-5.1 3-7.1.5 2 1.5 3 2.6 3-1-3 0-6.1 1-8.6Z"/></svg>
+        <span>Forno Vivo</span>
+      </a>
+      <p class="rodape__frase">Pizza napolitana de fermentação lenta, no forno a lenha.</p>
+    </div>
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a href="#cardapio">Cardápio</a><a href="#massa">A massa</a><a href="#casa">A casa</a><a href="#pedir">Delivery</a><a href="#endereco">Endereço</a>
+    </nav>
+    <a class="botao botao--brasa" href="#" data-whatsapp="Olá! Quero fazer um pedido na Forno Vivo.">
+      <span>Pedir agora</span><span class="botao__seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+    </a>
+  </div>
+  <div class="rodape__wordmark" aria-hidden="true"><span>Forno Vivo</span></div>
+  <div class="wrap rodape__base">
+    <span>© <span id="ano">2026</span> Forno Vivo · página de demonstração com dados fictícios.</span>
+    <span>Criada por <a href="https://app.upwardacademy.com.br/app/templates" target="_blank" rel="noopener">Upward Academy</a></span>
+  </div>
+</footer>
+
+<a class="zap-flutuante" href="#" data-whatsapp="Olá! Quero fazer um pedido na Forno Vivo." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.4Z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -976,6 +976,28 @@
         "version": 3,
         "status": "em-validacao"
       }
+    },
+    {
+      "id": "forno-vivo",
+      "title": "Forno Vivo — Pizzaria",
+      "category": "sites-completos",
+      "path": "sites-completos/forno-vivo",
+      "preview": "/sites-completos/forno-vivo/",
+      "legacyPreview": "/forno-vivo/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, WebP",
+      "status": "existente",
+      "tags": [
+        "pizzaria",
+        "gastronomia",
+        "landing-page",
+        "cardapio",
+        "delivery",
+        "hero",
+        "webp"
+      ],
+      "origin": "Upward Academy — template UPW-FORNO-Z3P8 fornecido pelo usuário",
+      "notes": "Publicação na biblioteca autorizada pelo usuário, com créditos e licença originais preservados. Conteúdo demonstrativo."
     }
   ],
   "categories": [
