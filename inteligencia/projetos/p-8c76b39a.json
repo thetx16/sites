@@ -39,10 +39,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "reveal-scrolltrigger",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "hero-picture-preload",
       "aprovacao": "nao-confirmada"
     },
@@ -56,6 +52,18 @@
     },
     {
       "id": "mobile-first",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "primeira-pintura-estavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tracking-sem-zoom-tardio",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scrolltrigger-acento-decorativo",
       "aprovacao": "nao-confirmada"
     }
   ],
@@ -81,6 +89,10 @@
     {
       "data": "2026-12-17",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "correcao"
     }
   ]
 }
