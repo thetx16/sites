@@ -13,4 +13,13 @@ Origem: revisão de 31/08/2026, commit `a84df361198eb98b693b9bfc2a57fceaac6066c3
 | CTA / rodapé | Contato direto e dados comerciais | logo-branca.webp; whatsapp.svg flutuante |
 
 ## Padrões reutilizáveis
-Hero fotográfica com cantos arredondados e gradiente responsivo, faixa de qualificações, cards de serviços em grid, CTA direto, fotos institucionais WebP. Paleta azul-marinho, azul, branco e grafite; Sora; CSS inline; JS apenas ano do rodapé. Sem GSAP, sem formulário. Não reutilizar logo, fotos, dados comerciais ou links de contato em outro negócio. Dimensões binárias e performance não medidas neste import.
+Hero fotográfica com cantos arredondados e gradiente responsivo, faixa de qualificações, cards de serviços em grid, CTA direto, fotos institucionais WebP. Paleta azul-marinho, azul, branco e grafite; Sora; CSS inline; sem formulário. Não reutilizar logo, fotos, dados comerciais ou links de contato em outro negócio.
+
+## V4 — revisão de motion e performance
+Código: `sites-completos/gigante-hidrotec/index.html`, bloco `gh-motion-v4` e IIFE final. Árvore `b0f0a4a35763abe3a86dfd9e20e2f9d76b5ae2d0`; commit `f4309e5aba866e7e507fb782cb74cb892c0e8a33`.
+- GSAP 3.13.0 + ScrollTrigger: entradas leves e únicas abaixo da dobra; conteúdo inicial visível sem JS. Dependências CDN após load/idle, fallback estático. Lenis 1.3.11: suavização de roda em desktop, integrado ao ticker GSAP; toque nativo e reduced-motion. Âncoras respeitam altura do header e navegação de teclado.
+- Hero: picture responsivo e preload por media, fetchpriority high, dimensões intrínsecas. QuickTo suaviza translação pequena da foto somente com ponteiro fino. Sem recorte de personagem, sem alterar assets. Referência conceitual `triwailer` (tracking e motion progressivo), sem copiar seu código nem stack de camadas.
+- Cards: iluminação radial azul localizada por coordenadas do ponteiro, adaptada de `cards-holofote` sem ticker ambiente contínuo; requestAnimationFrame por movimento; foco e alternativa touch. SVG de seta oficial da biblioteca.
+- Mobile: ajustes de altura e padding, grid de serviços e passos, WhatsApp reduzido e safe area, menu com aria-expanded, fechamento ao navegar e Escape. Carrossel com pausa, visibilidade e reduced-motion; imagens tardias com lazy/async.
+- Assets medidos no Git: hero desktop 1915×821 (~142 KiB), mobile 737×1217 (~96 KiB), fotos institucionais 1200×900 (~211/176/160 KiB), logo 909×308 (~10 KiB). Nenhum asset substituído. As dimensões foram lidas do cabeçalho WebP; tamanhos aproximados.
+- Validação estática: 11 URLs WhatsApp preservadas exatamente, IDs de âncoras presentes, picture e controles presentes. Sem inspeção visual ou medição PSI; CDN e comportamento real requerem teste em navegador.
