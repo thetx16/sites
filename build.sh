@@ -84,6 +84,10 @@ node "$src/qcloud/apply-curadoria.cjs" portfolio/qcloud
 node "$src/qcloud/v2/generate.cjs" portfolio/qcloud/v2
 rm -f portfolio/qcloud/v2/generate.cjs portfolio/qcloud/v2/README.md
 
+# QCloud: two real-time opening variants, injected on Home only.
+node "$src/qcloud/assets/opening/apply-opening.cjs" portfolio/qcloud
+rm -f portfolio/qcloud/assets/opening/apply-opening.cjs portfolio/qcloud/assets/opening/opening.css
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

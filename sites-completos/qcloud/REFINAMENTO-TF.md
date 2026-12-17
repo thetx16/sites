@@ -38,3 +38,6 @@ Mapeadas 14 imagens distintas em 13 páginas. Mantidos o 3D da Home, a foto orig
 
 ## Design system independente — 17/12/2026
 Rota /design-system/ criada para validação antes do redesign. Benchmark dos três ZIPs, tokens QCloud, variações light/híbrido/dark, bento, abas, timeline, menu, FAQ, formulário local e motion CSS/SVG/WAAPI. Nenhuma alteração à Home ou internas. Detalhes em design-system/BENCHMARK.md. Sintaxe e IDs verificados; conferência visual pendente.
+
+## Abertura tecnológica QCloud
+SVG vertical aprovado (arquivo Potrace original, duas cores, viewBox 2048×1901) reutilizado sem alterar caminhos. V1 Home: desenho dos contornos e preenchimento; V2 Home: partículas Canvas amostradas da própria geometria SVG, convergência e fusão com logo sólida. Ambas: zoom, reflexo e transição para site; aproximadamente 2,4–2,6s mais fade. Parâmetros ?intro=draw, ?intro=particles e ?intro=off; sem abertura nas internas, em âncoras ou histórico de retorno por padrão. Escape, botão de pular, prefers-reduced-motion, fallback e watchdog. Sem GIF, sem dependência externa, sem alterações na copy ou layout. Sintaxe verificada; teste visual em navegador pendente.

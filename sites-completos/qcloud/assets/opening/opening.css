@@ -1,0 +1,19 @@
+
+#qc-opening{display:none;position:fixed;inset:0;z-index:2147483000;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#103440 0%,#071821 39%,#030b11 78%);color:#fff;align-items:center;justify-content:center;opacity:1;pointer-events:auto;transition:opacity .58s cubic-bezier(.22,.78,.2,1)}
+html.qc-opening-active #qc-opening{display:flex}
+#qc-opening::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 79%,#00d9ff28,transparent 31%),linear-gradient(0deg,#06131b00,#06131b 88%);pointer-events:none}
+.qco-grid{position:absolute;inset:45% -70% -70%;z-index:-2;background:linear-gradient(#04dfff20 1px,transparent 1px),linear-gradient(90deg,#04dfff20 1px,transparent 1px);background-size:64px 64px;transform:perspective(500px) rotateX(52deg);transform-origin:50% 0;mask-image:linear-gradient(0deg,#000,transparent 80%);opacity:.5;pointer-events:none}
+.qco-horizon{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 32% 1% at 50% 78%,#78eaff9c,transparent),radial-gradient(ellipse 32% 9% at 50% 78%,#02ddfe22,transparent)}
+.qco-mark{width:min(43vw,33vh,310px);aspect-ratio:2048/1901;position:relative;transform:scale(.92);will-change:transform;pointer-events:none;flex:none}
+.qco-mark svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 13px #02ddfe30)}
+.qco-fill{opacity:0}
+.qco-outline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9;filter:drop-shadow(0 0 16px #6beeff);opacity:0}
+.qco-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0}
+.qco-sweep{position:absolute;inset:-45%;pointer-events:none;z-index:3;opacity:0;transform:translateX(-85%) rotate(-22deg);background:linear-gradient(90deg,transparent 39%,#02ddfe10 47%,#8cefff77 49.7%,#fff9 50%,#02ddfe16 50.5%,transparent 60%);mix-blend-mode:screen}
+.qco-skip{position:absolute;z-index:4;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));padding:10px 16px;border:1px solid #779ba980;border-radius:8px;background:#0a1925dd;color:#e5f7fd;font:500 13px/1.4 Arial,sans-serif;cursor:pointer}
+.qco-skip:hover,.qco-skip:focus-visible{background:#173440;border-color:#7fecfe;outline:2px solid #7fecfe;outline-offset:3px}
+#qc-opening.qco-exit{opacity:0;pointer-events:none}
+.qco-site-glint{position:fixed;inset:-65%;z-index:2147482999;pointer-events:none;opacity:0;transform:translateX(-70%) rotate(-24deg);background:linear-gradient(90deg,transparent 42%,#02ddfe08 47%,#9fefff32 50%,#fff3 50.4%,#02ddfe10 53%,transparent 60%);mix-blend-mode:screen;animation:qco-site-light .92s ease-out both}
+@keyframes qco-site-light{0%{opacity:0;transform:translateX(-70%) rotate(-24deg)}25%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateX(70%) rotate(-24deg)}}
+@media(max-width:650px){.qco-mark{width:min(57vw,32vh,280px)}.qco-grid{background-size:42px 42px}.qco-skip{right:16px;bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){html.qc-opening-active #qc-opening{display:none!important}.qco-site-glint{display:none!important}}
