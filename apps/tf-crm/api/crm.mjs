@@ -1,0 +1,32 @@
+import { createHmac,createHash,timingSafeEqual,randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+const TTL=43200, COOKIE='__Host-tfcrm';
+const hash=s=>createHash('sha256').update(String(s)).digest();
+const eq=(a,b)=>timingSafeEqual(hash(a),hash(b));
+function creds(){const p=process.env.CRM_ACCESS_CODE,k=process.env.CRM_SESSION_SECRET;return p&&p.length>=12&&k&&k.length>=32?{p,k}:null}
+function sign(b,c){return createHmac('sha256',c.k).update(b).update('\0').update(c.p).digest('base64url')}
+function token(c){const b=(Math.floor(Date.now()/1000)+TTL)+'.'+randomBytes(18).toString('base64url');return b+'.'+sign(b,c)}
+function valid(req,c){const t=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);if(!t)return false;const [exp,nonce,mac,...rest]=t.split('.'),now=Math.floor(Date.now()/1000);return !rest.length&&/^\d+$/.test(exp)&&/^[\w-]{24}$/.test(nonce)&&typeof mac==='string'&&mac.length===43&&Number(exp)>now&&Number(exp)<=now+TTL&&eq(mac,sign(exp+'.'+nonce,c))}
+function setCookie(res,v,age){res.setHeader('Set-Cookie',COOKIE+'='+v+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+age)}
+function send(res,status,type,body){res.statusCode=status;res.setHeader('Content-Type',type);res.end(body)}
+function redirect(res){res.statusCode=303;res.setHeader('Location','/');res.end()}
+function login(err){return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TF CRM | Acesso privado</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 65% 20%,#51267744,transparent 50%),linear-gradient(#a98bdb0a 1px,transparent 1px),linear-gradient(90deg,#a98bdb0a 1px,transparent 1px),#141219;background-size:auto,36px 36px,36px 36px;color:#eeeaf6;font:14px system-ui,sans-serif;padding:20px}main{max-width:410px;width:100%;padding:34px;border:1px solid #a46aff66;border-radius:20px;background:linear-gradient(145deg,#292037,#19151f);box-shadow:0 20px 80px #0006,0 0 55px #a442ff16}.mark{display:grid;place-items:center;width:48px;height:48px;background:linear-gradient(140deg,#a442ff,#5520a2);border-radius:12px;font-weight:800;font-size:22px}small{display:block;letter-spacing:2px;font-size:10px;color:#b58bf7;margin:22px 0 9px}h1{margin:0;font-size:29px}p{color:#b5a8c5;line-height:1.5;margin:9px 0 24px}label{display:block;color:#d7c5ed;margin-bottom:8px}input,button{width:100%;border-radius:9px;padding:13px;font:inherit}input{background:#17131e;border:1px solid #ad79e555;color:#fff}button{margin-top:14px;border:1px solid #b48afa88;background:linear-gradient(120deg,#9c4aff,#7134d7);font-weight:650;color:white;cursor:pointer}.error{color:#ffb2bc;margin:12px 0 0}</style><main><div class="mark">TF</div><small>INTELIGÊNCIA COMERCIAL</small><h1>Acesso privado</h1><p>Entre com seu código para acessar o ambiente de prospecção.</p><form action="/api/crm" method="post"><label for="code">Código de acesso</label><input id="code" name="code" type="password" required maxlength="128" autocomplete="current-password" autofocus><button type="submit">Acessar CRM ↗</button>'+(err?'<p class="error" role="alert">Código incorreto.</p>':'')+'</form></main></html>'}
+export default async function handler(req,res){
+res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+const c=creds();if(!c)return send(res,503,'text/plain; charset=utf-8','Acesso não configurado.');
+const asset=typeof req.query?.asset==='string'?req.query.asset:'';
+if(req.method==='POST'){
+const origin=req.headers.origin;if(origin&&origin!=='https://'+req.headers.host)return send(res,403,'text/plain','Origem inválida');
+if(asset==='logout'){setCookie(res,'',0);return redirect(res)}
+if(asset)return send(res,404,'text/plain','Not found');if(Number(req.headers['content-length']||0)>4096)return send(res,413,'text/plain','Payload too large');
+let body=req.body;if(Buffer.isBuffer(body))body=body.toString('utf8');if(typeof body==='string')body=Object.fromEntries(new URLSearchParams(body));if(!body){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>4096)return send(res,413,'text/plain','Payload too large')}body=Object.fromEntries(new URLSearchParams(raw))}
+if(typeof body?.code!=='string'||body.code.length>128||!eq(body.code,c.p))return send(res,401,'text/html; charset=utf-8',login(true));setCookie(res,token(c),TTL);return redirect(res)
+}
+if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,'text/plain','Method not allowed');if(!valid(req,c)){if(asset)return send(res,401,'text/plain','Acesso não autorizado.');return send(res,200,'text/html; charset=utf-8',login(false))}
+if(asset==='status')return send(res,200,'application/json; charset=utf-8',JSON.stringify({authenticated:true,appsScriptConnected:false,storage:'local'}));
+if(asset==='js')return send(res,200,'application/javascript; charset=utf-8',readFileSync(join(process.cwd(),'private','app.js'),'utf8'));
+if(asset)return send(res,404,'text/plain','Not found');
+const html=readFileSync(join(process.cwd(),'private','index.html'),'utf8').replace('● PRÉVIA LOCAL · V02','● ACESSO PRIVADO · V03').replace('TF WORKSPACE · V02','TF WORKSPACE · V03').replace('Modo de validação','Ambiente privado').replace('<div class="avatar">TF</div>','<form method="post" action="/api/crm?asset=logout" style="margin:0"><button type="submit">Sair</button></form><div class="avatar">TF</div>').replace('Ambiente de demonstração · Alterações salvas neste navegador · Sem sincronização online nesta versão.','Ambiente privado · Dados fictícios iniciais · Armazenamento local · Apps Script pendente.');
+return send(res,200,'text/html; charset=utf-8',html);
+}
