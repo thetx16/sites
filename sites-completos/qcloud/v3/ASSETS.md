@@ -10,3 +10,6 @@ Master real de 1672×941, não 2560×1440; nenhuma instalação da imagem é apr
 
 ## Revisão — imagem escolhida pelo cliente
 `assets/hero-corredor.webp`: original 1945×809, 157388 bytes, sem reprocessamento; substitui as duas variantes anteriores na Hero. Mobile usa recorte CSS do mesmo original. Assets anteriores mantidos no repositório para histórico, sem carregamento na V3.
+
+## Home Editorial V8
+Cinco WebP extraídos do HTML local, sem recompressão: ambiente-principal.webp, ambiente-detalhe.webp, solucao-cloud.webp, solucao-migracao.webp e solucao-firewall.webp em assets/editorial/. Artes ilustrativas decorativas, distintas de fotografias oficiais. Captura real do Portal, logos e fonte reutilizados; foto QNOC removida apenas da Home conforme pedido.

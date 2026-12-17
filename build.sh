@@ -84,7 +84,7 @@ node "$src/qcloud/apply-curadoria.cjs" portfolio/qcloud
 node "$src/qcloud/v2/generate.cjs" portfolio/qcloud/v2
 rm -f portfolio/qcloud/v2/generate.cjs portfolio/qcloud/v2/README.md
 
-# QCloud Enterprise — isolated hero-only milestone.
+# QCloud Enterprise — editorial V8 Home and institutional inner routes.
 node "$src/qcloud/v3/hero.cjs" portfolio/qcloud
 rm -f portfolio/qcloud/v3/hero.cjs portfolio/qcloud/v3/ASSETS.md portfolio/qcloud/v3/README.md
 
