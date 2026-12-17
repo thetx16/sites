@@ -35,3 +35,6 @@ Reparados 7 cards em Backup, Migração e Cloud Privada: rótulos corretamente a
 
 ## Curadoria visual — imagens conceituais
 Mapeadas 14 imagens distintas em 13 páginas. Mantidos o 3D da Home, a foto original do QNOC na Home, a captura real do Portal na seção de demonstração do produto e os logotipos existentes. Substituições previstas: imagens repetidas nas heroes, três grafismos circulares e os visuais de ambiente e Portal da Home. Ilustrações geradas por IA identificadas como conceituais, sem títulos embutidos. Imagens otimizadas em WebP. Rotina de build condicional: não modifica o resultado atual até que os 14 arquivos estejam presentes em assets/img/curadoria. Mapeamento e preservação dos links testados sobre o HTML real das rotas afetadas. Upload binário e inspeção visual pendentes.
+
+## Design system independente — 17/12/2026
+Rota /design-system/ criada para validação antes do redesign. Benchmark dos três ZIPs, tokens QCloud, variações light/híbrido/dark, bento, abas, timeline, menu, FAQ, formulário local e motion CSS/SVG/WAAPI. Nenhuma alteração à Home ou internas. Detalhes em design-system/BENCHMARK.md. Sintaxe e IDs verificados; conferência visual pendente.
