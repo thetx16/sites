@@ -62,6 +62,16 @@ Teste com recursos disponíveis: console, navegação, desktop/mobile, links, co
 ## 6. Entrega
 Entregue código organizado, ZIP versionado ou somente arquivos modificados conforme pedido. Publique no projeto correto se autorizado e confirme status real. Declare assets faltantes e validações pendentes. Registre no projeto de destino as referências aplicadas.
 
+
+## 6.1 Padrão visual de entrega de links (obrigatório)
+Sempre que entregar um projeto, atualização, playbook ou referência com links, apresente os acessos em um box/card compacto e organizado na resposta do chat, em vez de uma sequência de URLs soltas. Use um card por projeto ou versão quando houver mais de um.
+- Cabeçalho: ícone discreto, nome do projeto, versão e descrição breve; status real da publicação (Publicado, Prévia, Em construção ou Pendente), sem simular confirmação.
+- Ação principal em destaque e largura total: **Acessar site** ou **Acessar playbook**, apontando para a URL publicada e confirmada.
+- Ações secundárias de estilo contornado, conforme disponíveis: **Acessar biblioteca**, **Código-fonte** e **Baixar ZIP**. Use ícones discretos e rótulos claros.
+- Inclua apenas links reais, verificados e pertinentes à entrega. Se a publicação não foi concluída, identifique a prévia ou a pendência; não apresente um link previsto como publicado.
+- Mantenha o card visualmente limpo, responsivo e sem textos redundantes. Se a interface não suportar cards interativos, use um bloco Markdown compacto com os mesmos rótulos e hierarquia.
+- Aplique o padrão a todas as entregas do TFBuilder, inclusive revisões incrementais. Checklist técnico curto e ressalvas podem ficar abaixo do card quando necessários.
+
 ## 7. Inteligência cumulativa
 Após entrega efetiva ou publicação confirmada, registre metadados técnicos públicos mínimos em inteligencia/projetos/<id-opaco>.json, conforme esquema e modelo. Um projeto conta uma vez; refações atualizam o mesmo registro e acrescentam revisões. Não publique copy, nomes de clientes, imagens, links privados, dados pessoais/comerciais, métricas não autorizadas, segredos ou credenciais.
 Registre somente elementos efetivamente aplicados; sugestões não contam. Diferencie aprovação explícita de não confirmada. Não invente histórico. Se não houver escrita no GitHub, entregue o JSON para aplicação manual e declare a pendência.
