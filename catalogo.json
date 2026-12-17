@@ -804,6 +804,27 @@
         "infraestrutura"
       ],
       "notes": "Prévia navegável com 15 páginas. Copy completa, manual e logos no pacote local; texto extraído e contexto em sites-completos/qcloud/. Política de privacidade pendente de validação jurídica."
+    },
+    {
+      "id": "new-moblly-playbook",
+      "title": "New Moblly — Playbook de execução",
+      "category": "sites-completos",
+      "path": "sites-completos/new-moblly-playbook",
+      "preview": "/sites-completos/new-moblly-playbook/",
+      "legacyPreview": "/new-moblly-playbook/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "playbook",
+        "planejamento",
+        "configurador",
+        "mobiliario",
+        "cronograma",
+        "interatividade"
+      ],
+      "updatedTree": "f7d1445394282135d0300054a3208623831c5d92",
+      "notes": "Planejamento de quatro entregas semanais para a evolução do Studio 3D. V11 de publicação."
     }
   ],
   "categories": [
