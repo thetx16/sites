@@ -10,3 +10,6 @@ Referência visual: arquivo Forno Vivo (Upward Academy), lido localmente; adapta
 
 ## Banner do corredor e contração cinematográfica ampliada
 Imagem original fornecida pelo usuário (1945×809, WebP, 157388 bytes) preservada byte a byte; cobertura integral desktop/mobile via object-fit:cover e enquadramento responsivo, sem gerar ou alterar a foto. Hero inicia full bleed sem bordas e reduz toda a composição para 2/3 no desktop, 73% no tablet e 88% no mobile para leitura. Transição reversível sem pin, menu flutuante preservado, bordas surgem durante scroll. Tipografia Exo 2 mantida, título reorganizado em duas linhas quando a largura permite, parágrafo branco e CTA abaixo. Cache CSS/JS v4; conteúdo comercial e demais seções preservados. Sintaxe verificada.
+
+## Composição tipográfica e Portal sticky
+Título da Hero em quatro linhas conforme anexo: Cloud / privada para / operações / críticas, branco nas duas primeiras e ciano nas últimas. Copy e CTA empilhados, contraste preservado; imagem original e redução cinematográfica v4 mantidas. Captura do Portal fixa durante a rolagem de sua própria seção via position:sticky com offset de 112px e grid com altura suficiente para percurso. Sem pin global, sem alteração do restante da copy ou imagem. Mobile e telas baixas mantêm fluxo natural. CSS v5. Sintaxe validada; inspeção visual no site publicado pendente.
