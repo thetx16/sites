@@ -950,6 +950,39 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "tf-crm",
+      "title": "TF CRM — Inteligência Comercial · V02",
+      "category": "sites-completos",
+      "path": "sites-completos/tf-crm",
+      "preview": "/sites-completos/tf-crm/",
+      "legacyPreview": "/tf-crm/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript (Pointer Events / Web Animations API)",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "crm",
+        "prospeccao",
+        "kanban",
+        "drag-and-drop",
+        "flip",
+        "auto-scroll",
+        "glassmorphism",
+        "spotlight",
+        "responsividade",
+        "localstorage",
+        "dashboard"
+      ],
+      "notes": "V02 validada pelo usuário. Kanban com reordenação de cards e colunas, placeholder, animação FLIP, auto-scroll, filtros, histórico e importação/exportação. Dados fictícios, armazenamento local por origem; Apps Script pendente. Não contém dados comerciais reais.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/tf-crm.md",
+        "sourceTree": "04af6407b738a2c8dd21c760900b16f823189253",
+        "sourceCommit": "1275ba48736c0109ec21df34eddaa5bd8b6b33be",
+        "scope": "mapa-estatico-layout-motion-kanban-persistencia-desktop-mobile",
+        "version": 2
+      }
     }
   ],
   "categories": [
