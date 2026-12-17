@@ -4,3 +4,6 @@ Prévia V3 isolada em /sites-completos/qcloud/v3/. O build parte da Home Light j
 
 ## Refinamento Hero — contraste e faixa de transição
 Corrigida a cascata herdada da V2 na V3, que aplicava texto cinza escuro ao parágrafo. Copy em #f0f6f9 e degradê de proteção reforçado. Faixa de diferenciais centralizada sobre a junção do banner com #ambiente em desktop/tablet (50% de sobreposição); em mobile, sobreposição de 28px para não comprometer a leitura. Espaço superior da seção seguinte ajustado exclusivamente na V3. Restante do conteúdo e assets preservados. Cache CSS v2.
+
+## Hero em moldura e menu flutuante — 17/12/2026
+Referência visual: arquivo Forno Vivo (Upward Academy), lido localmente; adaptação independente de enquadramento, conteúdo inferior e navegação em cápsula de vidro, sem copiar ou redistribuir template, marca, imagens ou código de terceiros. Comportamento reversível de quadro em scroll inspirado no estudo Triwailer tw-cinematic-scroll-v9 e composição em moldura de C'Alma. Implementação própria RAF, escala 1→.875–.965 conforme viewport, origem inferior no desktop, móvel com escala leve, sem pin, sem reflow, reduced-motion. Mantidos o banner QCloud, Exo 2, Light Trace, copy, CTA, contraste e faixa de diferenciais na divisa. V1/V2 e seções posteriores intactas. CSS v3 e hero-motion.js versionados; sintaxe validada.
