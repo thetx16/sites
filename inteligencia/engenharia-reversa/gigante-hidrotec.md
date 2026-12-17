@@ -26,3 +26,6 @@ Código: `sites-completos/gigante-hidrotec/index.html`, bloco `gh-motion-v4` e I
 
 ## V5 — estabilidade no carregamento
 Commit `eb548943009f5886359c4cdeb880d180a45a72b6`; árvore `bee49b4489a435b972f594f398280c9d1fe23140`. A escala de segurança para tracking desktop é definida no CSS desde a primeira pintura, sem ativação tardia. Removidos estados iniciais de opacidade/translação dos blocos; ScrollTrigger mantém apenas acentos decorativos discretos sem alterar layout. Fonte Sora com `display=optional` (fallback sem troca tardia); hero com decoding auto e preload preservado. Lenis preserva a posição de scroll ao iniciar. Carrossel inicia somente após decode das fotografias, permanece estático se houver falha. Validação estática; teste visual ainda pendente.
+
+### Ajuste V5 — carrossel sem botão
+Removido controle visual de pausa e respectivos handlers. Mantidos autoplay após decode, pausa fora da viewport, em aba oculta, no hover e movimento reduzido. Commit `942e2c2fe209c710f4061dfe3f7bf21317ab53c1`.
