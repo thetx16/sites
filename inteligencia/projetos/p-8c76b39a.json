@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "p-8c76b39a",
+  "status": "publicado",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "gsap",
+    "scrolltrigger",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-17",
+  "atualizadoEm": "2026-12-17",
+  "publicadoEm": "2026-12-17",
+  "referencias": [
+    {
+      "id": "cards-holofote",
+      "uso": "card"
+    },
+    {
+      "id": "triwailer",
+      "uso": "hero",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "scroll-suave-desktop",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tracking-mouse-suave",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-card",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-scrolltrigger",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-picture-preload",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "motion-progressivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-pausavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "mobile-first",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "foto",
+    "webp",
+    "svg"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-17",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "publicacao"
+    }
+  ]
+}
