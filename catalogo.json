@@ -829,6 +829,96 @@
       ],
       "updatedTree": "28ac319dfc0413dba3a329a0bb4a97add04a5653",
       "notes": "V16: paleta real de tecidos e limitações de personalização na etapa 3; quatro entregas e 12 checkboxes preservados."
+    },
+    {
+      "id": "logo-corte-diagonal",
+      "title": "Corte diagonal",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-corte-diagonal",
+      "preview": "/efeitos/animacoes-de-logos/logo-corte-diagonal/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "animação",
+        "strix"
+      ],
+      "notes": "Duas metades da marca deslizam em sentidos opostos e se encaixam. A mesma diagonal abre a página. Funciona bem com símbolos angulares."
+    },
+    {
+      "id": "logo-traco-continuo",
+      "title": "Traço contínuo",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-traco-continuo",
+      "preview": "/efeitos/animacoes-de-logos/logo-traco-continuo/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "animação",
+        "meta"
+      ],
+      "notes": "Uma curva em oito se desenha e cede lugar à marca. Para desenhar a própria logo, substitua o caminho do oito por um traço central do seu SVG."
+    },
+    {
+      "id": "logo-entrada-sequencial",
+      "title": "Entrada em sequência",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-entrada-sequencial",
+      "preview": "/efeitos/animacoes-de-logos/logo-entrada-sequencial/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "animação",
+        "tilly"
+      ],
+      "notes": "Cinco recortes sobem em sequência e se alinham. Em um lettering, agrupe cada letra separadamente para evitar cortes no meio dos caracteres."
+    },
+    {
+      "id": "logo-faixas-de-luz",
+      "title": "Faixas de luz",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-faixas-de-luz",
+      "preview": "/efeitos/animacoes-de-logos/logo-faixas-de-luz/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "animação",
+        "netflix"
+      ],
+      "notes": "No Reel, o N se forma, uma haste se aproxima e vira um campo de linhas coloridas. Aqui, uma faixa central se expande e as linhas se afastam para revelar o site."
+    },
+    {
+      "id": "logo-pulso-e-orbita",
+      "title": "Pulso e órbita",
+      "category": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos/logo-pulso-e-orbita",
+      "preview": "/efeitos/animacoes-de-logos/logo-pulso-e-orbita/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": [
+        "logo",
+        "svg",
+        "abertura",
+        "animação",
+        "spotify"
+      ],
+      "notes": "No Reel, barras luminosas mudam de cor, viram arcos e formam o símbolo, que gira e revela o nome. Aqui, os arcos envolvem o SVG e o nome aparece na página."
     }
   ],
   "categories": [
@@ -955,6 +1045,11 @@
     {
       "id": "efeitos/fundos",
       "path": "efeitos/fundos",
+      "status": "existente"
+    },
+    {
+      "id": "efeitos/animacoes-de-logos",
+      "path": "efeitos/animacoes-de-logos",
       "status": "existente"
     }
   ]

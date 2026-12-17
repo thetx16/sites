@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traço contínuo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:4vw;background:#ebeae5;color:#202221;font:16px system-ui}header,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header,small{font:12px monospace;letter-spacing:1px}h1{font:normal clamp(34px,6vw,80px) Georgia;margin:4vh 0}button,label{cursor:pointer;border:1px solid #999;background:none;padding:11px 15px;border-radius:30px;color:inherit;font:14px system-ui}button:hover,[aria-pressed=true],label:hover{background:#202221;color:white}main{position:relative;height:48vh;min-height:260px;overflow:hidden;margin:20px 0;background:#191c21;color:white;display:grid;place-items:center}#scene,#light{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}#scene{background:#08090d}img{width:min(32vw,140px);height:140px;object-fit:contain}#home{display:flex;align-items:center;gap:18px;font:clamp(28px,5vw,60px) Georgia}#home img{width:1.3em}i{position:absolute;left:50%;top:50%;display:block}p{line-height:1.55;max-width:740px}input{max-width:170px}label:focus-within{outline:2px solid blue}
+body{margin:0;padding:0;max-width:none}main{height:100vh;min-height:0;margin:0}#home{font:16px system-ui;letter-spacing:.08em}#home img{width:min(32vw,105px)}#scene{pointer-events:none}</style><main><div id="home"><img alt=""></div><div id="scene"><div id="light"></div><img id="logo" alt=""></div></main><button id="replay" style="position:fixed;bottom:12px;right:12px;color:white;background:#121218" onclick="run(1)">↻ Repetir</button><script>const q=s=>document.querySelector(s),scene=q('#scene'),light=q('#light'),logo=q('#logo');
+let current=3,rate=1,url;
+function setLogo(src){document.querySelectorAll('img').forEach(el=>el.src=src)}
+setLogo('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTUgODggNDQgMTJINjVMMjYgODhaTTM3IDg4IDcwIDI0IDk1IDg4SDc0TDY4IDY5IDU4IDg4WiIvPjwvc3ZnPg==')
+function run(k=current,auto=false){
+current=k;scene.getAnimations({subtree:true}).forEach(a=>a.cancel());light.replaceChildren();
+scene.hidden=false;scene.style.visibility=auto&&matchMedia('(prefers-reduced-motion: reduce)').matches?'hidden':'visible';
+function anim(el,frames,d,t=0){el.animate(frames,{duration:d/rate,delay:t/rate,fill:el===logo&&k===3&&t?'forwards':'both',easing:'cubic-bezier(.22,.75,.25,1)'})}
+function item(css){let el=document.createElement('i');el.style.cssText=css;light.append(el);return el}
+if(k===0||k===2){
+let n=k===0?2:5;
+for(let j=0;j<n;j++){
+let el=logo.cloneNode();el.removeAttribute('id');light.append(el);el.style.gridArea='1/1';
+el.style.clipPath=k===0?(j?'polygon(70% 0,100% 0,100% 100%,30% 100%)':'polygon(0 0,70% 0,30% 100%,0 100%)'):'inset(0 '+(4-j)*20+'% 0 '+j*20+'%)';
+anim(el,[{opacity:0,transform:k?'translateY(90px)':'translateX('+(j?100:-100)+'px)'},{opacity:1,transform:'none'}],610,j*85)}
+anim(light,[{opacity:1},{opacity:0}],1,1000)
+}
+if(k===1){
+light.innerHTML='<svg width="240" viewBox="0 0 240 140"><path d="M120 70C250 -110 250 250 120 70S-10 250 120 70" fill="none" stroke="#80afff" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg>';
+anim(light.firstChild.firstChild,[{strokeDashoffset:1},{strokeDashoffset:0}],850);anim(light,[{opacity:1},{opacity:0,transform:'scale(.45)'}],350,680)}
+if(k===3)for(let j=-38;j<=38;j++){
+let x=j*scene.clientWidth/70;
+let el=item('height:120%;top:-10%;width:'+(2+Math.abs(j%7))+'px;background:hsl('+(j<1?12+j%6*5:265+j%7*14)+' 100% 60%);box-shadow:0 0 10px currentColor;color:#fa4248');
+anim(el,[{transform:'scaleY(0)'},{transform:'scaleY(1)',offset:.24},{transform:'translateX('+x+'px)',opacity:1,offset:.7},{transform:'translateX('+x*1.6+'px)',opacity:0}],850,760+Math.abs(j%8)*15)}
+if(k===4)for(let j=0;j<6;j++){
+let el=item('width:52px;height:52px;margin:-26px;border-top:3px solid;filter:drop-shadow(0 0 6px currentColor)');
+anim(el,[{transform:'translateY(180px) rotate(90deg)',color:'#49ff89'},{transform:'translateX('+(j-3)*9+'px) rotate(90deg)',color:'hsl('+j*60+' 100% 60%)'},{transform:'rotate('+j*60+'deg) translateY(-55px)',borderRadius:'50%',color:'#49ff89',opacity:1},{transform:'rotate('+(j*60+160)+'deg) translateY(-30px)',borderRadius:'50%',opacity:0}],1080,j*32)}
+if(k===0||k===2)anim(logo,[{opacity:0},{opacity:1}],1,1000);
+else anim(logo,[{opacity:0,transform:k===4?'scale(.3) rotate(-90deg)':'scale(.6)'},{opacity:1,transform:'none'}],500,k===1?720:k===4?840:0);
+if(k===3)anim(logo,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(3)'}],350,680)
+anim(scene,k===0?[{clipPath:'polygon(0 0,150% 0,100% 100%,-50% 100%)'},{clipPath:'polygon(-150% 0,0 0,-50% 100%,-200% 100%)'}]:[{opacity:1},{opacity:0}],460,1350)
+}
+run(1,true)</script></html>
