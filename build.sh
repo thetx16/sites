@@ -77,6 +77,9 @@ for d in "$src/qcloud"/*/; do
   cp -R "$d" "portfolio/qcloud/$name"
 done
 
+# Apply QCloud image curation only when the optimized assets are available.
+node "$src/qcloud/apply-curadoria.cjs" portfolio/qcloud
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 mkdir -p portfolio/sites-completos

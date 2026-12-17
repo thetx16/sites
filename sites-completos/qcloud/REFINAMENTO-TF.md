@@ -32,3 +32,6 @@ Correção dos CTAs internos: contraste e quebra de linha, cards sem overflow e 
 
 ## Correção estrutural global de cards
 Reparados 7 cards em Backup, Migração e Cloud Privada: rótulos corretamente associados, sem articles aninhados ou fechamento inválido. Ícones têm dimensões mínimas e flex-basis fixos; títulos, listas e CTA permanecem no fluxo. Seletor de iconografia prioriza título real. Inspeção estrutural das 15 rotas identificou os três HTMLs com tags inválidas; revalidados após correção, texto preservado e sintaxe JS verificada. CSS compartilhado corrigido em todas as rotas. Validação visual no navegador pendente.
+
+## Curadoria visual — imagens conceituais
+Mapeadas 14 imagens distintas em 13 páginas. Mantidos o 3D da Home, a foto original do QNOC na Home, a captura real do Portal na seção de demonstração do produto e os logotipos existentes. Substituições previstas: imagens repetidas nas heroes, três grafismos circulares e os visuais de ambiente e Portal da Home. Ilustrações geradas por IA identificadas como conceituais, sem títulos embutidos. Imagens otimizadas em WebP. Rotina de build condicional: não modifica o resultado atual até que os 14 arquivos estejam presentes em assets/img/curadoria. Mapeamento e preservação dos links testados sobre o HTML real das rotas afetadas. Upload binário e inspeção visual pendentes.
