@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const catalog = JSON.parse(fs.readFileSync('catalogo.json', 'utf8'));
+for(const r of catalog.references){if(/^[a-z0-9_-]+$/i.test(r.id)&&fs.existsSync('biblioteca/miniaturas/'+r.id+'.webp'))r.thumbnail='/miniaturas/'+r.id+'.webp';}
 function git(...args) {
   try { return execFileSync('git', args, {encoding:'utf8',stdio:['ignore','pipe','ignore'],timeout:5000}).trim(); }
   catch { return ''; }
