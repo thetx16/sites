@@ -157,7 +157,8 @@ for file in app.js cerebro.webp cortex.bin frente.webp index.html lateral.webp p
   cp "$brain_src/$file" "portfolio/$brain_src/$file"
 done
 
-for dir in efeitos/animacoes-de-logos/logo-*; do
+# Publish only the curated active logo openings.
+for dir in efeitos/animacoes-de-logos/logo-light-trace efeitos/animacoes-de-logos/logo-particulas efeitos/animacoes-de-logos/logo-tf-motion-lab; do
   mkdir -p "portfolio/$dir"
   cp "$dir/index.html" "portfolio/$dir/"
 done

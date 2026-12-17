@@ -38,3 +38,6 @@ Cinco demos de biblioteca, inspiradas conceitualmente em Strix, Meta, Tilly, Net
 
 ## Validação
 Sintaxe JS verificada antes do commit. Build e validação visual são etapas distintas. Renderização em navegador, mobile real e comparação visual de frames ainda pendentes. Não tratar como aprovação explícita do usuário.
+
+## V3 — curadoria do acervo ativo
+Por solicitação do usuário, manter como referências ativas apenas `logo-light-trace` e `logo-particulas` (além do laboratório). Traço contínuo, desenho vetorial, corte diagonal, entrada sequencial, faixas de luz, pulso e órbita e Fluid Morph foram removidos das demonstrações ativas. A tabela V2 acima é histórico técnico, não lista de referências disponíveis nem recomendação atual. Não duplicar variações de traçado; preferir Light Trace como referência única de contorno luminoso e partículas como alternativa distinta. Não considerar esta curadoria uma aprovação visual definitiva. QCloud e demais sites existentes não foram modificados.
