@@ -50,3 +50,6 @@ Light Trace (?intro=trace): feixes percorrem contornos reais, trilha luminosa e 
 
 ## Aberturas — ampliação e seleção final
 Light Trace e partículas selecionadas. Logo inicial ampliada de max 310px/33vh para 480px/51vh no desktop e até 360px/45vh no mobile, mantendo proporções originais. Light Trace: trilha e núcleo luminosos reforçados. Partículas: amostragem 440×408, até 7000 desktop/3300 mobile, distribuição mais ampla. Zoom cinematográfico mantido. V1 padrão Light Trace; V2 padrão partículas. URL antiga ?intro=draw e ?intro=morph direcionam ao Light Trace; rota de validação Fluid Morph removida. Desenho simples mantido somente como fallback técnico sem Canvas. Sintaxe validada; inspeção visual em navegador pendente.
+
+## Abertura padrão aprovada — 17/12/2026
+Light Trace escolhido explicitamente pelo usuário como abertura principal da Home Light. Ambas as Homes usam trace por padrão; partículas permanecem disponíveis por ?intro=particles. Sem mudanças na geometria, tamanho, duração, portal cinematográfico ou conteúdo da Home.

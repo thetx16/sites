@@ -86,6 +86,14 @@
     {
       "id": "copy-preservada",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "light-trace",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "logo-reveal-cinematografico",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -104,6 +112,10 @@
     {
       "data": "2026-12-17",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "animacao"
     }
   ]
 }
