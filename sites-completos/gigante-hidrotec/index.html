@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/logo-topo-gigante-hidrotec.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=optional" rel="stylesheet" />
   <style>
     :root{
       --navy:#03244D;
@@ -113,7 +113,7 @@
     /* About */
     .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:68px;align-items:center}
     .about-photo{position:relative}
-    .about-carousel{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:28px;box-shadow:var(--shadow)}
+    .about-carousel{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:28px;box-shadow:var(--shadow)}
     .about-carousel-track{height:100%;display:flex;animation:about-carousel 9s ease-in-out infinite}
     .about-carousel img{width:100%;height:100%;flex:0 0 100%;object-fit:cover}
     @keyframes about-carousel{0%,22.22%{transform:translateX(0)}33.33%,55.55%{transform:translateX(-100%)}66.66%,88.88%{transform:translateX(-200%)}99.99%{transform:translateX(-300%)}100%{transform:translateX(0)}}
@@ -181,10 +181,10 @@
     }
     @media(max-width:390px){.brand img{width:168px}.menu-toggle{width:42px;height:42px}}
   
-    /* gh-motion-v4: progressive enhancement, preserve original layout */
+    /* gh-motion-v5: stable first paint; no delayed scale or visibility changes */
     :root{--header-offset:110px}
     html{scroll-padding-top:var(--header-offset)}
-    html.gh-lenis,html.gh-lenis body{height:auto;scroll-behavior:auto!important}
+    html.gh-lenis{scroll-behavior:auto!important}
     .hero{background:#03142b;isolation:isolate}
     .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
     .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 53%}
@@ -209,8 +209,8 @@
     @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
       .service-card:hover:before{opacity:1}
       .service-card:hover{border-color:#7599e575}
-      .hero[data-track="true"] .hero-media img{scale:1.035}
     }
+    @media(min-width:1051px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-media img{scale:1.035}}
     @media(max-width:1050px){
       .site-header{backdrop-filter:none;background:#fff}
       .qual-item:nth-child(3) span{white-space:normal}
@@ -266,7 +266,7 @@
   <main>
     <section id="inicio" class="hero-wrap">
       <div class="hero">
-        <picture class="hero-media"><source media="(max-width:760px)" srcset="assets/hero-mobile.webp" width="737" height="1217"><img src="assets/hero-gigante-hidrotec.webp" width="1915" height="821" alt="" fetchpriority="high" decoding="async"></picture>
+        <picture class="hero-media"><source media="(max-width:760px)" srcset="assets/hero-mobile.webp" width="737" height="1217"><img src="assets/hero-gigante-hidrotec.webp" width="1915" height="821" alt="" fetchpriority="high" decoding="auto"></picture>
         <div class="hero-content">
           <h1>Problemas hidráulicos? O Gigante resolve.</h1>
           <p>Serviços hidráulicos, caça-vazamentos e desentupimentos com atendimento no local em Chapecó.</p>
@@ -373,11 +373,12 @@
   desktop.addEventListener('change',closeMenu);
   const setOffset=()=>document.documentElement.style.setProperty('--header-offset',((q('.header-inner')?.offsetHeight||90)+12)+'px');
   setOffset(); if('ResizeObserver' in window)new ResizeObserver(setOffset).observe(q('.header-inner'));
-  let lenis=null, ticker=null, visible=false, paused=false;
-  const syncCarousel=()=>{const running=visible&&!paused&&!reduce.matches&&!document.hidden;carousel.dataset.playing=String(running);pause.hidden=reduce.matches;pause.textContent=paused?'Reproduzir fotos':'Pausar fotos';pause.setAttribute('aria-pressed',String(paused));};
+  let lenis=null, ticker=null, visible=false, paused=false, carouselReady=false, carouselLoading=false;
+  const syncCarousel=()=>{const running=visible&&carouselReady&&!paused&&!reduce.matches&&!document.hidden;carousel.dataset.playing=String(running);pause.hidden=reduce.matches;pause.textContent=paused?'Reproduzir fotos':'Pausar fotos';pause.setAttribute('aria-pressed',String(paused));};
   pause.addEventListener('click',()=>{paused=!paused;syncCarousel();});
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncCarousel();},{threshold:.1}).observe(carousel);else{visible=true;syncCarousel();}
-  document.addEventListener('visibilitychange',syncCarousel);reduce.addEventListener('change',syncCarousel);syncCarousel();
+  const prepareCarousel=async()=>{if(carouselLoading)return;carouselLoading=true;const imgs=qa('.about-carousel-track img'); imgs.forEach(img=>{img.loading='eager'});const results=await Promise.allSettled(imgs.map(img=>img.decode()));carouselReady=results.every(result=>result.status==='fulfilled');syncCarousel();};
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduce.matches)prepareCarousel();syncCarousel();},{threshold:.1}).observe(carousel);else{visible=true;if(!reduce.matches)prepareCarousel();syncCarousel();}
+  document.addEventListener('visibilitychange',syncCarousel);reduce.addEventListener('change',()=>{if(visible&&!reduce.matches)prepareCarousel();syncCarousel();});syncCarousel();
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     const id=a.getAttribute('href').slice(1), target=document.getElementById(id);if(!target)return;
@@ -406,23 +407,28 @@
     g.registerPlugin(ST);
     const mm=g.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)',()=>{
-      const items=qa('.services .section-head,.service-card,.about-photo,.about-copy,.process-section .section-head,.step,.cta-box');
-      items.filter(el=>el.getBoundingClientRect().top>innerHeight+30).forEach(el=>{
-        g.from(el,{y:18,opacity:.55,duration:.65,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
+      // Never hide or reposition content when the late-loaded animation library initializes.
+      // Only decorative icons receive a small, continuous accent after crossing the viewport.
+      qa('.service-icon').forEach(el=>{
+        if(el.getBoundingClientRect().top<=innerHeight+30)return;
+        ST.create({trigger:el,start:'top 90%',once:true,onEnter:()=>{
+          g.to(el,{y:-3,duration:.28,ease:'sine.out',yoyo:true,repeat:1,clearProps:'transform',overwrite:'auto'});
+        }});
       });
     });
     mm.add('(min-width:1051px) and (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)',()=>{
-      hero.dataset.track='true';
       const x=g.quickTo(heroImg,'x',{duration:.75,ease:'power3.out'}), y=g.quickTo(heroImg,'y',{duration:.75,ease:'power3.out'});
-      const move=e=>{const b=hero.getBoundingClientRect();x((e.clientX-b.left-b.width/2)/b.width*18);y((e.clientY-b.top-b.height/2)/b.height*12);};
+      const move=e=>{if(e.pointerType==='touch')return;const b=hero.getBoundingClientRect();x((e.clientX-b.left-b.width/2)/b.width*18);y((e.clientY-b.top-b.height/2)/b.height*12);};
       const reset=()=>{x(0);y(0);};
       hero.addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerleave',reset);
-      return()=>{hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',reset);delete hero.dataset.track;g.set(heroImg,{clearProps:'transform'});};
+      return()=>{hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',reset);g.set(heroImg,{clearProps:'transform'});};
     });
     const syncLenis=()=>{
       if(lenis){if(ticker)g.ticker.remove(ticker);lenis.destroy();lenis=null;ticker=null;document.documentElement.classList.remove('gh-lenis');}
       if(!desktop.matches||reduce.matches||!window.Lenis)return;
+      const initialScroll=window.scrollY;
       lenis=new window.Lenis({lerp:.12,smoothWheel:true,syncTouch:false,autoRaf:false});
+      lenis.scrollTo(initialScroll,{immediate:true,force:true});
       document.documentElement.classList.add('gh-lenis');
       lenis.on('scroll',ST.update);ticker=t=>{if(lenis)lenis.raf(t*1000);};g.ticker.add(ticker);
     };
