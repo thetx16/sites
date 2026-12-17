@@ -1,3 +1,6 @@
 # QCloud Enterprise — Marco 01: Hero
 
 Prévia V3 isolada em /sites-completos/qcloud/v3/. O build parte da Home Light já gerada, substitui exclusivamente a seção #inicio e ajusta a identidade do cabeçalho. Todas as seções posteriores são comparadas byte a byte (ignorando apenas links para a Home). A navegação de soluções segue as páginas existentes V2, sem duplicar ou redesenhar internas. Light Trace oficial aplicado no build. Hero black com arte exclusiva, Exo 2, gradiente de legibilidade, CTA ciano, barra de diferenciais e picture responsivo, microparallax discreto e reduced-motion. Referências de composição: Fastnet, Vértice Motors e identidade QCloud. Não é reprodução de concorrentes. Status: protótipo funcional, aguardando homologação da direção da Hero antes de redesenhar demais seções.
+
+## Refinamento Hero — contraste e faixa de transição
+Corrigida a cascata herdada da V2 na V3, que aplicava texto cinza escuro ao parágrafo. Copy em #f0f6f9 e degradê de proteção reforçado. Faixa de diferenciais centralizada sobre a junção do banner com #ambiente em desktop/tablet (50% de sobreposição); em mobile, sobreposição de 28px para não comprometer a leitura. Espaço superior da seção seguinte ajustado exclusivamente na V3. Restante do conteúdo e assets preservados. Cache CSS v2.
