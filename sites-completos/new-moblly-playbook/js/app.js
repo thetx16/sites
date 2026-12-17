@@ -1,6 +1,39 @@
 function el(id){return document.getElementById(id)}
 function toast(t){el('toast').textContent=t;el('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el('toast').hidden=true,4000)}
-const deliveryChecks=[...document.querySelectorAll('[data-delivery]')];let deliveryState={};try{deliveryState=JSON.parse(localStorage.getItem('new-moblly-playbook-v14')||'{}')||{};}catch(e){}function updateDelivery(){const n=deliveryChecks.filter(x=>x.checked).length;el('deliveryProgress').textContent=n+' de 4 entregas concluídas';deliveryChecks.forEach(x=>x.closest('.simple-delivery').classList.toggle('is-complete',x.checked));}deliveryChecks.forEach(x=>{x.checked=deliveryState[x.dataset.delivery]===true;x.addEventListener('change',()=>{deliveryState[x.dataset.delivery]=x.checked;try{localStorage.setItem('new-moblly-playbook-v14',JSON.stringify(deliveryState))}catch(e){toast('Não foi possível salvar o progresso neste navegador.')}updateDelivery()})});updateDelivery();
+const stepChecks=[...document.querySelectorAll('[data-step]')];
+const progressKey='new-moblly-playbook-v15';
+let stepState={};
+try {
+ const saved=JSON.parse(localStorage.getItem(progressKey)||'null');
+ if(saved&&typeof saved==='object'&&!Array.isArray(saved))stepState=saved;
+ else {
+  const old=JSON.parse(localStorage.getItem('new-moblly-playbook-v14')||'{}')||{};
+  stepChecks.forEach(x=>{if(old[x.dataset.step.split('-')[0]]===true)stepState[x.dataset.step]=true});
+  localStorage.setItem(progressKey,JSON.stringify(stepState));
+ }
+}catch(e){}
+function updateDelivery(){
+ let completed=0;
+ for(let w=1;w<=4;w++){
+  const checks=stepChecks.filter(x=>x.dataset.step.startsWith(w+'-'));
+  const n=checks.filter(x=>x.checked).length;
+  el('week-status-'+w).textContent=n+'/3 concluídas';
+  el('week-'+w).classList.toggle('is-complete',n===3);
+  if(n===3)completed++;
+ }
+ const n=stepChecks.filter(x=>x.checked).length;
+ el('deliveryProgress').textContent=n+'/12 ações · '+completed+'/4 entregas concluídas';
+ stepChecks.forEach(x=>x.closest('.simple-check').parentElement.classList.toggle('is-step-complete',x.checked));
+}
+stepChecks.forEach(x=>{
+ x.checked=stepState[x.dataset.step]===true;
+ x.addEventListener('change',()=>{
+  stepState[x.dataset.step]=x.checked;
+  try{localStorage.setItem(progressKey,JSON.stringify(stepState))}catch(e){toast('Não foi possível salvar o progresso neste navegador.')}
+  updateDelivery();
+ });
+});
+updateDelivery();
 // Seletor direto para acessar as camadas mesmo quando estiverem sobrepostas.
 const layerControls=document.createElement('div');layerControls.className='layer-controls';layerControls.setAttribute('aria-label','Selecionar frente do playbook');document.querySelector('.ecosystem').append(layerControls);
 document.querySelectorAll('[data-layer]').forEach((layer,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Ir para '+layer.getAttribute('aria-label').split(': ')[1]);b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>layer.click());layerControls.append(b);layer.addEventListener('click',()=>{[...layerControls.children].forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)))});});
