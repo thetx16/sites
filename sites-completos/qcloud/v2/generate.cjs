@@ -27,6 +27,20 @@ function art(kind,label){
 }
 const kinds={'cloud-privada/index.html':['cloud','Arquitetura conceitual de nuvem privada'],'backup-qcloud/index.html':['backup','Ilustração conceitual de cópias de segurança e armazenamento'],'waf-gerenciado/index.html':['shield','Ilustração conceitual de proteção de aplicações web'],'migracao-cloud/index.html':['migration','Ilustração conceitual da migração de servidores'],'servidor-de-arquivos/index.html':['folder','Ilustração conceitual de arquivos e acessos'],'firewall-gerenciado/index.html':['firewall','Ilustração conceitual de segmentação de rede'],'vps-gerenciada/index.html':['vps','Ilustração conceitual de servidores virtuais'],'parceiros/index.html':['team','Ilustração conceitual de colaboração'],'parceiros/integradores/index.html':['integrators','Ilustração conceitual de integração de sistemas'],'parceiros/software-saas/index.html':['saas','Ilustração conceitual de aplicações SaaS'],'lp/software-houses/index.html':['templates','Ilustração conceitual de implantação por modelos']};
 const norm=s=>s.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+
+// V2-only stock photograph. Cache locally when the build network allows it.
+const stockURL='https://images.unsplash.com/photo-1564457461758-8ff96e439e83?auto=format&fit=crop&w=1280&h=1000&fm=webp&q=82';
+const stockPath=path.join(out,'assets/hero-datacenter.webp');
+let heroPhoto=stockURL.replace(/&/g,'&amp;');
+fs.mkdirSync(path.dirname(stockPath),{recursive:true});
+try{
+ const {execFileSync}=require('node:child_process');
+ execFileSync('curl',['-fsSL','--max-time','12','--retry','0',stockURL,'-o',stockPath],{stdio:'pipe',timeout:14000});
+ const file=fs.readFileSync(stockPath);
+ if(file.length<5000||file.subarray(0,4).toString()!=='RIFF'||file.subarray(8,12).toString()!=='WEBP')throw Error('Invalid WebP');
+ heroPhoto=v2+'assets/hero-datacenter.webp';console.log('[QCloud V2] Hero stock photo cached locally: '+file.length+' bytes');
+}catch(e){fs.rmSync(stockPath,{force:true});console.log('[QCloud V2] Hero uses original stock CDN URL');}
+
 const docs={};
 for(const p of routes){
  const old=fs.readFileSync(path.join(src,p),'utf8');
@@ -36,7 +50,17 @@ for(const p of routes){
   if(t.startsWith('assets/')&&!t.startsWith('assets/cloud-particles.js')||t==='favicon.png')return m;
   return a+'="'+v2+t+'"';
  }).replace(/(content="0;url=)\/sites-completos\/qcloud\//g,'$1'+v2).replace(/(v2\/(?:style\.css|main\.js|assets\/cloud-particles\.js))(?:\?v=[^"]*)?"/g,'$1?v=2-01"');
+
+ // Light background logo on every V2 header; retain the original white logo in the footer.
+ h=h.replace(/(<a class="brand"[^>]*>)<img\b[^>]*>(<\/a>)/g,'$1<img src="'+v2+'assets/logo-qcloud-light.svg" alt="QCloud" width="480" height="125">$2');
+ h=h.replace(/(v2\/(?:style\.css|main\.js))\?v=2-01"/g,'$1?v=2-02"');
  if(p==='index.html'){
+   const stage=/<div class="qc-cloud-stage">[\s\S]*?<\/canvas><\/div>/;
+   if(!stage.test(h))throw Error('Missing V2 3D stage');
+   h=h.replace(stage,'<figure class="v2-hero-photo"><img src="'+heroPhoto+'" alt="Imagem ilustrativa de corredores de servidores em um data center" width="1280" height="1000" fetchpriority="high" decoding="async"><span class="v2-photo-label" aria-hidden="true"></span></figure>');
+   h=h.replace('class="home-architecture" role="group" aria-label="Representação ilustrativa da nuvem QCloud em três dimensões"','class="home-architecture v2-hero-visual" role="group" aria-label="Infraestrutura cloud — imagem ilustrativa"');
+   h=h.replace(/<script\b[^>]*src="[^"]*cloud-particles\.js[^"]*"[^>]*><\/script>/g,'');
+
    const card=h.match(/<article class="card" id="solucao-0">[\s\S]*?<\/article>/)?.[0];
    if(!card)throw Error('Missing bento card');
    h=h.replace(card,card.replace(/(<a class="text-link")/,art('cloud','Grafismo conceitual de infraestrutura cloud')+'$1'));
@@ -70,7 +94,7 @@ new Function(main);
 for(const [p,h] of Object.entries(docs)){const target=path.join(out,p);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,h)}
 fs.writeFileSync(path.join(out,'main.js'),main);
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
-fs.copyFileSync(path.join(src,'assets/cloud-particles.js'),path.join(out,'assets/cloud-particles.js'));
+// V2 uses a static hero photograph; no WebGL runtime is published.
 fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({pages:routes.length,copyPreserved:true,links,missing},null,2));
 fs.rmSync(src,{recursive:true,force:true});
 console.log('[QCloud V2] '+routes.length+' routes; '+links+' validated links; '+missing.length+' pre-existing unresolved targets');
