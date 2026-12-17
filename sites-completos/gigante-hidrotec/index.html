@@ -200,8 +200,6 @@
     .about-carousel-track{animation-play-state:paused}
     .about-carousel[data-playing="true"] .about-carousel-track{animation-play-state:running}
     .about-carousel:focus-within .about-carousel-track,.about-carousel:hover .about-carousel-track{animation-play-state:paused}
-    .carousel-toggle{position:absolute;bottom:12px;right:12px;z-index:3;background:#03244D;color:#fff;border:1px solid #fff7;border-radius:999px;padding:8px 14px;min-height:44px;font-size:.75rem;font-weight:700;cursor:pointer}
-    .carousel-toggle[hidden]{display:none}
     a:focus-visible,button:focus-visible{outline:3px solid #6f9fff;outline-offset:4px}
     .footer-logo img,.brand img{height:auto}
     .whatsapp-float{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right))}
@@ -312,7 +310,6 @@
               <img width="1200" height="900" decoding="async" src="assets/equipe-gigante.webp" alt="Profissional da Gigante Hidrotec com os equipamentos de trabalho" loading="lazy">
               <img width="1200" height="900" decoding="async" src="assets/equipamentos-gigante.webp" alt="" aria-hidden="true" loading="lazy">
             </div>
-            <button class="carousel-toggle" type="button" aria-pressed="false" hidden>Pausar fotos</button>
           </div>
         </div>
         <div class="about-copy">
@@ -365,7 +362,7 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)'), desktop=matchMedia('(min-width:1051px) and (pointer:fine) and (hover:hover)');
   const header=q('.site-header'), menu=q('.menu-toggle'), nav=q('#mobileNav');
   const hero=q('.hero'), heroImg=q('.hero-media img');
-  const carousel=q('.about-carousel'), pause=q('.carousel-toggle');
+  const carousel=q('.about-carousel');
   const year=q('#year');if(year)year.textContent=new Date().getFullYear();
   const closeMenu=()=>{nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');};
   menu.addEventListener('click',()=>{if(!nav.hidden){closeMenu();return;}nav.hidden=false;menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Fechar menu');});
@@ -373,9 +370,8 @@
   desktop.addEventListener('change',closeMenu);
   const setOffset=()=>document.documentElement.style.setProperty('--header-offset',((q('.header-inner')?.offsetHeight||90)+12)+'px');
   setOffset(); if('ResizeObserver' in window)new ResizeObserver(setOffset).observe(q('.header-inner'));
-  let lenis=null, ticker=null, visible=false, paused=false, carouselReady=false, carouselLoading=false;
-  const syncCarousel=()=>{const running=visible&&carouselReady&&!paused&&!reduce.matches&&!document.hidden;carousel.dataset.playing=String(running);pause.hidden=reduce.matches;pause.textContent=paused?'Reproduzir fotos':'Pausar fotos';pause.setAttribute('aria-pressed',String(paused));};
-  pause.addEventListener('click',()=>{paused=!paused;syncCarousel();});
+  let lenis=null, ticker=null, visible=false, carouselReady=false, carouselLoading=false;
+  const syncCarousel=()=>{const running=visible&&carouselReady&&!reduce.matches&&!document.hidden;carousel.dataset.playing=String(running);};
   const prepareCarousel=async()=>{if(carouselLoading)return;carouselLoading=true;const imgs=qa('.about-carousel-track img'); imgs.forEach(img=>{img.loading='eager'});const results=await Promise.allSettled(imgs.map(img=>img.decode()));carouselReady=results.every(result=>result.status==='fulfilled');syncCarousel();};
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduce.matches)prepareCarousel();syncCarousel();},{threshold:.1}).observe(carousel);else{visible=true;if(!reduce.matches)prepareCarousel();syncCarousel();}
   document.addEventListener('visibilitychange',syncCarousel);reduce.addEventListener('change',()=>{if(visible&&!reduce.matches)prepareCarousel();syncCarousel();});syncCarousel();
