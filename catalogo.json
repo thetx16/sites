@@ -702,6 +702,45 @@
       }
     },
     {
+      "id": "mario-particulas",
+      "title": "Mario — Avatar em partículas",
+      "category": "secoes/hero",
+      "path": "secoes/hero/mario-particulas",
+      "preview": "/secoes/hero/mario-particulas/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, WebGL / GLSL, SVG",
+      "status": "existente",
+      "tags": [
+        "hero",
+        "avatar-frontal",
+        "avatar-particulas",
+        "2.5d",
+        "webgl",
+        "point-cloud",
+        "cabeca-movel",
+        "corpo-estavel",
+        "contorno-volumetrico",
+        "silhouette-particle-assembly",
+        "mouse-tracking",
+        "touch",
+        "dynamic-lighting",
+        "densidade-adaptativa",
+        "reduced-motion",
+        "fallback"
+      ],
+      "notes": "WebP frontal em partículas com volumes próprios, pescoço delimitado pela curva do queixo e fechamento em duas camadas. Montagem em 2,25 s. Verso estimado para giro parcial.",
+      "technicalStudy": {
+        "path": "inteligencia/engenharia-reversa/mario-particulas.md",
+        "sourceCommit": "de5920aef830e94e96eb6aa9075d6c76948c9bbb",
+        "sourceRuntimeBlob": "3a72c8a1a12ac1469bfd08e976c901c755ad331d",
+        "scope": "avatar-frontal-webp-contorno-duplo-peso-regional",
+        "version": 1,
+        "status": "estudo-documentado",
+        "template": "skills/tf-web-builder/templates/avatar-frontal/avatar.mjs",
+        "test": "skills/tf-web-builder/tests/avatar-frontal.test.mjs"
+      }
+    },
+    {
       "id": "romano",
       "title": "Romano — Odontologia",
       "category": "sites-completos",
