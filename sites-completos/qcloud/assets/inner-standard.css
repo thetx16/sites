@@ -8,15 +8,9 @@ body.qc-internal {
   font:17px/1.55 "Exo 2",Arial,sans-serif;
   --text:var(--ink); --sub:var(--muted); --border:var(--line); --accent:var(--teal);
 }
-body.qc-internal .shell {width:min(100% - 88px,1280px)}
-body.qc-internal .site-header {inset:15px auto auto 50%; width:min(100% - 48px,1320px); transform:translateX(-50%); border-radius:17px}
-body.qc-internal .site-header .nav {width:100%; padding:13px 23px; gap:32px}
-.site-header a,.footer a {text-decoration:none;color:inherit}
-.site-header svg {width:26px;height:26px;flex:none}
-.site-header .tf-arrow-down {width:14px;height:14px;transform:rotate(90deg)}
-.footer {background:#050c11;color:#cbdde2;padding:58px 0 20px;font-size:14px}
-.footer .copyright {color:#cbdde2}
-body.qc-internal :is(h1,h2,h3) {line-height:1.09; font-weight:650;letter-spacing:-.035em}
+body.qc-internal main .shell {width:min(100% - 88px,1280px)}
+
+body.qc-internal main :is(h1,h2,h3) {line-height:1.09; font-weight:650;letter-spacing:-.035em}
 body.qc-internal main h2 {font-size:clamp(2.05rem,3.45vw,3.35rem);max-width:26ch}
 body.qc-internal main h3 {font-size:1.43rem;letter-spacing:-.02em}
 body.qc-internal .section {padding:var(--section) 0}
@@ -58,8 +52,7 @@ body.qc-internal .contact-form.qc-wizard .qc-wizard-rail {height:5px}
 body.qc-internal .legal-hero,body.qc-internal .not-found {padding:130px 0 75px;background:var(--mist)}
 body.qc-internal .legal-layout {padding-block:var(--section)}
 @media(max-width:1024px){
- body.qc-internal .shell {width:calc(100% - 54px)}
- body.qc-internal .site-header .nav {padding:12px 17px}
+ body.qc-internal main .shell {width:calc(100% - 54px)}
  body.qc-internal .contact-grid.qc-wizard-layout {gap:30px}
 }
 @media(max-width:820px){
@@ -72,11 +65,9 @@ body.qc-internal .legal-layout {padding-block:var(--section)}
  body.qc-internal .section {padding:58px 0}
 }
 @media(max-width:700px){
- body.qc-internal .shell {width:calc(100% - 40px)}
- body.qc-internal .site-header {width:calc(100% - 24px);top:10px;border-radius:13px}
+ body.qc-internal main .shell {width:calc(100% - 40px)}
  body.qc-internal main h2 {font-size:clamp(2rem,8vw,2.65rem)}
  body.qc-internal .card-grid>.card {padding:23px}
- body.qc-internal .footer-grid {grid-template-columns:1fr}
 }
 /* Home pill buttons and light sweep, including page-specific CTA variants. */
 html body.qc-enterprise main .button,
@@ -94,9 +85,7 @@ html body.qc-enterprise main .button:not([aria-disabled=true])::after {
 }
 html body.qc-enterprise main .button:hover::after {animation:inner-sheen .78s ease}
 @keyframes inner-sheen {to {transform:translateX(100%)}}
-.site-header .tf-arrow-right {width:18px;height:18px;flex-basis:18px}
-.site-header .nav {line-height:1.55}
-.site-header .qc-desktop-nav button {font-size:15px;font-weight:550}
+
 body.qc-internal #arquitetura .home-location-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px;grid-column:1/-1;min-width:0;max-width:none;width:100%}
 body.qc-internal #arquitetura .home-location {display:flex;align-items:center;gap:18px;padding:23px;min-width:0;background:white;border:1px solid var(--line);border-radius:15px}
 .home-location-pin {display:grid;place-items:center;flex:0 0 66px;height:66px;border-radius:12px;background:#e4f2f3;color:var(--teal)}

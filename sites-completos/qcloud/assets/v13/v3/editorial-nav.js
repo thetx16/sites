@@ -5,6 +5,16 @@
   const toggle = header.querySelector('.qc-menu-toggle');
   const mobile = header.querySelector('.qc-mobile-nav');
   const desktop = matchMedia('(min-width: 1025px)');
+  // Match the current canonical route, without treating in-page anchors as pages.
+  const canonicalPath = path => path.replace(/^\/qcloud(?=\/|$)/, '/sites-completos/qcloud')
+    .replace(/\/index\.html$/, '/').replace(/\/$/, '');
+  const currentPath = canonicalPath(location.pathname);
+  header.querySelectorAll('nav a[href]').forEach(link => {
+    const target = new URL(link.href, location.href);
+    if (target.origin === location.origin && !target.hash && canonicalPath(target.pathname) === currentPath) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
   function setGroup(group, open) {
     group.classList.toggle('open', open);
     group.querySelector('button').setAttribute('aria-expanded', String(open));

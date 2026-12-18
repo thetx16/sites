@@ -2,49 +2,6 @@
 (()=>{document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));document.querySelectorAll('.home-faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.faqMotion)document.querySelectorAll('.home-faq details').forEach(x=>{if(x!==d)x.open=false})}));})();
 (()=>{const f=document.getElementById('home-contact'),fields=[...f.querySelectorAll('.qc-wizard-field')],next=f.querySelector('.qc-wizard-next'),back=f.querySelector('.qc-wizard-back'),submit=f.querySelector('.qc-wizard-submit'),rail=f.querySelector('.qc-wizard-track'),pct=f.querySelector('.qc-wizard-pct'),step=f.querySelector('.qc-wizard-step');let i=0;f.noValidate=true;const input=()=>fields[i].querySelector('input,select');function update(focus=false){fields.forEach((x,k)=>{x.hidden=k!==i;x.classList.toggle('qc-step-in',k===i)});back.hidden=i===0;next.hidden=i===fields.length-1;submit.hidden=i!==fields.length-1;const p=Math.round(i/fields.length*100);step.textContent=`Etapa ${i+1} de ${fields.length}`;pct.textContent=p+'%';rail.setAttribute('aria-valuenow',p);rail.firstElementChild.style.width=p+'%';if(focus)input().focus({preventScroll:true})}function go(){if(!input().reportValidity())return;if(i<fields.length-1){i++;update(true)}}next.addEventListener('click',go);back.addEventListener('click',()=>{if(i>0){i--;update(true)}});f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&i<fields.length-1){e.preventDefault();go()}});f.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();if(i!==fields.length-1){go();return}const bad=fields.findIndex(x=>!x.querySelector('input,select').checkValidity());if(bad>=0){i=bad;update(true);input().reportValidity();return}pct.textContent='100%';rail.setAttribute('aria-valuenow','100');rail.firstElementChild.style.width='100%';const data=new FormData(f),body=Array.from(data.entries()).map(([k,v])=>k+': '+v).join('\n');f.querySelector('.qc-wizard-send-status').textContent='Finalize o envio no seu aplicativo de e-mail.';location.href='mailto:comercial@qualitytechnology.com.br?subject='+encodeURIComponent('Contato pelo site QCloud — '+location.pathname)+'&body='+encodeURIComponent(body+'\nPágina: '+location.href)},true);const phone=fields[2].querySelector('input');phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'').slice(0,11);phone.value=d.length<=2?d:d.length<=6?'('+d.slice(0,2)+') '+d.slice(2):'('+d.slice(0,2)+') '+d.slice(2,d.length===11?7:6)+'-'+d.slice(d.length===11?7:6)});document.querySelectorAll('.qc-feature-tile').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true}));update();})();
 (()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');if(!fine.matches)return;const selector='main .button,#solucoes .qc-bento-card a.text-link,.site-header a[href="#contato"],.site-header .menu-toggle,#contato .qc-wizard-back,.qc-preview-expand';document.querySelectorAll(selector).forEach(el=>{let raf=0,x=50,y=50;el.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;const r=el.getBoundingClientRect();x=(e.clientX-r.left)/Math.max(r.width,1)*100;y=(e.clientY-r.top)/Math.max(r.height,1)*100;if(!raf)raf=requestAnimationFrame(()=>{raf=0;el.style.setProperty('--qc-light-x',x.toFixed(1)+'%');el.style.setProperty('--qc-light-y',y.toFixed(1)+'%')})},{passive:true});el.addEventListener('pointerleave',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el.style.removeProperty('--qc-light-x');el.style.removeProperty('--qc-light-y')})})})();
-(() => {
-  const header = document.querySelector('.qc-shared-header');
-  if (!header) return;
-  const groups = [...header.querySelectorAll('.qc-nav-group')];
-  const toggle = header.querySelector('.qc-menu-toggle');
-  const mobile = header.querySelector('.qc-mobile-nav');
-  const desktop = matchMedia('(min-width: 1025px)');
-  function setGroup(group, open) {
-    group.classList.toggle('open', open);
-    group.querySelector('button').setAttribute('aria-expanded', String(open));
-  }
-  function closeGroups(except) { groups.forEach(g => { if (g !== except) setGroup(g, false); }); }
-  function setMobile(open) {
-    mobile.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Fechar' : 'Menu';
-    if (!open) mobile.querySelectorAll('details').forEach(d => { d.open = false; });
-  }
-  groups.forEach(group => {
-    const button = group.querySelector('button');
-    button.addEventListener('click', () => {
-      const open = !group.classList.contains('open');
-      closeGroups(group); setGroup(group, open);
-    });
-    group.addEventListener('focusout', event => {
-      if (!group.contains(event.relatedTarget)) setGroup(group, false);
-    });
-    group.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setGroup(group,false)));
-  });
-  toggle.addEventListener('click', () => setMobile(!mobile.classList.contains('open')));
-  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobile(false)));
-  document.addEventListener('click', event => {
-    if (!header.contains(event.target)) { closeGroups(); setMobile(false); }
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (mobile.classList.contains('open')) { setMobile(false); toggle.focus(); }
-    const open = groups.find(g => g.classList.contains('open'));
-    if (open) { setGroup(open,false); open.querySelector('button').focus(); }
-  });
-  desktop.addEventListener('change', () => { closeGroups(); setMobile(false); });
-})();
-
 // Controle de movimento da faixa de clientes.
 (() => {
   const carousel = document.querySelector('.home-logo-carousel');

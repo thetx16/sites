@@ -1,61 +1,84 @@
-.site-header a[href="#contato"]{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:999px;font-weight:700;min-height:54px;padding:13px 24px;background:var(--cyan);color:#06151c;border:1px solid transparent;line-height:1.25;position:relative;overflow:hidden;text-align:center}
-.site-header a[href="#contato"]:hover{background:#79efff;box-shadow:0 5px 22px #02ddfe35}
-.site-header{position:fixed;z-index:50;top:15px;left:50%;transform:translateX(-50%);width:min(100% - 48px,1320px);background:#07131bf2;border:1px solid #ffffff20;border-radius:17px;box-shadow:0 8px 30px #07131b19;backdrop-filter:blur(20px);color:#fff}
-.site-header .nav{width:100%;padding:13px 23px;display:flex;align-items:center;justify-content:space-between;gap:32px}
-.brand{width:145px;flex:none}
-.qc-desktop-nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px);font-size:15px;font-weight:550}
-.qc-desktop-nav button,.qc-menu-toggle{display:flex;align-items:center;gap:8px;background:none;color:inherit;border:0;padding:8px 0}
-.qc-desktop-nav a:hover,.qc-desktop-nav button:hover{color:var(--cyan)}
-.site-header a[href="#contato"]{min-height:46px;padding:10px 20px}
-.site-header a[href="#contato"]:hover{color:#06151c}
-.qc-nav-group{position:relative}
-.qc-nav-menu{display:none;position:absolute;top:100%;left:-16px;min-width:285px;background:#102630;border:1px solid #37515b;border-radius:12px;padding:10px;box-shadow:0 14px 35px #0004}
-.qc-nav-group.open .qc-nav-menu{display:grid}
-.qc-nav-menu a{padding:10px 13px;border-radius:6px}
-.qc-nav-menu a:hover{background:#ffffff0e}
-.qc-mobile-nav,.qc-menu-toggle{display:none}
-.site-header [aria-disabled=true]{opacity:.5}
-.footer{background:#050c11;color:#cbdde2;padding:58px 0 20px;font-size:14px}
-.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
-.footer-grid>div{display:flex;flex-direction:column;gap:9px}
-.footer img{width:150px;margin-bottom:10px}
-.footer h2{font-size:18px;color:white;letter-spacing:0;margin-bottom:9px}
-.footer p{color:#a2b5bd}
-.footer a:hover{color:var(--cyan)}
-.copyright{border-top:1px solid #ffffff20;margin-top:30px;padding:20px 0;display:flex;justify-content:space-between;gap:18px}
-@media (max-width:1024px){.qc-desktop-nav{display:none}
-.qc-menu-toggle{display:flex;border:1px solid #a4bdc67d;padding:8px 16px;border-radius:999px}
-.qc-mobile-nav.open{display:grid;overflow:auto;max-height:75vh;padding:14px 24px 24px;gap:12px}
-.qc-mobile-nav details a{display:block;padding:9px 0 9px 15px}
-.qc-mobile-nav summary{cursor:pointer}
-.site-header .nav{padding:12px 17px}
-.footer-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.site-header{width:calc(100% - 24px);top:10px;border-radius:13px}
-.brand{width:123px}
-.footer-grid{grid-template-columns:1fr;gap:26px}
-.copyright{display:grid}}
-/* Shared navigation: opaque fallback and translucent, blurred glass when available. */
-.site-header{background:#0b1c25;color:#fff;border-color:#ffffff36;box-shadow:0 12px 36px #07131b33;z-index:120}
-.qc-nav-menu{background:#102630;color:#fff;border-color:#ffffff40}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .site-header{background:rgba(7,19,27,.78);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
- .qc-nav-menu{background:rgba(12,30,40,.97)}
+/* QCloud site-wide header and footer. The Home defines this visual system. */
+.qc-shared-header {
+  position:fixed; z-index:120; top:15px; left:50%; transform:translateX(-50%);
+  width:min(100% - 48px,1320px); background:#0b1c25; color:#fff;
+  border:1px solid #ffffff36; border-radius:17px; box-shadow:0 12px 36px #07131b33;
+  font:400 17px/1.55 "Exo 2",Arial,sans-serif;
 }
-.site-header .brand{display:block;padding:0;border:0;background:none}
-.site-header .brand img{width:100%;height:auto;display:block}
-.site-header .qc-desktop-nav,.site-header .qc-mobile-nav{color:#fff}
-.site-header .qc-nav-menu a,.site-header .qc-desktop-nav>a:not(.qc-contact-link),.site-header .qc-mobile-nav a:not(.qc-contact-link){color:#edf6fa}
-.site-header .qc-contact-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;background:var(--cyan);color:#06151c;font-weight:700;text-decoration:none}
-.site-header .qc-contact-link:hover{background:#79efff;color:#06151c}
-.site-header .qc-nav-menu a:hover{color:var(--cyan)}
-.site-header [aria-disabled=true],.footer [aria-disabled=true]{opacity:.72}
-.site-header a:focus-visible,.site-header button:focus-visible,.site-header summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.footer a,.footer span{overflow-wrap:anywhere}
-@media(max-width:1024px){
- .site-header .qc-desktop-nav{display:none}
- .site-header .qc-menu-toggle{display:flex;color:white;background:transparent;border:1px solid #a4bdc67d}
- .site-header .qc-mobile-nav.open{display:grid;max-height:calc(100dvh - 100px);overscroll-behavior:contain}
- .site-header .qc-mobile-nav a,.site-header .qc-mobile-nav summary{min-height:44px}
- .site-header .qc-mobile-nav .qc-contact-link{justify-self:start}
+.qc-shared-header .nav {
+  width:100%; min-height:0; margin:0; padding:13px 23px;
+  display:flex; align-items:center; justify-content:space-between; gap:32px;
 }
-@media(prefers-reduced-transparency:reduce){.site-header{background:#0b1c25;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.qc-shared-header .brand {display:block; width:145px; flex:none; padding:0; border:0; background:none}
+.qc-shared-header .brand img {width:100%; height:auto; display:block}
+.qc-shared-header a {color:inherit; text-decoration:none}
+.qc-shared-header .qc-desktop-nav {display:flex; align-items:center; gap:clamp(16px,2.2vw,32px); font-size:15px; font-weight:550}
+.qc-shared-header .qc-desktop-nav button,
+.qc-shared-header .qc-menu-toggle {display:flex; align-items:center; gap:8px; font:inherit; background:none; color:inherit; border:0; padding:8px 0; cursor:pointer}
+.qc-shared-header .tf-arrow {display:block; width:15px; height:15px; flex:0 0 15px; pointer-events:none}
+.qc-shared-header .tf-arrow-down {transform:rotate(90deg)}
+.qc-shared-header .qc-nav-group {position:relative}
+.qc-shared-header .qc-nav-menu {
+  display:none; position:absolute; top:100%; left:-16px; min-width:285px;
+  background:#102630; color:#fff; border:1px solid #ffffff40; border-radius:12px;
+  padding:10px; box-shadow:0 14px 35px #0004;
+}
+.qc-shared-header .qc-nav-group.open .qc-nav-menu {display:grid}
+.qc-shared-header .qc-nav-menu a {padding:10px 13px; border-radius:6px}
+.qc-shared-header .qc-nav-menu a,
+.qc-shared-header .qc-desktop-nav>a:not(.qc-contact-link),
+.qc-shared-header .qc-mobile-nav a:not(.qc-contact-link) {color:#edf6fa}
+.qc-shared-header .qc-nav-menu a:hover {background:#ffffff0e; color:var(--cyan)}
+.qc-shared-header .qc-desktop-nav button:hover,
+.qc-shared-header .qc-desktop-nav>a:not(.qc-contact-link):hover,
+.qc-shared-header nav a[aria-current="page"]:not(.qc-contact-link),
+.qc-shared-header .qc-nav-group:has(a[aria-current="page"])>button,
+.qc-shared-header details:has(a[aria-current="page"])>summary {color:var(--cyan)}
+.qc-shared-header .qc-contact-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px;
+  min-height:46px; padding:10px 20px; border:1px solid transparent; border-radius:999px;
+  background:var(--cyan); color:#06151c; font-weight:700; line-height:1.25;
+  position:relative; overflow:hidden; text-align:center; text-decoration:none;
+}
+.qc-shared-header .qc-contact-link:hover {background:#79efff; color:#06151c; box-shadow:0 5px 22px #02ddfe35}
+.qc-shared-header .qc-mobile-nav,.qc-shared-header .qc-menu-toggle {display:none}
+.qc-shared-header [aria-disabled=true],.footer [aria-disabled=true] {opacity:.72}
+.qc-shared-header :is(a,button,summary):focus-visible {outline:2px solid var(--cyan); outline-offset:3px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .qc-shared-header {background:rgba(7,19,27,.78); -webkit-backdrop-filter:blur(24px) saturate(150%); backdrop-filter:blur(24px) saturate(150%)}
+  .qc-shared-header .qc-nav-menu {background:rgba(12,30,40,.97)}
+}
+.footer {background:#050c11; color:#cbdde2; padding:58px 0 20px; font:400 14px/1.55 "Exo 2",Arial,sans-serif}
+.footer .shell {width:min(100% - 88px,1280px); margin-inline:auto}
+.footer .footer-grid {display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:32px}
+.footer .footer-grid>div {display:flex; flex-direction:column; gap:9px; min-width:0}
+.footer img {display:block; width:150px; max-width:100%; height:auto; margin-bottom:10px}
+.footer .footer-grid h2 {font:650 18px/1.09 "Exo 2",Arial,sans-serif; color:white; letter-spacing:0; max-width:21ch; margin:0 0 9px}
+.footer p {color:#a2b5bd; margin:0; max-width:70ch}
+.footer p+p {margin-top:15px}
+.footer a {color:inherit; text-decoration:none}
+.footer a:hover {color:var(--cyan)}
+.footer a,.footer span {overflow-wrap:anywhere}
+.footer .copyright {border-top:1px solid #ffffff20; margin-top:30px; padding:20px 0; display:flex; justify-content:space-between; gap:18px; color:#cbdde2}
+@media (max-width:1024px) {
+  .qc-shared-header .qc-desktop-nav {display:none}
+  .qc-shared-header .qc-menu-toggle {display:flex; color:white; background:transparent; border:1px solid #a4bdc67d; padding:8px 16px; border-radius:999px}
+  .qc-shared-header .qc-mobile-nav.open {display:grid; overflow:auto; max-height:calc(100dvh - 100px); padding:14px 24px 24px; gap:12px; overscroll-behavior:contain}
+  .qc-shared-header .qc-mobile-nav details a {display:block; padding:9px 0 9px 15px}
+  .qc-shared-header .qc-mobile-nav summary {cursor:pointer}
+  .qc-shared-header .qc-mobile-nav a,.qc-shared-header .qc-mobile-nav summary {min-height:44px}
+  .qc-shared-header .qc-mobile-nav .qc-contact-link {justify-self:start}
+  .qc-shared-header .nav {padding:12px 17px}
+  .footer .shell {width:calc(100% - 54px)}
+  .footer .footer-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px) {
+  .qc-shared-header {width:calc(100% - 24px); top:10px; border-radius:13px}
+  .qc-shared-header .brand {width:123px}
+  .footer .shell {width:calc(100% - 40px)}
+  .footer .footer-grid {grid-template-columns:1fr; gap:26px}
+  .footer .copyright {display:grid}
+}
+@media (prefers-reduced-transparency:reduce) {
+  .qc-shared-header {background:#0b1c25; backdrop-filter:none; -webkit-backdrop-filter:none}
+}
