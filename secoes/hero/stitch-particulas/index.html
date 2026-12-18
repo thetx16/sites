@@ -31,9 +31,28 @@ for(let y=H-2;y>0;y--)for(let x=W-2;x>0;x--){let i=y*W+x;dist[i]=Math.min(dist[i
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},depth=new Float32Array(W*H);
 for(const i of pixels){let x=i%W,y=Math.floor(i/W)+83,head=1-sm(286,315,y),ear=sm(78,114,Math.abs(x-183)),d=dist[i];depth[i]=Math.sqrt(Math.min(1,d/47))*(head*(.48-.30*ear)+(1-head)*.39)+.21*Math.exp(-((x-192)**2/480+(y-211)**2/280))}
 let seed=63263;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+// Close the 2.5D shell locally: connect the head/ear silhouette's front and back surfaces.
+const headRim=pixels.filter(i=>Math.floor(i/W)+83<=292&&dist[i]<=7);
 const data=new Float32Array(MAX*11);
-for(let j=0;j<MAX;j++){let i=pixels[Math.floor(rand()*pixels.length)],x=i%W,y=Math.floor(i/W),Y=y+83,front=rand()>.16,z=depth[i],a=i*4,k=j*11,nx=(depth[i-1]||0)-(depth[i+1]||0),ny=(depth[i+W]||0)-(depth[i-W]||0);let n=[nx*90,ny*90,front?1:-1],l=Math.hypot(...n)||1;
-data.set([(x+rand()-.5-184)/180,(276-Y-rand()+.5)/180,front?z:-z*.68,n[0]/l,n[1]/l,n[2]/l,front?rgba[a]/255:.31,front?rgba[a+1]/255:.49,front?rgba[a+2]/255:.72,1-sm(287,309,Y),rand()],k)}
+for(let j=0;j<MAX;j++){
+  let i=pixels[Math.floor(rand()*pixels.length)];
+  const seam=headRim.length>0&&Math.floor(i/W)+83<=292&&rand()<.17;
+  if(seam)i=headRim[Math.floor(rand()*headRim.length)];
+  let x=i%W,y=Math.floor(i/W),Y=y+83,front=rand()>.16,z=depth[i],a=i*4,k=j*11;
+  let nx=(depth[i-1]||0)-(depth[i+1]||0),ny=(depth[i+W]||0)-(depth[i-W]||0),n=[nx*90,ny*90,front?1:-1];
+  let pz=front?z:-z*.68,r=front?rgba[a]/255:.31,g=front?rgba[a+1]/255:.49,b=front?rgba[a+2]/255:.72;
+  if(seam){
+    // Sample continuously through the thickness, including the formerly empty middle.
+    const t=rand(),nz=2*t-1,sdx=(dist[i-1]||0)-(dist[i+1]||0),sdy=(dist[i+W]||0)-(dist[i-W]||0),sl=Math.hypot(sdx,sdy)||1;
+    pz=z*(-.68+1.68*t);
+    const radial=Math.sqrt(Math.max(0,1-nz*nz));
+    n=[sdx/sl*radial,sdy/sl*radial,nz];
+    const mixColor=sm(0,1,t);
+    r=.31+(rgba[a]/255-.31)*mixColor;g=.49+(rgba[a+1]/255-.49)*mixColor;b=.72+(rgba[a+2]/255-.72)*mixColor;
+  }
+  let l=Math.hypot(...n)||1;
+  data.set([(x+rand()-.5-184)/180,(276-Y-rand()+.5)/180,pz,n[0]/l,n[1]/l,n[2]/l,r,g,b,1-sm(287,309,Y),rand()],k)
+}
 const vs=`precision highp float;attribute vec3 aPos,aNormal,aColor;attribute float aHead,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize;varying mediump vec3 vColor;varying mediump float vAlpha;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}void main(){vec3 pivot=vec3(0.,-.105,.12);mat3 R=ry(uHead.x)*rx(uHead.y);vec3 p=mix(aPos,R*(aPos-pivot)+pivot,aHead);vec3 n=normalize(mix(aNormal,R*aNormal,aHead));p+=n*sin(uTime*1.5+aRand*62.)*.0015;// Deterministic per-point seeds for silhouette expansion.
 float f=3.95*min(1.,uAspect*1.05);
 vec3 key=aPos+vec3(aRand*17.13,aRand*29.71,aRand*43.37);
