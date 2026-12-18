@@ -1,4 +1,23 @@
-# Stitch — Avatar em partículas (V1)
+# Stitch — avatar em partículas
+
+[Ver a página](https://sites-five-opal.vercel.app/secoes/hero/stitch-particulas/) · [Engenharia reversa](../../../inteligencia/engenharia-reversa/stitch-particulas.md) · [Módulos reutilizáveis](../../../skills/tf-web-builder/templates/avatar-frontal/) · [Testes](../../../skills/tf-web-builder/tests/avatar-frontal.test.mjs)
+
+## Versão publicada
+
+O build copia apenas [index.html](index.html) para esta rota. A versão de referência é [47c1704](https://github.com/thetx16/sites/commit/47c17041c8d199be400950eba0ab4913b9b57067). O arquivo `index-v3.html` é histórico.
+
+A partir da imagem frontal fornecida, a vetorização simplificada embutida no HTML alimenta uma máscara de 368 × 388 px. O código estima o volume pela distância à borda e separa o peso do movimento da cabeça do volume do corpo. A montagem parte da silhueta expandida e dura 2,25 s. O verso é uma aproximação para rotações parciais.
+
+| Perfil | Base, incluindo ligação interna | Reforço externo | Total inicial |
+|---|---:|---:|---:|
+| Desktop | 160.000 | 32.000 | 192.000 |
+| Celular ou ponteiro impreciso | 46.000 | 9.200 | 55.200 |
+
+O reforço segue a curvatura no topo e nas orelhas. Uma em cada seis posições do buffer é reservada ao contorno, inclusive durante a redução adaptativa. Para aplicar o efeito em outra arte, consulte a [seção 9.1 do TFBuilder](../../../skills/tf-web-builder/SKILL.md#91-imagem-frontal-em-partículas-com-cabeça-móvel). O modelo reutilizável é independente da página publicada.
+
+<details>
+<summary>Histórico de ajustes da V1 · valores anteriores à revisão do contorno</summary>
+
 Protótipo independente inspirado no comportamento de avatar-particulas (Sintonia, commit 42211105e999b413ac840486675922516ab6688c); não altera a referência ou BALY.
 
 ## Asset e método
@@ -19,8 +38,10 @@ Substituição do anel por distribuição determinística independente em X/Y da
 ## Ajuste fino — dispersão intermediária
 A origem da montagem passa a ocupar uma nuvem central responsiva, dimensionada em relação à proporção do canvas, em vez de preencher toda a viewport. Redução da amplitude lateral, da profundidade inicial (Z -1,55 a 1,05) e dos desvios curvos. Mantidos 3,2 s, easing quintic, atrasos individuais, desenho e tracking. Sem retorno ao anel. Revisão estática; validação visual em navegador pendente.
 
-## Montagem por expansão da silhueta — versão atual
+## Montagem por expansão da silhueta — primeira versão
 Em substituição às origens circular e retangular, cada ponto parte da sua própria posição anatômica já expandida: escala X média 1,34 e Y média 1,19, modulação individual de 0,78–1,22, jitter XY limitado a ±0,13/±0,10 e profundidade inicial z = 1,65 × z final + ruído ±0,60 - 0,16. A compensação de perspectiva em XY mantém a silhueta reconhecível mesmo com o espalhamento em Z. O desvio curvo diminui para preservar o contorno durante a convergência, e zera no destino. Duração 3,2 s, easing quintic e atrasos mantidos. Sem alteração no desenho original, densidade, tracking, fallback ou estado do catálogo. Técnica aplicável à expansão/contração de outros objetos em partículas, a partir de seus próprios pontos-alvo; não exige geometria adicional. Revisão estática; validação visual em GPU pendente.
 
 ## Ajuste fino — expansão anatômica e velocidade
 Montagem acelerada de 3,2 para 2,25 s. Expansão XY média de 1,34/1,19 para 1,43/1,27, jitter ±0,20/±0,16, profundidade inicial 1,85 × z final + ruído ±0,78 - 0,16. Atraso individual máximo de 22% e desvio curvo ligeiramente ampliado. Preservados origem anatômica, compensação de perspectiva, easing quintic, destino de cada partícula, SVG, tracking, fallback e densidade. Revisão estática; validação visual em GPU pendente.
+
+</details>

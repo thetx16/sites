@@ -682,9 +682,24 @@
         "fallback",
         "2.5d",
         "silhouette-particle-assembly",
-        "depth-expansion"
+        "depth-expansion",
+        "avatar-frontal",
+        "foto-para-particulas",
+        "cabeca-movel",
+        "corpo-estavel",
+        "contorno-volumetrico"
       ],
-      "notes": "V1 original recuperada do commit 0b429341ed833e1a5d14b41f2277252b98e0e571, com refinamento de tracking da cabeça e entrada fluida sem flash SVG. Desenho frontal 2D convertido em nuvem 2.5D, corpo estável, 160 mil partículas desktop e 46 mil iniciais mobile, iluminação interativa. SVG aparece somente em fallback. Sem poses/rigging das versões posteriores. Etiqueta Em construção removida a pedido do usuário; validação visual em GPU real pendente. Montagem por expansão anatômica da própria nuvem de pontos: silhueta ampliada e suavemente dispersa em profundidade, convergindo para as posições originais em 2,25 s; sem anel ou distribuição retangular. Dispersão anatômica ligeiramente ampliada nos três eixos, sem perder a silhueta."
+      "notes": "Imagem frontal vetorizada em SVG e convertida em partículas 2.5D. A cabeça acompanha o ponteiro ou toque, o corpo permanece estável. Frente e verso ligados por amostragem de profundidade e reforço curvo no contorno. Montagem pela própria silhueta em 2,25 s. 192.000 pontos no desktop e 55.200 no celular antes da redução adaptativa. Sem malha 360° ou rigging.",
+      "technicalStudy": {
+        "path": "inteligencia/engenharia-reversa/stitch-particulas.md",
+        "sourceCommit": "47c17041c8d199be400950eba0ab4913b9b57067",
+        "sourceRuntimeBlob": "148c73dfe9d9973955b06f2b666525ae5fc40e51",
+        "scope": "imagem-frontal-rgba-profundidade-2-5d-tracking-regional-contorno-continuo",
+        "version": 1,
+        "status": "estudo-documentado",
+        "template": "skills/tf-web-builder/templates/avatar-frontal/avatar.mjs",
+        "test": "skills/tf-web-builder/tests/avatar-frontal.test.mjs"
+      }
     },
     {
       "id": "romano",

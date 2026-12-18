@@ -14,6 +14,7 @@ Registro público mínimo de decisões técnicas efetivamente utilizadas.
 Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não prova reutilização. Novos registros serão feitos no encerramento das entregas conforme a skill. O repositório não executa sozinho a IA nem registra automaticamente uma publicação sem agente/pipeline autorizado.
 
 ## Estudos técnicos reutilizáveis
+- [Avatar a partir de uma imagem frontal](engenharia-reversa/stitch-particulas.md) — preparação do recorte, profundidade 2.5D, ligação entre frente e verso, pescoço e módulos do TFBuilder.
 - [Avatar em partículas — engenharia reversa e pipeline](../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md): shaders, iluminação, tracking, contrato binário, reconstrução de assets e morph por scroll. Estudo de referência, não registro estatístico de projeto concluído.
 
 - [Character 3D & Motion Hub](estudos/character-3d-motion-hub.md): histórico ZIKI, gates anatômicos e pipeline Colab; infraestrutura implementada, inferência GPU pendente. Não contabilizar como nova entrega de site.

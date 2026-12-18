@@ -11,7 +11,7 @@
     "webgl"
   ],
   "concluidoEm": "2026-12-15",
-  "atualizadoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-17",
   "publicadoEm": "2026-12-15",
   "referencias": [
     {
@@ -23,11 +23,11 @@
   "padroes": [
     {
       "id": "point-cloud",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "head-tracking-regional",
-      "aprovacao": "nao-confirmada"
+      "aprovacao": "explicita"
     },
     {
       "id": "iluminacao-cursor",
@@ -80,6 +80,22 @@
     {
       "id": "geometria-oral-volumetrica",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "volume-2-5d-por-distancia",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "montagem-por-silhueta-expandida",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "ponte-de-profundidade",
+      "aprovacao": "explicita"
+    },
+    {
+      "id": "reforco-curvo-de-contorno",
+      "aprovacao": "explicita"
     }
   ],
   "assetsTipos": [
@@ -103,6 +119,14 @@
     {
       "data": "2026-12-15",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-16",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-17",
+      "tipo": "refinamento-visual"
     }
   ]
 }
