@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05091b">
+  <meta name="description" content="Um Mario em partículas que acompanha o mouse ou o toque. Experimento interativo em WebGL do TF Particle Lab.">
+  <title>Mario em partículas · TF Particle Lab</title>
+  <link rel="icon" href="/logo-tf.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/frente.webp" as="image">
+  <link rel="modulepreload" href="./js/avatar.mjs">
+  <link rel="modulepreload" href="./js/nuvem.mjs">
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.className='loading';setTimeout(()=>{if(document.documentElement.className==='loading')document.documentElement.className='static'},5000)</script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <clipPath id="shape" clipPathUnits="objectBoundingBox">
+        <path id="mask" transform="scale(.002427184466 .0015625)" d="M206 0
+          C172 0 148 15 122 47 Q81 101 106 143 C80 132 86 194 111 207 Q116 210 121 209
+          Q126 234 154 248 C119 257 99 281 47 349 Q28 350 31.5 370 Q9 394 1 427
+          Q1 440 13 449 Q25 457 43 454 L54 452 Q59 465 78 455 Q96 445 98 419
+          Q96 402 91 391 Q105 389 100 375 L115 354 Q112 386 118 413
+          Q113 452 95 542 L90 553 L85 558 L85 562 C60 567 51 590 56 619
+          L65 628 L65 634 C77 642 120 642 153 628 L174 624 L175 616 Q186 602 182 586
+          L180 583 Q185 582 180 566 Q183 514 199 453 L213 453 Q228 513 232 566
+          Q227 580 232 583 Q226 599 237 615 L237 624 L257 628 Q309 647 347 634 L347 628
+          Q357 627 357 605 Q357 569 327 562 L326 558 L320 553 L317 542
+          Q298 453 293 413 Q301 388 297 354 L312 375 Q306 388 320 391
+          C302 435 331 457 344 459 Q357 461 358 452 Q390 461 403 446 L410 434
+          Q415 419 381 370 Q384 350 365 349 C319 284 296 259 258 248
+          Q288 233 291 209 C311 217 335 157 315 143 Q311 140 306 143
+          C338 85 275 0 206 0 Z"/>
+      </clipPath>
+      <symbol id="heart" viewBox="0 0 13 12">
+        <path fill="#9b122d" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H2V8H1V7H0V3h1V2h1Z"/>
+        <path fill="#ff3348" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H8v1H7v1H6V9H5V8H4V7H2V6H1V5H0V2h1V1h1Z"/>
+        <path fill="#ffafb4" d="M2 1h2v1H2v2H1V2h1Z"/>
+      </symbol>
+      <g id="letters" fill-rule="evenodd">
+        <path d="M0 12V0h3v1h1v2h1v2h1V3h1V1h1V0h3v12H8V6H7v2H6v1H5V8H4V6H3v6Z"/>
+        <path d="M12 12V3h1V1h2V0h4v1h2v2h1v9h-3V9h-4v3Zm3-6h4V4h-1V3h-2v1h-1Z"/>
+        <path d="M23 12V0h8v1h1v1h1v5h-2v1h1v1h1v3h-3v-2h-1V9h-1V8h-2v4Zm3-7h4V3h-4Z"/>
+        <path d="M34 0h5v2h-1v8h1v2h-5v-2h1V2h-1Z"/>
+        <path d="M42 0h6v1h1v1h1v8h-1v1h-1v1h-6v-1h-1v-1h-1V2h1V1h1Zm1 3v6h4V3Z"/>
+      </g>
+      <linearGradient id="ice" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#fff"/><stop offset=".64" stop-color="#f4f8ff"/><stop offset=".64" stop-color="#d7e7ff"/><stop offset="1" stop-color="#c2d9ff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <main id="lab">
+    <div class="night" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="ground" aria-hidden="true"></div>
+    <div id="figure" role="img" aria-label="Mario de corpo inteiro, com boné vermelho, luvas brancas e macacão azul.">
+      <div class="base" aria-hidden="true"></div>
+      <img id="art" src="./assets/frente.webp" alt="" width="412" height="640" fetchpriority="high">
+    </div>
+    <canvas id="view" hidden aria-hidden="true"></canvas>
+    <header>
+      <a href="/" aria-label="Voltar à biblioteca TF" class="brand"><img src="/logo-tf.svg" width="38" height="26" alt="TF">Particle Lab</a>
+      <div class="tools">
+        <span class="count" id="count">Visualização estática</span>
+        <button id="full" type="button" aria-label="Tela cheia" title="Tela cheia" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+        </button>
+      </div>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <div class="level">
+        <svg viewBox="0 0 47 12" aria-hidden="true" shape-rendering="crispEdges">
+          <use href="#heart" width="13" height="12"/><use href="#heart" x="17" width="13" height="12"/><use href="#heart" x="34" width="13" height="12"/>
+        </svg>
+        <span>Avatar em partículas</span>
+      </div>
+      <h1 id="title" aria-label="Mario">
+        <svg viewBox="0 0 50 13.8" aria-hidden="true" shape-rendering="crispEdges">
+          <use href="#letters" y="1.8" fill="#122987"/><use href="#letters" y="1.28" fill="#2456d9"/>
+          <use href="#letters" y=".68" fill="#649eff"/><use href="#letters" fill="url(#ice)"/>
+        </svg>
+      </h1>
+      <p id="tip"><span class="mouse">Mova o mouse</span><span class="touch">Deslize o dedo</span> para o Mario acompanhar você com o olhar.</p>
+      <div class="actions">
+        <button type="button" id="replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.1 8.1 0 1 1 .6 6M4 4v6h6"/></svg>Remontar
+        </button>
+        <button type="button" id="center">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Centralizar
+        </button>
+      </div>
+      <button id="track" type="button" role="switch" aria-checked="true">
+        <span class="switch" aria-hidden="true"></span>Seguir <span class="mouse">o cursor</span><span class="touch">o toque</span>
+      </button>
+      <span class="sr" role="status" id="status"></span>
+    </section>
+  </main>
+  <script type="module" src="./js/main.mjs"></script>
+</body>
+</html>

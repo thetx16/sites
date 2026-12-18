@@ -162,6 +162,12 @@ for file in index.html particle-viewer.js sample-glb.js baly-prototipo.glb previ
 mkdir -p portfolio/secoes/hero/stitch-particulas
 cp secoes/hero/stitch-particulas/index.html portfolio/secoes/hero/stitch-particulas/
 
+# Mario — independent TFBuilder frontal avatar. Ship only runtime files.
+mario_src="secoes/hero/mario-particulas"
+mkdir -p "portfolio/$mario_src"
+cp "$mario_src/index.html" "$mario_src/style.css" "portfolio/$mario_src/"
+cp -R "$mario_src/assets" "$mario_src/js" "portfolio/$mario_src/"
+
 # Publish independent ZIKI particle playground.
 mkdir -p portfolio/secoes/hero/ziki-particle-lab
 cp secoes/hero/ziki-particle-lab/index.html portfolio/secoes/hero/ziki-particle-lab/
