@@ -1006,32 +1006,6 @@
       }
     },
     {
-      "id": "logo-tf-motion-lab",
-      "title": "TF Motion Lab — Light Trace e Partículas",
-      "category": "efeitos/animacoes-de-logos",
-      "path": "efeitos/animacoes-de-logos/logo-tf-motion-lab",
-      "preview": "/efeitos/animacoes-de-logos/logo-tf-motion-lab/",
-      "entry": "index.html",
-      "stack": "SVG, CSS, JavaScript e Canvas 2D",
-      "status": "existente",
-      "tags": [
-        "logo",
-        "svg",
-        "abertura",
-        "anatomia-svg",
-        "motion-design",
-        "particulas",
-        "light-trace"
-      ],
-      "notes": "V3: seleção enxuta de duas aberturas com logo TF, Light Trace e construção em partículas. Traçados redundantes, Fluid Morph e demais variações removidos do catálogo ativo por curadoria do usuário. Replay, velocidade e tela cheia preservados. Validação visual pendente.",
-      "technicalStudy": {
-        "path": "inteligencia/estudos/animacoes-logo-svg.md",
-        "scope": "modelagem-anatomica-de-logo",
-        "version": 3,
-        "status": "em-validacao"
-      }
-    },
-    {
       "id": "forno-vivo",
       "title": "Forno Vivo — Pizzaria",
       "category": "sites-completos",
