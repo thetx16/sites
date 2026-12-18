@@ -1,0 +1,45 @@
+/* Motion shared by the current QCloud pages. Existing layout stays in its own stylesheets. */
+#inicio .qc-enterprise-art video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% center;
+  opacity: 0;
+  pointer-events: none;
+}
+#inicio .qc-enterprise-art video.is-playing { opacity: 1; }
+#inicio .qc-video-toggle {
+  position: absolute;
+  z-index: 5;
+  right: max(24px, calc((100% - 1320px) / 2));
+  bottom: 112px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #a8dae6a0;
+  border-radius: 50%;
+  background: #07131bcc;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+#inicio .qc-video-toggle[hidden] { display: none; }
+#inicio .qc-video-toggle:hover { background: #16404c; }
+#inicio .qc-video-toggle:focus-visible { outline: 2px solid #7fecfe; outline-offset: 4px; }
+.qc-motion-control { scale: var(--qc-motion-scale, 1); }
+.qc-motion-control .tf-arrow { translate: var(--qc-motion-arrow, 0px) 0; }
+@media (max-width: 720px) {
+  #inicio .qc-enterprise-art video { object-position: center; }
+  #inicio .qc-video-toggle { top: 100px; bottom: auto; right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #inicio .qc-enterprise-art video { visibility: hidden; }
+  .qc-motion-control { scale: none; }
+  .qc-motion-control .tf-arrow { translate: none; }
+}
+main details > summary.qc-motion-control {
+  background-color: rgb(2 168 194 / var(--qc-motion-tint, 0));
+}

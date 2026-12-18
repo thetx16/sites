@@ -75,6 +75,11 @@ for d in "$src/qcloud"/*/; do
   case "$name" in copies) continue;; esac
   cp -R "$d" "portfolio/qcloud/$name"
 done
+# Reconstitute the binary hero media from the text-only repository transport.
+for media in hero-qcloud.mp4 hero-qcloud-mobile.mp4 hero-video-poster.webp; do
+  cat "portfolio/qcloud/assets/$media".b64.* | base64 -d > "portfolio/qcloud/assets/$media"
+  rm "portfolio/qcloud/assets/$media".b64.*
+done
 
 # Publish Gigante Hidrotec (runtime only).
 mkdir -p portfolio/gigante-hidrotec
