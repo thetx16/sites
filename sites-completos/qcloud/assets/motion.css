@@ -29,17 +29,10 @@
 #inicio .qc-video-toggle[hidden] { display: none; }
 #inicio .qc-video-toggle:hover { background: #16404c; }
 #inicio .qc-video-toggle:focus-visible { outline: 2px solid #7fecfe; outline-offset: 4px; }
-.qc-motion-control { scale: var(--qc-motion-scale, 1); }
-.qc-motion-control .tf-arrow { translate: var(--qc-motion-arrow, 0px) 0; }
 @media (max-width: 720px) {
   #inicio .qc-enterprise-art video { object-position: center; }
   #inicio .qc-video-toggle { top: 100px; bottom: auto; right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #inicio .qc-enterprise-art video { visibility: hidden; }
-  .qc-motion-control { scale: none; }
-  .qc-motion-control .tf-arrow { translate: none; }
-}
-main details > summary.qc-motion-control {
-  background-color: rgb(2 168 194 / var(--qc-motion-tint, 0));
 }
