@@ -104,6 +104,7 @@ for(const d of disclosures){
   const finish=()=>{const a=st.animation;st.animation=null;if(a)a.cancel();d.open=st.desired;d.style.removeProperty('height');d.style.removeProperty('overflow')};
   st.finish=finish;
   summary.addEventListener('click',e=>{
+    if(d.dataset.faqMotion) return;
     if(!enabled()||typeof d.animate!=='function'){if(st.animation)finish();return}
     if(e.target instanceof Element&&e.target.closest('a,button,input,select,textarea'))return;
     e.preventDefault();const start=d.getBoundingClientRect().height;

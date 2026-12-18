@@ -32,6 +32,111 @@
     }
   }
 
+
+  // Keep the native disclosure open until the closing tween completes.
+  // A new activation starts from the currently rendered height and opacity.
+  if (window.gsap) {
+    const gsap = window.gsap;
+    const states = new Map();
+
+    for (const details of document.querySelectorAll('.home-faq details, .copy-faq details')) {
+      const summary = details.querySelector(':scope > summary');
+      const answer = details.querySelector(':scope > p');
+      if (!summary || !answer) continue;
+
+      const state = { details, summary, answer, expanded: details.open, tween: null };
+      states.set(details, state);
+      details.dataset.faqMotion = 'gsap';
+
+      function finish() {
+        state.tween?.kill();
+        state.tween = null;
+        details.open = state.expanded;
+        details.style.removeProperty('height');
+        details.style.removeProperty('overflow');
+        answer.style.removeProperty('opacity');
+        answer.inert = false;
+        summary.removeAttribute('aria-expanded');
+      }
+
+      state.finish = finish;
+      state.setExpanded = expanded => {
+        const startHeight = details.getBoundingClientRect().height;
+        const startOpacity = details.open ? Number(getComputedStyle(answer).opacity) : 0;
+
+        state.tween?.kill();
+        state.tween = null;
+        state.expanded = expanded;
+
+        if (!expanded && answer.contains(document.activeElement)) {
+          summary.focus({ preventScroll: true });
+        }
+
+        if (reduced.matches) {
+          finish();
+          return;
+        }
+
+        details.open = true;
+        details.style.removeProperty('height');
+        const expandedHeight = details.getBoundingClientRect().height;
+        const style = getComputedStyle(details);
+        const collapsedHeight = summary.getBoundingClientRect().height +
+          parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) +
+          parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+
+        details.style.overflow = 'hidden';
+        summary.setAttribute('aria-expanded', String(expanded));
+        answer.inert = !expanded;
+
+        gsap.set(details, { height: startHeight });
+        gsap.set(answer, { opacity: startOpacity });
+        state.tween = gsap.timeline({ onComplete: finish })
+          .to(details, {
+            height: expanded ? expandedHeight : collapsedHeight,
+            duration: expanded ? 0.48 : 0.42,
+            ease: 'power2.inOut'
+          }, 0)
+          .to(answer, {
+            opacity: expanded ? 1 : 0,
+            duration: expanded ? 0.36 : 0.28,
+            ease: 'power1.inOut'
+          }, expanded ? 0.08 : 0);
+      };
+
+      summary.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a, button, input, select, textarea')) return;
+        event.preventDefault();
+
+        const expanded = !(state.tween ? state.expanded : details.open);
+        // Preserve the home page's single-open behavior, including animated closing.
+        if (expanded && details.closest('.home-faq')) {
+          for (const peer of details.closest('.home-faq').querySelectorAll('details')) {
+            const other = states.get(peer);
+            if (other && other !== state && (other.tween ? other.expanded : peer.open)) {
+              other.setExpanded(false);
+            }
+          }
+        }
+
+        state.setExpanded(expanded);
+      });
+    }
+
+    reduced.addEventListener('change', event => {
+      if (event.matches) {
+        for (const state of states.values()) {
+          if (state.tween) state.finish();
+        }
+      }
+    });
+    window.addEventListener('resize', () => {
+      for (const state of states.values()) {
+        if (state.tween) state.finish();
+      }
+    });
+  }
+
   const video = document.querySelector('#qc-hero-video');
   const videoToggle = document.querySelector('.qc-video-toggle');
 
