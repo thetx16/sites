@@ -2,6 +2,7 @@
 // V3 editorial release: exact approved V8 Home and independently styled generated V2 inner routes.
 const fs=require('node:fs'),path=require('node:path');
 const {art,qnoc,product,removeOffer}=require('./editorial-review.cjs');
+const backupEditorial=require('./backup-editorial.cjs');
 const out=process.argv[2],base='/sites-completos/qcloud/',v2=base+'v2/',v3=base+'v3/';
 const dir=path.join(out,'v3'),prev=path.join(out,'v2');
 const routes=['404.html','backup-gerenciado/index.html','backup-qcloud/index.html','bucket-s3/index.html','cloud-privada/index.html','index.html','lp/software-houses/index.html','migracao-cloud/index.html','parceiros-saas/index.html','parceiros/index.html','parceiros/integradores/index.html','parceiros/software-saas/index.html','politica-de-privacidade/index.html','portal-qcloud/index.html','servidor-de-arquivos/index.html','vps-gerenciada/index.html','waf-gerenciado/index.html'];
@@ -35,6 +36,7 @@ write('index.html',home);
 // Old direct URLs remain recoverable, with no standalone offer or product page.
 write('firewall-gerenciado/index.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url='+v3+'#solucoes"><title>Soluções QCloud</title></head><body><a href="'+v3+'#solucoes">Conheça as soluções QCloud</a></body></html>');
 let count=1,forms=0,aliases=0,checked=0;
+const editorialOverrides=[];
 for(const p of routes.filter(p=>p!=='index.html')){
  const old=read(prev,p);
  let h=old.replace(/\b(href|src)="([^"]*)"/g,(m,a,t)=>a+'="'+remap(t)+'"').replace(/(content="0;url=)([^"]*)"/g,(m,a,t)=>a+remap(t)+'"');
@@ -64,6 +66,10 @@ for(const p of routes.filter(p=>p!=='index.html')){
  h=h.replace(/<div class="hero-media">[\s\S]*?<\/div>(?=<\/div>(?:<div class="shell stats">|<\/section>))/,'').replace(/(<main\b[^>]*>\s*<section class="hero">)/,'$1'+innerBanner);
  h=product(h,p);
  h=h.replace('</head>','<meta name="theme-color" content="#071016"><link rel="stylesheet" href="'+v3+'editorial-inner.css?v=10"><link rel="stylesheet" href="'+v3+'editorial-buttons.css?v=10"><script defer src="'+v3+'editorial-inner.js?v=10"></script><link rel="stylesheet" href="'+v3+'editorial-review.css?v=12"><script defer src="'+v3+'editorial-nav.js?v=10"></script><link rel="stylesheet" href="'+v3+'editorial-visuals.css?v=12"></head>');
+ if(p==='backup-qcloud/index.html'){
+  h=backupEditorial(h,arrow);
+  editorialOverrides.push(p);
+ }
  write(p,h);count++;
 }
 if(count!==17)throw Error('V3 route count '+count);
@@ -81,8 +87,9 @@ for(const [p,h] of Object.entries(docs)){
 }
 if(unresolved.length)throw Error('Unresolved V3 links: '+JSON.stringify(unresolved));
 if(Object.values(docs).some(h=>/href="[^"]*firewall-gerenciado|Firewall Dedicado Gerenciado/i.test(h)))throw Error('Retired offer remains');
-const report={routes:count,retiredRedirects:1,innerCopyChecked:checked,redirects:aliases,formSubmitLabels:forms,links,unresolved,home:'Editorial V12',previousVersions:'unchanged'};
+const report={routes:count,retiredRedirects:1,innerCopyChecked:checked-editorialOverrides.length,redirects:aliases,formSubmitLabels:forms,links,unresolved,home:'Editorial V12',editorialOverrides,previousVersions:'unchanged'};
 fs.writeFileSync(path.join(dir,'validation.json'),JSON.stringify(report,null,2));
 fs.rmSync(path.join(dir,'editorial-home.html'),{force:true});
 fs.rmSync(path.join(dir,'editorial-review.cjs'),{force:true});
+fs.rmSync(path.join(dir,'backup-editorial.cjs'),{force:true});
 console.log('[QCloud Enterprise] '+JSON.stringify(report));
