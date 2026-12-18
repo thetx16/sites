@@ -66,31 +66,15 @@ mkdir -p portfolio/gem-voyage
 for file in index.html style.css script.js; do cp "$src/gem-voyage/$file" portfolio/gem-voyage/; done
 cp -R "$src/gem-voyage/assets" portfolio/gem-voyage/
 
-# Publish QCloud institutional preview (runtime only).
+# Publish the single QCloud institutional site and its runtime assets.
+rm -rf portfolio/qcloud portfolio/sites-completos/qcloud
 mkdir -p portfolio/qcloud
-for file in index.html 404.html style.css main.js favicon.png; do
-  cp "$src/qcloud/$file" "portfolio/qcloud/"
-done
+cp "$src/qcloud/index.html" "$src/qcloud/404.html" portfolio/qcloud/
 for d in "$src/qcloud"/*/; do
   name=${d%/}; name=${name##*/}
-  case "$name" in copies|source) continue;; esac
+  case "$name" in copies) continue;; esac
   cp -R "$d" "portfolio/qcloud/$name"
 done
-
-# Apply QCloud image curation only when the optimized assets are available.
-node "$src/qcloud/apply-curadoria.cjs" portfolio/qcloud
-
-# QCloud V2 comparison site: immutable snapshot, isolated output.
-node "$src/qcloud/v2/generate.cjs" portfolio/qcloud/v2
-rm -f portfolio/qcloud/v2/generate.cjs portfolio/qcloud/v2/README.md
-
-# QCloud Enterprise — editorial V8 Home and institutional inner routes.
-node "$src/qcloud/v3/hero.cjs" portfolio/qcloud
-rm -f portfolio/qcloud/v3/hero.cjs portfolio/qcloud/v3/ASSETS.md portfolio/qcloud/v3/README.md
-
-# QCloud: two real-time opening variants, injected on Home only.
-node "$src/qcloud/assets/opening/apply-opening.cjs" portfolio/qcloud
-rm -f portfolio/qcloud/assets/opening/apply-opening.cjs portfolio/qcloud/assets/opening/opening.css
 
 # Publish Gigante Hidrotec (runtime only).
 mkdir -p portfolio/gigante-hidrotec

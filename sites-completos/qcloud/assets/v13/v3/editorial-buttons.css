@@ -1,0 +1,21 @@
+body.qc-enterprise .button::after,body.qc-enterprise main>section:not(#inicio) .button:not(:has(svg))::after,body.qc-enterprise #solucoes .qc-bento-card .text-link::after{content:none!important;display:none!important}
+.tf-arrow{display:inline-block;width:18px;height:18px;flex:0 0 18px;vertical-align:middle;transform-origin:center;pointer-events:none;color:inherit}
+.tf-arrow-left{transform:rotate(180deg)}
+.tf-arrow-down{transform:rotate(90deg)}
+.desktop-nav .tf-arrow-down{width:12px;height:12px;flex-basis:12px;margin-left:4px;vertical-align:middle}
+.text-link .tf-arrow{width:13px;height:13px;flex-basis:13px}
+.qc-wizard-back .tf-arrow{width:19px;height:19px;flex-basis:19px;vertical-align:middle}
+.qc-wizard-next .tf-arrow,.qc-wizard-submit .tf-arrow{width:17px;height:17px;flex-basis:17px}
+body.qc-enterprise{--qc-btn-bg:#02ddfe;--qc-btn-hover:#79efff;--qc-btn-text:#06151c;--qc-btn-radius:999px;--qc-btn-height:54px;--qc-btn-pad:22px;--qc-btn-icon:16px}
+html body.qc-enterprise main a.text-link{align-self:flex-start;width:fit-content;margin-top:auto;padding-top:13px!important}
+html body.qc-enterprise #solucoes .qc-bento-card span.pending-link{display:inline-flex;align-items:center;min-height:var(--qc-btn-height);padding:13px var(--qc-btn-pad);border:1px solid currentColor;border-radius:var(--qc-btn-radius);opacity:.6;font:700 .98rem/1.35 "Exo 2",Arial,sans-serif;align-self:flex-start;cursor:not-allowed}
+html body.qc-enterprise .qc-wizard-prev{display:inline-grid;place-items:center;flex:0 0 var(--qc-btn-height);width:var(--qc-btn-height);height:var(--qc-btn-height);padding:0;font-size:1rem}
+html body.qc-enterprise .qc-wizard-nav .button{margin:0;flex:1;width:auto}
+html body.qc-enterprise .qc-wizard-nav [hidden]{display:none!important}
+@media (max-width:550px){body.qc-enterprise{--qc-btn-pad:18px;--qc-btn-height:52px}
+html body.qc-enterprise .qc-wizard-nav .button{padding-inline:13px!important;gap:10px!important;font-size:.92rem!important}
+html body.qc-enterprise main a.text-link{width:fit-content}}
+html body.qc-enterprise .qc-wizard-prev:hover .tf-arrow{transform:rotate(180deg)}
+html body.qc-enterprise .qc-preview-expand{position:absolute}
+html body.qc-enterprise #skip-intro{position:absolute}
+@keyframes qc-button-sheen{0%{background-position:100% 50%;opacity:0}15%{opacity:.86}85%{opacity:.86}100%{background-position:0% 50%;opacity:0}}
