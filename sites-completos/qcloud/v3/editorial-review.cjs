@@ -47,6 +47,36 @@ function diagram(key){
  const item=diagrams[key];
  return '<figure class="qc-concept qc-concept-'+item.type+' qc-concept-'+key+'"><div class="qc-concept-top">'+icon(key)+'<strong>'+item.title+'</strong></div><div class="qc-concept-nodes">'+item.nodes.map((n,i)=>'<div class="qc-concept-node"><i aria-hidden="true">'+icon(nodeIcons[key][i])+'</i><span>'+n+'</span></div>').join('')+'</div><figcaption>Esquema conceitual</figcaption></figure>';
 }
+
+// V11: provisional generated art (no racks, no software UI, no identifiable people) hosted outside the repo.
+// Portal keeps the conceptual diagram until real, authorized captures arrive.
+const IMG='https://d434b1f8.kloh-relatorios.pages.dev/qcloud-imagens/v11/';
+const visuals={
+ cloud:['ambiente-cloud','Módulos sob medida encaixados, representando um ambiente cloud dimensionado para a empresa'],
+ environment:['ambiente-recursos','Camadas de recursos com tamanhos diferentes, dimensionadas para a operação'],
+ backup:['backup','Cópia protegida de dados ao lado do original, representando backup recuperável'],
+ files:['arquivos','Pastas organizadas e compartilhadas, representando o servidor de arquivos da equipe'],
+ migration:['migracao','Módulos saindo de uma estrutura antiga para um ambiente organizado, representando a migração'],
+ waf:['waf','Tráfego filtrado por uma camada de proteção, com acessos indevidos desviados'],
+ vps:['vps','Servidor dedicado e calibrado, representando a VPS gerenciada'],
+ partners:['parceiros','Duas estruturas encaixadas, representando a parceria'],
+ integrators:['integradores','Módulo central conectado a ambientes de clientes, representando o canal de integradores'],
+ software:['software','Template homologado replicado em novas instâncias para cada cliente']
+};
+const qnocShots={
+ monitor:['qnoc-monitoramento','Especialista do QNOC acompanhando o ambiente em monitores, visto de costas'],
+ service:['qnoc-atendimento','Especialistas do QNOC em atendimento, com headset e anotações, sem rostos visíveis']
+};
+const img=(file,alt,eager)=>'<img src="'+IMG+file+'.webp" alt="'+alt+'" width="1536" height="1024" '+(eager?'fetchpriority="high"':'loading="lazy"')+' decoding="async">';
+function visual(key,eager){const v=visuals[key];return '<figure class="qc-visual qc-visual-'+key+'">'+img(v[0],v[1],eager)+'</figure>';}
+function art(key,eager){return visuals[key]?visual(key,eager):diagram(key);}
+function qnoc(which,cls){const s=qnocShots[which];return '<figure class="qc-visual qc-qnoc-shot '+(cls||'')+'">'+img(s[0],s[1],false)+'</figure>';}
+const teamSections={
+ 'cloud-privada/index.html':['quem-esta-por-tras-da-qcloud','monitor'],
+ 'backup-qcloud/index.html':['quem-acompanha-o-seu-backup','monitor'],
+ 'servidor-de-arquivos/index.html':['quem-acompanha-o-ambiente','service'],
+ 'portal-qcloud/index.html':['o-portal-e-a-equipe-trabalham-juntos','service']
+};
 // Product sections are moved as whole blocks, preserving technical copy, IDs and links.
 const priority = {
  'cloud-privada/index.html':['a-capacidade-que-voce-contrata-fica-reservada-para-voce','e-assim-que-a-sua-equipe-administra-a-qcloud','quem-esta-por-tras-da-qcloud','o-que-e-a-qcloud-em-resumo','quais-sistemas-voce-pode-levar-para-a-qcloud','arquitetura','empresas-que-confiam-na-qcloud'],
@@ -91,7 +121,9 @@ function reduceHeroDensity(html, route){
 function product(html,route){
  const key=routeDiagrams[route];
  if(!key)return html;
- html=html.replace(/<div class="hero-media">[\s\S]*?<\/div>(?=<\/div>(?:<div class="shell stats">|<\/section>))/,()=>'<div class="hero-media">'+diagram(key)+'</div>');
+ html=html.replace(/<div class="hero-media">[\s\S]*?<\/div>(?=<\/div>(?:<div class="shell stats">|<\/section>))/,()=>'<div class="hero-media">'+art(key,true)+'</div>');
+ const team=teamSections[route];
+ if(team)html=html.replace(new RegExp('(<section\\b[^>]*id="'+team[0]+'"[^>]*><div class="shell"><div class="section-heading">[\\s\\S]*?<\\/div>)'),(m)=>m+qnoc(team[1],'qc-team-band'));
  // Allow the actual portal screenshot only in its dedicated explanatory section.
  html=reorder(html,route);
  html=reduceHeroDensity(html,route);
@@ -111,4 +143,4 @@ function product(html,route){
  });
  return html;
 }
-module.exports={diagram,product,removeOffer};
+module.exports={diagram,art,qnoc,product,removeOffer};
