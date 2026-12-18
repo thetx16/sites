@@ -1,7 +1,7 @@
 'use strict';
 // V3 editorial release: exact approved V8 Home and independently styled generated V2 inner routes.
 const fs=require('node:fs'),path=require('node:path');
-const {diagram,product,removeOffer}=require('./editorial-review.cjs');
+const {art,qnoc,product,removeOffer}=require('./editorial-review.cjs');
 const out=process.argv[2],base='/sites-completos/qcloud/',v2=base+'v2/',v3=base+'v3/';
 const dir=path.join(out,'v3'),prev=path.join(out,'v2');
 const routes=['404.html','backup-gerenciado/index.html','backup-qcloud/index.html','bucket-s3/index.html','cloud-privada/index.html','index.html','lp/software-houses/index.html','migracao-cloud/index.html','parceiros-saas/index.html','parceiros/index.html','parceiros/integradores/index.html','parceiros/software-saas/index.html','politica-de-privacidade/index.html','portal-qcloud/index.html','servidor-de-arquivos/index.html','vps-gerenciada/index.html','waf-gerenciado/index.html'];
@@ -20,7 +20,10 @@ const sharedHeader=originalHeader.replace('class="site-header"','class="site-hea
  .replace(/\b(desktop-nav|mobile-nav|nav-group|nav-menu|menu-toggle)\b/g,'qc-$1')
  .replace('class="qc-menu-toggle"','class="qc-menu-toggle" type="button" aria-expanded="false" aria-controls="qc-mobile-menu"')
  .replace('class="qc-mobile-nav"','class="qc-mobile-nav" id="qc-mobile-menu"');
-home=home.replace(originalHeader,sharedHeader).replace(/<!-- QC_DIAGRAM:(\w+) -->/g,(_,key)=>diagram(key));
+home=home.replace(originalHeader,sharedHeader).replace(/<!-- QC_DIAGRAM:(\w+) -->/g,(_,key)=>art(key,key==='cloud'));
+if(!home.includes('<div class="home-split"><div class="qc-qnoc-copy'))throw Error('QNOC slot');
+home=home.replace('<div class="home-split"><div class="qc-qnoc-copy','<div class="home-split">'+qnoc('service','qc-qnoc-band')+'<div class="qc-qnoc-copy');
+home=home.replace('</head>','<link rel="stylesheet" href="'+v3+'editorial-visuals.css?v=11"></head>');
 write('index.html',home);
 // Old direct URLs remain recoverable, with no standalone offer or product page.
 write('firewall-gerenciado/index.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url='+v3+'#solucoes"><title>Soluções QCloud</title></head><body><a href="'+v3+'#solucoes">Conheça as soluções QCloud</a></body></html>');
@@ -51,7 +54,7 @@ for(const p of routes.filter(p=>p!=='index.html')){
   .replaceAll('href="#contato"','href="'+(h.includes('id="contato"')?'#contato':v3+'#contato')+'"');
  h=h.replace(/<header\b[\s\S]*?<\/header>/,()=>header);
  h=product(h,p);
- h=h.replace('</head>','<meta name="theme-color" content="#071016"><link rel="stylesheet" href="'+v3+'editorial-inner.css?v=10"><link rel="stylesheet" href="'+v3+'editorial-buttons.css?v=10"><script defer src="'+v3+'editorial-inner.js?v=10"></script><link rel="stylesheet" href="'+v3+'editorial-review.css?v=10"><script defer src="'+v3+'editorial-nav.js?v=10"></script></head>');
+ h=h.replace('</head>','<meta name="theme-color" content="#071016"><link rel="stylesheet" href="'+v3+'editorial-inner.css?v=10"><link rel="stylesheet" href="'+v3+'editorial-buttons.css?v=10"><script defer src="'+v3+'editorial-inner.js?v=10"></script><link rel="stylesheet" href="'+v3+'editorial-review.css?v=10"><script defer src="'+v3+'editorial-nav.js?v=10"></script><link rel="stylesheet" href="'+v3+'editorial-visuals.css?v=11"></head>');
  write(p,h);count++;
 }
 if(count!==17)throw Error('V3 route count '+count);
@@ -69,7 +72,7 @@ for(const [p,h] of Object.entries(docs)){
 }
 if(unresolved.length)throw Error('Unresolved V3 links: '+JSON.stringify(unresolved));
 if(Object.values(docs).some(h=>/href="[^"]*firewall-gerenciado|Firewall Dedicado Gerenciado/i.test(h)))throw Error('Retired offer remains');
-const report={routes:count,retiredRedirects:1,innerCopyChecked:checked,redirects:aliases,formSubmitLabels:forms,links,unresolved,home:'Editorial V10',previousVersions:'unchanged'};
+const report={routes:count,retiredRedirects:1,innerCopyChecked:checked,redirects:aliases,formSubmitLabels:forms,links,unresolved,home:'Editorial V11',previousVersions:'unchanged'};
 fs.writeFileSync(path.join(dir,'validation.json'),JSON.stringify(report,null,2));
 fs.rmSync(path.join(dir,'editorial-home.html'),{force:true});
 fs.rmSync(path.join(dir,'editorial-review.cjs'),{force:true});
