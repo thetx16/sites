@@ -13,3 +13,6 @@ Master real de 1672×941, não 2560×1440; nenhuma instalação da imagem é apr
 
 ## Home Editorial V8
 Cinco WebP extraídos do HTML local, sem recompressão: ambiente-principal.webp, ambiente-detalhe.webp, solucao-cloud.webp, solucao-migracao.webp e solucao-firewall.webp em assets/editorial/. Artes ilustrativas decorativas, distintas de fotografias oficiais. Captura real do Portal, logos e fonte reutilizados; foto QNOC removida apenas da Home conforme pedido.
+
+### V10 – curadoria
+Os assets fotográficos de corredor e artes de ambiente/soluções da V8/V9 ficam no histórico, sem uso no HTML gerado da V10. O hero e as composições de Ambiente, Portal e produtos usam esquemas conceituais vetoriais/HTML sem dados operacionais. A captura de templates já existente fica na seção explicativa da página do Portal. As referências privadas recebidas nesta rodada não foram incorporadas ao repositório.

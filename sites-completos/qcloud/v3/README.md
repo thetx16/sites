@@ -22,3 +22,11 @@ Home recuperada integralmente do HTML de homologação aprovado até V8; CSS/JS 
 
 ## Correção mobile — composição de imagens Ambiente
 Até 820 px, dimensões HTML não determinam mais a altura renderizada: height:auto e aspect-ratio 1.12:1 na foto principal e 1.15:1 na sobreposta; altura máxima 360/155 px, object-fit:cover, sobreposição preservada. Desktop, copy e assets inalterados. Cache CSS v9.
+
+## Revisão editorial V10
+
+A revisão de 18/12 concentra-se em representar a entrega de infraestrutura como serviço: ambiente dimensionado, Portal de gestão e equipe QNOC. A identidade (Exo 2, logotipo oficial, ciano, noite, botões em cápsula e abertura da Home) vem da V3 anterior. O menu é extraído da fonte da Home pelo gerador e recebe interação e estilo compartilhados. A altura da primeira dobra usa o mesmo token responsivo; textos adicionais são deslocados para a área seguinte, preservando a copy técnica. Diagramas conceituais distinguem as rotas sem retratar uma interface real nem exibir dados de contas. A captura de templates existente permanece contextualizada na seção específica do Portal.
+
+A oferta autônoma Firewall Dedicado Gerenciado foi retirada do catálogo e suas URLs internas. O endereço antigo redireciona para as soluções, sem página comercial. Referências técnicas a firewall de rede e WAF na copy do WAF permanecem, inclusive ressalvas. A rota VPS existente passa a aparecer no menu. Foram mantidos os destinos pendentes e o envio original por mailto.
+
+Componentes da revisão: `editorial-review.cjs` (diagramas, ordem das dobras e distribuição da copy), `editorial-review.css` (estilos), `editorial-nav.js` (menu compartilhado). A fonte dos diagramas não usa as capturas privadas recebidas como referência. Pendente: captura atual do Portal autorizada e sem dados de conta. O gerador valida 17 rotas vigentes, um redirecionamento de rota retirada e os links.
