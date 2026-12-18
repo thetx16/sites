@@ -1,0 +1,143 @@
+/* QCloud Home variation visual system, applied to institutional pages. */
+:root {
+  --ink:#101e28; --night:#07131b; --mist:#eff5f6; --muted:#536672;
+  --line:#d8e4e8; --cyan:#02ddfe; --teal:#007e88; --white:#fff;
+  --r:20px; --section:clamp(64px,7vw,112px);
+}
+body.qc-internal {
+  font:17px/1.55 "Exo 2",Arial,sans-serif;
+  --text:var(--ink); --sub:var(--muted); --border:var(--line); --accent:var(--teal);
+}
+body.qc-internal .shell {width:min(100% - 88px,1280px)}
+body.qc-internal .site-header {inset:15px auto auto 50%; width:min(100% - 48px,1320px); transform:translateX(-50%); border-radius:17px}
+body.qc-internal .site-header .nav {width:100%; padding:13px 23px; gap:32px}
+.site-header a,.footer a {text-decoration:none;color:inherit}
+.site-header svg {width:26px;height:26px;flex:none}
+.site-header .tf-arrow-down {width:14px;height:14px;transform:rotate(90deg)}
+.footer {background:#050c11;color:#cbdde2;padding:58px 0 20px;font-size:14px}
+.footer .copyright {color:#cbdde2}
+body.qc-internal :is(h1,h2,h3) {line-height:1.09; font-weight:650;letter-spacing:-.035em}
+body.qc-internal main h2 {font-size:clamp(2.05rem,3.45vw,3.35rem);max-width:26ch}
+body.qc-internal main h3 {font-size:1.43rem;letter-spacing:-.02em}
+body.qc-internal .section {padding:var(--section) 0}
+body.qc-internal .section-soft {background:var(--mist)}
+html body.qc-internal.qc-enterprise .hero-grid {
+  width:min(100% - 88px,1280px);min-height:clamp(590px,78svh,780px);
+  padding:135px 0 75px;gap:clamp(25px,5vw,65px)
+}
+html body.qc-internal.qc-enterprise .hero-copy h1 {
+  font-size:clamp(2.7rem,4.6vw,4.5rem);font-weight:650;letter-spacing:-.035em;line-height:1.09
+}
+html body.qc-internal.qc-enterprise .hero-copy>p {font-size:19px;line-height:1.55;color:#d7e5e8;max-width:54ch}
+html body.qc-internal.qc-enterprise .hero:has(.stats) .hero-grid {padding-bottom:130px}
+body.qc-internal .hero .stats>div {border-radius:15px;background:#102630db;border-color:#557078}
+body.qc-internal :is(.card,.solution-card,.copy-subcard,.qc-category-card,.copy-steps>li,.qc-backup-plan) {
+  border-radius:var(--r);border-color:var(--border);box-shadow:none
+}
+body.qc-internal .card-grid>.card {padding:29px; background:var(--mist);border:1px solid var(--line)}
+body.qc-internal .section-soft .card-grid>.card {background:white}
+body.qc-internal .copy-section .card-grid>.card:first-child:not(:only-child) {background:#dff5f7}
+body.qc-internal .v2-dark .card-grid>.card,
+body.qc-internal .v2-dark.copy-section .card-grid>.card:first-child:not(:only-child) {background:#102630;border-color:#38545e;color:#f1f8fa}
+body.qc-internal .v2-dark {background:var(--night);--surface:#102630;--text:#f3fbff;--sub:#cbdde2;--border:#38545e;--accent:var(--cyan)}
+body.qc-internal .copy-faq details {border:0;border-bottom:1px solid #bcd0d5;border-radius:0;background:transparent;padding:20px 0;margin:0}
+body.qc-internal .copy-faq summary {font-size:18px}
+body.qc-internal .copy-table-wrap,.qc-visual {border-radius:var(--r)}
+body.qc-internal main .button {min-height:54px}
+body.qc-internal .contact-section {background:var(--night);color:white;padding:var(--section) 0}
+body.qc-internal .contact-grid.qc-wizard-layout {
+ width:min(100% - 88px,1280px);grid-template-columns:1fr 1fr;gap:65px;
+ background:none;padding:0;border:0;border-radius:0;
+}
+body.qc-internal .contact-form.qc-wizard {background:#102630;border:1px solid #38545e;border-radius:var(--r);padding:34px}
+body.qc-internal .contact-form.qc-wizard :is(input,select,textarea) {
+ color:var(--ink);background:#f5f9fa;border:1px solid #72909a;border-radius:8px;min-height:50px
+}
+body.qc-internal .contact-form.qc-wizard .qc-wizard-fill {background:var(--cyan)}
+body.qc-internal .contact-form.qc-wizard .qc-wizard-rail {height:5px}
+body.qc-internal .legal-hero,body.qc-internal .not-found {padding:130px 0 75px;background:var(--mist)}
+body.qc-internal .legal-layout {padding-block:var(--section)}
+@media(max-width:1024px){
+ body.qc-internal .shell {width:calc(100% - 54px)}
+ body.qc-internal .site-header .nav {padding:12px 17px}
+ body.qc-internal .contact-grid.qc-wizard-layout {gap:30px}
+}
+@media(max-width:820px){
+ html body.qc-internal.qc-enterprise .hero-grid {width:calc(100% - 40px);min-height:0;padding:115px 0 52px;gap:22px}
+ html body.qc-internal.qc-enterprise .hero-copy h1 {font-size:clamp(2.45rem,7.8vw,3.5rem)}
+ html body.qc-internal.qc-enterprise .hero-copy>p {font-size:17px}
+ html body.qc-internal.qc-enterprise .hero:has(.stats) .hero-grid {padding-bottom:32px}
+ body.qc-internal .contact-grid.qc-wizard-layout {width:calc(100% - 40px);grid-template-columns:1fr;gap:25px}
+ body.qc-internal .contact-form.qc-wizard {padding:24px 20px}
+ body.qc-internal .section {padding:58px 0}
+}
+@media(max-width:700px){
+ body.qc-internal .shell {width:calc(100% - 40px)}
+ body.qc-internal .site-header {width:calc(100% - 24px);top:10px;border-radius:13px}
+ body.qc-internal main h2 {font-size:clamp(2rem,8vw,2.65rem)}
+ body.qc-internal .card-grid>.card {padding:23px}
+ body.qc-internal .footer-grid {grid-template-columns:1fr}
+}
+/* Home pill buttons and light sweep, including page-specific CTA variants. */
+html body.qc-enterprise main .button,
+html body.qc-enterprise main .button-ghost {
+ border-radius:999px!important;font-weight:700;padding:13px 24px;gap:14px;
+ min-height:54px;position:relative;overflow:hidden;text-decoration:none;
+}
+html body.qc-enterprise main .button:not(.button-ghost) {background:var(--cyan);color:#06151c;border-color:transparent}
+html body.qc-enterprise main .button:not(.button-ghost):hover {background:#79efff;box-shadow:0 5px 22px #02ddfe35}
+html body.qc-enterprise main .button-ghost {background:#07131b55;color:white;border-color:#c7e0e5}
+html body.qc-enterprise main .button-ghost:hover {background:#102630;color:#79efff}
+html body.qc-enterprise main .button:not([aria-disabled=true])::after {
+ content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;
+ transform:translateX(-100%);background:linear-gradient(115deg,transparent 35%,#ffffff70 50%,transparent 65%);
+}
+html body.qc-enterprise main .button:hover::after {animation:inner-sheen .78s ease}
+@keyframes inner-sheen {to {transform:translateX(100%)}}
+.site-header .tf-arrow-right {width:18px;height:18px;flex-basis:18px}
+.site-header .nav {line-height:1.55}
+.site-header .qc-desktop-nav button {font-size:15px;font-weight:550}
+body.qc-internal #arquitetura .home-location-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px;grid-column:1/-1;min-width:0;max-width:none;width:100%}
+body.qc-internal #arquitetura .home-location {display:flex;align-items:center;gap:18px;padding:23px;min-width:0;background:white;border:1px solid var(--line);border-radius:15px}
+.home-location-pin {display:grid;place-items:center;flex:0 0 66px;height:66px;border-radius:12px;background:#e4f2f3;color:var(--teal)}
+.home-location-pin svg {width:29px;height:29px}
+.home-location-pin svg path,.home-location-pin svg circle {fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.qc-internal .home-location-copy h3 {font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.2}
+.home-location-uf {font-size:.65em;color:var(--teal);font-weight:700}
+.home-location-copy p {font-size:15px;line-height:1.4;margin-top:6px}
+.home-location-copy strong {color:var(--ink)}
+body.qc-internal figure.qc-visual:has(figcaption) {height:auto;aspect-ratio:auto;overflow:visible;background:transparent;border:0;box-shadow:none}
+body.qc-internal figure.qc-visual:has(figcaption) img {width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+body.qc-internal .qc-visual figcaption {color:var(--sub);font-size:13px;margin-top:9px}
+/* The location grid occupies the full section width, including in editorial layouts. */
+@media(min-width:821px){
+ body.qc-internal #arquitetura.copy-section>.shell>.section-heading {grid-row:1}
+ body.qc-internal #arquitetura .home-location-grid {grid-row:2}
+}
+body.qc-internal .home-location-copy {min-width:0;flex:1}
+@media(max-width:700px){
+ body.qc-internal #arquitetura .home-location {padding:17px;gap:14px}
+ body.qc-internal #arquitetura .home-location-pin {flex-basis:48px;height:48px}
+}
+@media(max-width:820px){
+ body.qc-internal .qc-inner-banner::after {background:linear-gradient(90deg,#030a13ba,#030a136b),linear-gradient(0deg,#030a13fa,#030a1350)}
+ html body.qc-internal.qc-enterprise .hero-copy h1 {font-size:clamp(2.25rem,9vw,3.25rem);overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html body.qc-enterprise main .button:hover::after {animation:none}}
+
+/* Feature cards and form columns must retain readable content at intermediate widths. */
+body.qc-internal .contact-grid.qc-wizard-layout > * {min-width:0}
+body.qc-internal .contact-grid .qc-feature-list {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+}
+body.qc-internal .copy-steps>li :is(h3,p) {min-width:0;overflow-wrap:anywhere}
+body.qc-internal .contact-form .button {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:960px){
+ body.qc-internal .contact-grid.qc-wizard-layout {grid-template-columns:minmax(0,1fr);gap:25px}
+}
+@media(max-width:400px){
+ body.qc-internal .copy-section .copy-steps>li {padding:18px 14px;column-gap:12px}
+ body.qc-internal .copy-section .copy-steps>li::before,
+ body.qc-internal .copy-section .copy-steps>li::after {left:34px}
+ body.qc-internal .copy-steps>li h3 {font-size:1.25rem}
+}
