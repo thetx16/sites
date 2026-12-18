@@ -94,9 +94,9 @@ if(gs&&'IntersectionObserver' in window){
  reduce.addEventListener('change',()=>{if(reduce.matches){io.disconnect();cards.forEach(el=>{gs.killTweensOf(el);gs.set(el,{clearProps:'transform'})})}});
 }
 const clearPar=()=>{},queuePar=()=>{};
-// FAQ and mobile submenu: measured height, native details semantics,
-// safe repeated clicks and keyboard activation. Restore inline styles on finish.
-const disclosures=[...document.querySelectorAll('.home-faq details,.copy-faq details,.mobile-nav details')];
+// The shared motion.js owns FAQ interactions when GSAP is available.
+// Keep the measured-height fallback for pages without GSAP and the mobile submenu.
+const disclosures=[...document.querySelectorAll(gs ? '.mobile-nav details' : '.home-faq details,.copy-faq details,.mobile-nav details')];
 const states=new Map();
 for(const d of disclosures){
   const summary=d.querySelector(':scope > summary');if(!summary)continue;

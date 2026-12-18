@@ -38,6 +38,7 @@
   if (window.gsap) {
     const gsap = window.gsap;
     const states = new Map();
+    const duration = { open: 0.48, close: 0.42 };
 
     for (const details of document.querySelectorAll('.home-faq details, .copy-faq details')) {
       const summary = details.querySelector(':scope > summary');
@@ -89,12 +90,13 @@
         summary.setAttribute('aria-expanded', String(expanded));
         answer.inert = !expanded;
 
-        gsap.set(details, { height: startHeight });
+        gsap.set(details, { height: startHeight, autoRound: false });
         gsap.set(answer, { opacity: startOpacity });
         state.tween = gsap.timeline({ onComplete: finish })
           .to(details, {
             height: expanded ? expandedHeight : collapsedHeight,
-            duration: expanded ? 0.48 : 0.42,
+            duration: expanded ? duration.open : duration.close,
+            autoRound: false,
             ease: 'power2.inOut'
           }, 0)
           .to(answer, {
@@ -123,17 +125,27 @@
       });
     }
 
-    reduced.addEventListener('change', event => {
-      if (event.matches) {
-        for (const state of states.values()) {
-          if (state.tween) state.finish();
-        }
-      }
-    });
-    window.addEventListener('resize', () => {
+    function settleDisclosures() {
       for (const state of states.values()) {
         if (state.tween) state.finish();
       }
+    }
+
+    reduced.addEventListener('change', event => {
+      if (event.matches) settleDisclosures();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) settleDisclosures();
+    });
+
+    // Mobile browser chrome can change viewport height during a tap or scroll.
+    // Only a width change invalidates the measured FAQ answer height.
+    let viewportWidth = document.documentElement.clientWidth;
+    window.addEventListener('resize', () => {
+      const width = document.documentElement.clientWidth;
+      if (width === viewportWidth) return;
+      viewportWidth = width;
+      settleDisclosures();
     });
   }
 
