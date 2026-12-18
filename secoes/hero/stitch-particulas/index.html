@@ -20,7 +20,7 @@
 <path fill="none" d="M82 416Q82 425 88 431M302 425Q302 432 297 437"/>
 </g></svg><canvas id="view"></canvas></div><header><a href="/">TF<span style="color:#85cfff">.</span> Particle Lab</a><span class="mono">Avatar / 02</span></header><div class="intro"><small>Experimento interativo</small><h1>Stitch<span style="color:#8acfff">.</span></h1><p>Uma nuvem de partículas que reage à sua presença.</p></div><footer><div class="hint"><small><span class="dot"></span>Mova o mouse ou toque</small><small id="status" role="status">Preparando partículas…</small></div><div class="controls"><button id="track" aria-pressed="true">Tracking</button><button id="reset">Centralizar</button><button id="replay">Remontar</button></div></footer><noscript><style>.controls{display:none}.loading #art{visibility:visible;opacity:1}</style></noscript></main>
 <script>
-(async()=>{const $=id=>document.getElementById(id),page=$('page'),canvas=$('view'),status=$('status'),mobile=matchMedia('(pointer:coarse),(max-width:800px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,MAX=160000;let gl,raf=0,failed=false;
+(async()=>{const $=id=>document.getElementById(id),page=$('page'),canvas=$('view'),status=$('status'),mobile=matchMedia('(pointer:coarse),(max-width:800px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,MAX=mobile?55200:192000;let gl,raf=0,failed=false;
 function fallback(){failed=true;cancelAnimationFrame(raf);page.className='failed';status.textContent='Prévia estática';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
 try{
 gl=canvas.getContext('webgl',{alpha:true,antialias:false,powerPreference:'high-performance'});if(!gl)throw Error('WebGL indisponível');
@@ -34,7 +34,9 @@ let seed=63263;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;ret
 // Close the 2.5D shell locally: connect the head/ear silhouette's front and back surfaces.
 const headRim=pixels.filter(i=>Math.floor(i/W)+83<=292&&dist[i]<=7);
 const data=new Float32Array(MAX*11);
+// Reserve every sixth slot for the outer rim, even when adaptive quality drops.
 for(let j=0;j<MAX;j++){
+  if(j%6===5)continue;
   let i=pixels[Math.floor(rand()*pixels.length)];
   const seam=headRim.length>0&&Math.floor(i/W)+83<=292&&rand()<.17;
   if(seam)i=headRim[Math.floor(rand()*headRim.length)];
@@ -52,6 +54,26 @@ for(let j=0;j<MAX;j++){
   }
   let l=Math.hypot(...n)||1;
   data.set([(x+rand()-.5-184)/180,(276-Y-rand()+.5)/180,pz,n[0]/l,n[1]/l,n[2]/l,r,g,b,1-sm(287,309,Y),rand()],k)
+}
+// Follow the curved outer surface across the gap, weighted by local thickness.
+const rim=[];
+for(const i of headRim){
+  if(dist[i]>1)continue;
+  const dx=dist[i-1]-dist[i+1],dy=dist[i-W]-dist[i+W],len=Math.hypot(dx,dy);
+  if(!len)continue;
+  const edge={x:i%W,y:Math.floor(i/W),nx:dx/len,ny:dy/len,span:depth[i]*Math.sqrt(7)};
+  for(let w=0;w<Math.round(edge.span*16);w++)rim.push(edge);
+}
+for(let j=5;j<MAX;j+=6){
+  const e=rim[Math.floor(rand()*rim.length)],t=rand()*2-1;
+  const inset=6*t*t,span=e.span*(t<0?.68:1);
+  const x=e.x-e.nx*inset+rand()-.5,y=e.y-e.ny*inset+rand()-.5;
+  const nz=12*t/(180*span),l=Math.hypot(1,nz);
+  const a=(Math.round(y)*W+Math.round(x))*4;
+  // Keep the center blue, blending into the front artwork only past its dark outline.
+  const tint=sm(.55,1,t),r=.33+(rgba[a]/255-.33)*tint;
+  const g=.505+(rgba[a+1]/255-.505)*tint,b=.72+(rgba[a+2]/255-.72)*tint;
+  data.set([(x-184)/180,(193-y)/180,t*span,e.nx/l,-e.ny/l,nz/l,r,g,b,1-sm(287,309,y+83),rand()],j*11);
 }
 const vs=`precision highp float;attribute vec3 aPos,aNormal,aColor;attribute float aHead,aRand;uniform vec2 uHead,uLight;uniform float uAspect,uTime,uAssembly,uDpr,uSize;varying mediump vec3 vColor;varying mediump float vAlpha;mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}void main(){vec3 pivot=vec3(0.,-.105,.12);mat3 R=ry(uHead.x)*rx(uHead.y);vec3 p=mix(aPos,R*(aPos-pivot)+pivot,aHead);vec3 n=normalize(mix(aNormal,R*aNormal,aHead));p+=n*sin(uTime*1.5+aRand*62.)*.0015;// Deterministic per-point seeds for silhouette expansion.
 float f=3.95*min(1.,uAspect*1.05);
@@ -81,13 +103,13 @@ const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER
 const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);for(const [key,num,off] of [['aPos',3,0],['aNormal',3,3],['aColor',3,6],['aHead',1,9],['aRand',1,10]]){const a=gl.getAttribLocation(program,key);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,num,gl.FLOAT,false,44,off*4)}
 const u={};for(const k of ['uHead','uLight','uAspect','uTime','uAssembly','uDpr','uSize'])u[k]=gl.getUniformLocation(program,k);
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
-let count=mobile?46000:MAX,dpr=1,aspect=1,mx=0,my=0,hx=0,hy=0,lx=0,ly=0,track=true,visible=true,elapsed=0,start=0,last=0,slow=0,frames=0,adjusted=0;
+let count=MAX,dpr=1,aspect=1,mx=0,my=0,hx=0,hy=0,lx=0,ly=0,track=true,visible=true,elapsed=0,start=0,last=0,slow=0,frames=0,adjusted=0;
 function report(){status.textContent=count.toLocaleString('pt-BR')+' partículas · WebGL'}function resize(){let r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));aspect=canvas.width/canvas.height;gl.viewport(0,0,canvas.width,canvas.height)}
 function target(e){if(e.target.closest('button,a'))return;let r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;mx=clamp(x,-1,1);my=clamp(y,-1,1);}
 page.addEventListener('pointermove',target,{passive:true});page.addEventListener('pointerdown',target,{passive:true});page.addEventListener('pointerleave',()=>{mx=my=0});page.addEventListener('pointercancel',()=>{mx=my=0});
 $('track').onclick=()=>{track=!track;$('track').setAttribute('aria-pressed',String(track))};$('reset').onclick=()=>{mx=my=0};$('replay').onclick=()=>{start=elapsed};
 function tick(now){raf=0;if(failed||!visible||document.hidden)return;let dt=last?Math.min(.07,(now-last)/1000):.016;last=now;elapsed+=dt;let s=reduce?1:1-Math.exp(-dt*11),ls=reduce?1:1-Math.exp(-dt*8),tx=track?clamp(mx*1.24,-1,1):0,ty=track?clamp(my*1.15,-1,1):0;hx+=(tx*.62-hx)*s;hy+=(-ty*(ty<0?.42:.32)-hy)*s;lx+=(mx-lx)*ls;ly+=(my-ly)*ls;
-gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.uHead,hx,hy);gl.uniform2f(u.uLight,lx,ly);gl.uniform1f(u.uAspect,aspect);gl.uniform1f(u.uTime,reduce?0:elapsed);gl.uniform1f(u.uAssembly,reduce?1:Math.min(1,(elapsed-start)/2.25));gl.uniform1f(u.uDpr,dpr);gl.uniform1f(u.uSize,(mobile?2.0:1.65)*Math.sqrt((mobile?46000:MAX)/count));gl.drawArrays(gl.POINTS,0,count);if(page.className!=='ready')page.className='ready';
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.uHead,hx,hy);gl.uniform2f(u.uLight,lx,ly);gl.uniform1f(u.uAspect,aspect);gl.uniform1f(u.uTime,reduce?0:elapsed);gl.uniform1f(u.uAssembly,reduce?1:Math.min(1,(elapsed-start)/2.25));gl.uniform1f(u.uDpr,dpr);gl.uniform1f(u.uSize,(mobile?2.0:1.65)*Math.sqrt(MAX/count));gl.drawArrays(gl.POINTS,0,count);if(page.className!=='ready')page.className='ready';
 if(++frames===60){if(slow>30&&elapsed-adjusted>3&&count>(mobile?20000:65000)){count=Math.round(count*.8);adjusted=elapsed;report()}frames=slow=0}if(dt>.035)slow++;raf=requestAnimationFrame(tick)}
 function resume(){if(!raf&&!failed&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(tick)}}new ResizeObserver(resize).observe(page);new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)resume();else{cancelAnimationFrame(raf);raf=0}}).observe(page);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else resume()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});resize();report();resume();
 }catch(e){console.error(e);fallback()}})();
