@@ -1,37 +1,32 @@
-# Yellow Box — Cardápio — Engenharia reversa e implementação
+# Yellow Box • Cardápio A4 encadernado
 
-- ID: `yellow-box`
-- Fonte: [`sites-completos/yellow-box/`](https://github.com/thetx16/sites/tree/ae67e47805ee6c5a848a5f62afd22bd88b7761fa/sites-completos/yellow-box)
-- [Prévia](https://sites-five-opal.vercel.app/sites-completos/yellow-box/)
-- Commit analisado: `ae67e47805ee6c5a848a5f62afd22bd88b7761fa`
-- Árvore da referência: `4b634554de028613f16e68909ee03a72ef5e571f`
-- Perfil: Estrutural/impresso
-- Reutilizar para: Diagramação de cardápio impresso, tríptico e layout editorial gastronômico; não usar como funil de LP.
+- ID `yellow-box` · perfil estrutural, impresso
+- [Código da referência](https://github.com/thetx16/sites/tree/bf62a899515742538c383ad27ef21f5fad1e2259/sites-completos/yellow-box) · [Prévia](https://sites-five-opal.vercel.app/sites-completos/yellow-box/)
+- Commit analisado `bf62a899515742538c383ad27ef21f5fad1e2259`
+- Árvore do projeto `2edc37c572a2b31d1c716599fa410e55f6fe731a`
 
-Método: leitura estática do entry e arquivos de autoria/trechos de efeitos relevantes. Não implica teste visual, benchmark ou validação de integrações. A copy é decomposta por função e sequência, sem reproduzir textos comerciais integralmente. Exemplos de assets são caminhos de referência, não autorização de uso. Para adaptar, leia somente os seletores/módulos indicados; se a árvore do código mudou, revise o guia da parte afetada. Não execute scripts comerciais de origem durante análise.
+## Estrutura e comportamento
 
-## Estrutura, layout e copy
-index.html autocontido. nav sticky com troca de visualização; main com #flat e #fold, folhas .sheet em 297×210 mm e grid de três painéis; .panel, .cover, .menu-title e artigos de produto. Categorias: combos da semana, novos sabores barbecue, tradicionais, doces, capa/versões dobráveis. Copy informativa por sabor, descrição, preço e destaque de oferta; não tem narrativa de lead ou etapas comerciais. Estilo vermelho #92271e, amarelo #fce43b, creme #fff5dd, contraste gastronômico; Barlow Condensed 900 italic e Lobster nos títulos, Arial no corpo. CSS acumula versões de redesign: respeitar última declaração aplicável.
-## Efeitos e transições
-JS mode(id) alterna hidden entre flat/fold. Não há GSAP, keyframes ou scroll cinematográfico no código analisado. Composição de capas e painéis usa ::before/::after, gradientes, texturas/fotos e máscaras, blend modes, xadrez conic-gradient. @page A4 landscape margin 0 e @media print removem nav/sombra, definem page breaks e preservam cores; largura fixa cria scroll horizontal na web, proposital para folha, não layout mobile fluido.
-## Aplicação
-Para cardápio: organizar fonte de dados (itens, descrição, preço), montar grade 3 colunas em mm, reservar sangria/margens conforme gráfica, criar capa e duas imposições, verificar PDF/print e ordem de dobra. Para LP gastronômica: aproveitar apenas identidade de painéis, cards de produtos e hierarquia de preço; criar layout responsivo próprio. Logo restaurada e imagens autorizadas; HTML tem imagens embutidas e CSS com URLs externas Unsplash, verificar direitos e substituir por assets locais. Não transportar preços ou identidade comercial sem confirmação. Auditoria de estrutura e estilo; prova de impressão física não realizada.
+A página de entrada é `sites-completos/yellow-box/index.html`. O miolo e a capa são seis seções HTML irmãs em `#book`. Cada seção corresponde a uma face A4 retrato de 210 × 297 mm. A capa tem índice de âncoras. Nas páginas seguintes o selo e a assinatura voltam à capa. As duas listas mantêm a numeração de origem. Os nomes, ingredientes e valores são texto editável no HTML.
 
-## Checklist antes de entrega
-- Conferir conteúdo e dados do cliente, direitos de assets, destinos de CTA e licenças.
-- Abrir apenas arquivos de implementação relevantes, adaptar tokens/seletores, evitar bibliotecas duplicadas.
-- Conferir desktop/mobile, altura curta, teclado, reduced-motion, fallback sem JS e console quando aplicável; não declarar teste não realizado.
-- Registrar IDs e caminhos usados no projeto de destino e, após entrega efetiva, no registro de inteligência.
+A folha usa medidas físicas. Em `assets/cardapio.css`, as variáveis de margem começam em 21 mm do lado do furo e 13 mm do lado externo. A opção frente e verso troca os lados nas folhas pares. Só frente mantém o espaço à esquerda. O conteúdo deve ficar a pelo menos 20 mm da lombada e 12 mm das outras bordas. Apenas artes decorativas alcançam os limites do papel. A arte não inclui sangria fora do A4.
 
-## Mapa de decomposição visual e produção de assets — V2
+O script `assets/visualizador.js` ajusta a escala à largura disponível até 100% e permite zoom manual de 25% a 200%. A altura da área de visualização acompanha a escala. Em impressão, não há transformação, barra de ações, aviso de prévia ou sombra da folha. O botão aguarda as fontes e a decodificação das imagens. A configuração de frente e verso da impressora é independente do posicionamento das margens.
 
-Quantidade = slots/masters da referência, não necessariamente novas gerações. Dimensões são declaradas no HTML, não medidas binárias; w indica largura de variante. Sugestões de novos recortes não são medidas originais. Inventário não confirma carregamento em navegador. Arquivos com mesmo master devem ser derivados, não gerados novamente.
+## Mapa de assets V2
 
-| Seção/slot | Quantidade/tipo | Origem e dimensões declaradas | Direção de produção desktop/mobile |
-|---|---|---|---|
-| #flat / #fold | Logo e fotografias gastronômicas | logo-restaurada.svg; imagens externas CSS e data URI embutidos | Solicitar logo e fotos de produtos, isolar recortes se necessário; identificar URL/data URI do painel escolhido antes de gerar. |
-| .sheet/.panel | 2 modos de imposição, não banners | 297×210 mm, três painéis, @page A4 paisagem | Saída raster 300dpi ~3508×2480 px como recomendação de impressão; sangria conforme gráfica. |
-| Artigos e preços | Texto editável | HTML/CSS | Não embutir copy em foto; web mobile exige layout próprio. |
+| Uso | Recursos medidos | Reaplicação |
+| --- | --- | --- |
+| Capa | 4 elementos em SVG e logo original em SVG | Letreiro em curvas, pincelada, fatia e faixa inferior. Índice de texto clicável. |
+| Cabeçalho | 5 imagens WebP diferentes, 1254 a 1548 px de largura | Vista superior sobre fundo radial, 94 a 99 mm, recorte no alto à direita, sem competir com o título. |
+| Detalhes | 9 ingredientes WebP, formas auxiliares em CSS | Elementos decorativos sem texto. |
+| Tipos | 4 arquivos WOFF locais | Yellowtail, Alfa Slab One, Open Sans Semibold e ExtraBold Italic. |
 
-### Aplicação guiada
-Cruzar somente as seções escolhidas com material já entregue. Solicitar primeiro identidade, dados comerciais e fotos reais/autorizadas. Gerar ilustração apenas se apropriado; aprovar master antes de derivar camadas, pares, mobile, thumbs e posters. Definir área livre de texto, enquadramento, alpha, formatos, peso e fallback. Registrar no ASSETS.md do projeto: slot, prioridade, quantidade, dimensões desktop/mobile, formato/alpha, ação solicitar/gerar/derivar/reutilizar/CSS, status, dependência e fallback. Validar dimensões reais, existência, direitos, decode e alinhamento antes de entregar; não marcar produzido sem arquivo.
+O celular e o desktop usam a mesma arte proporcional. Ver [origem e dimensões](../../sites-completos/yellow-box/ASSETS.md). O código não depende de imagens externas nem de fontes remotas. Os materiais de marca e as ilustrações pertencem a este projeto. Reutilizar a grade em outro trabalho requer substituir os materiais específicos.
+
+## Verificação
+
+- Comparação das seis seções com o HTML anterior, incluindo ordem, numeração, descrições e preços.
+- Prévia local em Chromium entre 320 e 1280 px, índice e retorno ao topo, limites de zoom e troca de encadernação.
+- Exportação local dos dois modos em PDF, seis páginas A4, fontes incorporadas, verificação das margens de texto e revisão visual. Prova física não realizada.
+- A publicação passa por `build.sh`, que copia a mesma implementação para `/yellow-box/` e `/sites-completos/yellow-box/`. Preservar os dois endereços.

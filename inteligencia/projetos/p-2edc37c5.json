@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "p-2edc37c5",
+  "status": "concluido",
+  "nivel": "estrutural",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-19",
+  "atualizadoEm": "2026-12-19",
+  "referencias": [
+    {
+      "id": "yellow-box",
+      "uso": "layout",
+      "commit": "bf62a899515742538c383ad27ef21f5fad1e2259"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "impressao-a4",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "margens-espelhadas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "zoom-proporcional",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "indice-clicavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fontes-locais",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "webp",
+    "svg",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-19",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-19",
+      "tipo": "estrutura"
+    }
+  ]
+}

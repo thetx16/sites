@@ -10,7 +10,7 @@
 | [`renascenca-wifi`](renascenca-wifi.md) | Imersivo editorial | Scrollytelling em oito cenas, HUD narrativo, pin/scrub, temas e contraste histórico/contemporâneo. |
 | [`serena-estetica`](serena-estetica.md) | Estrutural/dinâmico leve | Editorial clean, carrossel de prova, serviços e preços por grupos, modal de mensagem. |
 | [`triwailer`](triwailer.md) | Imersivo | Hero óptica multicamadas, abertura cinematográfica de logo, digitação por scroll, transição cromática e carrossel em arco. |
-| [`yellow-box`](yellow-box.md) | Estrutural/impresso | Diagramação de cardápio impresso, tríptico e layout editorial gastronômico; não usar como funil de LP. |
+| [`yellow-box`](yellow-box.md) | Estrutural/impresso | Cardápio A4 encadernado, índice clicável, zoom proporcional e margens espelhadas para frente e verso. |
 | [`new-moblly`](new-moblly.md) | Imersivo | Produto isolado flutuante, seletor de modelo/cor, portfólio filtrável, CTA animado e formulário. |
 | [`new-moblly-3d`](new-moblly-3d.md) | Aplicação interativa (não LP convencional) | Configurador real WebGL procedural, câmera ortográfica, edição de ambientes e fallback CPU. |
 | [`stel-energia`](stel-energia.md) | Imersivo | Campanha comercial cinematográfica, vídeo adaptativo, calculadora tilt, comparador radial e scroll reversível. |
