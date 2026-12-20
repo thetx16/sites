@@ -45,7 +45,7 @@ byId('binding').onchange = (e) => {
 }
 byId('print').onclick = async () => {
   await document.fonts.ready
-  await Promise.allSettled([...book.querySelectorAll('img')].map((img) => img.decode()))
+  await Promise.allSettled([...book.querySelectorAll('img, .dish image')].map((img) => img.decode?.()))
   window.print()
 }
 window.addEventListener('resize', fit)

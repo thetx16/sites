@@ -509,7 +509,7 @@ header strong {
 .dish {
   position: absolute;
   width: 106mm;
-  top: 13mm;
+  top: 2mm;
   right: -10mm;
   filter: drop-shadow(1mm 4mm #0006);
 }
@@ -526,11 +526,7 @@ header strong {
 .bebidas header em {
   font-size: 28pt;
 }
-.bebidas .dish {
-  width: 100mm;
-  top: 10mm;
-  right: -10mm;
-}
+.bebidas .dish { width: auto; height: 65mm; top: 4mm; right: 8mm; object-fit: contain; }
 .bebidas .band {
   top: 59mm;
 }
@@ -878,24 +874,22 @@ header h2 {
 
 /* Imagens realistas */
 .cover .topping { display:none }
-.inside .dish { top: 2mm; }
-.bebidas .dish { top: 4mm; }
 
-.bebidas .dish { width: auto; height: 65mm; top: 4mm; right: 8mm; object-fit: contain; }
-
-/* Fatias usam a mesma caixa e a mesma posição da pizza doce. */
-.inside:not(.bebidas) .dish {
-  width: 106mm;
-  height: auto;
-  top: 2mm;
-  right: -10mm;
+/* O topo usa a posição da página de doces. A margem de furação vale para o conteúdo. */
+.inside:not(.bebidas) {
+  --col: 62mm;
+  --gap: 8mm;
 }
+.inside:not(.bebidas) :is(header, .band, .menu) { right: var(--segura); }
+.inside:not(.bebidas) .dish {
+  aspect-ratio: 1100 / 733;
+  height: auto;
+}
+.inside:not(.bebidas) .rail { padding-right: max(5.5mm, var(--right) - var(--segura)); }
+.inside:not(.bebidas) .ribbon { right: max(var(--right), var(--segura) + (var(--col) - 49mm) / 2); }
 
 /* Ingredientes dos sabores no catálogo Yellow Box */
-.tradicionais, .doces {
-  --col: 72mm;
-  --gap: 6mm;
-}
+
 .tradicionais .menu, .doces .menu { top: 86mm; }
 .tradicionais .numbered, .doces .numbered { padding: 2.5mm 2mm; }
 .tradicionais .primary ol, .doces .primary ol,
@@ -904,7 +898,7 @@ header h2 {
   grid-auto-rows: 1fr;
 }
 .tradicionais .rail, .doces .rail { padding: 0 3mm; }
-.tradicionais .rail ol, .doces .rail ol { height: 135mm; }
+.tradicionais .rail ol, .doces .rail ol { height: 133mm; grid-auto-rows: auto; }
 .tradicionais .menu li, .doces .menu li {
   display: grid;
   grid-template-columns: 7mm minmax(0, 1fr);
@@ -928,4 +922,13 @@ header h2 {
   font: 600 9pt/1.16 var(--texto);
 }
 
-.tradicionais .rail ol { grid-template-rows: repeat(5, 1fr) 1.4fr 1fr; }
+
+/* Na faixa, a descrição usa toda a largura abaixo do nome. */
+:is(.tradicionais, .doces) .menu .rail li {
+  grid-template-columns: 6mm minmax(0, 1fr);
+  gap: 0.4mm 1mm;
+}
+:is(.tradicionais, .doces) .rail .flavor-detail { display: contents; }
+:is(.tradicionais, .doces) .rail .flavor-detail p { grid-column: 1 / -1; margin: 0; }
+:is(.tradicionais, .doces) .rail .flavor-detail b { font-size: 10pt; }
+
