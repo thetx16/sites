@@ -880,3 +880,5 @@ header h2 {
 .cover .topping { display:none }
 .inside .dish { top: 2mm; }
 .bebidas .dish { top: 4mm; }
+
+.bebidas .dish { width: auto; height: 65mm; top: 4mm; right: 8mm; object-fit: contain; }
