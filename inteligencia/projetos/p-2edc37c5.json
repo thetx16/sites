@@ -10,12 +10,12 @@
     "svg"
   ],
   "concluidoEm": "2026-12-19",
-  "atualizadoEm": "2026-12-19",
+  "atualizadoEm": "2026-12-20",
   "referencias": [
     {
       "id": "yellow-box",
       "uso": "layout",
-      "commit": "bf62a899515742538c383ad27ef21f5fad1e2259"
+      "commit": "564515da920e231c65e6121ecf9abd0a91a4abe8"
     }
   ],
   "padroes": [
@@ -38,6 +38,10 @@
     {
       "id": "fontes-locais",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "texto-selecionavel",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -54,6 +58,10 @@
     {
       "data": "2026-12-19",
       "tipo": "estrutura"
+    },
+    {
+      "data": "2026-12-20",
+      "tipo": "correcao"
     }
   ]
 }

@@ -159,12 +159,12 @@
         "yellow-box"
       ],
       "legacyPreview": "/yellow-box/",
-      "updatedAt": "2026-12-19T23:22:09Z",
-      "updatedTree": "2edc37c572a2b31d1c716599fa410e55f6fe731a",
+      "updatedAt": "2026-12-20T13:38:36Z",
+      "updatedTree": "e8cfd0d1bb2b8f2141e07d7a24771d064cf4fadf",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/yellow-box.md",
-        "sourceTree": "2edc37c572a2b31d1c716599fa410e55f6fe731a",
-        "sourceCommit": "bf62a899515742538c383ad27ef21f5fad1e2259",
+        "sourceTree": "e8cfd0d1bb2b8f2141e07d7a24771d064cf4fadf",
+        "sourceCommit": "564515da920e231c65e6121ecf9abd0a91a4abe8",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
