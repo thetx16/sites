@@ -10,7 +10,7 @@
       content="Cardápio Yellow Box Pizza Delivery. Combos da semana, Linha Barbecue, bordas recheadas, pizzas tradicionais, doces e bebidas."
     />
     <link rel="icon" href="logo-restaurada.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/cardapio.css" />
+    <link rel="stylesheet" href="assets/cardapio.css?v=20" />
     <script defer src="assets/visualizador.js"></script>
   </head>
   <body>
@@ -58,23 +58,27 @@
       <div class="canvas">
         <div id="book" data-binding="duplex">
           <section class="sheet cover" id="capa" aria-labelledby="cover-title">
-            <div class="band"></div>
-            <img class="sweep" src="assets/arte/rodape.svg" alt="" />
-            <img class="slice" src="assets/arte/fatia.svg" alt="" />
-            <div class="seal">
+            <div class="flag">
               <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
             </div>
             <h1 id="cover-title">
               <span>Cardápio</span>
-              <img class="brush" src="assets/arte/traco.svg" alt="" />
-              <img class="pizza-type" src="assets/arte/pizza.svg" alt="Pizza" />
+              <b>Pizza</b>
               <strong>Yellow Box</strong>
             </h1>
-            <p>
-              Combos da semana
-              <br />
-              &amp; novos sabores
-            </p>
+            <div class="scene" aria-hidden="true">
+              <img class="hero" alt="" src="assets/arte/pizza-capa.webp" />
+              <img class="topping t1" alt="" src="assets/arte/pimenta.webp" />
+              <img class="topping t2" alt="" src="assets/arte/manjericao.webp" />
+              <img class="topping t3" alt="" src="assets/arte/rodelas.webp" />
+              <img class="topping t4" alt="" src="assets/arte/pimentao.webp" />
+              <img class="topping t5" alt="" src="assets/arte/verde.webp" />
+              <img class="topping t6" alt="" src="assets/arte/cebola.webp" />
+              <img class="topping t7" alt="" src="assets/arte/molho.webp" />
+              <img class="topping t8" alt="" src="assets/arte/folha.webp" />
+              <img class="topping t9" alt="" src="assets/arte/champignon.webp" />
+            </div>
+            <p>Combos da semana &amp; novos sabores</p>
             <div class="summary">
               <h2>Índice</h2>
               <a href="#combos">
@@ -106,58 +110,63 @@
             <span class="page-number">01 / 06</span>
           </section>
           <section class="sheet inside combos" id="combos" aria-labelledby="heading-combos">
+            <div class="band"></div>
+            <img class="sweep" alt="" src="assets/arte/rodape.svg" />
             <header>
-              <a class="ribbon" href="#capa" aria-label="Voltar à capa">
-                <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
-              </a>
-              <div class="art" aria-hidden="true">
-                <img class="dish" src="assets/arte/combos.webp" alt="" />
-                <img class="garnish g1" src="assets/arte/pimenta.webp" alt="" />
-                <img class="garnish g2" src="assets/arte/manjericao.webp" alt="" />
-                <img class="garnish g3" src="assets/arte/champignon.webp" alt="" />
-              </div>
               <h2 id="heading-combos">
                 <em>Combos</em>
                 <strong>da semana</strong>
               </h2>
+              <img class="brush" alt="" src="assets/arte/traco.svg" />
+              <img class="dish" alt="" src="assets/arte/fatia-combos.webp" />
             </header>
             <div class="menu">
-              <article>
-                <small>Terça-feira</small>
-                <b>Grande + Pequena</b>
-                <strong>R$ 99,90</strong>
-              </article>
-              <article>
-                <small>Quarta-feira</small>
-                <b>Família</b>
-                <strong>R$ 89,90</strong>
-              </article>
-              <article>
-                <small>Quinta-feira</small>
-                <b>Família + Refrigerante</b>
-                <strong>R$ 99,90</strong>
-              </article>
-              <article>
-                <small>Sexta-feira</small>
-                <b>Grande + Pequena + Refrigerante</b>
-                <strong>R$ 117,90</strong>
-              </article>
-              <article>
-                <small>Sábado</small>
-                <b>Gigante + Refrigerante</b>
-                <strong>R$ 174,90</strong>
-              </article>
-              <article>
-                <small>Domingo</small>
-                <b>Família + Refrigerante</b>
-                <strong>R$ 99,90</strong>
-              </article>
-              <article>
-                <small>Combo Completo Domingo</small>
-                <b>Família + Pequena + Refrigerante</b>
-                <strong>R$ 139,90</strong>
-              </article>
+              <div class="primary">
+                <div class="frame">
+                  <h3>Terça a sábado</h3>
+                  <article>
+                    <small>Terça-feira</small>
+                    <b>Grande + Pequena</b>
+                    <strong>R$ 99,90</strong>
+                  </article>
+                  <article>
+                    <small>Quarta-feira</small>
+                    <b>Família</b>
+                    <strong>R$ 89,90</strong>
+                  </article>
+                  <article>
+                    <small>Quinta-feira</small>
+                    <b>Família + Refrigerante</b>
+                    <strong>R$ 99,90</strong>
+                  </article>
+                  <article>
+                    <small>Sexta-feira</small>
+                    <b>Grande + Pequena + Refrigerante</b>
+                    <strong>R$ 117,90</strong>
+                  </article>
+                  <article>
+                    <small>Sábado</small>
+                    <b>Gigante + Refrigerante</b>
+                    <strong>R$ 174,90</strong>
+                  </article>
+                </div>
+              </div>
+              <div class="rail">
+                <article>
+                  <small>Domingo</small>
+                  <b>Família + Refrigerante</b>
+                  <strong>R$ 99,90</strong>
+                </article>
+                <article>
+                  <small>Combo Completo Domingo</small>
+                  <b>Família + Pequena + Refrigerante</b>
+                  <strong>R$ 139,90</strong>
+                </article>
+              </div>
             </div>
+            <a class="ribbon" href="#capa" aria-label="Voltar à capa">
+              <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
+            </a>
             <footer>
               <a href="#capa" aria-label="Voltar à capa">Yellow Box</a>
               <i></i>
@@ -165,43 +174,43 @@
             </footer>
           </section>
           <section class="sheet inside barbecue" id="barbecue" aria-labelledby="heading-barbecue">
+            <div class="band"></div>
+            <img class="sweep" alt="" src="assets/arte/rodape.svg" />
             <header>
-              <a class="ribbon" href="#capa" aria-label="Voltar à capa">
-                <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
-              </a>
-              <div class="art" aria-hidden="true">
-                <img class="dish" src="assets/arte/barbecue.webp" alt="" />
-                <img class="garnish g1" src="assets/arte/cebola.webp" alt="" />
-                <img class="garnish g2" src="assets/arte/pimentao.webp" alt="" />
-                <img class="garnish g3" src="assets/arte/molho.webp" alt="" />
-              </div>
               <h2 id="heading-barbecue">
-                <em>Novos sabores</em>
-                <strong>Linha Barbecue</strong>
+                <em>Novos</em>
+                <strong>sabores</strong>
               </h2>
+              <img class="brush" alt="" src="assets/arte/traco.svg" />
+              <img class="dish" alt="" src="assets/arte/fatia-barbecue.webp" />
             </header>
             <div class="menu">
-              <div class="flavors">
-                <article>
-                  <b>Frango Acebolado BBQ</b>
-                  <p>Molho artesanal, frango em cubos, cebola roxa, barbecue, mussarela e orégano.</p>
-                </article>
-                <article>
-                  <b>Calabresa BBQ</b>
-                  <p>Molho artesanal, calabresa, cebola, barbecue, mussarela e orégano.</p>
-                </article>
-                <article>
-                  <b>Costela Barbecue</b>
-                  <p>Molho artesanal, costela desfiada, cebola roxa, barbecue, mussarela e orégano.</p>
-                </article>
-                <article>
-                  <b>Costela Supreme</b>
-                  <p>
-                    Molho artesanal, costela desfiada, cebola roxa, cheddar, barbecue, mussarela e orégano.
-                  </p>
-                </article>
+              <div class="primary">
+                <div class="frame">
+                  <h3>Linha Barbecue</h3>
+                  <article>
+                    <b>Frango Acebolado BBQ</b>
+                    <p>Molho artesanal, frango em cubos, cebola roxa, barbecue, mussarela e orégano.</p>
+                  </article>
+                  <article>
+                    <b>Calabresa BBQ</b>
+                    <p>Molho artesanal, calabresa, cebola, barbecue, mussarela e orégano.</p>
+                  </article>
+                  <article>
+                    <b>Costela Barbecue</b>
+                    <p>Molho artesanal, costela desfiada, cebola roxa, barbecue, mussarela e orégano.</p>
+                  </article>
+                  <article>
+                    <b>Costela Supreme</b>
+                    <p>
+                      Molho artesanal, costela desfiada, cebola roxa, cheddar, barbecue, mussarela e
+                      orégano.
+                    </p>
+                  </article>
+                </div>
+                <div class="extra-callout">Também trabalhamos com adicionais de ingredientes!</div>
               </div>
-              <div class="extra-block">
+              <div class="rail">
                 <h3 class="borders">Bordas Recheadas</h3>
                 <div class="sizes">
                   <div class="extra-row">
@@ -221,15 +230,16 @@
                     <strong>R$ 15,00</strong>
                   </div>
                 </div>
-
                 <h3>Sabores das bordas</h3>
                 <p>
                   Catupiry, cheddar, cream cheese, chocolate preto, chocolate branco, doce de leite e
                   goiabada.
                 </p>
-                <div class="extra-callout">Também trabalhamos com adicionais de ingredientes!</div>
               </div>
             </div>
+            <a class="ribbon" href="#capa" aria-label="Voltar à capa">
+              <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
+            </a>
             <footer>
               <a href="#capa" aria-label="Voltar à capa">Yellow Box</a>
               <i></i>
@@ -241,93 +251,99 @@
             id="tradicionais"
             aria-labelledby="heading-tradicionais"
           >
+            <div class="band"></div>
+            <img class="sweep" alt="" src="assets/arte/rodape.svg" />
             <header>
-              <a class="ribbon" href="#capa" aria-label="Voltar à capa">
-                <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
-              </a>
-              <div class="art" aria-hidden="true">
-                <img class="dish" src="assets/arte/tradicionais.webp" alt="" />
-                <img class="garnish g1" src="assets/arte/rodelas.webp" alt="" />
-                <img class="garnish g2" src="assets/arte/folha.webp" alt="" />
-                <img class="garnish g3" src="assets/arte/verde.webp" alt="" />
-              </div>
               <h2 id="heading-tradicionais">
                 <em>Sabores</em>
                 <strong>Tradicionais</strong>
               </h2>
+              <img class="brush" alt="" src="assets/arte/traco.svg" />
+              <img class="dish" alt="" src="assets/arte/fatia-tradicional.webp" />
             </header>
             <div class="menu">
-              <ol start="37">
-                <li>
-                  <span aria-hidden="true">37</span>
-                  Pepperoni
-                </li>
-                <li>
-                  <span aria-hidden="true">38</span>
-                  Pepperoni 2
-                </li>
-                <li>
-                  <span aria-hidden="true">39</span>
-                  Pizzaiolo
-                </li>
-                <li>
-                  <span aria-hidden="true">40</span>
-                  Pizzaiolo 2
-                </li>
-                <li>
-                  <span aria-hidden="true">41</span>
-                  Portuguesa
-                </li>
-                <li>
-                  <span aria-hidden="true">42</span>
-                  Presuntela
-                </li>
-                <li>
-                  <span aria-hidden="true">43</span>
-                  Quatro Queijos
-                </li>
-                <li>
-                  <span aria-hidden="true">44</span>
-                  Cinco Queijos
-                </li>
-                <li>
-                  <span aria-hidden="true">45</span>
-                  Quatro Queijos com Bacon
-                </li>
-                <li>
-                  <span aria-hidden="true">46</span>
-                  Quatro Queijos com Lombo
-                </li>
-                <li>
-                  <span aria-hidden="true">47</span>
-                  Rúcula e Tomate Seco
-                </li>
-                <li>
-                  <span aria-hidden="true">48</span>
-                  Salamito
-                </li>
-                <li>
-                  <span aria-hidden="true">49</span>
-                  Siciliana
-                </li>
-                <li>
-                  <span aria-hidden="true">50</span>
-                  Strogonoff
-                </li>
-                <li>
-                  <span aria-hidden="true">51</span>
-                  Strogonoff de Frango
-                </li>
-                <li>
-                  <span aria-hidden="true">52</span>
-                  Tudo Gostoso
-                </li>
-                <li>
-                  <span aria-hidden="true">53</span>
-                  Vegetariana
-                </li>
-              </ol>
+              <div class="primary">
+                <div class="frame numbered">
+                  <ol start="37">
+                    <li>
+                      <span aria-hidden="true">37</span>
+                      Pepperoni
+                    </li>
+                    <li>
+                      <span aria-hidden="true">38</span>
+                      Pepperoni 2
+                    </li>
+                    <li>
+                      <span aria-hidden="true">39</span>
+                      Pizzaiolo
+                    </li>
+                    <li>
+                      <span aria-hidden="true">40</span>
+                      Pizzaiolo 2
+                    </li>
+                    <li>
+                      <span aria-hidden="true">41</span>
+                      Portuguesa
+                    </li>
+                    <li>
+                      <span aria-hidden="true">42</span>
+                      Presuntela
+                    </li>
+                    <li>
+                      <span aria-hidden="true">43</span>
+                      Quatro Queijos
+                    </li>
+                    <li>
+                      <span aria-hidden="true">44</span>
+                      Cinco Queijos
+                    </li>
+                    <li>
+                      <span aria-hidden="true">45</span>
+                      Quatro Queijos com Bacon
+                    </li>
+                    <li>
+                      <span aria-hidden="true">46</span>
+                      Quatro Queijos com Lombo
+                    </li>
+                  </ol>
+                </div>
+              </div>
+              <div class="rail">
+                <ol start="47">
+                  <li>
+                    <span aria-hidden="true">47</span>
+                    Rúcula e Tomate Seco
+                  </li>
+                  <li>
+                    <span aria-hidden="true">48</span>
+                    Salamito
+                  </li>
+                  <li>
+                    <span aria-hidden="true">49</span>
+                    Siciliana
+                  </li>
+                  <li>
+                    <span aria-hidden="true">50</span>
+                    Strogonoff
+                  </li>
+                  <li>
+                    <span aria-hidden="true">51</span>
+                    Strogonoff de Frango
+                  </li>
+                  <li>
+                    <span aria-hidden="true">52</span>
+                    Tudo Gostoso
+                  </li>
+                  <li>
+                    <span aria-hidden="true">53</span>
+                    Vegetariana
+                  </li>
+                </ol>
+              </div>
             </div>
+            <a class="ribbon" href="#capa" aria-label="Voltar à capa">
+              <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
+            </a>
             <footer>
               <a href="#capa" aria-label="Voltar à capa">Yellow Box</a>
               <i></i>
@@ -335,90 +351,99 @@
             </footer>
           </section>
           <section class="sheet inside doces" id="doces" aria-labelledby="heading-doces">
+            <div class="band"></div>
+            <img class="sweep" alt="" src="assets/arte/rodape.svg" />
             <header>
-              <a class="ribbon" href="#capa" aria-label="Voltar à capa">
-                <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
-              </a>
-              <div class="art" aria-hidden="true">
-                <img class="dish" src="assets/arte/doces.webp" alt="" />
-              </div>
               <h2 id="heading-doces">
                 <em>Pizzas</em>
                 <strong>Doces</strong>
               </h2>
+              <img class="brush" alt="" src="assets/arte/traco.svg" />
+              <img class="dish" alt="" src="assets/arte/fatia-doce.webp" />
             </header>
             <div class="menu">
-              <ol start="54">
-                <li>
-                  <span aria-hidden="true">54</span>
-                  Banana com Chocolate
-                </li>
-                <li>
-                  <span aria-hidden="true">55</span>
-                  Banana Nevada
-                </li>
-                <li>
-                  <span aria-hidden="true">56</span>
-                  Califórnia
-                </li>
-                <li>
-                  <span aria-hidden="true">57</span>
-                  Charge
-                </li>
-                <li>
-                  <span aria-hidden="true">58</span>
-                  Chocolate Preto
-                </li>
-                <li>
-                  <span aria-hidden="true">59</span>
-                  Chocolate Branco
-                </li>
-                <li>
-                  <span aria-hidden="true">60</span>
-                  Confeti Preto
-                </li>
-                <li>
-                  <span aria-hidden="true">61</span>
-                  Confeti Branco
-                </li>
-                <li>
-                  <span aria-hidden="true">62</span>
-                  Dois Amores
-                </li>
-                <li>
-                  <span aria-hidden="true">63</span>
-                  Oreo
-                </li>
-                <li>
-                  <span aria-hidden="true">64</span>
-                  Ouro Branco
-                </li>
-                <li>
-                  <span aria-hidden="true">65</span>
-                  Ovomaltine
-                </li>
-                <li>
-                  <span aria-hidden="true">66</span>
-                  Paçoca
-                </li>
-                <li>
-                  <span aria-hidden="true">67</span>
-                  Prestígio Preto
-                </li>
-                <li>
-                  <span aria-hidden="true">68</span>
-                  Prestígio Branco
-                </li>
-                <li>
-                  <span aria-hidden="true">69</span>
-                  Sensação
-                </li>
-                <li>
-                  <span aria-hidden="true">70</span>
-                  Sedução
-                </li>
-              </ol>
+              <div class="primary">
+                <div class="frame numbered">
+                  <ol start="54">
+                    <li>
+                      <span aria-hidden="true">54</span>
+                      Banana com Chocolate
+                    </li>
+                    <li>
+                      <span aria-hidden="true">55</span>
+                      Banana Nevada
+                    </li>
+                    <li>
+                      <span aria-hidden="true">56</span>
+                      Califórnia
+                    </li>
+                    <li>
+                      <span aria-hidden="true">57</span>
+                      Charge
+                    </li>
+                    <li>
+                      <span aria-hidden="true">58</span>
+                      Chocolate Preto
+                    </li>
+                    <li>
+                      <span aria-hidden="true">59</span>
+                      Chocolate Branco
+                    </li>
+                    <li>
+                      <span aria-hidden="true">60</span>
+                      Confeti Preto
+                    </li>
+                    <li>
+                      <span aria-hidden="true">61</span>
+                      Confeti Branco
+                    </li>
+                    <li>
+                      <span aria-hidden="true">62</span>
+                      Dois Amores
+                    </li>
+                    <li>
+                      <span aria-hidden="true">63</span>
+                      Oreo
+                    </li>
+                  </ol>
+                </div>
+              </div>
+              <div class="rail">
+                <ol start="64">
+                  <li>
+                    <span aria-hidden="true">64</span>
+                    Ouro Branco
+                  </li>
+                  <li>
+                    <span aria-hidden="true">65</span>
+                    Ovomaltine
+                  </li>
+                  <li>
+                    <span aria-hidden="true">66</span>
+                    Paçoca
+                  </li>
+                  <li>
+                    <span aria-hidden="true">67</span>
+                    Prestígio Preto
+                  </li>
+                  <li>
+                    <span aria-hidden="true">68</span>
+                    Prestígio Branco
+                  </li>
+                  <li>
+                    <span aria-hidden="true">69</span>
+                    Sensação
+                  </li>
+                  <li>
+                    <span aria-hidden="true">70</span>
+                    Sedução
+                  </li>
+                </ol>
+              </div>
             </div>
+            <a class="ribbon" href="#capa" aria-label="Voltar à capa">
+              <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
+            </a>
             <footer>
               <a href="#capa" aria-label="Voltar à capa">Yellow Box</a>
               <i></i>
@@ -426,71 +451,78 @@
             </footer>
           </section>
           <section class="sheet inside bebidas" id="bebidas" aria-labelledby="heading-bebidas">
+            <div class="band"></div>
+            <img class="sweep" alt="" src="assets/arte/rodape.svg" />
             <header>
-              <a class="ribbon" href="#capa" aria-label="Voltar à capa">
-                <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
-              </a>
-              <div class="art" aria-hidden="true">
-                <img class="dish" src="assets/arte/bebidas.webp" alt="" />
-              </div>
               <h2 id="heading-bebidas">
-                <strong>Bebidas</strong>
                 <em>Para acompanhar</em>
+                <strong>Bebidas</strong>
               </h2>
+              <img class="brush" alt="" src="assets/arte/traco.svg" />
+              <img class="dish" alt="" src="assets/arte/refrigerante.webp" />
             </header>
             <div class="menu">
-              <h3>Refrigerantes</h3>
-              <div class="extra-row">
-                <span>Coca-Cola 2 L</span>
-                <strong>R$ 15,00</strong>
+              <div class="primary">
+                <div class="frame">
+                  <h3>Refrigerantes</h3>
+                  <div class="extra-row">
+                    <span>Coca-Cola 2 L</span>
+                    <strong>R$ 15,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Coca-Cola Zero 2 L</span>
+                    <strong>R$ 15,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Guaraná 2 L</span>
+                    <strong>R$ 12,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Coca-Cola 600 ml</span>
+                    <strong>R$ 7,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Coca-Cola Zero 600 ml</span>
+                    <strong>R$ 7,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Coca-Cola 350 ml</span>
+                    <strong>R$ 6,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Coca-Cola Zero 350 ml</span>
+                    <strong>R$ 6,00</strong>
+                  </div>
+                  <div class="extra-row">
+                    <span>Guaraná 350 ml</span>
+                    <strong>R$ 6,00</strong>
+                  </div>
+                </div>
               </div>
-              <div class="extra-row">
-                <span>Coca-Cola Zero 2 L</span>
-                <strong>R$ 15,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Guaraná 2 L</span>
-                <strong>R$ 12,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Coca-Cola 600 ml</span>
-                <strong>R$ 7,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Coca-Cola Zero 600 ml</span>
-                <strong>R$ 7,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Coca-Cola 350 ml</span>
-                <strong>R$ 6,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Coca-Cola Zero 350 ml</span>
-                <strong>R$ 6,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Guaraná 350 ml</span>
-                <strong>R$ 6,00</strong>
-              </div>
-              <h3>Cervejas</h3>
-              <div class="extra-row">
-                <span>Sol 330 ml</span>
-                <strong>R$ 9,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Eisenbahn</span>
-                <strong>R$ 7,00</strong>
-              </div>
-              <h3>Águas</h3>
-              <div class="extra-row">
-                <span>Água 500 ml sem gás</span>
-                <strong>R$ 4,00</strong>
-              </div>
-              <div class="extra-row">
-                <span>Água 500 ml com gás</span>
-                <strong>R$ 4,00</strong>
+              <div class="rail">
+                <h3>Cervejas</h3>
+                <div class="extra-row">
+                  <span>Sol 330 ml</span>
+                  <strong>R$ 9,00</strong>
+                </div>
+                <div class="extra-row">
+                  <span>Eisenbahn</span>
+                  <strong>R$ 7,00</strong>
+                </div>
+                <h3>Águas</h3>
+                <div class="extra-row">
+                  <span>Água 500 ml sem gás</span>
+                  <strong>R$ 4,00</strong>
+                </div>
+                <div class="extra-row">
+                  <span>Água 500 ml com gás</span>
+                  <strong>R$ 4,00</strong>
+                </div>
               </div>
             </div>
+            <a class="ribbon" href="#capa" aria-label="Voltar à capa">
+              <img class="brand" src="logo-restaurada.svg" alt="Yellow Box — Pizza Delivery" />
+            </a>
             <footer>
               <a href="#capa" aria-label="Voltar à capa">Yellow Box</a>
               <i></i>

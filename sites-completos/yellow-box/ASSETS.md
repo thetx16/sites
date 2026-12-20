@@ -1,16 +1,15 @@
 # Yellow Box • Cardápio A4
 
-O projeto usa a estrutura e os dados de `yellow-box` em `sites-completos/yellow-box/index.html`, revisão `8af848ff3579de3fc9bf002867d3e123861f47b2`. As referências de arte são os arquivos de capa e miolo fornecidos para esta atualização. Os originais editáveis e as prévias dos modelos ficam fora da publicação.
+A edição V20 mantém os dados, a marca e os controles de impressão de `sites-completos/yellow-box` (referência `yellow-box`, revisão `bf62a899515742538c383ad27ef21f5fad1e2259`). Os originais editáveis e as prévias dos modelos ficam fora da publicação.
 
-| Área | Arquivos e origem | Aplicação no desktop, no celular e em impressão |
+| Área | Recursos atuais | Critério |
 | --- | --- | --- |
-| Identidade | `logo-restaurada.svg` do próprio projeto, viewBox 923 × 928 | Mantida sem alterações. Selo na capa e faixa de retorno no miolo. |
-| Capa | `assets/arte/{fatia,pizza,traco,rodape}.svg` da arte 5100928, CAPA.zip | Fatia com queijo, letreiro em curvas, pincelada e faixa diagonal. O índice é HTML. |
-| Miolo | `assets/arte/{combos,barbecue,tradicionais}.webp` da arte 11581784, PAGINA.zip | Exportações com transparência de 1386 × 1386, 1548 × 1326 e 1484 × 1484 px. Ilustrações de 94 mm com corte intencional no topo e na lateral. |
-| Detalhes | Nove ingredientes da mesma arte para os três primeiros cabeçalhos. Decoração em CSS nas duas últimas seções. | Ornamentação sem informação comercial, independente dos títulos. |
-| Doces e bebidas | `assets/arte/{doces,bebidas}.webp`, imagens ilustrativas geradas para o projeto, 1254 × 1254 px | Pizza de chocolate e copo em vista superior, largura de 94 e 99 mm. |
-| Fontes locais | Yellowtail e Open Sans nos títulos manuscritos, textos e ênfases. Alfa Slab One nos títulos em caixa alta. | Subconjuntos WOFF para português, créditos e licenças em `assets/fontes/LICENCAS.txt`. |
+| Capa | `assets/arte/pizza-capa.webp` (2120 × 2120 px), nove elementos de guarnição | Segunda composição de 11581784, CAPA(1).zip. Pizza inteira em vista superior a 147 mm, fundo radial escuro e bandeira amarela. |
+| Miolo | `assets/arte/fatia-combos.webp` (1932 × 1320 px), pincelada e rodapé em SVG | Arte 5100928, PAGINA(1).zip. Exportar apenas os objetos da fatia, sem o brilho transversal do modelo. Moldura fina, fundo grafite e coluna mostarda. |
+| Variações | `fatia-barbecue.webp`, `fatia-tradicional.webp`, `fatia-doce.webp` e `refrigerante.webp` em `assets/arte/` (768 × 512 px cada) | Quatro ilustrações geradas para as categorias, com a paleta e a perspectiva do miolo. Uso decorativo. |
+| Identidade | `logo-restaurada.svg` do projeto | Marca original preservada no visor, na bandeira e no link de retorno das páginas. |
+| Tipografia | Yellowtail, Alfa Slab One, Cabin Sketch Bold e dois estilos de Open Sans em `assets/fontes/` | Texto HTML para todos os títulos, índice, nomes, ingredientes, números e valores. Não usar imagens para o texto. Créditos em LICENCAS.txt. |
 
-A composição A4 é a mesma em todos os dispositivos. A escala se aplica apenas à visualização. A impressão usa uma página por folha ou face, sem marca de corte e sem sangria adicional. Frente e verso usa margens espelhadas. Usar a borda longa, papel A4, escala 100% e desativar os cabeçalhos do navegador. Na opção só frente, a margem maior fica à esquerda.
+O desktop e o celular usam a mesma arte proporcional. A escala se aplica apenas à tela. Em impressão cada página ocupa uma face A4 em orientação retrato. Não há sangria adicional. Usar papel A4 e escala 100%. Frente e verso espelha as margens e pressupõe virada na borda longa. Na opção só frente, a margem maior fica à esquerda.
 
-Na manutenção, conferir as duas rotas de publicação, comparar os dados do HTML e exportar os dois modos de impressão. Conferir seis páginas, ausência de cortes nos textos, logo, preço, índice e paginação. Não acrescentar textos promocionais das referências.
+Na manutenção, verificar as duas rotas de publicação, comparar dados, garantir uma ilustração principal distinta por página e exportar ambos os modos de impressão. Conferir as seis páginas, as margens, a seleção do texto, o índice e a paginação.
