@@ -653,10 +653,14 @@ header strong {
   font-size: 16pt;
   text-align: right;
 }
-.barbecue .primary {
+.combos .frame h3 { font-size: 27pt; }
+.combos article strong span { font: italic 800 11pt/1 var(--texto); }
+.barbecue .brush { width: 76mm; top: 13mm; }
+.inside:not(.bebidas) .primary {
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 4mm;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  gap: 3mm;
 }
 .barbecue article b {
   color: var(--amber);
@@ -690,10 +694,23 @@ header strong {
   font-size: 11.5pt;
 }
 .extra-callout {
-  font: italic 800 13.6pt/1.2 var(--texto);
-  color: var(--amber);
-  text-align: center;
-  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5mm;
+  padding: 2.5mm 2mm;
+  background: var(--amber);
+  color: var(--ink);
+  font: italic 800 13.5pt/1.14 var(--texto);
+}
+.extra-callout::before {
+  content: '';
+  width: 9mm;
+  height: 9mm;
+  border-radius: 50%;
+  background: linear-gradient(var(--amber) 0 0) center / 55% 13% no-repeat,
+              linear-gradient(var(--amber) 0 0) center / 13% 55% no-repeat,
+              var(--ink);
 }
 .numbered {
   padding: 4mm 6mm;
@@ -890,15 +907,13 @@ header h2 {
 
 /* Ingredientes dos sabores no catálogo Yellow Box */
 
-.tradicionais .menu, .doces .menu { top: 86mm; }
+.tradicionais .menu, .doces .menu { top: 81mm; }
 .tradicionais .numbered, .doces .numbered { padding: 2.5mm 2mm; }
-.tradicionais .primary ol, .doces .primary ol,
-.tradicionais .rail ol, .doces .rail ol {
-  display: grid;
-  grid-auto-rows: 1fr;
+.tradicionais .primary ol, .doces .primary ol {
+  grid-auto-rows: auto;
 }
 .tradicionais .rail, .doces .rail { padding: 0 3mm; }
-.tradicionais .rail ol, .doces .rail ol { height: 133mm; grid-auto-rows: auto; }
+.tradicionais .rail ol, .doces .rail ol { height: 137mm; grid-auto-rows: auto; }
 .tradicionais .menu li, .doces .menu li {
   display: grid;
   grid-template-columns: 7mm minmax(0, 1fr);
