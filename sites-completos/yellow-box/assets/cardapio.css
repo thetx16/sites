@@ -890,3 +890,42 @@ header h2 {
   top: 2mm;
   right: -10mm;
 }
+
+/* Ingredientes dos sabores no catálogo Yellow Box */
+.tradicionais, .doces {
+  --col: 72mm;
+  --gap: 6mm;
+}
+.tradicionais .menu, .doces .menu { top: 86mm; }
+.tradicionais .numbered, .doces .numbered { padding: 2.5mm 2mm; }
+.tradicionais .primary ol, .doces .primary ol,
+.tradicionais .rail ol, .doces .rail ol {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.tradicionais .rail, .doces .rail { padding: 0 3mm; }
+.tradicionais .rail ol, .doces .rail ol { height: 135mm; }
+.tradicionais .menu li, .doces .menu li {
+  display: grid;
+  grid-template-columns: 7mm minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: 1.5mm;
+  padding: 0.7mm 0;
+  min-height: 0;
+}
+.tradicionais .menu li span, .doces .menu li span {
+  min-width: 0;
+  font-size: 10pt;
+  line-height: 1.2;
+}
+.flavor-detail b {
+  display: block;
+  font: 800 10.4pt/1.16 var(--texto);
+}
+.flavor-detail p {
+  margin: 0.7mm 0 0;
+  font: 600 9pt/1.16 var(--texto);
+}
+
+.tradicionais .rail ol { grid-template-rows: repeat(5, 1fr) 1.4fr 1fr; }
