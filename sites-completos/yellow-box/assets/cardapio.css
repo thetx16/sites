@@ -882,3 +882,11 @@ header h2 {
 .bebidas .dish { top: 4mm; }
 
 .bebidas .dish { width: auto; height: 65mm; top: 4mm; right: 8mm; object-fit: contain; }
+
+/* Fatias usam a mesma caixa e a mesma posição da pizza doce. */
+.inside:not(.bebidas) .dish {
+  width: 106mm;
+  height: auto;
+  top: 2mm;
+  right: -10mm;
+}
