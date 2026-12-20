@@ -875,3 +875,8 @@ header h2 {
     text-decoration: none;
   }
 }
+
+/* Imagens realistas */
+.cover .topping { display:none }
+.inside .dish { top: 2mm; }
+.bebidas .dish { top: 4mm; }
