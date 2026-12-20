@@ -526,7 +526,7 @@ header strong {
 .bebidas header em {
   font-size: 28pt;
 }
-.bebidas .dish { width: auto; height: 65mm; top: 4mm; right: 8mm; object-fit: contain; }
+.bebidas .dish { width: 92mm; height: auto; top: 5mm; right: -4mm; object-fit: contain; }
 .bebidas .band {
   top: 59mm;
 }
