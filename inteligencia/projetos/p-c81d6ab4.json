@@ -122,6 +122,14 @@
     {
       "id": "scroll-nativo",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "logo-svg-variante-fundo-escuro",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "intro-sessao-independente",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -155,6 +163,14 @@
     {
       "data": "2026-12-21",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "animacao"
     }
   ]
 }
