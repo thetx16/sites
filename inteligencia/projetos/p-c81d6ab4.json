@@ -186,6 +186,18 @@
     {
       "id": "social-preview-logo-png-quadrado",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "light-trace-acelerado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "revelacao-site-mascara-por-contorno-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "zoom-cinematografico-pivo-do-simbolo",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -264,6 +276,10 @@
     {
       "data": "2026-12-21",
       "tipo": "assets"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "animacao"
     }
   ]
 }
