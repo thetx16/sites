@@ -24,6 +24,7 @@
 | [`romano`](romano.md) | Dinâmico leve | Hero fotográfica, jornada de cinco etapas, cards de tratamentos, FAQ sticky e formulários demonstrativos. |
 
 | [`gem-voyage`](gem-voyage.md) | Dinâmico leve | Turismo, hero panorâmica, serviços, destinos e formulário de três etapas. |
+| [`gem-voyage-lp`](gem-voyage-lp.md) | Comercial dinâmico | Modelagem Stel Energia: hero WebP, planejador e formulário qualificado. |
 
 | [`gigante-hidrotec`](gigante-hidrotec.md) | Estrutural | Serviços locais, hero fotográfica adaptativa, faixa de qualificações e cards de serviços. |
 
