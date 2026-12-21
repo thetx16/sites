@@ -1,0 +1,3 @@
+# GEM Voyage — Landing page comercial
+
+Página de captação independente, adaptada da referência [Stel Energia](../../sites-completos/stel-energia/) para serviços de turismo; marca e imagens reaproveitadas do projeto GEM Voyage da própria biblioteca. Executa com HTML, CSS e JS nativos, sem build próprio. Use um servidor estático e abra index.html; publicação /landing-page/gem-voyage/. Consulte ASSETS.md e o guia de engenharia reversa. Previsão de orçamento não é cotação; o formulário prepara e-mail, sem integração externa automática. Não é uma oferta de preço real. Material de demonstração do projeto, sem concessão de direitos sobre ativos de terceiros.
