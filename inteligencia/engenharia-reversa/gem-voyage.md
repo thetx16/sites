@@ -1,19 +1,20 @@
 # GEM Voyage — V01 demonstrativa
 
 - ID: gem-voyage
-- Árvore: 276e9f40423674eb4c573f309b192646d1f836bf
-- Commit do código: 481d1e0a015c48d14cda297c31ee3ac0c34fbd34
+- Árvore: cfff986310e2b3dab59e34e5614a7bd5215295da
+- Commit do código: 4c9d5ca13b10b9f29c2c9f13d4b9c2c22d1e41ce
 - Prévia: /sites-completos/gem-voyage/
 - Implementação própria, HTML/CSS/JS; planejamento consultou guias Serra Clara e Romano, sem copiar código de templates restritos.
 
 ## Layout e efeitos
-Header sticky, hero fotográfica panorâmica com gradiente, barra de confiança sobreposta, benefícios, dez cards de serviços, quatro cards de experiências, três passos, sobre, formulário demonstrativo de três etapas, FAQ nativo, CTA final e rodapé. CTA pill com disco de seta, hover, reveal por IntersectionObserver com fallback e reduced-motion. Mobile 20 px lateral, menu recolhível, grids adaptativos. Formulário não envia dados automaticamente; prepara e-mail após validação, WhatsApp pendente.
+Header sticky, hero fotográfica panorâmica com gradiente, barra de confiança sobreposta, benefícios, dez cards de serviços, quatro cards de experiências, três passos, sobre, formulário demonstrativo de três etapas, FAQ nativo, CTA final e rodapé. CTA pill com disco de seta, hover, reveal por IntersectionObserver no desktop, fallback e reduced-motion; desativado até 740 px. Mobile 20 px lateral, menu recolhível, grids adaptativos. Formulário não envia dados automaticamente; prepara e-mail após validação, WhatsApp pendente.
 
 ## Mapa de assets V2
 | Slot | Arquivo | Medida real | Variante |
 |---|---|---|---|
 | Marca | assets/logo.webp | 320×164 | Derivado do logotipo aprovado, WebP |
-| Hero | assets/hero-hd.png | 1672×941 | Hero aprovada, mantida; sem troca de recorte |
+| Hero desktop | assets/hero-desktop-v1.webp | 1672×941 | Mesma fotografia e recorte; 158.476 bytes |
+| Hero mobile | assets/hero-mobile-v1.webp | 960×540 | Mesma fotografia e enquadramento; 63.592 bytes |
 | Favicon | assets/favicon.svg | 64×64 viewBox | SVG |
 | Serviços | SVG inline | 24×24 viewBox | Ícones escaláveis |
 | Brasil | assets/gem-01-brasil-rio.webp | 960×744 | Pão de Açúcar e Enseada de Botafogo; [foto de Robertobra, domínio público](https://commons.wikimedia.org/wiki/File:Botafogo_Rio_de_Janeiro.JPG); recorte e ajuste de cor |
@@ -22,7 +23,10 @@ Header sticky, hero fotográfica panorâmica com gradiente, barra de confiança 
 | Viagens a negócios | assets/gem-04-negocios.webp | 960×744 | Terminal e viajante, imagem ilustrativa, carga sob demanda |
 | CTA final | assets/gem-05-banner-final.webp | 1920×640 | Asa ao amanhecer, fundo exclusivo e recorte responsivo |
 
-Os quatro cards preservam os textos e links originais. O degradê garante contraste na parte inferior dos cards e no centro do banner. As cinco imagens são decorativas e carregadas sob demanda.
+Os quatro cards preservam os textos e links originais. O degradê garante contraste na parte inferior dos cards e no centro do banner. As cinco imagens são decorativas e carregadas sob demanda; os quatro cards usam variantes WebP 400w, 640w e 960w com sizes conforme o grid. O master PNG permanece arquivado, não é baixado na página.
 
 ## Limites
 Análise estática; não representa teste de navegador, confirmação de contato, PageSpeed ou envio real. Noindex, política demonstrativa. Aprovação final pendente.
+
+## Otimização em 21/12/2026
+Preload condicional por viewport, sem baixar as duas versões da hero; redução dos pesos externos de Poppins; cache de assets exclusivo das rotas GEM Voyage; script deferido e versões das folhas/scripts para invalidar cache. Preservado conteúdo, layout e comportamento aprovado. O PNG original (2.240.110 bytes) continua no repositório, mas não é requisitado pelo HTML/CSS. Redução do arquivo hero de 92,93% no desktop e 97,16% no mobile. Esses valores não correspondem a uma pontuação Lighthouse/PSI.

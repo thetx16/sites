@@ -792,11 +792,11 @@
         "faq",
         "responsividade"
       ],
-      "notes": "Prévia demonstrativa com hero HD e imagens ilustrativas nos destinos e CTA final. Contato WhatsApp, fotos reais e validação comercial pendentes.",
+      "notes": "Prévia demonstrativa com hero WebP responsiva e imagens ilustrativas responsivas nos destinos. Contato WhatsApp, fotos reais e validação comercial pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gem-voyage.md",
-        "sourceTree": "276e9f40423674eb4c573f309b192646d1f836bf",
-        "sourceCommit": "481d1e0a015c48d14cda297c31ee3ac0c34fbd34",
+        "sourceTree": "cfff986310e2b3dab59e34e5614a7bd5215295da",
+        "sourceCommit": "4c9d5ca13b10b9f29c2c9f13d4b9c2c22d1e41ce",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
