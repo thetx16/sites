@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "p-c81d6ab4",
+  "status": "publicado",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-21",
+  "atualizadoEm": "2026-12-21",
+  "publicadoEm": "2026-12-21",
+  "referencias": [
+    {
+      "id": "logo-light-trace",
+      "uso": "animacao"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "logo-svg-transparente",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reconstrucao-vetorial-por-anatomia",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "light-trace",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "trajetoria-por-contorno-real",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "intro-sessao-unica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "skip-intro",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-webp-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "preload-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "lazy-loading",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "svg",
+    "webp",
+    "foto",
+    "icones"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-21",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "publicacao"
+    }
+  ]
+}
