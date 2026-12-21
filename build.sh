@@ -191,3 +191,8 @@ mkdir -p portfolio/lp-trasfouse
 cp lp-trasfouse/index.html portfolio/lp-trasfouse/
 for item in assets css js; do cp -R "lp-trasfouse/$item" portfolio/lp-trasfouse/; done
 
+
+# Publish GEM Voyage commercial landing independently; keep institutional unchanged.
+mkdir -p portfolio/landing-page/gem-voyage
+for file in index.html style.css script.js; do cp "landing-page/gem-voyage/$file" "portfolio/landing-page/gem-voyage/$file"; done
+cp -R landing-page/gem-voyage/assets portfolio/landing-page/gem-voyage/
