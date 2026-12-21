@@ -25,3 +25,6 @@ Brasil: imagem original do Rio de Janeiro restaurada por IA para reduzir névoa 
 
 ## V5 — vídeo substituído pelo trecho final
 - Vídeo `286085.mp4` enviado pelo usuário: recorte exato de 10,000 s ao fim do conteúdo visual (10 s), transições originais preservadas. H.264 faststart, sem faixa de áudio: desktop 1280×720 (1.465.965 bytes), mobile 540×540 (506.716 bytes), recorte central da imagem para manter os destinos enquadrados. Posters WebP obtidos do primeiro frame: 78.644/28.084 bytes. Preload condicional e autoplay silencioso em loop mantidos, assim como a entrada desfocada e a abertura Light Trace. Demais seções e site institucional preservados.
+
+## V6 — reprodução antecipada
+- O vídeo já carrega e reproduz enquanto a abertura da marca está visível. A versão é selecionada pelo breakpoint de 800 px e o poster permanece até o evento `playing`. A troca usa apenas uma transição de opacidade de 160 ms, sem filtro CSS sobre o vídeo. Pausa ao sair da área visível ou ocultar a guia, com fallback para redução de movimento, Save-Data, 2G e falha de reprodução.
