@@ -154,6 +154,22 @@
     {
       "id": "save-data-fallback",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "card-foto-full-bleed",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "gradiente-localizado-legibilidade",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "imagem-responsiva-srcset",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "curadoria-imagem-restaurada",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -208,6 +224,14 @@
     {
       "data": "2026-12-21",
       "tipo": "performance"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "layout"
     }
   ]
 }
