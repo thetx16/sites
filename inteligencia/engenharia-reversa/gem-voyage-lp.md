@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `e4addf84033db3a0b497c82200c7d051ba0c6e38`, commit `071c72d45903d6337d40184457d326a5ba91e6cb`).
+- Fonte: `landing-page/gem-voyage/` (árvore `e1448ea1f33c7e2b1a7248d276b8aade6bfb11c5`, commit `9b34e10f7bfb558afd02851c187787fe41e2fa37`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -41,3 +41,6 @@ A hero seleciona a variante responsiva e inicia a reprodução silenciosa durant
 
 ## V7 — mensagens de atendimento
 O simulador gera um link de conversa com orçamento unitário, adultos e total estimado. Um botão secundário leva esses dados para o formulário. A última etapa do formulário apresenta o resumo e abre a conversa com os dados da cotação. O visitante confirma o envio no WhatsApp.
+
+## V8 — compartilhamento social
+Imagem Open Graph e Twitter: logo original vetorial rasterizada em PNG 1000×1000, com fundo branco, proporção preservada, margens e URL absoluta versionada. Arquivo exclusivo da prévia social, sem alterar o vídeo ou a interface.
