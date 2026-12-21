@@ -32,3 +32,6 @@ Brasil: imagem original do Rio de Janeiro restaurada por IA para reduzir névoa 
 ## V7 — atendimento pelo WhatsApp
 - O simulador cria uma mensagem com orçamento por adulto, número de adultos e total estimado. O botão secundário leva os mesmos dados para o formulário.
 - O formulário apresenta o resumo e abre o WhatsApp com a mensagem da cotação preenchida para revisão e envio pelo visitante.
+
+## V8 — imagem de compartilhamento
+- `gem-logo-share-v1.png`: PNG opaco 1000×1000, 61.415 bytes, derivado do SVG `gem-logo-v2.svg`. Marca com proporção original, fundo branco e margem lateral de segurança para a miniatura quadrada. Metadados Open Graph e Twitter apontam para o arquivo versionado; sem impacto no carregamento da hero.
