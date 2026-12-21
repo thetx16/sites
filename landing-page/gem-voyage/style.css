@@ -20,3 +20,25 @@
 @media(max-width:360px){.wrap{width:calc(100% - 32px)}.brand img{width:90px}.nav-cta{font-size:11px;gap:6px}.hero h1{font-size:45px}.eyebrow{font-size:8px}.hero-body{padding-top:235px}.experience-tab strong{font-size:12px}.floating-cta>div span{display:none}.calc-heading>span:first-child{font-size:12px}.calc-meta{display:none}.form-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.calc-card{transform:none!important}}
 @media(max-width:800px){.hero-veil{background:linear-gradient(180deg,#061d3b25 0,#061d3b12 95px,#061d3b8a 190px,#061d3bf2 315px,var(--navy) 390px,var(--navy) 100%)}}
+
+/* SVG dark-surface variant: unchanged geometry, no white tiles. */
+.eyebrow img,.tag img{filter:none}
+.brand-card{background:radial-gradient(ellipse at 85% 10%,#153c62 0%,#0d2b4a 48%,#081c36 100%);color:#f7fbff;border-color:#ffffff25;box-shadow:0 20px 50px #02142c48}
+.brand-card>img{display:block;object-fit:contain}
+.brand-route{color:#5ac8f5}.brand-route .ico{color:#5ac8f5}.brand-route span{border-color:#5ac8f5}
+.brand-card>span{color:#c3d8e9}
+.contact-brand{padding:0;border:0;background:none;border-radius:0;box-shadow:none}.contact-brand img{width:152px;display:block}
+.footer-main>img{padding:0;border:0;border-radius:0;background:none;width:137px;object-fit:contain}
+@media(max-width:800px){.footer-main>img{width:90px;padding:0;background:none;border-radius:0}.brand-card>img{width:min(92%,315px)}}
+/* Exact anatomical light trace from the GEM institutional page, with inverse palette. */
+.gem-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 41%,#123859 0%,#081f3b 50%,#04152a 100%);opacity:1;transition:opacity .4s ease;pointer-events:auto}
+.gem-intro[hidden]{display:none!important}.gem-intro.leaving{opacity:0;pointer-events:none}
+.gem-intro-art{width:min(69vw,560px);max-width:calc(100vw - 44px);transition:transform .4s cubic-bezier(.25,.6,.4,1);will-change:transform}
+.gem-intro.leaving .gem-intro-art{transform:scale(1.055)}
+.gem-intro-art svg{display:block;width:100%;height:auto;aspect-ratio:305/155;overflow:visible}
+.gem-intro-pulses{filter:drop-shadow(0 0 2px #54aaff9e)}
+.gem-intro-skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right));border:1px solid #456783;color:#f7fbff;background:#0a2543bf;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:600;box-shadow:0 5px 18px #020f2a50;min-height:44px;cursor:pointer}
+.gem-intro-skip:hover{background:#133957;border-color:#73d0ff}
+@media(max-width:800px){.gem-intro-art{width:min(82vw,480px)}.gem-intro-skip{right:20px;bottom:max(20px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.gem-intro{display:none!important}}
+
