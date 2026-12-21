@@ -104,10 +104,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "formulario-mailto",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "hover-spotlight",
       "aprovacao": "nao-confirmada"
     },
@@ -177,6 +173,14 @@
     },
     {
       "id": "video-hero-inicio-durante-abertura",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "formulario-whatsapp-mensagem-preenchida",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "simulador-whatsapp-mensagem-preenchida",
       "aprovacao": "nao-confirmada"
     }
   ],
@@ -248,6 +252,10 @@
     {
       "data": "2026-12-21",
       "tipo": "performance"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "estrutura"
     }
   ]
 }
