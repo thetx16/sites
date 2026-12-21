@@ -1,8 +1,8 @@
 # GEM Voyage — V01 demonstrativa
 
 - ID: gem-voyage
-- Árvore: cfff986310e2b3dab59e34e5614a7bd5215295da
-- Commit do código: 4c9d5ca13b10b9f29c2c9f13d4b9c2c22d1e41ce
+- Árvore: 13922201e0d2819f904fd3ef52d10fa64ab7f853
+- Commit do código: 4d43d6cacca492ad19e2cc62362fec6dcecf0120
 - Prévia: /sites-completos/gem-voyage/
 - Implementação própria, HTML/CSS/JS; planejamento consultou guias Serra Clara e Romano, sem copiar código de templates restritos.
 
@@ -12,10 +12,11 @@ Header sticky, hero fotográfica panorâmica com gradiente, barra de confiança 
 ## Mapa de assets V2
 | Slot | Arquivo | Medida real | Variante |
 |---|---|---|---|
-| Marca | assets/logo.webp | 320×164 | Derivado do logotipo aprovado, WebP |
+| Marca | assets/gem-logo-v2.svg | viewBox 8 3 305 155 | 23 paths e transparência; menu, Sobre e rodapé |
+| Símbolo | assets/gem-mark-v2.svg | viewBox 127 10 74 62 | Diamante extraído da reconstrução; favicon e hero |
 | Hero desktop | assets/hero-desktop-v1.webp | 1672×941 | Mesma fotografia e recorte; 158.476 bytes |
 | Hero mobile | assets/hero-mobile-v1.webp | 960×540 | Mesma fotografia e enquadramento; 63.592 bytes |
-| Favicon | assets/favicon.svg | 64×64 viewBox | SVG |
+| Favicon | assets/gem-mark-v2.svg | 74×62 viewBox | Diamante real da marca |
 | Serviços | SVG inline | 24×24 viewBox | Ícones escaláveis |
 | Brasil | assets/gem-01-brasil-rio.webp | 960×744 | Pão de Açúcar e Enseada de Botafogo; [foto de Robertobra, domínio público](https://commons.wikimedia.org/wiki/File:Botafogo_Rio_de_Janeiro.JPG); recorte e ajuste de cor |
 | Internacional | assets/gem-02-internacional.webp | 960×744 | Paris, imagem ilustrativa, carga sob demanda |
@@ -30,3 +31,6 @@ Análise estática; não representa teste de navegador, confirmação de contato
 
 ## Otimização em 21/12/2026
 Preload condicional por viewport, sem baixar as duas versões da hero; redução dos pesos externos de Poppins; cache de assets exclusivo das rotas GEM Voyage; script deferido e versões das folhas/scripts para invalidar cache. Preservado conteúdo, layout e comportamento aprovado. O PNG original (2.240.110 bytes) continua no repositório, mas não é requisitado pelo HTML/CSS. Redução do arquivo hero de 92,93% no desktop e 97,16% no mobile. Esses valores não correspondem a uma pontuação Lighthouse/PSI.
+
+## Revisão de marca e abertura — 21/12/2026
+Reconstrução manual vetorial do raster autorizado, com as cores e composição originais, contornos Bézier limpos e espaços negativos. Fonte original vetorial não disponível: contornos reconstruídos são uma aproximação. Master raster preservado sem uso em runtime. Cartão Sobre ajustado para centralização e fundo transparente; cabeçalho e rodapé usam a mesma marca; favicon e eyebrow usam o diamante. Referência técnica logo-light-trace adaptada por anatomia (23 peças reais, facetas e counters). O mapa temporal e os mecanismos de skip, sessionStorage, reduced-motion, watchdog e replay via ?intro=1 estão documentados em ASSETS.md. Render de SVG em 1200×610 e sintaxe validados; navegação e animação em navegador são validações separadas.
