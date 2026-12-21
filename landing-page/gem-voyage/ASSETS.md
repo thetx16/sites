@@ -21,3 +21,7 @@ Os arquivos binários são os blobs já existentes na GEM Voyage institucional. 
 
 ## V4 — card de experiências
 Brasil: imagem original do Rio de Janeiro restaurada por IA para reduzir névoa e elevar nitidez e saturação natural (ilustração aprimorada, não fotografia documental). Pão de Açúcar no lado direito e enquadramento responsivo. WebP 480/800/1100/1448 px, respectivamente 33.722/86.774/153.380/250.092 bytes; srcset, sizes, lazy. As quatro abas compartilham card full-bleed: foto cobre inclusive a área de descrição/CTA, com degradê de contraste apenas inferior. As fotos das demais experiências permanecem as existentes. CSS de grid minmax e min-width para evitar transbordamento. Institucional e vídeo preservados.
+
+
+## V5 — vídeo substituído pelo trecho final
+- Vídeo `286085.mp4` enviado pelo usuário: recorte exato de 10,000 s ao fim do conteúdo visual (10 s), transições originais preservadas. H.264 faststart, sem faixa de áudio: desktop 1280×720 (1.465.965 bytes), mobile 540×540 (506.716 bytes), recorte central da imagem para manter os destinos enquadrados. Posters WebP obtidos do primeiro frame: 78.644/28.084 bytes. Preload condicional e autoplay silencioso em loop mantidos, assim como a entrada desfocada e a abertura Light Trace. Demais seções e site institucional preservados.
