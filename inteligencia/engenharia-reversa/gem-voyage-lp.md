@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `349ae61d6c95348cc98259405b9b8f21c2f3ca28`, commit `7c78e7af51e083992f2681b3c5a2b0899f67b1c6`).
+- Fonte: `landing-page/gem-voyage/` (árvore `5ca6de0135f4240c678933f47d3c9a30f93cd5a5`, commit `5481b3cb3dfe1377f3f0547d5191eb5b7476459f`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -30,3 +30,5 @@ Os 23 paths e viewBox da logo aprovada permanecem idênticos. Variantes claras c
 
 ## V3 — vídeo na hero
 MP4 H.264 desktop 1280×720 (~1,09 MB) e mobile 540×540 (~327 kB), 10 segundos, áudio removido. Poster WebP do frame inicial, preload adaptativo e fallback. Revelação desfocada de 1,05 s com leve escala, após a abertura de marca. Autoplay silencioso/inline/loop apenas na hero visível; pausa fora da viewport, guia oculta, fallback para reduced motion/Save-Data/2G. Arquivos institucionais não alterados.
+## V4 — card de experiências full-bleed
+A foto cobre todo o artigo das quatro abas, inclusive o fundo da descrição/CTA, preserva o recorte e contorno arredondado. Degradê localizado no terço inferior; texto iluminado, CTA original. Brasil com imagem ilustrativa restaurada por IA, geografia inspirada na foto original, Pão de Açúcar em foco e cores naturais vivas. Quatro WebP com srcset/lazy (480/800/1100/1448 px). O restante das imagens, hero em vídeo, formulário e institucional não foram alterados.
