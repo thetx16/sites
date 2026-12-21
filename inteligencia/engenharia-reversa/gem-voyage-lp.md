@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `8d420452e2b66f5b5856a5c431138088d99a93cc`, commit `9680f3535eeaa56eaf6d27afaddbfcab515f05e9`).
+- Fonte: `landing-page/gem-voyage/` (árvore `e4addf84033db3a0b497c82200c7d051ba0c6e38`, commit `071c72d45903d6337d40184457d326a5ba91e6cb`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -15,7 +15,7 @@
 | Comparador | Tabs de perfis e destinos | Troca acessível e imagem responsiva sob demanda |
 | Provas / bento | Benefícios verificáveis, processo de atendimento | Grid adaptativo; sem depoimentos ou estatísticas fictícias |
 | Sobre e FAQ | Identidade, objeções e orientação da jornada | FAQ nativo, reveal leve |
-| Captação | Formulário qualificado em três passos | Validação, dados locais, resumo e e-mail |
+| Captação | Formulário qualificado em três passos | Validação, resumo e mensagem para WhatsApp |
 
 ## Ativos e performance
 
@@ -23,7 +23,7 @@
 
 ## Conversão e limitações
 
-Filtros: serviço, região/destino, cidade de partida, período, número de adultos/crianças, orçamento, nome, telefone e aceite. O planejador expressa disponibilidade de orçamento, não preço de pacote. O formulário não coleta dados em servidor, prepara e-mail e permite copiar resumo. Antes de campanha real: validar política, contato e webhook/CRM, monitorar métricas e medir conversão. Não indexar a prévia. Não há comprovação de ganho de conversão sem medição.
+Filtros: serviço, região/destino, cidade de partida, período, número de adultos/crianças, orçamento, nome, telefone e aceite. O planejador expressa disponibilidade de orçamento, não preço de pacote. O formulário prepara no navegador um resumo para revisão, cópia ou envio pelo WhatsApp. Antes de campanha real: validar política, contato e webhook/CRM, monitorar métricas e medir conversão. Não indexar a prévia. Não há comprovação de ganho de conversão sem medição.
 
 ## V2 — identidade em superfícies escuras
 Os 23 paths e viewBox da logo aprovada permanecem idênticos. Variantes claras com branco, azul-céu e laranja original nas áreas escuras, sem retângulos brancos de apoio; menu claro mantém marca original. Light Trace copia o mapa anatômico efetivo do site institucional: arcos, diamante, avião/rastros, letras e Turismo, traçado e cauda reais por path, duração aproximada de 2,7 s incluindo saída, skip/Escape/reduced-motion/watchdog e armazenamento de sessão específico da LP. Replay `?intro=1`. Sem alterar a versão institucional.
@@ -38,3 +38,6 @@ Novo vídeo fornecido pelo usuário, de 10 s ao final, mantendo cortes/transiç�
 
 ## V6 — entrada imediata do vídeo
 A hero seleciona a variante responsiva e inicia a reprodução silenciosa durante a abertura do logo, sem esperar o término da animação. O primeiro frame em reprodução substitui o poster com uma transição de opacidade de 160 ms. O vídeo pausa quando a mídia sai da tela ou a aba fica oculta, e mantém o poster em caso de falha, economia de dados ou movimento reduzido.
+
+## V7 — mensagens de atendimento
+O simulador gera um link de conversa com orçamento unitário, adultos e total estimado. Um botão secundário leva esses dados para o formulário. A última etapa do formulário apresenta o resumo e abre a conversa com os dados da cotação. O visitante confirma o envio no WhatsApp.
