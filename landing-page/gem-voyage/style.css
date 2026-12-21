@@ -65,3 +65,5 @@
 .experience-foot{position:relative;background:transparent;padding:0 27px 25px}
 .experience-foot p{color:#edf4fc;text-shadow:0 1px 8px rgba(0,13,29,.85)}
 @media(max-width:800px){.experience-module{grid-template-columns:minmax(0,1fr)}.experience-image{min-height:245px}.experience-image>div{padding:19px 19px 9px}.experience-foot{padding:0 19px 19px;gap:13px}.experience-image::after{background:linear-gradient(0deg,rgba(4,17,35,.98) 0%,rgba(4,23,47,.88) 24%,rgba(4,23,47,.56) 43%,rgba(4,23,47,.11) 64%,transparent 81%)}}
+
+.planner-form-link{margin-top:10px}

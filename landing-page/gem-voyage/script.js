@@ -79,7 +79,26 @@
   $$('a[data-service], a[data-region], a[data-profile]').forEach(a=>a.addEventListener('click',()=>prefill(a)));
   function currency(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number(v))}
   const slider=$('#budget-slider'),people=$('#planner-people'),budgetValue=$('#budget-value'),totalValue=$('#total-value');
-  function calc(){budgetValue.textContent=currency(slider.value);totalValue.textContent=currency(Number(slider.value)*Number(people.value));slider.setAttribute('aria-valuetext',currency(slider.value)+' por pessoa')}
+  const plannerWhatsapp=$('#planner-whatsapp'),quoteWhatsapp=$('#send-whatsapp');
+  const whatsappContact=quoteWhatsapp.href;
+  function whatsappLink(message){
+    return whatsappContact+'?text='+encodeURIComponent(message);
+  }
+  function calc(){
+    const budget=Number(slider.value),adults=Number(people.value);
+    const perPerson=currency(budget),groupTotal=currency(budget*adults);
+    budgetValue.textContent=perPerson;
+    totalValue.textContent=groupTotal;
+    slider.setAttribute('aria-valuetext',perPerson+' por pessoa');
+    const message=[
+      'Olá, GEM Voyage! Fiz uma simulação no site e gostaria de receber opções de viagem dentro deste orçamento.',
+      '',
+      'Orçamento por adulto: '+perPerson,
+      'Número de adultos: '+adults,
+      'Orçamento total do grupo: '+groupTotal
+    ].join('\n');
+    plannerWhatsapp.href=whatsappLink(message);
+  }
   slider.addEventListener('input',calc);people.addEventListener('change',calc);calc();
   function bucket(n){return n<=1500?'Até R$ 1.500':n<=3000?'R$ 1.501 a R$ 3.000':n<=5000?'R$ 3.001 a R$ 5.000':n<=10000?'R$ 5.001 a R$ 10.000':'Acima de R$ 10.000'}
   $('#use-planner').addEventListener('click',()=>{plannerBudget=Number(slider.value);f('adults').value=people.value;f('budget').value=bucket(plannerBudget);planNote.textContent='Orçamento do planejador: '+currency(plannerBudget)+' por adulto.';planNote.hidden=false;show(0)});
@@ -96,8 +115,10 @@
   }
   form.addEventListener('submit',e=>{e.preventDefault();if(!result.hidden||next.disabled)return;if(!validateCurrent())return;if(step<2){show(step+1,true);return}
     const val=n=>f(n).value.trim(),departure=val('departure')==='Outra cidade'?val('otherCity'):val('departure');
-    const lines=['Solicitação de cotação — GEM Voyage Turismo','Nome: '+val('name'),'WhatsApp: '+val('phone'),val('email')?'E-mail: '+val('email'):'','Serviço: '+val('service'),'Tipo de destino: '+val('region'),profile?'Experiência: '+profile:'',val('destination')?'Destino / detalhes: '+val('destination'):'','Cidade de saída: '+departure,'Período: '+val('period'),val('dates')?'Datas: '+val('dates'):'','Adultos: '+val('adults'),'Crianças: '+(val('children')||'0'),Number(val('children'))>0&&val('ages')?'Idades: '+val('ages'):'','Orçamento por pessoa: '+val('budget'),plannerBudget!==null?'Referência do planejador: '+currency(plannerBudget)+' por adulto':'','Autorização de contato: sim'];
-    summary=lines.filter(Boolean).join('\n');$('#summary-box').textContent=summary;$('#send-email').href='mailto:gemvoyageturismo@gmail.com?subject='+encodeURIComponent('Solicitação de cotação — GEM Voyage')+'&body='+encodeURIComponent(summary);
+    const lines=['Olá, GEM Voyage! Gostaria de receber uma cotação para a minha viagem.','Nome: '+val('name'),'WhatsApp: '+val('phone'),val('email')?'E-mail: '+val('email'):'','Serviço: '+val('service'),'Tipo de destino: '+val('region'),profile?'Experiência: '+profile:'',val('destination')?'Destino / detalhes: '+val('destination'):'','Cidade de saída: '+departure,'Período: '+val('period'),val('dates')?'Datas: '+val('dates'):'','Adultos: '+val('adults'),'Crianças: '+(val('children')||'0'),Number(val('children'))>0&&val('ages')?'Idades: '+val('ages'):'','Orçamento por pessoa: '+val('budget'),plannerBudget!==null?'Referência do planejador: '+currency(plannerBudget)+' por adulto':'','Autorização de contato: sim'];
+    summary=lines.filter(Boolean).join('\n');
+    $('#summary-box').textContent=summary;
+    quoteWhatsapp.href=whatsappLink(summary);
     fields.forEach(x=>{x.hidden=true;x.disabled=true});actions.hidden=true;result.hidden=false;$('#step-label').textContent='SOLICITAÇÃO PREPARADA';$('#step-percent').textContent='100%';progress.style.width='100%';const h=$('h3',result);h.tabIndex=-1;h.focus({preventScroll:true});if(form.getBoundingClientRect().top<85)form.scrollIntoView({block:'start',behavior:reduced.matches?'auto':'smooth'});
   });
   $('#copy-summary').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(summary);ok=true}catch(_){const text=document.createElement('textarea');text.value=summary;text.style.position='fixed';text.style.opacity='0';document.body.append(text);text.select();try{ok=document.execCommand('copy')}catch{}text.remove()}$('#copy-feedback').textContent=ok?'Resumo copiado.':'Selecione o resumo e copie o texto manualmente.'});

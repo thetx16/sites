@@ -28,3 +28,7 @@ Brasil: imagem original do Rio de Janeiro restaurada por IA para reduzir névoa 
 
 ## V6 — reprodução antecipada
 - O vídeo já carrega e reproduz enquanto a abertura da marca está visível. A versão é selecionada pelo breakpoint de 800 px e o poster permanece até o evento `playing`. A troca usa apenas uma transição de opacidade de 160 ms, sem filtro CSS sobre o vídeo. Pausa ao sair da área visível ou ocultar a guia, com fallback para redução de movimento, Save-Data, 2G e falha de reprodução.
+
+## V7 — atendimento pelo WhatsApp
+- O simulador cria uma mensagem com orçamento por adulto, número de adultos e total estimado. O botão secundário leva os mesmos dados para o formulário.
+- O formulário apresenta o resumo e abre o WhatsApp com a mensagem da cotação preenchida para revisão e envio pelo visitante.
