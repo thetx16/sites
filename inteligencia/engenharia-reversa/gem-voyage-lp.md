@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `091c74ea128578b0543d6f435169b784cbdd2133`, commit `135f55bcce119b2ac1bd6fc99bb71138a9d2f754`).
+- Fonte: `landing-page/gem-voyage/` (árvore `8d420452e2b66f5b5856a5c431138088d99a93cc`, commit `9680f3535eeaa56eaf6d27afaddbfcab515f05e9`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -35,3 +35,6 @@ A foto cobre todo o artigo das quatro abas, inclusive o fundo da descrição/CTA
 
 ## V5 — recorte temporal de vídeo
 Novo vídeo fornecido pelo usuário, de 10 s ao final, mantendo cortes/transições originais. Descarte integral da faixa de áudio; versões H.264 faststart desktop (1280×720, 1,47 MB) e mobile (540×540, 507 kB) com recorte central. Posters do primeiro frame, URLs versionadas e demais mecanismos de performance e animação da V3 preservados. Sem alteração do institucional.
+
+## V6 — entrada imediata do vídeo
+A hero seleciona a variante responsiva e inicia a reprodução silenciosa durante a abertura do logo, sem esperar o término da animação. O primeiro frame em reprodução substitui o poster com uma transição de opacidade de 160 ms. O vídeo pausa quando a mídia sai da tela ou a aba fica oculta, e mantém o poster em caso de falha, economia de dados ou movimento reduzido.

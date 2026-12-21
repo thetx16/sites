@@ -822,8 +822,8 @@
       "notes": "Landing comercial adaptada da Stel Energia, com hero em vídeo responsivo silencioso, planejador de orçamento e formulário em três etapas. Prévia: prepara e-mail, sem integração de recebimento automático.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gem-voyage-lp.md",
-        "sourceTree": "091c74ea128578b0543d6f435169b784cbdd2133",
-        "sourceCommit": "135f55bcce119b2ac1bd6fc99bb71138a9d2f754",
+        "sourceTree": "8d420452e2b66f5b5856a5c431138088d99a93cc",
+        "sourceCommit": "9680f3535eeaa56eaf6d27afaddbfcab515f05e9",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
