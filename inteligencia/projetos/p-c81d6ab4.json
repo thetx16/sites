@@ -16,6 +16,14 @@
     {
       "id": "logo-light-trace",
       "uso": "animacao"
+    },
+    {
+      "id": "stel-energia",
+      "uso": "layout"
+    },
+    {
+      "id": "stel-energia",
+      "uso": "hero"
     }
   ],
   "padroes": [
@@ -62,6 +70,58 @@
     {
       "id": "lazy-loading",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "menu-glass-flutuante",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faixas-cruzadas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "simulador-orcamento",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tabs-destinos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "formulario-multietapas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "qualificacao-lead",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-pill",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seta-svg-canonica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "formulario-mailto",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hover-spotlight",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tilt-css",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "bento-grid",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-nativo",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -83,6 +143,14 @@
     {
       "data": "2026-12-21",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "estrutura"
     },
     {
       "data": "2026-12-21",
