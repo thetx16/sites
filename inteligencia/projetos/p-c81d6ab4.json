@@ -170,6 +170,10 @@
     {
       "id": "curadoria-imagem-restaurada",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "recorte-temporal-video-hero",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -232,6 +236,10 @@
     {
       "data": "2026-12-21",
       "tipo": "layout"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "assets"
     }
   ]
 }
