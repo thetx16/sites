@@ -130,6 +130,30 @@
     {
       "id": "intro-sessao-independente",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-video-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-video-sem-audio",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "poster-webp",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "revelacao-desfocada",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "video-pausa-fora-viewport",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "save-data-fallback",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -137,7 +161,8 @@
     "svg",
     "webp",
     "foto",
-    "icones"
+    "icones",
+    "video"
   ],
   "revisoes": [
     {
@@ -171,6 +196,18 @@
     {
       "data": "2026-12-21",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-21",
+      "tipo": "performance"
     }
   ]
 }
