@@ -35,3 +35,6 @@ Brasil: imagem original do Rio de Janeiro restaurada por IA para reduzir névoa 
 
 ## V8 — imagem de compartilhamento
 - `gem-logo-share-v1.png`: PNG opaco 1000×1000, 61.415 bytes, derivado do SVG `gem-logo-v2.svg`. Marca com proporção original, fundo branco e margem lateral de segurança para a miniatura quadrada. Metadados Open Graph e Twitter apontam para o arquivo versionado; sem impacto no carregamento da hero.
+
+## V9 — abertura cinematográfica pela geometria do diamante
+- Light Trace acelerado para 1,46 s; câmera SVG de 720 ms amplia a silhueta externa real de `#diamond`, extraída do primeiro contorno fechado. Máscara luminância abre o fundo azul sobre a LP ao vivo e acompanha o zoom. Pivô interno (164,1; 37) em unidades do vetor; escala final calculada pelo raio inscrito conservador de 18 unidades e pela diagonal da viewport. As peças da marca permanecem intactas durante o traçado. Entrada ~2,18 s, sem novas bibliotecas, skip, Escape, movimento reduzido e watchdog de 3 s.
