@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `e1448ea1f33c7e2b1a7248d276b8aade6bfb11c5`, commit `9b34e10f7bfb558afd02851c187787fe41e2fa37`).
+- Fonte: `landing-page/gem-voyage/` (árvore `13c4f8e488d37a60c83d5ba5a6f0f1d42bf07000`, commit `732af491f1c06c6b1cbb5f6b53deccf7865cd643`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -44,3 +44,6 @@ O simulador gera um link de conversa com orçamento unitário, adultos e total e
 
 ## V8 — compartilhamento social
 Imagem Open Graph e Twitter: logo original vetorial rasterizada em PNG 1000×1000, com fundo branco, proporção preservada, margens e URL absoluta versionada. Arquivo exclusivo da prévia social, sem alterar o vídeo ou a interface.
+
+## V9 — zoom cinematográfico do diamante
+Light Trace preserva a animação por comprimento e anatomia, acelerada para 1,46 s. O primeiro contorno fechado do path `#diamond` define uma abertura real no fundo por máscara SVG luminância. A câmera de 720 ms usa pivô interno (164,1; 37), amplia o contorno e converge ao centro da viewport, com escala final pela diagonal e raio seguro de 18 unidades. O restante da marca dissolve durante o zoom; o site real é visível através da máscara, incluindo o vídeo iniciado em paralelo. Duração de 2,18 s + frame inicial; watchdog de 3 s, skip, Escape, reduced motion, replay e resize preservados. Geometria e fluxos testados em simulação; teste visual em navegador depende de disponibilidade.

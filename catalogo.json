@@ -822,8 +822,8 @@
       "notes": "Landing comercial adaptada da Stel Energia, com hero em vídeo responsivo silencioso, planejador de orçamento e formulário em três etapas. Simulador e formulário montam mensagens para envio pelo WhatsApp.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gem-voyage-lp.md",
-        "sourceTree": "e1448ea1f33c7e2b1a7248d276b8aade6bfb11c5",
-        "sourceCommit": "9b34e10f7bfb558afd02851c187787fe41e2fa37",
+        "sourceTree": "13c4f8e488d37a60c83d5ba5a6f0f1d42bf07000",
+        "sourceCommit": "732af491f1c06c6b1cbb5f6b53deccf7865cd643",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
