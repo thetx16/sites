@@ -819,11 +819,11 @@
         "formulario",
         "stel-energia"
       ],
-      "notes": "Landing comercial adaptada da Stel Energia, com planejador de orçamento e formulário em três etapas. Prévia: prepara e-mail, sem integração de recebimento automático.",
+      "notes": "Landing comercial adaptada da Stel Energia, com hero em vídeo responsivo silencioso, planejador de orçamento e formulário em três etapas. Prévia: prepara e-mail, sem integração de recebimento automático.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/gem-voyage-lp.md",
-        "sourceTree": "5d52c338a78597f6fc2e5862a95eedce545e9bf5",
-        "sourceCommit": "dc4e85f69d2ab8fb10212c9286055eb7c17f8ad4",
+        "sourceTree": "349ae61d6c95348cc98259405b9b8f21c2f3ca28",
+        "sourceCommit": "7c78e7af51e083992f2681b3c5a2b0899f67b1c6",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
