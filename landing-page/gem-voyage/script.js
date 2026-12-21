@@ -11,6 +11,41 @@
   const hero=$('.hero'),contact=$('#cotacao'),dock=$('#floating-cta');let scrollQueued=false;
   function updateScroll(){scrollQueued=false;mast.classList.toggle('scrolled',scrollY>25);const h=hero.getBoundingClientRect(),c=contact.getBoundingClientRect();dock.hidden=!(h.bottom<100&&c.top>innerHeight*.75)}
   addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateScroll)}},{passive:true});addEventListener('resize',updateScroll,{passive:true});updateScroll();
+
+  // Hero video: poster is a matching frame, never preload both variants, silent by design.
+  const bgVideo=$('.hero-video'),opening=$('#gem-intro');
+  if(bgVideo){
+    const mobile=matchMedia('(max-width:800px)'),connection=navigator.connection;
+    let inView=false,assigned=false,trying=false,failed=false;
+    const canPlay=()=>!reduced.matches&&!connection?.saveData&&!/^(slow-)?2g$/.test(connection?.effectiveType||'');
+    const openDone=()=>!opening||opening.hidden;
+    function syncVideo(){
+      if(!canPlay()||!inView||document.hidden||!openDone()||failed){
+        if(!bgVideo.paused)bgVideo.pause();
+        if(!canPlay())hero.classList.remove('is-video-ready');
+        return;
+      }
+      if(!assigned){
+        assigned=true;bgVideo.muted=true;bgVideo.defaultMuted=true;
+        bgVideo.src=mobile.matches?bgVideo.dataset.mobile:bgVideo.dataset.desktop;
+      }
+      if(trying||!bgVideo.paused)return;
+      trying=true;const play=bgVideo.play();
+      if(play&&typeof play.then==='function')play.then(()=>{trying=false}).catch(()=>{trying=false;hero.classList.remove('is-video-ready')});
+      else trying=false;
+    }
+    bgVideo.addEventListener('playing',()=>{if(canPlay()&&inView&&openDone()&&!document.hidden)hero.classList.add('is-video-ready')});
+    bgVideo.addEventListener('error',()=>{failed=true;trying=false;hero.classList.remove('is-video-ready')});
+    if('IntersectionObserver'in window){
+      const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;syncVideo()},{threshold:.05});
+      observer.observe(hero);
+    }else{inView=true;syncVideo()}
+    if(opening&&'MutationObserver'in window){const changes=new MutationObserver(()=>{if(openDone()){syncVideo();changes.disconnect()}});changes.observe(opening,{attributes:true,attributeFilter:['hidden']})}
+    else if(!openDone()){addEventListener('load',()=>setTimeout(syncVideo,3400),{once:true})}
+    document.addEventListener('visibilitychange',syncVideo);
+    reduced.addEventListener?.('change',syncVideo);connection?.addEventListener?.('change',syncVideo);
+  }
+
   const form=$('#quote-form'),fields=$$('fieldset[data-step]',form),next=$('.next',form),back=$('.back',form),actions=$('.form-actions',form),result=$('#result'),progress=$('.progress-track i'),profileNote=$('#profile-note'),planNote=$('#planner-note'),other=$('#other-city-field'),ages=$('#ages-field');
   let step=0,profile='',plannerBudget=null,summary='';
   const f=n=>form.elements.namedItem(n);

@@ -14,3 +14,7 @@ Os arquivos binários são os blobs já existentes na GEM Voyage institucional. 
 ## V2 — contraste e animação
 - `gem-logo-dark-v2.svg` e `gem-mark-dark-v2.svg`: paths, viewBox, proporções e fill-rules originais preservados; azul escuro #072878 → #f7fbff e azul #0879bf → #5ac8f5, mantendo o laranja #f87908. Fundo transparente. Logo original no menu claro; variantes claras nas áreas escuras, rodapé, seção Sobre, captação e ícones.
 - Abertura Light Trace reaproveita exatamente o mapa de peças/tempos do site institucional (diamante, arcos, avião e rastros, letras GEM Voyage e Turismo). Contorno percorrido por comprimento real e cauda/cabeça luminosa; preenchimento final com a versão clara. Fundo azul-marinho, encerramento suave com skip, Escape, watchdog, reduced motion e sessão independente. Replay explícito: ?intro=1.
+
+## V3 — vídeo da hero
+- Origem: vídeo de 10 s enviado pelo usuário, 1280×720. Arquivos mp4 H.264 faststart sem nenhuma faixa de áudio: desktop 1280×720 (1.089.597 bytes), mobile recorte 540×540 com foco no litoral à direita (327.462 bytes). Posters WebP do primeiro frame (~51 kB e 20 kB), com preload condicional. A mídia anterior fica preservada no repositório.
+- Reprodução muted loop playsinline após abertura Light Trace, somente quando hero está visível. CSS revela o vídeo em 1,05s, de blur/leve escala à nitidez, sem alterar textos. Pausa fora da viewport, documento oculto e reduced-motion. Sem download se Save-Data ou conexão 2G; poster estático mantém a composição. Sem alteração do site institucional.
