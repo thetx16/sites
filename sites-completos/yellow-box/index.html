@@ -10,7 +10,7 @@
       content="Cardápio Yellow Box Pizza Delivery. Combos da semana, sabores novos da Linha Barbecue, bordas recheadas, pizzas tradicionais, doces e bebidas."
     />
     <link rel="icon" href="logo-restaurada.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/cardapio.css?v=31" />
+    <link rel="stylesheet" href="assets/cardapio.css?v=32" />
     <script defer src="assets/visualizador.js?v=26"></script>
   </head>
   <body>
@@ -53,7 +53,7 @@
         </button>
       </div>
     </nav>
-    <p class="note">Prévia para aprovação • sabores e preços avulsos pendentes de confirmação</p>
+    <p class="note">Prévia para aprovação • A4 vertical • 8 páginas</p>
     <main>
       <div class="canvas">
         <div id="book" data-binding="duplex">
@@ -82,7 +82,7 @@
             <div class="summary">
               <h2>Índice</h2>
               <a href="#combos">
-                <span>Combos da semana</span>
+                <span>Combos e avulsas</span>
                 <i></i>
                 <b>02</b>
               </a>
@@ -159,6 +159,7 @@
                     <strong><span>Por:</span> R$ 174,90</strong>
                   </article>
                 </div>
+                <aside class="extra-callout">Também trabalhamos com adicionais de ingredientes.</aside>
               </div>
               <div class="rail">
                 <article>
@@ -171,7 +172,17 @@
                   <b>Família + Pequena + Refrigerante</b>
                   <strong><span>Por:</span> R$ 139,90</strong>
                 </article>
-                <aside class="extra-callout">Também trabalhamos com adicionais de ingredientes.</aside>
+                <div class="single-prices">
+                  <h3>Pizzas avulsas</h3>
+                  <p class="starting">A partir de</p>
+                  <dl>
+                    <div><dt>Pequena<small>1 sabor · 8 fatias</small></dt><dd>R$ 43,00</dd></div>
+                    <div><dt>Grande<small>Até 2 sabores · 12 fatias</small></dt><dd>R$ 68,00</dd></div>
+                    <div><dt>Família<small>Até 4 sabores · 16 fatias</small></dt><dd>R$ 92,00</dd></div>
+                    <div><dt>Gigante<small>Até 4 sabores · 24 fatias</small></dt><dd>R$ 165,00</dd></div>
+                  </dl>
+                  <p>Em pizzas com mais de um sabor, vale o preço do sabor mais caro.</p>
+                </div>
               </div>
             </div>
             <footer>
@@ -338,11 +349,11 @@
                     </li>
                     <li>
                       <span aria-hidden="true">12</span>
-                      <div class="flavor-detail"><b>Costela Acebolada</b><p>Molho artesanal, costela desfiada, cebola, mussarela e orégano.</p></div>
+                      <div class="flavor-detail"><b>Costela Acebolada <em class="surcharge">+ R$ 8,00</em></b><p>Molho artesanal, costela desfiada, cebola, mussarela e orégano.</p></div>
                     </li>
                     <li>
                       <span aria-hidden="true">13</span>
-                      <div class="flavor-detail"><b>Costela Cremosa</b><p>Molho artesanal, costela desfiada, tomate, cebola, catupiry, cheddar, mussarela e orégano.</p></div>
+                      <div class="flavor-detail"><b>Costela Cremosa <em class="surcharge">+ R$ 8,00</em></b><p>Molho artesanal, costela desfiada, tomate, cebola, catupiry, cheddar, mussarela e orégano.</p></div>
                     </li>
                     <li>
                       <span aria-hidden="true">14</span>
@@ -415,7 +426,7 @@
                     </li>
                     <li>
                       <span aria-hidden="true">22</span>
-                      <div class="flavor-detail"><b>Doritos</b><p>Molho artesanal, mussarela, bacon, alho frito, cheddar e Doritos.</p></div>
+                      <div class="flavor-detail"><b>Doritos <em class="surcharge">+ R$ 6,00</em></b><p>Molho artesanal, mussarela, bacon, alho frito, cheddar e Doritos.</p></div>
                     </li>
                     <li>
                       <span aria-hidden="true">23</span>
@@ -577,7 +588,7 @@
                     </li>
                   <li>
                       <span aria-hidden="true">50</span>
-                      <div class="flavor-detail"><b>Strogonoff</b><p>Ingredientes a confirmar.</p></div>
+                      <div class="flavor-detail"><b>Strogonoff</b><p>Consulte os ingredientes com a equipe.</p></div>
                     </li>
                   <li>
                       <span aria-hidden="true">51</span>

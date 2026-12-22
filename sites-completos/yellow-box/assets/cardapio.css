@@ -633,7 +633,7 @@ header strong {
 }
 .combos .rail article {
   display: grid;
-  gap: 3.2mm;
+  gap: 2mm;
 }
 .combos .rail article:first-child small {
   font: 400 28pt/1.1 var(--script);
@@ -643,8 +643,8 @@ header strong {
 }
 .combos .rail article + article {
   border-top: 0.4mm solid #231f2090;
-  padding-top: 7mm;
-  margin-top: 7mm;
+  padding-top: 4mm;
+  margin-top: 4mm;
 }
 .combos .rail small {
   font-size: 13pt;
@@ -700,13 +700,51 @@ header strong {
 .sizes span {
   font-size: 11.5pt;
 }
+.combos .menu { bottom: 50mm; }
+.combos .primary {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  row-gap: 4mm;
+}
 .extra-callout {
-  padding-top: 7mm;
-  margin-top: 9mm;
-  border-top: 0.4mm solid #231f2090;
-  font: italic 800 12pt/1.3 var(--texto);
+  color: var(--ouro);
+  font: italic 800 11pt/1.25 var(--texto);
+  text-align: center;
   text-wrap: balance;
 }
+.single-prices {
+  margin-top: 5mm;
+  padding-top: 4mm;
+  border-top: 0.45mm solid var(--ink);
+}
+.single-prices h3 {
+  font-size: 21pt;
+  margin-bottom: 1.5mm;
+}
+.single-prices dl { margin: 1mm 0 2mm; }
+.single-prices dl div {
+  position: relative;
+  padding: 1.8mm 0;
+  border-bottom: 0.25mm solid #231f204d;
+}
+.single-prices dt { font: 800 11pt/1.14 var(--texto); }
+.combos .single-prices dt small {
+  margin-top: 0.5mm;
+  font: 600 9pt/1.16 var(--texto);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.single-prices dd {
+  position: absolute;
+  top: 1.8mm;
+  right: 0;
+  margin: 0;
+  font: italic 800 11pt/1.14 var(--texto);
+}
+.single-prices p { font: 600 9.4pt/1.22 var(--texto); }
+.single-prices .starting { text-align: center; }
+.surcharge { white-space: nowrap; font-size: 9pt; margin-left: 1mm; }
+.primary .surcharge { color: var(--ouro); }
 .numbered {
   padding: 4mm 6mm;
 }
@@ -819,13 +857,6 @@ header h2 {
 }
 .cover h1 b {
   font-size: 93pt;
-}
-.combos .rail article {
-  gap: 4.5mm;
-}
-.combos .rail article + article {
-  padding-top: 9mm;
-  margin-top: 9mm;
 }
 .combos .rail b {
   text-wrap: balance;
