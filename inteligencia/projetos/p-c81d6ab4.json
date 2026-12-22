@@ -222,6 +222,42 @@
     {
       "id": "menu-glass-ruido-svg",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "prefetch-imagens-abas-proximidade",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "decode-imagens-antes-de-selecao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "srcset-sizes-por-layout",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "fontes-css-assincronas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "prioridade-poster-video",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cache-assets-versionados",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "holofote-cta-por-ponteiro",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "holofote-menu-e-hero",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "leituras-layout-agrupadas",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -312,6 +348,14 @@
     {
       "data": "2026-12-22",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "performance"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "refinamento-visual"
     }
   ]
 }
