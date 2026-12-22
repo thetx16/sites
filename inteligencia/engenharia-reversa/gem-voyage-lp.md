@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `13c4f8e488d37a60c83d5ba5a6f0f1d42bf07000`, commit `732af491f1c06c6b1cbb5f6b53deccf7865cd643`).
+- Fonte: `landing-page/gem-voyage/` (árvore `3e1513fa6e202189d49f65c9419bd707984032f1`, commit `dc11518deaf7be39de3ddae63d866b67b0165f37`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -47,3 +47,6 @@ Imagem Open Graph e Twitter: logo original vetorial rasterizada em PNG 1000×100
 
 ## V9 — zoom cinematográfico do diamante
 Light Trace preserva a animação por comprimento e anatomia, acelerada para 1,46 s. O primeiro contorno fechado do path `#diamond` define uma abertura real no fundo por máscara SVG luminância. A câmera de 720 ms usa pivô interno (164,1; 37), amplia o contorno e converge ao centro da viewport, com escala final pela diagonal e raio seguro de 18 unidades. O restante da marca dissolve durante o zoom; o site real é visível através da máscara, incluindo o vídeo iniciado em paralelo. Duração de 2,18 s + frame inicial; watchdog de 3 s, skip, Escape, reduced motion, replay e resize preservados. Geometria e fluxos testados em simulação; teste visual em navegador depende de disponibilidade.
+
+## V10 — setas TFBuilder
+SVG canônico de `biblioteca/biblioteca.js`, seção 5.2 da skill. Geometria e proporção preservadas: CTAs de rolagem apontam para baixo; abas e avanço de formulário à direita; voltar à esquerda, topo para cima, WhatsApp externo na diagonal superior direita. Hover preserva a orientação. Selects utilizam a mesma geometria no fundo e preservam seletor nativo em cores forçadas; privacidade utiliza o SVG com indicação de expansão. Os sinais de mais do FAQ permanecem como controles de expansão, sem função direcional. HTML/CSS exclusivos da LP, CSS `v=8`, sem alteração de conteúdo, scripts ou integrações. Conferência estática dos caminhos vetoriais e destinos.
