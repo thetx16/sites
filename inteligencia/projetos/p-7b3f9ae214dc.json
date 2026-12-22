@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "p-7b3f9ae214dc",
+  "status": "concluido",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "concluidoEm": "2026-12-22",
+  "atualizadoEm": "2026-12-22",
+  "referencias": [
+    {
+      "id": "triwailer",
+      "uso": "hero"
+    },
+    {
+      "id": "triwailer",
+      "uso": "formulario"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "parallax-suave",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "menu-flutuante-glass",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-interativo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-fotografico-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "formulario-multietapas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-por-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "assets-webp-otimizados",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "foto",
+    "webp",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-22",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "performance"
+    }
+  ]
+}
