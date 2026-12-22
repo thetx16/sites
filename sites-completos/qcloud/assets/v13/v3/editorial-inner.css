@@ -7,6 +7,13 @@ body.qc-internal .nav-menu a:hover{background:#1d4552;color:#a3f5ff}
 body.qc-internal .mobile-nav{pointer-events:auto;width:min(calc(100% - 36px),580px);margin:10px auto;padding:15px 22px;max-height:calc(100dvh - 105px);overflow:auto}
 body.qc-internal .nav-group.open .tf-arrow-down{transform:rotate(270deg)}
 body.qc-internal .hero{background:radial-gradient(ellipse at 80% 25%,#174451,#0c2530 43%,#08151f 82%);color:#f3fbff;--surface:#142e3a;--text:#f3fbff;--sub:#c3d7df;--accent:#7fecfe;--border:#3a5965;isolation:isolate;overflow:hidden;transform:scale(var(--qc-inner-scale,1));transform-origin:center bottom;border-radius:var(--qc-inner-radius,0px)}
+/* The shrinking hero exposes the same surface as the section that follows it. */
+body.qc-internal main:has(> .hero){
+  background-image:linear-gradient(var(--qc-hero-backdrop,transparent),var(--qc-hero-backdrop,transparent));
+  background-repeat:no-repeat;
+  background-position:top;
+  background-size:100% calc(var(--qc-hero-height,0px) + 1px);
+}
 body.qc-internal .hero-grid{padding:clamp(132px,16vh,180px) 0 clamp(70px,9vh,108px);min-height:clamp(550px,78svh,820px)}
 body.qc-internal .hero-copy h1{font-size:clamp(2.65rem,4.5vw,4.8rem);letter-spacing:-.05em;line-height:1.06;max-width:20ch}
 body.qc-internal .hero-copy>p{color:#d1e2e9;font-size:clamp(1rem,1.2vw,1.12rem)}
