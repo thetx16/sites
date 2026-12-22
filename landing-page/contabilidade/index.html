@@ -12,45 +12,66 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 761px)">
 <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 760px)">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2.1">
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header class="nav" id="nav">
 <a class="brand" href="#inicio" aria-label="Contabilidade — início"><span class="brand-icon" aria-hidden="true">C<span>.</span></span><span class="brand-label">CONTABILIDADE<small>PARA O SEU NEGÓCIO</small></span></a>
 <nav aria-label="Navegação"><a href="#servicos">Soluções</a><a href="#como-funciona">Como funciona</a></nav>
-<a class="button nav-cta" href="#orcamento">Solicitar orçamento <span aria-hidden="true">↗</span></a>
-</header>
+<a class="button nav-cta" href="#orcamento">Solicitar orçamento <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a>
+<span class="reading-progress" aria-hidden="true"></span></header>
 <main id="inicio">
 <section class="hero" aria-labelledby="hero-title">
 <picture class="hero-picture"><source media="(max-width:760px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="Retrato ilustrativo da profissional em ambiente de escritório" width="1672" height="941" fetchpriority="high"></picture>
-<div class="hero-scrim"></div>
+<div class="hero-scrim"></div><div class="hero-light" aria-hidden="true"></div><div class="hero-frame" aria-hidden="true"></div>
 <div class="hero-inner wrap">
 <div class="hero-copy">
 <div class="eyebrow"><span></span> CONTABILIDADE PARA MEI E PEQUENAS EMPRESAS</div>
-<h1 id="hero-title">Seu negócio<br>merece <em>crescer.</em></h1>
+<h1 id="hero-title"><span class="hero-line"><span>Seu negócio</span></span><span class="hero-line"><span>merece <em>crescer.</em></span></span></h1>
 <p class="hero-subtitle">A contabilidade certa acompanha cada etapa.</p>
 <p class="hero-description">Da formalização à evolução da sua empresa, tenha orientação próxima para organizar suas obrigações e tomar decisões com mais tranquilidade.</p>
-<a class="button primary" href="#orcamento">Solicitar meu orçamento <span aria-hidden="true">↗</span></a>
-<div class="hero-tags"><span>MEI</span><span>MEI para ME</span><span>Microempresas</span></div>
+<a class="button primary" href="#orcamento">Solicitar meu orçamento <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a>
+<div class="hero-tags"><a href="#servicos" data-carousel-jump="0">MEI</a><a href="#servicos" data-carousel-jump="1">MEI para ME</a><a href="#servicos" data-carousel-jump="2">Microempresas</a></div>
 </div>
 </div>
-<div class="hero-bottom"><div class="wrap"><span>O próximo passo do seu negócio começa aqui.</span><a href="#servicos" aria-label="Conhecer as soluções" class="down">↓</a></div></div>
+<div class="hero-bottom"><div class="wrap"><span>O próximo passo do seu negócio começa aqui.</span><a href="#servicos" aria-label="Conhecer as soluções" class="down"><svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a></div></div>
 </section>
 <section class="services section" id="servicos" aria-labelledby="services-title">
 <div class="wrap">
 <div class="heading reveal"><div><div class="eyebrow"><span></span> SOLUÇÕES CONTÁBEIS</div><h2 id="services-title">Cada fase tem<br> seu <em>próximo passo.</em></h2></div><p>Você cuida do que construiu. A contabilidade ajuda a deixar a gestão do seu negócio mais clara, organizada e preparada para evoluir.</p></div>
+<div class="service-experience reveal" id="service-experience" role="region" aria-label="Soluções contábeis">
+<div class="service-selectors" hidden aria-label="Escolha uma solução">
+<button type="button" data-select="0" aria-pressed="true">MEI</button><button type="button" data-select="1" aria-pressed="false">Transição de MEI para ME</button><button type="button" data-select="2" aria-pressed="false">Pequenas empresas</button>
+</div>
+<div class="experience-grid">
 <div class="service-grid">
-<article class="service-card reveal"><div class="card-top"><div class="service-icon">MEI</div><span class="card-id">01</span></div><h3>Contabilidade para MEI</h3><p>Orientação para quem quer formalizar ou manter o próprio negócio em dia, sem se perder nas rotinas contábeis.</p><ul><li>Orientação para formalização</li><li>Organização de obrigações</li><li>Acompanhamento das dúvidas do dia a dia</li></ul><a href="#orcamento" data-service="MEI" class="card-link">Quero saber mais <span>↗</span></a></article>
-<article class="service-card featured reveal"><div class="card-top"><div class="service-icon service-icon--transition">MEI <span>→</span> ME</div><span class="card-id">02</span></div><h3>Transição de MEI para ME</h3><p>Seu negócio mudou de tamanho? Conte com orientação para entender a mudança e organizar a próxima etapa.</p><ul><li>Análise do momento da empresa</li><li>Orientação na mudança de enquadramento</li><li>Planejamento das novas obrigações</li></ul><a href="#orcamento" data-service="Transição de MEI para ME" class="card-link">Quero evoluir minha empresa <span>↗</span></a></article>
-<article class="service-card reveal"><div class="card-top"><div class="service-icon">ME</div><span class="card-id">03</span></div><h3>Contabilidade para pequenas empresas</h3><p>Uma rotina contábil mais organizada para acompanhar a operação e o desenvolvimento da sua empresa.</p><ul><li>Acompanhamento contábil</li><li>Organização fiscal e documental</li><li>Suporte para suas dúvidas</li></ul><a href="#orcamento" data-service="Contabilidade para pequena empresa" class="card-link">Quero uma proposta <span>↗</span></a></article>
+<article class="service-card reveal"><div class="card-top"><div class="service-icon">MEI</div></div><h3>Contabilidade para MEI</h3><p>Orientação para quem quer formalizar ou manter o próprio negócio em dia, sem se perder nas rotinas contábeis.</p><ul><li>Orientação para formalização</li><li>Organização de obrigações</li><li>Acompanhamento das dúvidas do dia a dia</li></ul><a href="#orcamento" data-service="MEI" class="card-link">Quero saber mais <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a></article>
+<article class="service-card featured reveal"><div class="card-top"><div class="service-icon service-icon--transition">MEI <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg> ME</div></div><h3>Transição de MEI para ME</h3><p>Seu negócio mudou de tamanho? Conte com orientação para entender a mudança e organizar a próxima etapa.</p><ul><li>Análise do momento da empresa</li><li>Orientação na mudança de enquadramento</li><li>Planejamento das novas obrigações</li></ul><a href="#orcamento" data-service="Transição de MEI para ME" class="card-link">Quero evoluir minha empresa <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a></article>
+<article class="service-card reveal"><div class="card-top"><div class="service-icon">ME</div></div><h3>Contabilidade para pequenas empresas</h3><p>Uma rotina contábil mais organizada para acompanhar a operação e o desenvolvimento da sua empresa.</p><ul><li>Acompanhamento contábil</li><li>Organização fiscal e documental</li><li>Suporte para suas dúvidas</li></ul><a href="#orcamento" data-service="Contabilidade para pequena empresa" class="card-link">Quero uma proposta <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a></article>
+</div>
+<div class="carousel-visual" hidden>
+<div class="carousel-stage" tabindex="0" aria-label="Carrossel de serviços. Use as setas do teclado ou deslize para navegar." aria-roledescription="carrossel">
+<div class="stage-lines" aria-hidden="true"></div>
+<button class="deck-card" type="button" data-slide="0" data-pos="0" aria-label="Selecionar contabilidade para MEI"><img src="assets/service-1.webp" alt="" width="632" height="819" loading="lazy" decoding="async" draggable="false"><span>MEI</span></button>
+<button class="deck-card" type="button" data-slide="1" data-pos="1" aria-label="Selecionar transição de MEI para ME"><img src="assets/service-2.webp" alt="" width="632" height="819" loading="lazy" decoding="async" draggable="false"><span>MEI para ME</span></button>
+<button class="deck-card" type="button" data-slide="2" data-pos="-1" aria-label="Selecionar contabilidade para pequenas empresas"><img src="assets/service-3.webp" alt="" width="632" height="819" loading="lazy" decoding="async" draggable="false"><span>Microempresas</span></button>
+</div>
+<div class="carousel-controls">
+<button type="button" class="circle-button prev" aria-label="Serviço anterior"><svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></button>
+<div class="carousel-indicators" aria-label="Posição no carrossel"><button type="button" data-dot="0" aria-label="MEI" aria-pressed="true"></button><button type="button" data-dot="1" aria-label="MEI para ME" aria-pressed="false"></button><button type="button" data-dot="2" aria-label="Microempresas" aria-pressed="false"></button></div>
+<button type="button" class="circle-button next" aria-label="Próximo serviço"><svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></button>
+<button type="button" class="circle-button play-toggle" aria-label="Pausar carrossel" title="Pausar carrossel"><span class="pause-symbol" aria-hidden="true"></span></button>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
 <section class="process section" id="como-funciona" aria-labelledby="process-title">
 <div class="wrap">
 <div class="heading reveal"><div><div class="eyebrow"><span></span> COMO FUNCIONA</div><h2 id="process-title">Do primeiro contato<br>ao <em>próximo capítulo.</em></h2></div><p>Um atendimento orientado ao que sua empresa realmente precisa. Sem complicar o que pode ser simples.</p></div>
-<div class="steps">
+<div class="steps"><div class="step-rail" aria-hidden="true"><span></span></div>
 <article class="step reveal"><span class="step-number">01</span><h3>Conte sobre seu negócio</h3><p>Entenda quais soluções fazem sentido para o momento atual da sua empresa.</p></article>
 <article class="step reveal"><span class="step-number">02</span><h3>Receba uma proposta</h3><p>O serviço e o orçamento são definidos conforme as necessidades do seu negócio.</p></article>
 <article class="step reveal"><span class="step-number">03</span><h3>Organize os próximos passos</h3><p>Com o escopo alinhado, você pode começar uma nova etapa com mais clareza.</p></article>
@@ -68,14 +89,14 @@
 <fieldset data-step="2" hidden><legend>Como podemos ajudar?</legend><label class="option"><input name="service" type="radio" value="MEI" required><span>Contabilidade para MEI</span><i></i></label><label class="option"><input name="service" type="radio" value="Transição de MEI para ME"><span>Transição de MEI para ME</span><i></i></label><label class="option"><input name="service" type="radio" value="Contabilidade para pequena empresa"><span>Contabilidade para pequena empresa</span><i></i></label><label class="option"><input name="service" type="radio" value="Ainda tenho dúvidas"><span>Ainda tenho dúvidas</span><i></i></label></fieldset>
 <fieldset data-step="3" hidden><legend>Como podemos entrar em contato?</legend><label class="field" for="name">Seu nome<input id="name" name="name" type="text" placeholder="Nome completo" maxlength="100" autocomplete="name" required></label><label class="field" for="phone">Seu WhatsApp<input id="phone" name="phone" type="tel" placeholder="(49) 99999-9999" inputmode="tel" maxlength="15" autocomplete="tel-national" required></label><p class="privacy">Esta é uma demonstração. Seus dados não serão enviados nem armazenados.</p></fieldset>
 <p class="error" id="error" role="alert" hidden></p>
-<div class="form-actions"><button class="back" type="button" hidden>← Voltar</button><button class="button primary form-next" type="button" disabled>Continuar <span>↗</span></button></div>
+<div class="form-actions"><button class="back" type="button" hidden><svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg> Voltar</button><button class="button primary form-next" type="button" disabled>Continuar <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></button></div>
 </form>
-<div class="success" id="success" role="status" hidden><div class="success-icon">✓</div><h3>Simulação concluída!</h3><p>O formulário está pronto para receber uma integração de envio. Nenhuma informação foi transmitida.</p><button class="button primary reset" type="button">Testar novamente <span>↗</span></button></div>
+<div class="success" id="success" role="status" hidden><div class="success-icon">✓</div><h3>Simulação concluída!</h3><p>O formulário está pronto para receber uma integração de envio. Nenhuma informação foi transmitida.</p><button class="button primary reset" type="button">Testar novamente <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></button></div>
 <noscript><p>Ative o JavaScript para testar o formulário demonstrativo.</p></noscript>
 </div>
 </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-icon">C<span>.</span></span><span class="brand-label">CONTABILIDADE<small>PARA O SEU NEGÓCIO</small></span></a><p>Proposta visual demonstrativa · Marca provisória · Retrato ilustrativo gerado a partir da referência fornecida.</p><a href="#inicio" class="top-link">Voltar ao início ↑</a></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-icon">C<span>.</span></span><span class="brand-label">CONTABILIDADE<small>PARA O SEU NEGÓCIO</small></span></a><p>Proposta visual demonstrativa · Marca provisória · Retrato ilustrativo gerado a partir da referência fornecida.</p><a href="#inicio" class="top-link">Voltar ao início <svg class="tf-arrow" viewBox="115 110 282 292" aria-hidden="true" focusable="false"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg></a></div></footer>
 </body>
 </html>
