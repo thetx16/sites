@@ -3,35 +3,38 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const intro = document.getElementById('local-intro');
 
-  // The veil is present from the first paint. Fading it out reveals the page
-  // without changing the opacity or layout of any interactive element.
+  // Restore the original 800ms opening, starting after the first rendered frame.
+  // Keep the dark veil above the page until then, even when GSAP is unavailable.
   if (intro) {
-    const gsap = window.gsap;
-    const skipIntro = reduced.matches || location.hash ||
-      new URLSearchParams(location.search).get('intro') === 'off';
-    if (!gsap || skipIntro) {
+    if (reduced.matches || typeof intro.animate !== 'function' ||
+        new URLSearchParams(location.search).get('intro') === 'off') {
       intro.remove();
     } else {
+      let animation;
+      let frame;
       const finish = () => {
+        cancelAnimationFrame(frame);
         reduced.removeEventListener('change', onMotionChange);
         intro.remove();
+        animation?.cancel();
       };
       const onMotionChange = event => {
-        if (event.matches) {
-          tween.kill();
-          finish();
-        }
+        if (event.matches) finish();
       };
-      const tween = gsap.to(intro, {
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        onComplete: finish
-      });
       reduced.addEventListener('change', onMotionChange);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          animation = intro.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 800,
+            delay: 100,
+            easing: 'cubic-bezier(0.333333, 1, 0.666667, 1)',
+            fill: 'both'
+          });
+          animation.addEventListener('finish', finish, { once: true });
+        });
+      });
     }
   }
-
 
   // Keep the native disclosure open until the closing tween completes.
   // A new activation starts from the currently rendered height and opacity.
