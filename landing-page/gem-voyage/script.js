@@ -365,3 +365,38 @@
  window.addEventListener('blur',()=>{pending=null;reset()});document.addEventListener('visibilitychange',()=>{if(document.hidden){pending=null;reset()}});
  fine.addEventListener?.('change',()=>{if(!fine.matches){pending=null;reset()}});
 })();
+
+/* V13 — animate only FAQ answers; retain native details when motion is reduced. */
+(()=>{
+ 'use strict';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ document.querySelectorAll('.faq-list details').forEach(details=>{
+  const summary=details.querySelector('summary'),answer=details.querySelector('.faq-answer');
+  if(!summary||!answer||typeof answer.animate!=='function')return;
+  let animation=null,target=details.open;
+  const finish=open=>{
+   const running=animation;animation=null;target=open;
+   if(running)running.cancel();
+   details.open=open;details.classList.remove('is-faq-closing');
+  };
+  summary.addEventListener('click',event=>{
+   if(event.defaultPrevented||reduce.matches)return;
+   event.preventDefault();
+   const open=!(animation?target:details.open);
+   const start=details.open?answer.getBoundingClientRect().height:0;
+   const opacity=details.open?Number(getComputedStyle(answer).opacity):0;
+   if(animation){animation.cancel();animation=null}
+   target=open;
+   if(open)details.open=true;
+   details.classList.toggle('is-faq-closing',!open);
+   const end=open?answer.scrollHeight:0;
+   if(Math.abs(start-end)<.5){finish(open);return}
+   const full=Math.max(answer.scrollHeight,start,end,1);
+   const duration=Math.max(120,Math.round((open?330:270)*Math.abs(end-start)/full));
+   const next=answer.animate([{height:start+'px',opacity},{height:end+'px',opacity:open?1:0}],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+   animation=next;
+   next.onfinish=()=>{if(animation===next)finish(open)};
+  });
+  reduce.addEventListener?.('change',()=>{if(reduce.matches&&animation)finish(target)});
+ });
+})();

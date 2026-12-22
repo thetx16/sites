@@ -141,3 +141,8 @@
 :is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary):is(.gem-action-lit,:focus-visible,:active):not(:disabled)::before,
 :is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary):is(.gem-action-lit,:focus-visible,:active):not(:disabled)::after{opacity:1}
 @media(prefers-reduced-motion:reduce){:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::before,:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::after{transition:none!important}}
+
+/* V13 — FAQ: native details semantics with smooth, interruptible height motion. */
+.faq-list .faq-answer{display:flow-root;overflow:hidden}
+.faq-list details.is-faq-closing summary span{transform:rotate(0deg);background:transparent}
+@media(prefers-reduced-motion:reduce){.faq-list summary span{transition:none!important}}
