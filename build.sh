@@ -196,3 +196,10 @@ for item in assets css js; do cp -R "lp-trasfouse/$item" portfolio/lp-trasfouse/
 mkdir -p portfolio/landing-page/gem-voyage
 for file in index.html style.css script.js; do cp "landing-page/gem-voyage/$file" "portfolio/landing-page/gem-voyage/$file"; done
 cp -R landing-page/gem-voyage/assets portfolio/landing-page/gem-voyage/
+
+# Independent express landing page demos (runtime only).
+express_src="landing-page/prospeccao-express"
+express_out="portfolio/$express_src"
+mkdir -p "$express_out"
+for f in index.html style.css app.js; do cp "$express_src/$f" "$express_out/$f"; done
+for d in academia piscinas climatizacao assets; do cp -R "$express_src/$d" "$express_out/"; done

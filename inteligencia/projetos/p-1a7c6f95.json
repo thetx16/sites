@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "p-1a7c6f95",
+  "status": "concluido",
+  "nivel": "estrutural",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-22",
+  "atualizadoEm": "2026-12-22",
+  "referencias": [
+    {
+      "id": "gigante-hidrotec",
+      "uso": "layout",
+      "commit": "942e2c2fe209c710f4061dfe3f7bf21317ab53c1"
+    },
+    {
+      "id": "fastnet",
+      "uso": "layout",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "card"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "hero-fotografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-pill",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-por-evento",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "responsividade",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seta-svg-canonica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "dialogo-demonstrativo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "imagem-webp-responsiva",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "prefers-reduced-motion",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "foto",
+    "svg"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-22",
+      "tipo": "entrega"
+    }
+  ]
+}
