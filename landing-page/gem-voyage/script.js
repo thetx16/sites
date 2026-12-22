@@ -88,6 +88,8 @@
     const budget=Number(slider.value),adults=Number(people.value);
     const perPerson=currency(budget),groupTotal=currency(budget*adults);
     budgetValue.textContent=perPerson;
+    const rangeMin=Number(slider.min),rangeMax=Number(slider.max);
+    slider.style.setProperty('--budget-fill',((budget-rangeMin)/(rangeMax-rangeMin)*100).toFixed(3)+'%');
     totalValue.textContent=groupTotal;
     slider.setAttribute('aria-valuetext',perPerson+' por pessoa');
     const message=[
@@ -128,8 +130,156 @@
     const ribbon=$('.campaign-sign');const io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)),{rootMargin:'100px'});io.observe(ribbon);
     if(desktop.matches&&!reduced.matches){document.documentElement.classList.add('reveal-on');const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}}),{threshold:.1});$$('.offer-card,.calc-shell,.experience-module,.step-card,.contact-panel').forEach(el=>reveal.observe(el))}
   }
-  if(desktop.matches&&!reduced.matches){
-    $$('.spotlight').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--px',e.clientX-r.left+'px');el.style.setProperty('--py',e.clientY-r.top+'px')},{passive:true}));
-    const tilt=$('.calc-shell'),card=$('.calc-card');tilt.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect();card.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*4).toFixed(2)+'deg');card.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*4).toFixed(2)+'deg')},{passive:true});tilt.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+})();
+/* GEM — STEL V10.10 tilt, scoped to the budget planner. */
+(()=>{
+ 'use strict';
+ const shell=document.querySelector('.calc-shell');
+ const card=shell?.querySelector('.calc-card');
+ const slider=card?.querySelector('#budget-slider');
+ if(!shell||!card||!slider)return;
+ const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+ const desktop=matchMedia('(hover:hover) and (pointer:fine) and (min-width:801px)');
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ const neutral=()=>({rx:0,ry:0,x:50,y:50,light:0});
+ let current=neutral(),target=neutral(),raf=0,engaged=false,activePointer=null,touchMode=false;
+ const paint=()=>{
+  card.style.setProperty('--tilt-rx',current.rx.toFixed(3)+'deg');
+  card.style.setProperty('--tilt-ry',current.ry.toFixed(3)+'deg');
+  card.style.setProperty('--tilt-x',current.x.toFixed(2)+'%');
+  card.style.setProperty('--tilt-y',current.y.toFixed(2)+'%');
+  card.style.setProperty('--tilt-light',current.light.toFixed(4));
+ };
+ const clearClasses=()=>card.classList.remove('is-tilting','is-touch-tilting');
+ function step(){
+  raf=0;let moving=false;
+  for(const k of Object.keys(current)){
+   const delta=target[k]-current[k];
+   if(Math.abs(delta)>(k==='light'?.0005:.035)){current[k]+=delta*.22;moving=true;}
+   else current[k]=target[k];
   }
+  paint();
+  if(moving)raf=requestAnimationFrame(step);
+  else if(!engaged)clearClasses();
+ }
+ function reset(immediate=false){
+  engaged=false;target=neutral();
+  if(immediate){if(raf)cancelAnimationFrame(raf);raf=0;current=neutral();paint();clearClasses();}
+  else if(!raf&&card.classList.contains('is-tilting'))raf=requestAnimationFrame(step);
+ }
+ function move(event,touch){
+  if(!motion.matches)return;
+  const r=shell.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const x=clamp((event.clientX-r.left)/r.width,0,1),y=clamp((event.clientY-r.top)/r.height,0,1);
+  engaged=true;
+  target={rx:touch?clamp((.5-y)*7+1,-4,4):(.5-y)*11,ry:(x-.5)*(touch?9:13),x:x*100,y:y*100,light:touch?.18:.12};
+  card.classList.toggle('is-touch-tilting',touch);
+  card.classList.add('is-tilting');
+  if(!raf)raf=requestAnimationFrame(step);
+ }
+ function onDown(event){
+  if(!motion.matches||!event.isPrimary||activePointer!==null||event.button!==0)return;
+  const touch=event.pointerType==='touch'||!desktop.matches;
+  if(touch&&!slider.contains(event.target))return;
+  if(!touch&&!slider.contains(event.target)){move(event,false);return;}
+  activePointer=event.pointerId;touchMode=touch;move(event,touch);
+ }
+ shell.addEventListener('pointerdown',onDown,{passive:true});
+ shell.addEventListener('pointermove',event=>{
+  if(activePointer===null&&desktop.matches&&event.pointerType!=='touch')move(event,false);
+ },{passive:true});
+ shell.addEventListener('pointerleave',()=>{if(activePointer===null)reset();},{passive:true});
+ window.addEventListener('pointermove',event=>{
+  if(activePointer===event.pointerId)move(event,touchMode);
+ },{passive:true});
+ function end(event){
+  if(activePointer!==event.pointerId)return;
+  const wasTouch=touchMode;activePointer=null;touchMode=false;
+  const r=shell.getBoundingClientRect();
+  if(wasTouch||event.type==='pointercancel'||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)reset();
+  else move(event,false);
+ }
+ window.addEventListener('pointerup',end,{passive:true});
+ window.addEventListener('pointercancel',end,{passive:true});
+ const stop=()=>{activePointer=null;touchMode=false;reset(true);};
+ motion.addEventListener('change',stop);desktop.addEventListener('change',stop);
+ window.addEventListener('scroll',()=>{if(activePointer===null&&(engaged||raf))reset(true);},{passive:true});
+ window.addEventListener('blur',stop);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+})();
+
+/* GEM — visible-only perimeter spotlight from STEL. */
+(()=>{
+ 'use strict';
+ const root=document.querySelector('#conteudo');
+ if(!root)return;
+ const media=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const groups=[
+  ['.offer-grid','.offer-card'],
+  ['.calc-shell','.calc-card,.calc-total'],
+  ['.experience-module','.experience-tab,.experience-panel'],
+  ['.steps','.step-card'],
+  ['.about','.brand-card'],
+  ['.contact-panel','.form-card',true]
+ ];
+ const states=[];const registered=new Set();let raf=0,lastFrame=0;
+ const clear=state=>state.cards.forEach(c=>c.classList.remove('gem-spot-on'));
+ function paint(state,x,y){
+  state.cards.forEach(card=>{
+   const r=card.getBoundingClientRect();
+   if(!r.width||!r.height||card.hidden){card.classList.remove('gem-spot-on');return;}
+   const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);
+   const near=dx*dx+dy*dy<245*245;
+   card.classList.toggle('gem-spot-on',near);
+   if(near){
+    // Normalize coordinates against the projected card while the calculator tilts.
+    const w=card.clientWidth||r.width,h=card.clientHeight||r.height;
+    card.style.setProperty('--spot-x',((x-r.left)*w/r.width).toFixed(1)+'px');
+    card.style.setProperty('--spot-y',((y-r.top)*h/r.height).toFixed(1)+'px');
+   }
+  });
+ }
+ function loop(now){
+  raf=0;if(!media.matches||document.hidden)return;
+  if(now-lastFrame>=32){
+   lastFrame=now;
+   states.forEach(state=>{
+    if(!state.visible)return;
+    if(state.hover&&now-state.last<2500){paint(state,state.x,state.y);return;}
+    if(navigator.connection?.saveData){clear(state);return;}
+    const r=state.el.getBoundingClientRect(),t=now/1000;
+    if(!r.width||!r.height)return;
+    paint(state,r.left+r.width*(.5+.47*Math.sin(t*.6+state.phase)),r.top+r.height*(.5+.45*Math.sin(t*1.1+state.phase)));
+   });
+  }
+  if(states.some(s=>s.visible))raf=requestAnimationFrame(loop);
+ }
+ function sync(){
+  if(!media.matches||document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;states.forEach(clear);return;}
+  if(!raf&&states.some(s=>s.visible))raf=requestAnimationFrame(loop);
+ }
+ groups.forEach(([selector,cardSelector,includeGroup],phase)=>{
+  const el=root.querySelector(selector);if(!el)return;
+  const candidates=[...(includeGroup?[el]:[]),...el.querySelectorAll(cardSelector)];
+  const cards=candidates.filter(card=>!registered.has(card));
+  if(!cards.length)return;
+  cards.forEach(card=>{
+   registered.add(card);
+   card.classList.add('gem-spot-target');
+   // Do not override positioned photos or the calculator's 3D transform context.
+   if(getComputedStyle(card).position==='static')card.classList.add('gem-spot-position');
+   const light=document.createElement('span');light.className='gem-spot-light';light.setAttribute('aria-hidden','true');
+   const host=card.matches('details')?card.querySelector('summary'):card;
+   (host||card).append(light);
+  });
+  const state={el,cards,phase,visible:false,hover:false,last:0,x:0,y:0};states.push(state);
+  el.addEventListener('pointermove',e=>{if(!media.matches||e.pointerType==='touch')return;state.hover=true;state.last=performance.now();state.x=e.clientX;state.y=e.clientY;sync();},{passive:true});
+  el.addEventListener('pointerleave',()=>{state.hover=false;},{passive:true});
+ });
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const s=states.find(s=>s.el===e.target);if(!s)return;s.visible=e.isIntersecting;if(!s.visible){s.hover=false;clear(s);}});sync();});
+  states.forEach(s=>io.observe(s.el));
+ }else{states.forEach(s=>{s.visible=true;});sync();}
+ media.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
 })();
