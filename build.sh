@@ -203,3 +203,10 @@ express_out="portfolio/$express_src"
 mkdir -p "$express_out"
 for f in index.html style.css app.js; do cp "$express_src/$f" "$express_out/$f"; done
 for d in academia piscinas climatizacao assets; do cp -R "$express_src/$d" "$express_out/"; done
+
+# Publish independent accounting landing page (runtime only).
+account_src="landing-page/contabilidade"
+account_out="portfolio/$account_src"
+mkdir -p "$account_out"
+for f in index.html style.css app.js; do cp "$account_src/$f" "$account_out/$f"; done
+cp -R "$account_src/assets" "$account_out/"
