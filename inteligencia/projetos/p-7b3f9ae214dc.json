@@ -6,7 +6,8 @@
   "stack": [
     "html",
     "css",
-    "javascript"
+    "javascript",
+    "svg"
   ],
   "concluidoEm": "2026-12-22",
   "atualizadoEm": "2026-12-22",
@@ -18,6 +19,18 @@
     {
       "id": "triwailer",
       "uso": "formulario"
+    },
+    {
+      "id": "triwailer",
+      "uso": "galeria"
+    },
+    {
+      "id": "cards-holofote",
+      "uso": "animacao"
+    },
+    {
+      "id": "vertice-motors",
+      "uso": "transicao"
     }
   ],
   "padroes": [
@@ -56,12 +69,45 @@
     {
       "id": "assets-webp-otimizados",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-perspectiva",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "navegacao-por-arraste",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "autoplay-controlavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "holofote-bordas-compartilhado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-reveal-cinematografico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "linha-tempo-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "setas-svg-canonicas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "transicao-formulario",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
     "foto",
     "webp",
-    "fonte"
+    "fonte",
+    "svg"
   ],
   "revisoes": [
     {
@@ -75,6 +121,18 @@
     {
       "data": "2026-12-22",
       "tipo": "performance"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "animacao"
     },
     {
       "data": "2026-12-22",
