@@ -4,4 +4,4 @@ Versão principal aprovada para sincronização. Site estático com 18 páginas 
 
 Os arquivos de contexto, identidade e copy ficam no repositório; o build publica apenas o runtime.
 
-A hero usa o vídeo fornecido em versões H.264 desktop e mobile, sem faixa de áudio. Os arquivos `assets/hero-*.b64.*` armazenam os binários em partes de texto; `build.sh` recompõe os MP4 e o poster WebP na saída publicada. O GSAP local é compartilhado entre as páginas para as microinterações.
+A hero da Home usa o banner estático original `assets/hero-corredor.webp` (revisão `2b193df`). A abertura Light Trace, definida em `febd9fc`, usa os paths SVG aprovados, pulso luminoso e cabeça por comprimento real do contorno, preenchimento do vetor e revelação pela máscara em forma de nuvem. O GSAP local continua compartilhado entre as páginas para as microinterações.

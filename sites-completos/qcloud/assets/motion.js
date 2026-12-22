@@ -1,41 +1,6 @@
 (() => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const intro = document.getElementById('local-intro');
-
-  // Restore the original 800ms opening, starting after the first rendered frame.
-  // Keep the dark veil above the page until then, even when GSAP is unavailable.
-  if (intro) {
-    if (reduced.matches || typeof intro.animate !== 'function' ||
-        new URLSearchParams(location.search).get('intro') === 'off') {
-      intro.remove();
-    } else {
-      let animation;
-      let frame;
-      const finish = () => {
-        cancelAnimationFrame(frame);
-        reduced.removeEventListener('change', onMotionChange);
-        intro.remove();
-        animation?.cancel();
-      };
-      const onMotionChange = event => {
-        if (event.matches) finish();
-      };
-      reduced.addEventListener('change', onMotionChange);
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => {
-          animation = intro.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 800,
-            delay: 100,
-            easing: 'cubic-bezier(0.333333, 1, 0.666667, 1)',
-            fill: 'both'
-          });
-          animation.addEventListener('finish', finish, { once: true });
-        });
-      });
-    }
-  }
-
   // Keep the native disclosure open until the closing tween completes.
   // A new activation starts from the currently rendered height and opacity.
   if (window.gsap) {
@@ -150,67 +115,6 @@
       viewportWidth = width;
       settleDisclosures();
     });
-  }
-
-  const video = document.querySelector('#qc-hero-video');
-  const videoToggle = document.querySelector('.qc-video-toggle');
-
-  if (video && videoToggle) {
-    let visible = true;
-    let userPaused = false;
-    const connection = navigator.connection;
-    const canPlay = () => !reduced.matches && !connection?.saveData && !/^(slow-2g|2g)$/.test(connection?.effectiveType || '');
-    function updateButton() {
-      videoToggle.setAttribute('aria-label', userPaused ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo');
-      videoToggle.firstElementChild.textContent = userPaused ? '▶' : 'Ⅱ';
-    }
-    function syncVideo() {
-      if (!canPlay()) {
-        video.pause();
-        video.classList.remove('is-playing');
-        videoToggle.hidden = true;
-        return;
-      }
-      if (!visible || document.hidden || userPaused) {
-        video.pause();
-        if (userPaused && video.readyState >= 2) {
-          videoToggle.hidden = false;
-          updateButton();
-        }
-        return;
-      }
-      if (!video.getAttribute('src')) {
-        video.src = matchMedia('(max-width: 720px)').matches ? video.dataset.mobile : video.dataset.desktop;
-        video.muted = true;
-      }
-      video.play().catch(() => {
-        if (video.paused && !userPaused) videoToggle.hidden = true;
-      });
-    }
-    video.addEventListener('playing', () => {
-      video.classList.add('is-playing');
-      videoToggle.hidden = false;
-      updateButton();
-    });
-    video.addEventListener('error', () => {
-      video.classList.remove('is-playing');
-      videoToggle.hidden = true;
-    });
-    videoToggle.addEventListener('click', () => {
-      userPaused = !userPaused;
-      updateButton();
-      syncVideo();
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        syncVideo();
-      }, { threshold: 0.05 }).observe(video);
-    }
-    reduced.addEventListener('change', syncVideo);
-    connection?.addEventListener?.('change', syncVideo);
-    document.addEventListener('visibilitychange', syncVideo);
-    syncVideo();
   }
 
 })();
