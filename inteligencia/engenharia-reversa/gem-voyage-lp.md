@@ -1,6 +1,6 @@
 # GEM Voyage — landing page comercial
 
-- Fonte: `landing-page/gem-voyage/` (árvore `3e1513fa6e202189d49f65c9419bd707984032f1`, commit `dc11518deaf7be39de3ddae63d866b67b0165f37`).
+- Fonte: `landing-page/gem-voyage/` (árvore `292438bae269251b3e57687e41a7b88f0c903013`, commit `ea6a18e9784a8afa8f4886440021ac86861163e6`).
 - Referência: `stel-energia` (árvore 40758779d0bef7f404cedafefcdffca1da529550), guia [Stel Energia](stel-energia.md). Identidade e mídia: [GEM Voyage](gem-voyage.md).
 - Objetivo: pré-qualificar interessados em pacote, passagens e hospedagem, sem alterar a versão institucional.
 
@@ -50,3 +50,6 @@ Light Trace preserva a animação por comprimento e anatomia, acelerada para 1,4
 
 ## V10 — setas TFBuilder
 SVG canônico de `biblioteca/biblioteca.js`, seção 5.2 da skill. Geometria e proporção preservadas: CTAs de rolagem apontam para baixo; abas e avanço de formulário à direita; voltar à esquerda, topo para cima, WhatsApp externo na diagonal superior direita. Hover preserva a orientação. Selects utilizam a mesma geometria no fundo e preservam seletor nativo em cores forçadas; privacidade utiliza o SVG com indicação de expansão. Os sinais de mais do FAQ permanecem como controles de expansão, sem função direcional. HTML/CSS exclusivos da LP, CSS `v=8`, sem alteração de conteúdo, scripts ou integrações. Conferência estática dos caminhos vetoriais e destinos.
+
+## V11 — planejador estilizado e vidro fosco
+O planejador adapta os módulos ativos de `stel-energia`: `stel-slider-v09-1.css` (range nativo, trilho preenchido via percentual, thumb redondo luminoso, teclado e toque), `stel-calc-3d-v10-10.js/css` (perspectiva 1200 px, interpolação de tilt, luz e profundidade dos valores, reset de scroll/visibilidade; toque mais suave somente no slider para preservar controles) e `stel-effects-v10-7.js`/`stel-effects-v10-4.css` (holofote radial de perímetro e superfície, movimento de repouso e ponteiro apenas nos grupos visíveis, save-data e reduced motion). Gradientes e realces convertidos de lime para azul-marinho/laranja. Menu glass com blur/saturação, transparência branca-azulada, textura de ruído SVG embutida e fallback opaco. Mantidos HTML semântico, valores e encaminhamento WhatsApp, mídia da hero, logo, setas V10 e versão institucional. CSS v9 e JS v5. Validação estática de sintaxe e faixas min/initial/max; verificação visual completa em navegador não realizada.
