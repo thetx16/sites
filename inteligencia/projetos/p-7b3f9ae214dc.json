@@ -101,6 +101,34 @@
     {
       "id": "transicao-formulario",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-editorial-alternado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "grid-fotografico-assimetrico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-mobile-scroll-snap",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faixa-navegacao-servicos",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-acordeao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "retrato-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "selecao-servico-formulario",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -121,6 +149,18 @@
     {
       "data": "2026-12-22",
       "tipo": "performance"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "animacao"
     },
     {
       "data": "2026-12-22",
