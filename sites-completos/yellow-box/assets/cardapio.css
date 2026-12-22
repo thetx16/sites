@@ -656,11 +656,18 @@ header strong {
 .combos .frame h3 { font-size: 27pt; }
 .combos article strong span { font: italic 800 11pt/1 var(--texto); }
 .barbecue .brush { width: 76mm; top: 13mm; }
-.inside:not(.bebidas) .primary {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-height: 0;
-  gap: 3mm;
+.menu { grid-template-rows: minmax(0, 1fr); }
+.primary, .rail { min-height: 0; }
+.barbecue .frame { grid-template-rows: auto repeat(4, 1fr); }
+.barbecue .bbq-fee {
+  padding-block: 1.5mm 4mm;
+  border-bottom: 0.35mm solid var(--amber);
+  font: 600 11pt/1.35 var(--texto);
+}
+.barbecue .bbq-fee strong {
+  color: var(--amber);
+  white-space: nowrap;
+  font-size: 12pt;
 }
 .barbecue article b {
   color: var(--amber);
@@ -694,23 +701,11 @@ header strong {
   font-size: 11.5pt;
 }
 .extra-callout {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3.5mm;
-  padding: 2.5mm 2mm;
-  background: var(--amber);
-  color: var(--ink);
-  font: italic 800 13.5pt/1.14 var(--texto);
-}
-.extra-callout::before {
-  content: '';
-  width: 9mm;
-  height: 9mm;
-  border-radius: 50%;
-  background: linear-gradient(var(--amber) 0 0) center / 55% 13% no-repeat,
-              linear-gradient(var(--amber) 0 0) center / 13% 55% no-repeat,
-              var(--ink);
+  padding-top: 7mm;
+  margin-top: 9mm;
+  border-top: 0.4mm solid #231f2090;
+  font: italic 800 12pt/1.3 var(--texto);
+  text-wrap: balance;
 }
 .numbered {
   padding: 4mm 6mm;
@@ -775,20 +770,6 @@ li {
 }
 .bebidas .rail h3 {
   margin-bottom: 2mm;
-}
-.ribbon {
-  position: absolute;
-  bottom: 25mm;
-  right: calc(var(--right) + (var(--col) - 49mm) / 2);
-  width: 49mm;
-  height: 49mm;
-  background: var(--ink);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.ribbon img {
-  width: 40mm;
 }
 footer {
   bottom: 13.5mm;
@@ -902,8 +883,7 @@ header h2 {
   aspect-ratio: 1100 / 733;
   height: auto;
 }
-.inside:not(.bebidas) .rail { padding-right: max(5.5mm, var(--right) - var(--segura)); }
-.inside:not(.bebidas) .ribbon { right: max(var(--right), var(--segura) + (var(--col) - 49mm) / 2); }
+.inside:not(.bebidas) .rail { padding-right: max(5.5mm, var(--right) - var(--segura) + 0.5mm); }
 
 /* Ingredientes dos sabores no catálogo Yellow Box */
 
@@ -913,7 +893,7 @@ header h2 {
   grid-auto-rows: auto;
 }
 .tradicionais .rail, .doces .rail { padding: 0 3mm; }
-.tradicionais .rail ol, .doces .rail ol { height: 137mm; grid-auto-rows: auto; }
+.tradicionais .rail ol, .doces .rail ol { height: 100%; grid-auto-rows: auto; }
 .tradicionais .menu li, .doces .menu li {
   display: grid;
   grid-template-columns: 7mm minmax(0, 1fr);
