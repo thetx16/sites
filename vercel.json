@@ -318,6 +318,19 @@
       ]
     },
     {
+      "source": "/landing-page/gem-voyage/assets/:file(.*-v[0-9]+.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "public, s-maxage=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/landing-page/gem-voyage/:path*",
       "headers": [
         {

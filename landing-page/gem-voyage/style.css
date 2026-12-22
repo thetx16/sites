@@ -119,3 +119,25 @@
 :is(.step-photo,.experience-panel,.calc-card,.contact-panel)>.gem-spot-light{background:radial-gradient(circle 245px at var(--spot-x,50%) var(--spot-y,50%),#ff84200b,transparent 78%)}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.gem-spot-target>.gem-spot-light{display:none!important}}
 @media(prefers-reduced-motion:reduce){.calc-card #budget-slider::-webkit-slider-thumb{transition:none}.calc-card #budget-slider::-moz-range-thumb{transition:none}}
+
+/* V12 — responsive destination loading, with no white flash on constrained connections. */
+.experience-panel.image-pending{background:#102c46}
+.experience-panel.image-pending::before{content:"Carregando imagem…";position:absolute;top:18px;left:18px;z-index:2;background:#061d3bd9;color:#e3edf7;padding:6px 10px;border-radius:999px;font-size:11px;pointer-events:none;animation:gem-image-wait .2s .22s both}
+@keyframes gem-image-wait{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.experience-panel.image-pending::before{animation:none}}
+@media(max-width:800px){.masthead{--glass-blur:15px}.masthead::after{mix-blend-mode:normal;opacity:.14}}
+
+/* V12 — local spotlight on menu, hero cards and all button-like controls. */
+.masthead>.gem-spot-light{background:radial-gradient(circle 245px at var(--spot-x,50%) var(--spot-y,50%),#ff842014,#ff842006 45%,transparent 78%)}
+.masthead>.gem-spot-light::after{background:radial-gradient(circle 240px at var(--spot-x,50%) var(--spot-y,50%),#ffffff 0%,#ffca92 34%,#ff8420a0 62%,transparent 85%)}
+.hero-tools>.gem-spot-light{background:radial-gradient(circle 245px at var(--spot-x,50%) var(--spot-y,50%),#ff842014,transparent 79%)}
+:is(button:not(.gem-intro-skip),a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary){position:relative}
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary){--action-fill:#ff9d4540;--action-edge:#ffb269;--action-x:50%;--action-y:50%}
+:is(a.pill:not(.pill-glass):not(.pill-outline):not(.pill-dark),.featured a.offer-link,button.pill:not(.pill-dark)){--action-fill:#ffffff40;--action-edge:#fff1dc}
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::before,
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;z-index:2;transition:opacity .22s ease}
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::before{background:radial-gradient(circle 135px at var(--action-x) var(--action-y),var(--action-fill),transparent 78%)}
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::after{padding:1.5px;background:radial-gradient(circle 115px at var(--action-x) var(--action-y),var(--action-edge) 0%,#ffb26c 45%,transparent 82%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary):is(.gem-action-lit,:focus-visible,:active):not(:disabled)::before,
+:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary):is(.gem-action-lit,:focus-visible,:active):not(:disabled)::after{opacity:1}
+@media(prefers-reduced-motion:reduce){:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::before,:is(button,a.pill,a.quick-choice,a.offer-link,a.top-link,.site-menu a,summary)::after{transition:none!important}}
