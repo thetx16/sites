@@ -77,7 +77,7 @@
   font-family: "Exo 2",Arial,sans-serif;
   font-size: clamp(3.25rem,min(5.55vw,9svh),5.3rem);
   font-weight: 700; line-height: 1.045; letter-spacing: -.055em;
-  margin: 22px 0 25px; max-width: none; text-wrap: initial; color: #f4f8fb;
+  margin: 22px 0 25px; max-width: none; text-wrap: balance; color: #f4f8fb;
 }
 #inicio .qc-title-line { display: block; color: #f4f8fb; white-space: nowrap; }
 #inicio .qc-title-accent { color: #65e9fa; }
