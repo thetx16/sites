@@ -258,6 +258,14 @@
     {
       "id": "leituras-layout-agrupadas",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-altura-real-waapi",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-transicao-reversivel",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -356,6 +364,10 @@
     {
       "data": "2026-12-22",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "animacao"
     }
   ]
 }
