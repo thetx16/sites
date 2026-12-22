@@ -12,6 +12,8 @@ function paint(){frame=0;if(reduced.matches||!fine.matches||!point)return;const{
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;point={x:e.clientX,y:e.clientY};if(!frame)frame=requestAnimationFrame(paint)},{passive:true});
 let scrollFrame=0;function updateScroll(){scrollFrame=0;const y=scrollY;if(!reduced.matches&&innerWidth>760&&y<hero.offsetHeight)hero.style.setProperty('--sy',(clamp(y,0,hero.offsetHeight)*.045)+'px')}
 function schedule(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});schedule();
+const strip=$('.service-strip'),stripToggle=$('.strip-toggle',strip);
+if(stripToggle){stripToggle.hidden=false;stripToggle.addEventListener('click',()=>{const paused=strip.classList.toggle('is-paused');stripToggle.setAttribute('aria-pressed',String(paused));stripToggle.setAttribute('aria-label',paused?'Retomar carrossel de serviços':'Pausar carrossel de serviços')})}
 const serviceGrid=$('#service-grid'),serviceCards=$$('.service-card',serviceGrid),controls=$('.service-controls'),prev=$('.previous',controls),nextCard=$('.next',controls),progressBar=$('.service-progress span'),mobile=matchMedia('(max-width:760px)');
 function measure(){const max=serviceGrid.scrollWidth-serviceGrid.clientWidth;controls.hidden=!mobile.matches||max<2;prev.disabled=serviceGrid.scrollLeft<3;nextCard.disabled=serviceGrid.scrollLeft>=max-3;progressBar.style.setProperty('--progress',(clamp(serviceGrid.scrollLeft/Math.max(1,max),0,1)*300)+'%')}
 function move(dir){const width=serviceCards[0].getBoundingClientRect().width+12;serviceGrid.scrollBy({left:dir*width,behavior:reduced.matches?'auto':'smooth'})}
