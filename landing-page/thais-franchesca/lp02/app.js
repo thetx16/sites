@@ -105,7 +105,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 // optical planes intact. On touch devices native scroll remains active, with a short scrub.
 if(desktop){
  const h=g.timeline({scrollTrigger:{id:'tf-hero-film',trigger:hero,start:'top top',end:()=>'+='+Math.round(innerHeight*.78),pin:true,scrub:.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:10}});
- h.to(frame,{scale:.84,borderRadius:30,ease:'none',duration:1},0).to($('.down'),{opacity:0,duration:.4,ease:'none'},.3);
+ h.to(frame,{scale:.84,borderRadius:30,ease:'none',duration:1},0);
 }else{
  g.to(frame,{scale:.94,borderRadius:18,ease:'none',scrollTrigger:{id:'tf-hero-film-mobile',trigger:hero,start:'top top',end:'bottom 42%',scrub:.45,invalidateOnRefresh:true}});
 }
