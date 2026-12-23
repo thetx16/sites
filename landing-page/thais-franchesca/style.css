@@ -94,3 +94,7 @@ html.tf-motion{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.film-frame,.film-stage,.depth-plane,.step-image,.manifesto-image{transform:none!important;transition:none!important}.motion-char{opacity:1!important;transform:none!important}.hero-depth,.manifesto-lens,.click-wave{display:none!important}}
 .mobile-step-photo{display:none}
 @media(max-width:899px){.tf-motion .mobile-step-photo{display:block;width:100%;height:145px;object-fit:cover;border-radius:6px;margin-top:14px}.tf-motion .step{padding-bottom:36px}}
+/* Remove the inherited sticky inset before ScrollTrigger copies pin geometry. */
+.tf-motion .process-heading,.tf-motion .faq-intro{top:auto}
+#theme-canvas .canvas-atmosphere{inset:-30%;background:radial-gradient(ellipse 44% 40% at 48% 48%,#c6917240,transparent 72%),radial-gradient(ellipse 26% 29% at 71% 25%,#efc5a219,transparent 75%);opacity:0;mix-blend-mode:soft-light;will-change:transform,opacity;pointer-events:none}
+@media(min-width:900px) and (pointer:fine){.tf-motion .process .steps{padding-bottom:clamp(140px,20vh,220px)}.tf-motion .process .steps:before{bottom:calc(clamp(140px,20vh,220px) + 125px)}}

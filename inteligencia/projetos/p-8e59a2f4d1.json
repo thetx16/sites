@@ -2,12 +2,14 @@
   "schemaVersion": 1,
   "id": "p-8e59a2f4d1",
   "status": "publicado",
-  "nivel": "dinamico",
+  "nivel": "imersivo",
   "stack": [
     "html",
     "css",
     "javascript",
-    "svg"
+    "svg",
+    "gsap",
+    "scrolltrigger"
   ],
   "concluidoEm": "2026-12-22",
   "atualizadoEm": "2026-12-22",
@@ -21,6 +23,31 @@
     {
       "id": "triwailer",
       "uso": "hero",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "animacao",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "card",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "secao",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "fundo",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "transicao",
       "commit": "1e9653715b0d319273153d640c90071808aad3d7"
     }
   ],
@@ -64,6 +91,54 @@
     {
       "id": "reduced-motion",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-multicamadas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-pin-scrub",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tracking-ponteiro",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canvas-transicao-cromatica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-smoother",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "jornada-pin-crossfade",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-arrastavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "spotlight-tilt",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cta-magnetico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "click-ripple",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-texto-reversivel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "manifesto-lente",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -72,12 +147,21 @@
     "webp",
     "png-transparente",
     "svg",
-    "fonte"
+    "fonte",
+    "camadas"
   ],
   "revisoes": [
     {
       "data": "2026-12-22",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-22",
+      "tipo": "assets"
     }
   ]
 }

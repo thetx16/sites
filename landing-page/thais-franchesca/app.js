@@ -76,8 +76,8 @@ if(desktop){
  pin=ST.create({id:'tf-pinned-journey',trigger:grid,start:'top top+=102',end:()=>'+='+Math.max(1,steps.offsetHeight-heading.offsetHeight),pin:heading,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:3});
 }
 let processVisible=true;new IntersectionObserver(([e])=>{processVisible=e.isIntersecting},{rootMargin:'200px'}).observe(process);
-function updateStep(){if(!processVisible)return;const focal=innerHeight*(desktop?.52:.55);let best=0,diff=Infinity;stepEls.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height*.5-focal);if(d<diff){best=i;diff=d}});setStep(best)}
-stepBtns.forEach((btn,i)=>btn.addEventListener('click',()=>{const el=stepEls[i],off=innerHeight*.52-el.offsetHeight*.5;setStep(i);scrollToElement(el,Math.max(90,off))}));
+function updateStep(){if(!processVisible)return;const focal=desktop?clamp(heading.getBoundingClientRect().top+150,180,innerHeight*.58):innerHeight*.55;let best=0,diff=Infinity;stepEls.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height*.5-focal);if(d<diff){best=i;diff=d}});setStep(best)}
+stepBtns.forEach((btn,i)=>btn.addEventListener('click',()=>{const el=stepEls[i],off=(desktop?252:innerHeight*.55)-el.offsetHeight*.5;setStep(i);scrollToElement(el,i===0&&desktop?Math.max(102,off):Math.max(64,off))}));
 // Native mobile uses photographs directly in each step, instead of pinning a tall block.
 if(!desktop){stepEls.forEach((el,i)=>{if(i===0)return;const img=document.createElement('img');img.src=figs[i].getAttribute('src');img.alt='';img.loading='lazy';img.decoding='async';img.width=724;img.height=543;img.className='mobile-step-photo';el.lastElementChild.append(img)});}
 // Continuous three-tone canvas. Positions cached on refresh, including GSAP's pin spacers.
@@ -89,6 +89,13 @@ function measure(){const origin=content.getBoundingClientRect().top;starts=scene
 function smoothstep(x){x=clamp(x);return x*x*(3-2*x)}
 function updateTheme(){if(starts.length!==types.length)return;const cursor=-content.getBoundingClientRect().top+innerHeight*.52;const spread=Math.min(330,innerHeight*.38);let a=types[0],b=a,t=0;for(let i=1;i<starts.length;i++){const boundary=starts[i];if(cursor<boundary-spread)break;if(cursor<=boundary+spread){a=types[i-1];b=types[i];t=smoothstep((cursor-boundary+spread)/(spread*2));break}a=b=types[i];t=0}const w=[0,0,0];w[a]+=1-t;w[b]+=t;const p=w[1],iv=w[2];if(Math.abs(lastP-p)>.002||Math.abs(lastI-iv)>.002){const paperOpacity=p/(1-iv||1);canvasPaper.style.opacity=clamp(paperOpacity).toFixed(3);canvasIvory.style.opacity=iv.toFixed(3);lastP=p;lastI=iv}const light=p+iv;let theme=lastTheme;if(light>.61)theme=1;else if(light<.43)theme=0;if(theme!==lastTheme){lastTheme=theme;setPalette(theme===1)}}
 setPalette(false);
+// A soft independent atmosphere follows mouse movement across the page without repainting the canvas.
+if(desktop){
+ const atmosphere=$('.canvas-atmosphere'),ax=g.quickTo(atmosphere,'x',{duration:1.15,ease:'power3.out'}),ay=g.quickTo(atmosphere,'y',{duration:1.15,ease:'power3.out'});
+ g.set(atmosphere,{opacity:1});
+ document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.hidden)return;ax((e.clientX-innerWidth*.5)*.25);ay((e.clientY-innerHeight*.5)*.25)},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){ax(0);ay(0)}});
+}
 ST.addEventListener('refresh',measure);g.ticker.add(()=>{updateTheme();updateStep()});
 measure();
 // Cards: carousel, drag, keyboard, click, magnetic CTA and spotlight tilt.
