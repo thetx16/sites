@@ -1114,14 +1114,14 @@
         "mobile-first"
       ],
       "notes": "Referência de LP editorial com hero multicamadas, carrossel de serviços fixado, jornada de etapas, filme sincronizado à digitação e FAQ animado. Ativos e textos específicos do projeto não devem ser transferidos a outros clientes.",
-      "updatedAt": "2026-12-23T05:05:34Z",
-      "updatedTree": "04343f5cbd2c5ae83cad3e22221c7b9a987e7dbe",
+      "updatedAt": "2026-12-23T11:44:38Z",
+      "updatedTree": "b5e88761f0ddb61c8fc59de94c72029a6caae90d",
       "thumbnail": "/miniaturas/thais-franchesca.webp",
       "thumbnailType": "hero-poster",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/thais-franchesca.md",
-        "sourceTree": "04343f5cbd2c5ae83cad3e22221c7b9a987e7dbe",
-        "sourceCommit": "25608b2adfbccbab74060880238c3b92c76c47e5",
+        "sourceTree": "b5e88761f0ddb61c8fc59de94c72029a6caae90d",
+        "sourceCommit": "c114df30aaf48a139a000e6e8b08230382a1c0d8",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"

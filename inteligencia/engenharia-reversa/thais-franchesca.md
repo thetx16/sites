@@ -1,10 +1,10 @@
-# Direito de Família — Thais Franchesca (V16)
+# Direito de Família — Thais Franchesca (V17)
 
 - ID: `thais-franchesca`
 - Código: `landing-page/thais-franchesca/`
 - Prévia: `/landing-page/thais-franchesca/`
-- Árvore analisada: `04343f5cbd2c5ae83cad3e22221c7b9a987e7dbe`
-- Último commit da pasta: `25608b2adfbccbab74060880238c3b92c76c47e5`
+- Árvore analisada: `b5e88761f0ddb61c8fc59de94c72029a6caae90d`
+- Último commit da pasta: `c114df30aaf48a139a000e6e8b08230382a1c0d8`
 - Escopo: análise estática do runtime existente, documentação de implementação e inventário de assets (sem validação visual ou deploy neste cadastro).
 
 ## Estrutura e função narrativa
@@ -12,7 +12,7 @@
 | Seção / seletor | Função e composição | Motion / comportamento |
 |---|---|---|
 | `.hero`, `.hero-frame`, `.hero-depth` | Retrato editorial, logo, identificação profissional, headline, explicação e CTA; marca integrada na copy desktop, menu apenas mobile. | Pin/scrub de escala do frame no desktop; superfície óptica com fundo e recorte, coordenadas diferenciais do ponteiro; mobile com master vertical e transição de enquadramento. |
-| `.topics`, `#atuacao .services-scene` | Faixa de temas; introdução e cinco cards de áreas com ícones vetoriais originais, texto e CTA; controles laterais. | Seção de altura calculada = cena + distância real de scrollLeft. Desktop compensa a posição do ScrollSmoother por translate3d; mobile sticky nativo. Controles/teclado navegam pela posição vertical, liberação ao último card e reversão. Fallback manual quando não cabe na viewport. |
+| `#atuacao .services-scene` | Introdução e cinco cards de áreas com ícones vetoriais originais, texto e CTA; controles laterais. | Seção de altura calculada = cena + distância real de scrollLeft. Desktop compensa a posição do ScrollSmoother por translate3d; mobile sticky nativo. Controles/teclado navegam pela posição vertical, liberação ao último card e reversão. Fallback manual quando não cabe na viewport. |
 | `#processo .process-grid` | Introdução, foto de etapa, rail, cinco passos e conclusão editorial. | Foto fixa desktop com ScrollTrigger, sticky nativo mobile; crossfade das imagens e texto/linha por progresso; palavra final reversível. |
 | `.manifesto`, `.manifesto-frame` | Cena emocional com texto e fundo de mãos. | Expansão, digitação e retração por timeline; vídeo pausado com seek mapeado aos 240 quadros; fonte horizontal a partir de 900 px e vertical abaixo; poster e carregamento na aproximação. A timeline encerra no último quadro, reverte no scroll inverso. |
 | `#sobre` | Retrato profissional e apresentação. | Revelação tipográfica, movimento leve na imagem, transição de paleta. |
@@ -45,3 +45,6 @@ O inventário histórico `ASSETS.md` documenta a origem e pendências; o fundo e
 ## Adaptação a outro nicho
 
 Consulte os efeitos, não copie a marca, a pessoa, as imagens ou o conteúdo jurídico. Reconstrua os slots fotográficos para o novo briefing e mantenha o ritmo de scroll conforme altura e largura reais. Garanta que cenas fixadas liberem naturalmente, que o vídeo termine no último quadro, que texto e ações estejam legíveis sem animação e que controles manuais sejam acessíveis. Revisar conteúdo, direitos de ativos e fidelidade ao retrato antes de uso comercial. Não há verificação de comportamento em navegador neste guia.
+
+## V17 — transição contínua
+A faixa de tópicos foi removida; a cena de serviços desktop/mobile é transparente e herda a paleta global do canvas. O blend tem distância máxima de 420px/45% da viewport, limitada pela geometria das cenas adjacentes; não há fundo rígido na passagem hero → áreas de atuação.
