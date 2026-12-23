@@ -129,3 +129,11 @@ header .github,.dialog-actions a{display:inline-flex;align-items:center;justify-
 
 /* Poster-first performance: no expensive layout changes during the hand-off. */
 .live-cover .cover-poster{z-index:2;transition:opacity .20s ease}.live-cover .live-thumb{z-index:1;transition:none}.live-cover.preview-loaded .cover-poster{opacity:0}.live-cover.preview-loaded .live-thumb{opacity:1}.preview .overlay{z-index:3}.preview .project-status{z-index:4}.live-cover{contain:layout paint}.item{content-visibility:auto;contain-intrinsic-size:auto 265px}@media(prefers-reduced-motion:reduce){.live-cover .cover-poster{transition:none}}
+
+/* Animated gradient on the "Sites" word of the catalog title. */
+.title-gradient{color:#c8a5ff}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .title-gradient{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#c8a5ff 0%,#7dd3fc 25%,#f0abfc 50%,#fde68a 75%,#c8a5ff 100%);background-size:200% 100%;background-position:0% 50%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;animation:title-gradient-flow 6s linear infinite}
+  @keyframes title-gradient-flow{from{background-position:0% 50%}to{background-position:200% 50%}}
+  @media (prefers-reduced-motion:reduce){.title-gradient{animation:none;background-position:35% 50%}}
+}
