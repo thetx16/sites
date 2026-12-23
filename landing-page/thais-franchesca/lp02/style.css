@@ -538,3 +538,9 @@ html.tf-motion{scroll-behavior:auto}
 .lp02 .developer-credit img{width:19px;height:14px}
 .lp02 .developer-credit:hover,.lp02 .developer-credit:focus-visible{background:#ffffff17;border-color:#e7bd9caa;opacity:1}
 @media(max-width:720px){.lp02 .developer-credit{font-size:13px}}
+
+/* Remove a sombra projetada abaixo dos cards em todos os estados. */
+.lp02 .business-situations .services .service,
+.tf-motion .lp02 .business-situations .services .service,
+.lp02 .business-situations .services .service:hover,
+.lp02 .business-situations .services .service:focus-within{box-shadow:none}
