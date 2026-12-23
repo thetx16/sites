@@ -437,3 +437,37 @@ html.tf-motion{scroll-behavior:auto}
 .lp02 .manifesto-inner p:not(.eyebrow){font-size:clamp(17px,1.2vw,19px);line-height:1.6;max-width:650px}
 @media(min-width:721px){.lp02 .manifesto-stage{align-items:center}.lp02 .manifesto-inner,.tf-motion .lp02 .manifesto-inner{padding:55px 0}}
 @media(max-width:720px){.lp02 .hero-description{font-size:16px;line-height:1.6}.lp02 .business-situations .service .situation-copy,.tf-motion .lp02 #atuacao.is-scrollytelling .service p{font-size:16px;line-height:1.5}.lp02 .step p,.lp02 .about-copy>p:not(.eyebrow),.lp02 .business-contact-copy p,.lp02 .faq-list summary,.lp02 .manifesto-inner p:not(.eyebrow){font-size:16px;line-height:1.6}.lp02 .business-situations .service{min-height:255px}}
+
+/* LP02 — cartões editoriais para situações empresariais. */
+.lp02 .business-situations .services .service,
+.tf-motion .lp02 .business-situations .services .service{
+ display:flex;flex-direction:column;align-items:flex-start;min-height:280px;
+ padding:27px 28px 70px;border:1px solid #d5c5b5;border-radius:14px;
+ background:linear-gradient(155deg,#fffdf9 0%,#f8f0e5 100%);
+ box-shadow:0 8px 25px rgba(75,47,31,.055);
+}
+.lp02 .business-situations .service-heading{width:100%;margin:0 0 19px;padding-bottom:17px;border-bottom:1px solid #e4d6c8}
+.lp02 .business-situations .service-icon{
+ width:54px;height:54px;border-radius:14px;color:#965a3e;
+ background:#f1e3d4;border:1px solid #dfc9b7;
+ box-shadow:inset 0 1px 0 #fff9,0 4px 12px #6d43220c
+}
+.lp02 .business-situations .service-glyph{width:30px;height:30px;stroke-width:1.65}
+.lp02 .business-situations .service .situation-copy{color:#392c25;font-size:clamp(17px,1.2vw,19px);line-height:1.5;font-weight:500;max-width:34ch}
+.lp02 .business-situations .services .service>a{
+ width:42px;height:42px;right:23px;bottom:20px;
+ color:#fffaf3;background:#985d40;border:1px solid #985d40;
+ box-shadow:0 4px 12px #6e3a2420;
+}
+.lp02 .business-situations .services .service>a:hover,
+.lp02 .business-situations .services .service>a:focus-visible{background:#6f402c;border-color:#6f402c;color:#fff}
+.lp02 .business-situations .service:focus-within{outline:2px solid #a56443;outline-offset:3px}
+@media(hover:hover){.lp02 .business-situations .services .service:hover{border-color:#be8d6f;box-shadow:0 14px 32px #56382419}.lp02 .business-situations .service:hover .service-icon{background:#ead6c4;border-color:#c79779}}
+@media(max-width:720px){
+ .lp02 .business-situations .services .service,.tf-motion .lp02 #atuacao.is-scrollytelling .service{min-height:260px;padding:21px 20px 62px}
+ .lp02 .business-situations .service-heading{padding-bottom:13px;margin-bottom:14px}
+ .lp02 .business-situations .service-icon{width:48px;height:48px}
+ .lp02 .business-situations .service-glyph{width:27px;height:27px}
+ .lp02 .business-situations .service .situation-copy,.tf-motion .lp02 #atuacao.is-scrollytelling .service p{font-size:16px;line-height:1.5}
+ .lp02 .business-situations .services .service>a{width:38px;height:38px;right:19px;bottom:16px}
+}
