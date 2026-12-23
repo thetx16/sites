@@ -27,7 +27,7 @@ function image(project, eager = false) {
   return source ? `<img src="${escape(source)}" alt="Prévia de ${escape(title(project))}" width="720" height="405" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : '';
 }
 function link(project) {
-  return `<a class="project-image" href="${escape(project.preview)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto ${escape(title(project))}">${image(project) || `<span class="preview-fallback"><strong>${escape(title(project))}</strong><span>Ver experiência completa ${arrow}</span></span><iframe title="Prévia de ${escape(title(project))}" data-preview="${escape(project.preview)}" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>`}<span class="image-action" aria-hidden="true">${arrow}</span></a>`;
+  return `<a class="project-image" href="${escape(project.preview)}" data-preview="${escape(project.preview)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto ${escape(title(project))}">${image(project) || `<span class="preview-fallback"><strong>${escape(title(project))}</strong><span>Ver experiência completa ${arrow}</span></span>`}<span class="image-action" aria-hidden="true">${arrow}</span></a>`;
 }
 function projectArticle(project) {
   const tags = (project.tags || []).slice(0, 3).map(tag => escape(tag.replace(/-/g, ' '))).join(' · ');

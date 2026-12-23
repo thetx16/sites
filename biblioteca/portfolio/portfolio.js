@@ -15,25 +15,87 @@ search.addEventListener('input', () => {
   count.textContent = `${visible} ${visible === 1 ? 'projeto' : 'projetos'}`;
   empty.hidden = visible !== 0;
 });
-// Only the projects without a catalog poster use a live, noninteractive preview.
-const frames = document.querySelectorAll('iframe[data-preview]');
-if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
-  const resize = new ResizeObserver(entries => {
-    for (const entry of entries) entry.target.style.setProperty('--preview-scale', entry.contentRect.width / 1440);
-  });
+// Mount the real site only near the viewport. The original poster stays behind it.
+const previews = document.querySelectorAll('.project-image[data-preview]');
+const activePreviews = new Map();
+const previewWidth = 1440;
+
+function resizePreview(preview) {
+  preview.style.setProperty('--preview-scale', preview.clientWidth / previewWidth);
+}
+
+function stopPreview(preview) {
+  const active = activePreviews.get(preview);
+  if (!active) return;
+  activePreviews.delete(preview);
+  active.controller.abort();
+  clearTimeout(active.timeout);
+  active.frame?.remove();
+}
+
+async function startPreview(preview) {
+  if (activePreviews.has(preview)) return;
+  const controller = new AbortController();
+  const active = { controller, frame: null, timeout: null };
+  activePreviews.set(preview, active);
+  const fail = () => {
+    if (activePreviews.get(preview) !== active) return;
+    stopPreview(preview);
+  };
+  active.timeout = setTimeout(fail, 20000);
+  try {
+    const url = new URL(preview.dataset.preview, location.origin);
+    if (url.origin !== location.origin) return fail();
+    const response = await fetch(url, { method: 'HEAD', signal: controller.signal });
+    if (activePreviews.get(preview) !== active) return;
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return fail();
+
+    const frame = document.createElement('iframe');
+    active.frame = frame;
+    frame.title = preview.getAttribute('aria-label');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    frame.setAttribute('allow', 'autoplay');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.setAttribute('inert', '');
+    frame.tabIndex = -1;
+    frame.addEventListener('load', () => {
+      if (activePreviews.get(preview) !== active) return;
+      try {
+        // All catalog previews are same-origin; blocked or failed documents stay hidden.
+        if (!frame.contentDocument?.body || frame.contentWindow.location.origin !== location.origin) return fail();
+        clearTimeout(active.timeout);
+        frame.classList.add('ready');
+      } catch {
+        fail();
+      }
+    });
+    frame.addEventListener('error', fail);
+    resizePreview(preview);
+    frame.src = url.href;
+    preview.append(frame);
+  } catch {
+    fail();
+  }
+}
+
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const frame = entry.target;
-      frame.addEventListener('load', () => frame.classList.add('ready'), { once: true });
-      frame.src = frame.dataset.preview;
-      observer.unobserve(frame);
+      if (entry.isIntersecting) startPreview(entry.target);
+      else stopPreview(entry.target);
     }
-  }, { rootMargin: '180px' });
-  for (const frame of frames) {
-    resize.observe(frame.parentElement);
-    observer.observe(frame);
-  }
+  }, { rootMargin: '180px 0px' });
+  for (const preview of previews) observer.observe(preview);
+}
+
+if ('ResizeObserver' in window) {
+  const resize = new ResizeObserver(entries => {
+    for (const entry of entries) resizePreview(entry.target);
+  });
+  for (const preview of previews) resize.observe(preview);
+} else {
+  window.addEventListener('resize', () => previews.forEach(resizePreview));
 }
 
 // A featured link always reveals its destination, even during a filtered search.
