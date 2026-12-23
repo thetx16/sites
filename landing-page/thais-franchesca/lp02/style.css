@@ -544,3 +544,14 @@ html.tf-motion{scroll-behavior:auto}
 .tf-motion .lp02 .business-situations .services .service,
 .lp02 .business-situations .services .service:hover,
 .lp02 .business-situations .services .service:focus-within{box-shadow:none}
+
+/* Abertura da marca - contornos reais extraídos do logo aplicado. */
+.brand-opening{display:none}
+.has-brand-opening .brand-opening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#201712;overflow:hidden;pointer-events:none}
+.brand-opening-art{width:min(380px,72vw);color:#fff1df;transform-origin:50% 50%;will-change:transform,opacity;filter:drop-shadow(0 0 18px #c98b5840)}
+.brand-opening-art svg{display:block;width:100%;height:auto;overflow:visible}
+.brand-opening-art .brand-fill{opacity:0}
+.brand-opening-art .brand-trace{fill:none;stroke:#e7b793;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #f8d4aa)}
+.brand-opening.is-leaving .brand-opening-art{transform:scale(7);opacity:0;transition:transform 1s cubic-bezier(.48,.02,.42,1),opacity .8s ease .15s}
+.brand-opening.is-leaving{opacity:0;transition:opacity .7s ease .28s}
+@media(prefers-reduced-motion:reduce){.brand-opening{display:none!important}}
