@@ -525,3 +525,10 @@ html.tf-motion{scroll-behavior:auto}
   padding-inline:18px;scroll-padding-inline:18px;
  }
 }
+
+/* Assinatura do desenvolvedor */
+.lp02 .developer-credit{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:11px;line-height:1.35;opacity:.82;transition:opacity .2s}
+.lp02 .developer-credit img{width:26px;height:19px;object-fit:contain}
+.lp02 .developer-credit strong{font-weight:600}
+.lp02 .developer-credit:hover,.lp02 .developer-credit:focus-visible{opacity:1}
+@media(max-width:720px){.lp02 .developer-credit{justify-content:center;font-size:11px}}
