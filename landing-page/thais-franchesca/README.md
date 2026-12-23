@@ -73,3 +73,8 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 ## V16 — cards editoriais com iconografia
 - Cinco ícones vetoriais originais em traço cobre representam guarda e convivência (família), pensão alimentícia (apoio financeiro), revisão de pensão (revisão documental), execução de alimentos (balança jurídica) e divórcio (alianças separadas). São decorativos e não alteram o nome acessível dos cards.
 - Cards refinados com superfícies marfim, bordas quentes, cantos suaves, ícones com fundo champanhe e ação circular no padrão da página. Organizados no topo no desktop e junto ao título em telas compactas, para preservar a altura do carrossel fixado. Conteúdo, navegação, spotlight/tilt e lógica do scroll permanecem intactos.
+
+## V17 — transição de fundo sem faixa
+- Removida a faixa de tópicos entre a hero e a seção de atuação. As áreas continuam detalhadas nos cards.
+- A composição fixa de atuação deixa de impor um fundo marfim próprio: utiliza o mesmo canvas cromático contínuo do restante da página, inclusive no mobile. O contraste acompanha a paleta global, mantendo as superfícies individuais dos cards.
+- O intervalo da transição foi ampliado e limitado à distância real entre cenas adjacentes, evitando sobreposição entre blends em seções curtas. A rolagem, fixação e demais efeitos foram preservados.

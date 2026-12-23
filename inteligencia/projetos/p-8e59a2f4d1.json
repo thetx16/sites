@@ -220,6 +220,10 @@
     {
       "id": "cards-editoriais-iconografia-juridica",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "transicao-cromatica-sem-faixas",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -328,6 +332,10 @@
     {
       "data": "2026-12-23",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     },
     {
       "data": "2026-12-23",
