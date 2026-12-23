@@ -110,18 +110,17 @@ if(desktop){
  g.to(frame,{scale:.94,borderRadius:18,ease:'none',scrollTrigger:{id:'tf-hero-film-mobile',trigger:hero,start:'top top',end:'bottom 42%',scrub:.45,invalidateOnRefresh:true}});
 }
 
-// Three optical planes from the same master. A static photo never disappears until both layers decode.
-const depth=$('.hero-depth'),planes=[$('.depth-bg'),$('.depth-person'),$('.depth-foreground')];
-if(innerWidth>720){
- Promise.all(planes.slice(0,2).map(im=>im.decode?im.decode():new Promise(res=>{if(im.complete)res();else im.onload=res}))).then(()=>{
-   depth.classList.add('ready');g.set(planes,{scale:1.05});g.fromTo(planes,{scale:1.11},{scale:1.05,duration:1.5,ease:'power3.out'});
- }).catch(()=>{});
-}
-if(fine.matches){
- const setters=planes.map(el=>({x:g.quickTo(el,'x',{duration:.85,ease:'power3.out'}),y:g.quickTo(el,'y',{duration:.85,ease:'power3.out'})}));
+// LP02: keep the supplied portrait intact, avoiding old subject layers or doubled silhouettes.
+// The photograph, optical foreground and pointer-controlled light travel independently.
+const depth=$('.hero-depth'),photo=$('.hero-image'),foreground=$('.depth-foreground');
+if(innerWidth>720&&fine.matches){
+ const img=$('.hero-image img');
+ const prepare=()=>{depth.classList.add('ready');g.set(photo,{scale:1.035});g.fromTo(photo,{scale:1.075},{scale:1.035,duration:1.5,ease:'power3.out'});};
+ if(img.decode)img.decode().then(prepare).catch(()=>{});else if(img.complete)prepare();else img.addEventListener('load',prepare,{once:true});
+ const px=g.quickTo(photo,'x',{duration:.85,ease:'power3.out'}),py=g.quickTo(photo,'y',{duration:.85,ease:'power3.out'}),fx=g.quickTo(foreground,'x',{duration:.85,ease:'power3.out'}),fy=g.quickTo(foreground,'y',{duration:.85,ease:'power3.out'});
  let visible=true;new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)resetOptics()}).observe(hero);
- function resetOptics(){setters.forEach(p=>{p.x(0);p.y(0)})}
- hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
+ function resetOptics(){px(0);py(0);fx(0);fy(0);hero.style.setProperty('--lx','75%');hero.style.setProperty('--ly','20%')}
+ hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready')||innerWidth<=720)return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;px(x*-10);py(y*-6);fx(x*36);fy(y*22);hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
  hero.addEventListener('pointerleave',resetOptics);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOptics()});
 }
 // Services: the complete viewport scene stays anchored while the track travels.

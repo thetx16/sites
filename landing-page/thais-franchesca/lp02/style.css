@@ -413,3 +413,18 @@ html.tf-motion{scroll-behavior:auto}
  .lp02 .business-offerings .process-intro h2{font-size:clamp(37px,9.5vw,48px)}
  .lp02 .business-contact-copy{text-align:center}
 }
+
+/* LP02 v2 — original supplied banners; single undistorted photographic plane plus independent optical atmosphere. */
+.lp02 .hero-image img{object-fit:cover;object-position:68% 35%}
+.lp02 .hero-depth{pointer-events:none}
+@media(min-width:721px){
+ .lp02 .hero-image{will-change:transform}
+ .lp02 .hero-depth .depth-foreground{opacity:.7}
+}
+@media(max-width:720px){
+ .lp02 .hero-image,.lp02 .hero-scrim{height:clamp(380px,133.333vw,650px);bottom:auto}
+ .lp02 .hero-image{transform:none!important;will-change:auto}
+ .lp02 .hero-image img{object-fit:cover;object-position:50% 0%;transform:none!important}
+ .lp02 .hero-scrim{background:linear-gradient(180deg,transparent 44%,#251a1508 54%,#251a1545 70%,#251a15c9 87%,#251a15 100%)}
+}
+@media(prefers-reduced-motion:reduce){.lp02 .hero-image{will-change:auto}}
