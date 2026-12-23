@@ -133,7 +133,7 @@ header .github,.dialog-actions a{display:inline-flex;align-items:center;justify-
 /* Animated gradient on the "Sites" word of the catalog title. */
 .title-gradient{color:#c8a5ff}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .title-gradient{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#c8a5ff 0%,#7dd3fc 25%,#f0abfc 50%,#fde68a 75%,#c8a5ff 100%);background-size:200% 100%;background-position:0% 50%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;animation:title-gradient-flow 6s linear infinite}
+  .title-gradient{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,#8d45f4 0%,#d6a4ff 20%,#a05cff 40%,#dfcaff 55%,#7835df 75%,#bd91ff 90%,#8d45f4 100%);background-size:200% 100%;background-position:0% 50%;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;animation:title-gradient-flow 6s linear infinite}
   @keyframes title-gradient-flow{from{background-position:0% 50%}to{background-position:200% 50%}}
   @media (prefers-reduced-motion:reduce){.title-gradient{animation:none;background-position:35% 50%}}
 }
