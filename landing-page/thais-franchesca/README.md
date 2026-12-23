@@ -7,3 +7,10 @@ Copy adaptada da LP de família: guarda, pensão, revisão, execução, divórci
 ## V2 — TFBuilder / Tri Wailer
 
 Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion editorial, jornada e cards da Tri Wailer. Reimplementados: planos ópticos com movimento diferencial; frames internos com pin e scrub GSAP na hero e no manifesto; cenário temático contínuo com camadas paper/ivory; scroll suave desktop; jornada fixa com imagem predecodificada, cruzamento de opacidade e navegação por etapas; carrossel com arraste, controles, tilt e spotlight; CTAs magnéticos e resposta de clique; títulos segmentados e reversíveis; lente de ampliação no manifesto. Preservadas a copy, a identidade e a rota da V1. Em touch: rolagem nativa, escala vinculada ao scroll, fotos nas etapas e gestos horizontais; movimento reduzido mantém conteúdo e funcionalidade sem pin/scrub.
+
+## V3 — ajustes mobile e scrollytelling
+- Hero mobile: o master vertical original passa a ocupar uma superfície própria de 690:941, independente da altura da copy. Logo editorial sobre a região do busto, rosto livre; navegação compacta após a hero.
+- Áreas: controles manuais retirados; rolagem vertical percorre toda a faixa de cards antes da liberação. Sticky nativo no touch e pin de ScrollTrigger no desktop.
+- Jornada: bloco visual sticky no mobile, introdução e cinco etapas em fluxo; crossfade por linha focal, sem imagens repetidas no corpo das etapas.
+- Manifesto: sequência expandir → digitar → pausa → retrair em ambos os layouts, com transição cromática no encerramento.
+- Revelação tipográfica por caractere, sem fantasmas de opacidade; semântica preservada e controles funcionais legíveis, rolagem nativa no touch e fallback de movimento reduzido.

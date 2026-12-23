@@ -8,14 +8,15 @@ menu.addEventListener('click',()=>{if(nav.classList.contains('open'))return clos
 $$('a',nav).forEach(a=>a.addEventListener('click',close));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus()}});
 document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))close()});
-function headerState(){header.classList.toggle('stuck',window.scrollY>100)}
+function headerState(){header.classList.toggle('stuck',window.scrollY>(innerWidth<=720?Math.min(390,innerWidth*.91):100))}
 addEventListener('scroll',headerState,{passive:true});headerState();
 $$('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.faq-list details[open]').filter(o=>o!==d).forEach(o=>o.open=false)}));
 if(reduce.matches||!window.gsap||!window.ScrollTrigger)return;
 const g=window.gsap,ST=window.ScrollTrigger;
-g.registerPlugin(ST);if(window.ScrollSmoother)g.registerPlugin(window.ScrollSmoother);
+g.registerPlugin(ST);if(window.ScrollSmoother)g.registerPlugin(window.ScrollSmoother);ST.config({ignoreMobileResize:true});
 root.classList.add('js','tf-motion');root.dataset.motionEngine='GSAP '+g.version;
 const desktop=innerWidth>=900&&fine.matches,content=$('#smooth-content'),frame=$('.hero-frame'),manifestoFrame=$('.manifesto-frame');
+let stableWidth=document.documentElement.clientWidth,stableHeight=innerHeight;const vh=()=>desktop?innerHeight:stableHeight;
 let smoother=null;
 if(desktop&&window.ScrollSmoother){try{smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:.85,smoothTouch:0,effects:false,normalizeScroll:false});}catch(e){console.warn('Native scroll fallback',e)}}
 const scrollToElement=(el,offset=90)=>{if(!el)return;let dest=Math.max(0,el.getBoundingClientRect().top+(smoother?smoother.scrollTop():scrollY)-offset);if(smoother){smoother.scrollTo(dest,true)}else window.scrollTo({top:dest,behavior:'smooth'})};
@@ -28,7 +29,7 @@ if(desktop){
 }else{
  g.to(frame,{scale:.94,borderRadius:18,ease:'none',scrollTrigger:{id:'tf-hero-film-mobile',trigger:hero,start:'top top',end:'bottom 42%',scrub:.45,invalidateOnRefresh:true}});
 }
-g.fromTo($('.hero-copy'),{opacity:0,y:22},{opacity:1,y:0,duration:1,ease:'power3.out',delay:.12,clearProps:'opacity,transform'});
+
 // Three optical planes from the same master. A static photo never disappears until both layers decode.
 const depth=$('.hero-depth'),planes=[$('.depth-bg'),$('.depth-person'),$('.depth-foreground')];
 if(innerWidth>720){
@@ -43,21 +44,95 @@ if(fine.matches){
  hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
  hero.addEventListener('pointerleave',resetOptics);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOptics()});
 }
-// Reversible word/character reveals preserve the source text and emphasis, including accessible labels.
-function split(el){if(!el||el.dataset.split)return [];el.dataset.split='1';el.setAttribute('aria-label',el.textContent);const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);const all=[];nodes.forEach(node=>{const frag=document.createDocumentFragment();node.textContent.split(/(\s+)/).forEach(word=>{if(!word)return;if(/^\s+$/.test(word)){frag.append(word);return}const wrap=document.createElement('span');wrap.className='word-group';wrap.setAttribute('aria-hidden','true');Array.from(word).forEach(c=>{const span=document.createElement('span');span.className='motion-char';span.textContent=c;wrap.append(span);all.push(span)});frag.append(wrap)});node.replaceWith(frag)});return all}
-$$('section h2').filter(h=>!h.closest('.manifesto')&&!h.closest('.process-heading')).forEach(h=>{const chars=split(h);if(chars.length)g.fromTo(chars,{opacity:.22,y:7},{opacity:1,y:0,stagger:.022,ease:'none',scrollTrigger:{trigger:h,start:'top 92%',end:'top 56%',scrub:.55}})});
-const manifestTitle=$('.manifesto h2'),letters=split(manifestTitle);
-if(desktop){
- g.set(manifestoFrame,{scale:.86,borderRadius:28});
- const m=g.timeline({scrollTrigger:{id:'tf-manifesto-film',trigger:manifesto,start:'top top+=16',end:()=>'+='+Math.round(innerHeight*1.15),pin:true,scrub:.7,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:5}});
- m.to(manifestoFrame,{scale:1,borderRadius:0,duration:.7,ease:'none'},0)
- .fromTo(letters,{opacity:.14},{opacity:1,stagger:{amount:.75},duration:.22,ease:'none'},.15)
- .to($('.manifesto-image'),{scale:1.105,duration:1.65,ease:'none'},0)
- .to(manifestoFrame,{scale:.87,borderRadius:28,duration:.65,ease:'none'},1.15);
-}else{
- g.fromTo(manifestoFrame,{scale:.94,borderRadius:16},{scale:1,borderRadius:0,scrollTrigger:{trigger:manifesto,start:'top 90%',end:'top 25%',scrub:.5},ease:'none'});
- g.fromTo(letters,{opacity:.22},{opacity:1,stagger:{amount:.9},scrollTrigger:{trigger:manifestTitle,start:'top 91%',end:'top 45%',scrub:.5},ease:'none'});
+// Text engine — real character-by-character visibility, no opacity ghosts and no layout reflow.
+// All editorial text is registered; visible navigation and action labels remain immediately operable.
+const textEntries=[];
+function wrapLabel(el,cls){
+ const label=document.createElement('span');label.className=cls;
+ const nodes=Array.from(el.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+ if(!nodes.length)return null;nodes.forEach(n=>label.append(n));el.append(label);return label;
 }
+$$('.eyebrow').forEach(el=>wrapLabel(el,'eyebrow-label'));
+$$('.faq-list summary').forEach(el=>{const label=wrapLabel(el,'summary-label');if(label)el.prepend(label)});
+function split(el){
+ if(!el||el.dataset.split)return null;
+ const label=el.textContent.trim();if(!label)return null;
+ el.dataset.split='1';el.dataset.readText=label;
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],chars=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  if(node.parentElement.closest('svg,.sr-copy'))continue;
+  const frag=document.createDocumentFragment();
+  for(const word of node.textContent.split(/(\s+)/)){
+   if(!word)continue;if(/^\s+$/.test(word)){frag.append(word);continue}
+   const w=document.createElement('span');w.className='word-group';w.setAttribute('aria-hidden','true');
+   for(const ch of Array.from(word)){const span=document.createElement('span');span.className='motion-char';span.textContent=ch;w.append(span);chars.push(span)}frag.append(w);
+  }node.replaceWith(frag);
+ }
+ if(!chars.length)return null;
+ const sr=document.createElement('span');sr.className='sr-copy';sr.textContent=label;
+ el.append(sr);if(/^H[1-6]$/.test(el.tagName))el.setAttribute('aria-label',label);
+ return {el,chars,count:chars.length,last:-1};
+}
+function paintText(entry,p){
+ if(!entry)return;const n=entry.chars.length,k=Math.floor(clamp(p)*n+1e-6);
+ if(k===entry.last)return;
+ const from=entry.last<0?0:Math.min(k,entry.last),to=entry.last<0?n:Math.max(k,entry.last);
+ for(let j=from;j<to;j++)entry.chars[j].style.visibility=j<k?'visible':'hidden';
+ entry.last=k;entry.el.dataset.typed=k===n?'complete':String(k);
+}
+const targets=$$('main h1,main h2,main h3,main p:not(.eyebrow),.eyebrow-label,.summary-label,.about-details>span,.hero-credential,.photo-label strong,.photo-label span,.contact-links>span,.footer-note');
+const opening=[],manifestEntries=[];
+for(const el of targets){
+ if(el.closest('.hero')){const e=split(el);if(e)opening.push(e);continue}
+ if(el.closest('.manifesto')){const e=split(el);if(e)manifestEntries.push(e);continue}
+ const entry=split(el);if(entry){entry.card=el.closest('.service');textEntries.push(entry)}
+}
+// Title first, supporting copy next; if navigation starts mid-page the opening never blocks reading.
+if(scrollY<50&&!location.hash&&!document.hidden){
+ const open=g.timeline({defaults:{ease:'none'}});
+ opening.forEach(e=>paintText(e,0));
+ opening.forEach((e,i)=>{const state={p:0};open.to(state,{p:1,duration:Math.min(.9,Math.max(.22,e.chars.length*.009)),onUpdate:()=>paintText(e,state.p)},i===0?0:i===1?.12:i===2?.52:.95)});
+ const finishOpening=()=>{if(scrollY<=45)return;open.progress(1);opening.forEach(e=>paintText(e,1));removeEventListener('scroll',finishOpening)};
+ addEventListener('scroll',finishOpening,{passive:true});
+}else opening.forEach(e=>paintText(e,1));
+const manifestTitle=manifestEntries.find(e=>e.el.matches('h2')),manifestEyebrow=manifestEntries.find(e=>e.el.matches('.eyebrow-label')),manifestBody=manifestEntries.find(e=>e.el.matches('p'));
+const manifestTyping={p:0};
+function renderManifest(p){
+ paintText(manifestEyebrow,clamp(p/.14));paintText(manifestTitle,clamp((p-.12)/.65));paintText(manifestBody,clamp((p-.69)/.31));
+}
+const nativeFilm=!desktop&&vh()>=450;
+const manifestDistance=()=>Math.round(vh()*(desktop?1.66:1.25));
+if(nativeFilm){manifesto.classList.add('is-native-film');manifesto.style.setProperty('--manifesto-travel',manifestDistance()+'px')}
+g.set(manifestoFrame,{scale:desktop?.84:.92,borderRadius:desktop?28:18,force3D:true});
+renderManifest(0);
+const m=g.timeline({defaults:{ease:'none'},scrollTrigger:{
+ id:'tf-manifesto-film',trigger:manifesto,
+ start:desktop||nativeFilm?'top top':'top bottom',
+ end:desktop||nativeFilm?()=>'+='+manifestDistance():'bottom top',
+ pin:desktop,pinSpacing:desktop,scrub:desktop?.55:true,anticipatePin:desktop?1:0,invalidateOnRefresh:true,refreshPriority:4
+}});
+m.to(manifestoFrame,{scale:1,borderRadius:0,duration:.28,ease:'sine.inOut'},0)
+ .to(manifestTyping,{p:1,duration:.42,onUpdate:()=>renderManifest(manifestTyping.p),onComplete:()=>renderManifest(1),onReverseComplete:()=>renderManifest(0)},.28)
+ .to({}, {duration:.07},.70)
+ .to(manifestoFrame,{scale:desktop?.84:.92,borderRadius:desktop?28:18,duration:.23,ease:'sine.inOut'},.77);
+if(desktop)m.to($('.manifesto-image'),{scale:1.08,duration:.42,ease:'sine.inOut'},.28).to($('.manifesto-image'),{scale:1.035,duration:.23,ease:'sine.inOut'},.77);
+let textPosition='';
+function updateText(force=false){
+ const h=vh(),pos=content.getBoundingClientRect().top.toFixed(1)+'|'+($('.services')?.scrollLeft||0)+'|'+innerWidth;
+ if(!force&&pos===textPosition)return;textPosition=pos;
+ // Read all positions before writing visibility to avoid per-character layout measurements.
+ const samples=[];
+ for(const e of textEntries){const r=e.el.getBoundingClientRect();if(!r.width||!r.height)continue;
+  let p=clamp((h*.97-r.top)/(h*.29));
+  if(e.card){const viewport=$('.services-viewport').getBoundingClientRect(),card=e.card.getBoundingClientRect();const across=clamp((viewport.right-card.left)/(Math.min(card.width,viewport.width)*.78));p=Math.min(p,across)}
+  if(e.el.closest('details[open]')&&e.el.matches('p')&&r.top<h*.87)p=1;
+  if(e.el.contains(document.activeElement)||e.card?.contains(document.activeElement))p=1;
+  samples.push([e,1-(1-p)*(1-p)]);
+ }
+ for(const [e,p] of samples)paintText(e,p);
+}
+document.addEventListener('focusin',()=>updateText(true));
 // Lens follows the pointer with a true magnified crop of the same family image.
 if(desktop){
  const stage=$('.manifesto-stage'),lens=$('.manifesto-lens');
@@ -67,27 +142,39 @@ if(desktop){
  stage.addEventListener('pointerleave',()=>{active=false;g.to(lens,{opacity:0,duration:.3,overwrite:true})});
 }
 // Pinned journey + active step, predecoded crossfades, progress rail, clickable navigation.
-const process=$('#processo'),heading=$('.process-heading'),grid=$('.process-grid'),steps=$('.steps'),rail=$('.step-nav-rail i'),photoProgress=$('.photo-progress'),cap=$('.process-photo figcaption');
+const process=$('#processo'),heading=$('.process-heading'),visual=$('.process-visual'),grid=$('.process-grid'),steps=$('.steps'),rail=$('.step-nav-rail i'),photoProgress=$('.photo-progress'),cap=$('.process-photo figcaption');
 let active=-1,requested=-1;
-function setStep(i){if(i===active)return;active=i;stepEls.forEach((el,j)=>el.classList.toggle('active',i===j));stepBtns.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));g.to(rail,{scaleX:i/(stepEls.length-1),duration:.35,ease:'power2.out'});g.to(photoProgress,{scaleX:(i+1)/stepEls.length,duration:.4});requested=i;const im=figs[i];const ready=im.decode?im.decode().catch(()=>{}):Promise.resolve();ready.then(()=>{if(requested!==i||!im.naturalWidth)return;figs.forEach((f,j)=>{if(j===i){f.classList.add('is-current');g.set(f,{visibility:'visible',zIndex:2});g.to(f,{opacity:1,duration:.55,overwrite:true});}else{f.classList.remove('is-current');g.set(f,{zIndex:1});g.to(f,{opacity:0,duration:.55,overwrite:true,onComplete:()=>{if(requested!==j)g.set(f,{visibility:'hidden'})}})}});cap.textContent=$('h3',stepEls[i]).textContent});}
+function setStep(i){if(i===active)return;active=i;stepEls.forEach((el,j)=>el.classList.toggle('active',i===j));stepBtns.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));g.to(rail,{scaleX:i/(stepEls.length-1),duration:.35,ease:'power2.out'});g.to(photoProgress,{scaleX:(i+1)/stepEls.length,duration:.4});requested=i;const im=figs[i];im.loading='eager';const ready=im.decode?im.decode().catch(()=>{}):Promise.resolve();ready.then(()=>{if(requested!==i||!im.naturalWidth)return;figs.forEach((f,j)=>{if(j===i){f.classList.add('is-current');g.set(f,{visibility:'visible',zIndex:2});g.to(f,{opacity:1,duration:.55,overwrite:true});}else{f.classList.remove('is-current');g.set(f,{zIndex:1});g.to(f,{opacity:0,duration:.55,overwrite:true,onComplete:()=>{if(requested!==j)g.set(f,{visibility:'hidden'})}})}});cap.textContent=$('h3',stepEls[i]).dataset.readText||$('h3',stepEls[i]).textContent});}
 setStep(0);
 let pin=null;
 if(desktop){
  pin=ST.create({id:'tf-pinned-journey',trigger:grid,start:'top top+=102',end:()=>'+='+Math.max(1,steps.offsetHeight-heading.offsetHeight),pin:heading,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:3});
 }
-let processVisible=true;new IntersectionObserver(([e])=>{processVisible=e.isIntersecting},{rootMargin:'200px'}).observe(process);
-function updateStep(){if(!processVisible)return;const focal=desktop?clamp(heading.getBoundingClientRect().top+150,180,innerHeight*.58):innerHeight*.55;let best=0,diff=Infinity;stepEls.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height*.5-focal);if(d<diff){best=i;diff=d}});setStep(best)}
-stepBtns.forEach((btn,i)=>btn.addEventListener('click',()=>{const el=stepEls[i],off=(desktop?252:innerHeight*.55)-el.offsetHeight*.5;setStep(i);scrollToElement(el,i===0&&desktop?Math.max(102,off):Math.max(64,off))}));
-// Native mobile uses photographs directly in each step, instead of pinning a tall block.
-if(!desktop){stepEls.forEach((el,i)=>{if(i===0)return;const img=document.createElement('img');img.src=figs[i].getAttribute('src');img.alt='';img.loading='lazy';img.decoding='async';img.width=724;img.height=543;img.className='mobile-step-photo';el.lastElementChild.append(img)});}
+let processVisible=false,pendingJump=null;
+new IntersectionObserver(([e])=>{processVisible=e.isIntersecting;if(processVisible){figs.forEach(im=>{im.loading='eager';im.decode?.().catch(()=>{})});updateStep()}},{rootMargin:'220px'}).observe(process);
+function stepFocal(){
+ return desktop?clamp(heading.getBoundingClientRect().top+150,180,vh()*.58):clamp(visual.getBoundingClientRect().bottom+54,vh()*.42,vh()*.82);
+}
+function updateStep(){
+ if(!processVisible)return;
+ if(pendingJump!==null){setStep(pendingJump);return}
+ const focal=stepFocal();let best=0;
+ for(let i=stepEls.length-1;i>=0;i--){if(stepEls[i].getBoundingClientRect().top<=focal){best=i;break}}
+ setStep(best);
+}
+stepBtns.forEach((btn,i)=>btn.addEventListener('click',()=>{
+ pendingJump=i;setStep(i);clearTimeout(updateStep.jumpTimer);
+ const off=desktop?182:Math.min(vh()*.8,Math.max(70,visual.offsetHeight+parseFloat(getComputedStyle(visual).top||'66')+28));
+ scrollToElement(stepEls[i],off);updateStep.jumpTimer=setTimeout(()=>{pendingJump=null;updateStep()},950)
+}));
 // Continuous three-tone canvas. Positions cached on refresh, including GSAP's pin spacers.
 const canvasPaper=$('.canvas-paper'),canvasIvory=$('.canvas-ivory');
 const sceneEls=[hero,$('#atuacao'),process,manifesto,$('#sobre'),$('#duvidas'),$('#contato')];
 const types=[0,1,0,0,1,2,0];let starts=[],lastTheme=-1,lastP=-1,lastI=-1;
 function setPalette(light){const v=light?['#2a211c','#6c5b50','#8b5036','#bca994']:['#f8eee3','#dac8bb','#e7b793','#c7a38b55'];['--motion-fg','--motion-muted','--motion-accent','--motion-line'].forEach((k,i)=>root.style.setProperty(k,v[i]))}
-function measure(){const origin=content.getBoundingClientRect().top;starts=sceneEls.map(el=>{const parent=el.parentElement;const box=parent&&parent.classList.contains('pin-spacer')?parent:el;return box.getBoundingClientRect().top-origin});updateTheme()}
+function measure(){const origin=content.getBoundingClientRect().top;starts=sceneEls.map(el=>{const parent=el.parentElement;const box=parent&&parent.classList.contains('pin-spacer')?parent:el;return box.getBoundingClientRect().top-origin});if(desktop||nativeFilm)starts[4]-=vh()*.44;updateTheme();updateText(true)}
 function smoothstep(x){x=clamp(x);return x*x*(3-2*x)}
-function updateTheme(){if(starts.length!==types.length)return;const cursor=-content.getBoundingClientRect().top+innerHeight*.52;const spread=Math.min(330,innerHeight*.38);let a=types[0],b=a,t=0;for(let i=1;i<starts.length;i++){const boundary=starts[i];if(cursor<boundary-spread)break;if(cursor<=boundary+spread){a=types[i-1];b=types[i];t=smoothstep((cursor-boundary+spread)/(spread*2));break}a=b=types[i];t=0}const w=[0,0,0];w[a]+=1-t;w[b]+=t;const p=w[1],iv=w[2];if(Math.abs(lastP-p)>.002||Math.abs(lastI-iv)>.002){const paperOpacity=p/(1-iv||1);canvasPaper.style.opacity=clamp(paperOpacity).toFixed(3);canvasIvory.style.opacity=iv.toFixed(3);lastP=p;lastI=iv}const light=p+iv;let theme=lastTheme;if(light>.61)theme=1;else if(light<.43)theme=0;if(theme!==lastTheme){lastTheme=theme;setPalette(theme===1)}}
+function updateTheme(){if(starts.length!==types.length)return;const cursor=-content.getBoundingClientRect().top+vh()*.52;const spread=Math.min(330,vh()*.38);let a=types[0],b=a,t=0;for(let i=1;i<starts.length;i++){const boundary=starts[i];if(cursor<boundary-spread)break;if(cursor<=boundary+spread){a=types[i-1];b=types[i];t=smoothstep((cursor-boundary+spread)/(spread*2));break}a=b=types[i];t=0}const w=[0,0,0];w[a]+=1-t;w[b]+=t;const p=w[1],iv=w[2];if(Math.abs(lastP-p)>.002||Math.abs(lastI-iv)>.002){const paperOpacity=p/(1-iv||1);canvasPaper.style.opacity=clamp(paperOpacity).toFixed(3);canvasIvory.style.opacity=iv.toFixed(3);lastP=p;lastI=iv;const rgb=[42,32,28].map((v,j)=>Math.round(v*w[0]+[246,240,231][j]*p+[233,221,208][j]*iv));process.style.setProperty('--process-surface','rgb('+rgb.join(',')+')')}const light=p+iv;let theme=lastTheme;if(light>.61)theme=1;else if(light<.43)theme=0;if(theme!==lastTheme){lastTheme=theme;setPalette(theme===1)}}
 setPalette(false);
 // A soft independent atmosphere follows mouse movement across the page without repainting the canvas.
 if(desktop){
@@ -96,29 +183,47 @@ if(desktop){
  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.hidden)return;ax((e.clientX-innerWidth*.5)*.25);ay((e.clientY-innerHeight*.5)*.25)},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){ax(0);ay(0)}});
 }
-ST.addEventListener('refresh',measure);g.ticker.add(()=>{updateTheme();updateStep()});
+ST.addEventListener('refresh',measure);g.ticker.add(()=>{updateTheme();updateStep();updateText()});
 measure();
-// Cards: carousel, drag, keyboard, click, magnetic CTA and spotlight tilt.
-const track=$('.services'),cards=$$('.service'),prev=$('.service-prev'),next=$('.service-next'),bar=$('.service-progress span');
-function trackState(){const max=track.scrollWidth-track.clientWidth;let x=max>1?track.scrollLeft/max:1;prev.disabled=track.scrollLeft<=3;next.disabled=track.scrollLeft>=max-3;const ratio=Math.min(1,track.clientWidth/track.scrollWidth);bar.style.width=ratio*100+'%';bar.style.transform='translateX('+(x*(1-ratio)/ratio*100)+'%)'}
-function goCard(dir){const width=cards[0].getBoundingClientRect().width+14;track.scrollBy({left:dir*width,behavior:'smooth'})}
-prev.addEventListener('click',()=>goCard(-1));next.addEventListener('click',()=>goCard(1));track.addEventListener('scroll',trackState,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goCard(e.key==='ArrowRight'?1:-1)}});addEventListener('resize',trackState);trackState();
+// Vertical scroll drives the complete horizontal sequence. Only the card window is fixed,
+// with natural release after the final card. Native sticky on touch; GSAP pin on desktop.
+const track=$('.services'),cards=$$('.service'),cardsShell=$('.services-shell'),cardsViewport=$('.services-viewport');
+const useNativeCards=!desktop&&vh()>=360;
+if(useNativeCards)cardsShell.classList.add('is-native-scroll');
+let cardsTravel=0,cardsTop=0,cardTrigger=null;
+function measureCards(){
+ cardsTravel=Math.max(0,track.scrollWidth-track.clientWidth);
+ cardsTop=Math.max(desktop?102:70,Math.min(desktop?205:155,Math.round((vh()-cardsViewport.offsetHeight)/2)));
+ cardsShell.style.setProperty('--cards-viewport-height',cardsViewport.offsetHeight+'px');
+ cardsShell.style.setProperty('--cards-travel',cardsTravel+'px');cardsShell.style.setProperty('--cards-pin-top',cardsTop+'px');
+}
+measureCards();
+function paintCards(p){track.scrollLeft=Math.round(clamp(p)*cardsTravel);updateText()}
+if(cardsTravel>1){
+ cardTrigger=ST.create({id:'tf-services-scroll',trigger:cardsShell,start:()=> 'top top+='+cardsTop,
+  end:()=>'+='+Math.max(1,cardsTravel),pin:desktop?cardsViewport:false,pinSpacing:desktop,
+  anticipatePin:desktop?1:0,invalidateOnRefresh:true,refreshPriority:8,
+  onUpdate:self=>paintCards(self.progress),onRefresh:self=>paintCards(self.progress)});
+}
+ST.addEventListener('refreshInit',measureCards);
+function seekCard(card){
+ if(!cardTrigger||cardsTravel<1)return;
+ const target=cardTrigger.start+clamp(card.offsetLeft/cardsTravel)*(cardTrigger.end-cardTrigger.start);
+ if(smoother)smoother.scrollTo(target,true);else window.scrollTo({top:target,behavior:'smooth'});
+}
+track.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();let index=cards.findIndex(c=>c.offsetLeft>=track.scrollLeft-4);if(index<0)index=cards.length-1;seekCard(cards[clamp(index+(e.key==='ArrowRight'?1:-1),0,cards.length-1)])});
+track.addEventListener('focusin',e=>{const card=e.target.closest('.service');if(!card)return;const r=card.getBoundingClientRect(),v=cardsViewport.getBoundingClientRect();if(r.left<v.left-3||r.right>v.right+3)seekCard(card);updateText(true)});
 if(fine.matches){
- let drag=null,blockClick=false;
- track.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest('a,button'))return;drag={x:e.clientX,left:track.scrollLeft,id:e.pointerId,moved:false};blockClick=false});
- track.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>6&&!drag.moved){drag.moved=true;track.classList.add('dragging');track.setPointerCapture(drag.id)}if(drag.moved)track.scrollLeft=drag.left-d});
- function endDrag(){if(!drag)return;blockClick=drag.moved;drag=null;track.classList.remove('dragging');setTimeout(()=>blockClick=false,80)}
- track.addEventListener('pointerup',endDrag);track.addEventListener('pointercancel',endDrag);track.addEventListener('lostpointercapture',endDrag);track.addEventListener('click',e=>{if(blockClick){e.preventDefault();e.stopPropagation()}},true);
- cards.forEach(card=>{const mx=g.quickTo(card,'rotationY',{duration:.35,ease:'power2.out'}),my=g.quickTo(card,'rotationX',{duration:.35,ease:'power2.out'});g.set(card,{transformPerspective:800});card.addEventListener('pointermove',e=>{if(drag?.moved)return;const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');mx((x-.5)*9);my((.5-y)*8)},{passive:true});card.addEventListener('pointerleave',()=>{mx(0);my(0)})});
+ cards.forEach(card=>{const mx=g.quickTo(card,'rotationY',{duration:.35,ease:'power2.out'}),my=g.quickTo(card,'rotationX',{duration:.35,ease:'power2.out'});g.set(card,{transformPerspective:800});card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');mx((x-.5)*9);my((.5-y)*8)},{passive:true});card.addEventListener('pointerleave',()=>{mx(0);my(0)})});
  $$('.button').forEach(btn=>{const x=g.quickTo(btn,'x',{duration:.4,ease:'power3.out'}),y=g.quickTo(btn,'y',{duration:.4,ease:'power3.out'});btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.095);y((e.clientY-r.top-r.height/2)*.16)},{passive:true});btn.addEventListener('pointerleave',()=>{x(0);y(0)})});
 }
 $$('.button,.round-control,.service>a').forEach(el=>{el.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=el.getBoundingClientRect(),wave=document.createElement('span');wave.className='click-wave';wave.style.left=e.clientX-r.left-6+'px';wave.style.top=e.clientY-r.top-6+'px';el.append(wave);g.fromTo(wave,{scale:0,opacity:.2},{scale:Math.max(r.width,r.height)/5,opacity:0,duration:.65,ease:'power2.out',onComplete:()=>wave.remove()});g.fromTo(el,{scale:.965},{scale:1,duration:.55,ease:'elastic.out(1,.65)',overwrite:'auto'})})});
-$$('.faq-list details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){g.fromTo($('p',d),{opacity:0,y:-6},{opacity:1,y:0,duration:.3,ease:'power2.out',clearProps:'opacity,transform'})}ST.refresh()})});
+$$('.faq-list details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){const entry=textEntries.find(e=>e.el===$('p',d));if(entry)paintText(entry,1)}ST.refresh()})});
 $$('.about-photo,.profile-card').forEach(el=>g.fromTo(el,{y:24,opacity:.55},{y:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',end:'top 55%',scrub:.65}}));
 // Re-evaluate breakpoint/assistive-motion changes to avoid stale pins.
-let wasDesktop=desktop;let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if((innerWidth>=900&&fine.matches)!==wasDesktop)location.reload();else ST.refresh()},280)},{passive:true});
+let wasDesktop=desktop;let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const width=document.documentElement.clientWidth;if((innerWidth>=900&&fine.matches)!==wasDesktop){location.reload();return}if(desktop||width!==stableWidth){stableWidth=width;stableHeight=innerHeight;if(nativeFilm)manifesto.style.setProperty('--manifesto-travel',manifestDistance()+'px');measureCards();ST.refresh()}},280)},{passive:true});
 reduce.addEventListener('change',()=>location.reload());
-Promise.allSettled([document.fonts?.ready,...figs.map(im=>im.decode?.())]).then(()=>{ST.refresh();measure();updateStep();trackState()});
+Promise.allSettled([document.fonts?.ready,...figs.map(im=>im.decode?.())]).then(()=>{ST.refresh();measure();updateStep();updateText(true)});
 addEventListener('load',()=>{ST.refresh();measure()},{once:true});
-ST.refresh();
+ST.sort();ST.refresh();updateText(true);
 })();
