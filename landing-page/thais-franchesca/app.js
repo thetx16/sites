@@ -215,6 +215,38 @@ if(scrollY<50&&!location.hash&&!document.hidden){
  addEventListener('scroll',finishOpening,{passive:true});
 }else opening.forEach(e=>paintText(e,1));
 const manifestTitle=manifestEntries.find(e=>e.el.matches('h2')),manifestEyebrow=manifestEntries.find(e=>e.el.matches('.eyebrow-label')),manifestBody=manifestEntries.find(e=>e.el.matches('p'));
+// The film shares the manifesto timeline; no independent playback or scroll listener.
+const manifestoVideo=$('.manifesto-video');
+const manifestVideoState={p:0};
+let filmWanted=0,filmRAF=0,filmLoaded=false;
+function seekManifestFilm(){
+ if(!manifestoVideo||manifestoVideo.seeking||!Number.isFinite(manifestoVideo.duration)||manifestoVideo.duration<=0)return;
+ const fps=24;
+ const lastFrame=Math.max(0,Math.ceil(manifestoVideo.duration*fps-1e-6)-1);
+ const t=Math.round(clamp(filmWanted)*lastFrame)/fps;
+ if(Math.abs(manifestoVideo.currentTime-t)>1/(fps*2)){
+  try{manifestoVideo.currentTime=t}catch(e){/* Poster stays available until the browser can seek. */}
+ }
+}
+function renderManifestFilm(p){
+ filmWanted=clamp(p);
+ if(!filmRAF)filmRAF=requestAnimationFrame(()=>{filmRAF=0;seekManifestFilm()});
+}
+if(manifestoVideo){
+ const loadManifestFilm=()=>{
+  if(filmLoaded)return;filmLoaded=true;
+  manifestoVideo.muted=true;manifestoVideo.defaultMuted=true;manifestoVideo.preload='auto';
+  manifestoVideo.src=manifestoVideo.dataset.src;manifestoVideo.load();
+ };
+ manifestoVideo.addEventListener('loadedmetadata',seekManifestFilm);
+ manifestoVideo.addEventListener('loadeddata',()=>{manifestoVideo.classList.add('is-ready');seekManifestFilm()});
+ manifestoVideo.addEventListener('seeked',()=>{if(manifestoVideo.readyState>=2)manifestoVideo.classList.add('is-ready');seekManifestFilm()});
+ manifestoVideo.addEventListener('error',()=>manifestoVideo.classList.remove('is-ready'));
+ if('IntersectionObserver' in window){
+  const mediaObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){mediaObserver.disconnect();loadManifestFilm()}},{rootMargin:'900px 0px'});
+  mediaObserver.observe(manifesto);
+ }else loadManifestFilm();
+}
 const manifestTyping={p:0};
 function renderManifest(p){
  paintText(manifestEyebrow,clamp(p/.14));paintText(manifestTitle,clamp((p-.12)/.65));paintText(manifestBody,clamp((p-.69)/.31));
@@ -235,6 +267,11 @@ m.to(manifestoFrame,{scale:1,borderRadius:0,duration:.28,ease:'sine.inOut'},0)
  .to({}, {duration:.07},.70)
  .to(manifestoFrame,{scale:desktop?.84:.92,borderRadius:desktop?28:18,duration:.23,ease:'sine.inOut'},.77);
 if(desktop)m.to($('.manifesto-image'),{scale:1.08,duration:.42,ease:'sine.inOut'},.28).to($('.manifesto-image'),{scale:1.035,duration:.23,ease:'sine.inOut'},.77);
+// Hold the opening gesture during expansion, advance with the letters, finish on retraction.
+m.to(manifestVideoState,{p:.10,duration:.28,onUpdate:()=>renderManifestFilm(manifestVideoState.p)},0)
+ .to(manifestVideoState,{p:.85,duration:.42,onUpdate:()=>renderManifestFilm(manifestVideoState.p)},.28)
+ .to(manifestVideoState,{p:1,duration:.30,onUpdate:()=>renderManifestFilm(manifestVideoState.p),onComplete:()=>renderManifestFilm(1)},.70);
+m.eventCallback('onReverseComplete',()=>renderManifestFilm(0));
 // Footer copy must finish even when no more scroll distance is available, including short screens.
 function startFooterTyping(entry){
  if(entry.footerStarted)return;entry.footerStarted=true;
@@ -269,14 +306,6 @@ function updateText(force=false){
  for(const [e,p] of samples)paintText(e,p);
 }
 document.addEventListener('focusin',()=>updateText(true));
-// Lens follows the pointer with a true magnified crop of the same family image.
-if(desktop){
- const stage=$('.manifesto-stage'),lens=$('.manifesto-lens');
- const photo=new Image();photo.src='assets/familia.webp';
- let active=false;const xTo=g.quickTo(lens,'x',{duration:.27,ease:'power2.out'}),yTo=g.quickTo(lens,'y',{duration:.27,ease:'power2.out'});
- stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!photo.naturalWidth)return;const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)*stage.clientWidth/r.width,y=(e.clientY-r.top)*stage.clientHeight/r.height;const zoom=1.37,base=Math.max(stage.clientWidth/photo.naturalWidth,stage.clientHeight/photo.naturalHeight)*1.035,w=photo.naturalWidth*base*zoom,h=photo.naturalHeight*base*zoom;const left=(stage.clientWidth-photo.naturalWidth*base)/2,top=(stage.clientHeight-photo.naturalHeight*base)/2;xTo(x-85);yTo(y-85);lens.style.backgroundSize=w+'px '+h+'px';lens.style.backgroundPosition=(85-(x-left)*zoom)+'px '+(85-(y-top)*zoom)+'px';if(!active){active=true;g.to(lens,{opacity:1,duration:.25,overwrite:true})}},{passive:true});
- stage.addEventListener('pointerleave',()=>{active=false;g.to(lens,{opacity:0,duration:.3,overwrite:true})});
-}
 // Pinned journey + active step, predecoded crossfades, progress rail, clickable navigation.
 const process=$('#processo'),heading=$('.process-heading'),visual=$('.process-visual'),grid=$('.process-grid'),steps=$('.steps'),journeyTrack=$('.journey-track'),journeyEnd=$('.journey-endpoint'),markers=$$('.step-number'),rail=$('.step-nav-rail i'),photoProgress=$('.photo-progress'),cap=$('.process-photo figcaption');
 let active=-1,requested=-1;

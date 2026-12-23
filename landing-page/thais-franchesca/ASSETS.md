@@ -24,3 +24,7 @@
 
 ## V9
 - Grafismo e máscara exclusivos da V8 foram desativados por solicitação do usuário; permanecem no histórico e não são mais carregados pela página.
+
+## V10 — filme do manifesto
+- `assets/manifesto-hands-scroll.mp4`: vídeo fornecido pelo usuário (287225.mp4), otimizado para scrub; H.264, 540×960, 24 fps, 240 quadros, 10 s, sem áudio, keyframes a cada 6 quadros, faststart, 910.263 bytes.
+- `assets/manifesto-hands-poster.webp`: primeiro quadro do vídeo, 720×1280, WebP; fallback visual e de movimento reduzido.

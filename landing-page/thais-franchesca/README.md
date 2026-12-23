@@ -46,3 +46,8 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 
 ## V9 — remoção do grafismo
 - Removidas somente as letras caligráficas no plano intermediário e no fallback mobile. Preservados os planos fotográficos, o tracking do cenário, a logo, o enquadramento, a copy e todas as demais seções/efeitos.
+
+## V10 — vídeo do manifesto ligado ao scroll
+- Substituído o fundo estático “família” pelo vídeo de mãos fornecido pelo usuário. A fonte vertical é recortada responsivamente, sem deformação; a sobreposição escura protege a leitura.
+- O vídeo (10 s) é sincronizado à mesma timeline GSAP da expansão, da digitação e da retração: gesto inicial na expansão, ação principal durante a entrada dos caracteres e último quadro ao término. Voltar o scroll reverte os quadros. Sem autoplay, áudio ou loop.
+- H.264 com quadros-chave a cada 0,25 s, faststart e poster WebP; carregamento sob demanda ao se aproximar da seção. Se o vídeo falhar ou o movimento reduzido estiver ativo, o poster mantém a composição. Removida a lente que exibia a foto antiga por cima do fundo.

@@ -138,10 +138,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "manifesto-lente",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "hero-mobile-enquadramento-editorial",
       "aprovacao": "nao-confirmada"
     },
@@ -192,6 +188,14 @@
     {
       "id": "carrossel-scroll-secao-sticky-mobile",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "manifesto-video-scroll-scrub",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "video-keyframes-otimizado",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -201,7 +205,8 @@
     "png-transparente",
     "svg",
     "fonte",
-    "camadas"
+    "camadas",
+    "video"
   ],
   "revisoes": [
     {
@@ -267,6 +272,14 @@
     {
       "data": "2026-12-23",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "assets"
     }
   ]
 }
