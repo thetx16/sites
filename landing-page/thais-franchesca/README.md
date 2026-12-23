@@ -61,3 +61,7 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 ## V13 — FAQ editorial
 - Perguntas apresentadas em cartões marfim com borda quente, cantos suaves e ícone circular de expansão. O item aberto recebe destaque cobre, contraste reforçado e resposta separada por um traço sutil. Espaçamento e tipografia ajustados para desktop e mobile.
 - Os rótulos interativos das perguntas permanecem legíveis por inteiro, sem digitação vinculada à rolagem (evita palavras incompletas). Mantidas as respostas originais, animações de altura e opacidade, fechamento de uma resposta ao abrir outra, teclado nativo e fallback de movimento reduzido.
+
+## V14 — introdução do FAQ acompanha a rolagem no desktop
+- Título, identificação e descrição do FAQ acompanham a viewport a partir de uma margem superior confortável enquanto os cartões de perguntas passam. A translação usa a posição já renderizada pelo ScrollSmoother e se limita à altura real do grid, liberando naturalmente o bloco ao terminar a seção. A altura é recalculada ao abrir/fechar perguntas, inclusive durante a transição, sem espaçadores, sem bloquear o scroll e sem modificar a composição mobile.
+- Em visores baixos demais para acomodar a introdução, o bloco permanece no fluxo para permitir a leitura completa.

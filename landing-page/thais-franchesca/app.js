@@ -380,7 +380,22 @@ if(desktop){
  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.hidden)return;ax((e.clientX-innerWidth*.5)*.25);ay((e.clientY-innerHeight*.5)*.25)},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){ax(0);ay(0)}});
 }
-ST.addEventListener('refresh',measure);g.ticker.add(()=>{syncServicesScene();updateTheme();updateStep();updateText()});
+// Desktop FAQ: keep the editorial introduction anchored while the questions pass.
+ // Read the rendered grid position (including ScrollSmoother), without creating a pin spacer.
+const faqGrid=$('.faq-grid'),faqIntro=$('.faq-intro');
+let faqY=-1;
+function syncFaqIntro(){
+ if(!desktop||!faqGrid||!faqIntro)return;
+ const r=faqGrid.getBoundingClientRect();
+ const h=faqIntro.offsetHeight,screen=innerHeight;
+ const inset=Math.min(80,Math.max(24,(screen-h)/2));
+ const limit=Math.max(0,faqGrid.offsetHeight-h);
+ // If the introduction does not fit, leave it in normal flow for full readability.
+ const y=h<=screen-48?Math.round(clamp(inset-r.top,0,limit)*10)/10:0;
+ if(y===faqY)return;faqY=y;
+ faqIntro.style.transform=y?'translate3d(0,'+y+'px,0)':'none';
+}
+ST.addEventListener('refresh',measure);g.ticker.add(()=>{syncServicesScene();syncFaqIntro();updateTheme();updateStep();updateText()});
 measure();
 if(fine.matches){
  cards.forEach(card=>{const mx=g.quickTo(card,'rotationY',{duration:.35,ease:'power2.out'}),my=g.quickTo(card,'rotationX',{duration:.35,ease:'power2.out'});g.set(card,{transformPerspective:800});card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');mx((x-.5)*9);my((.5-y)*8)},{passive:true});card.addEventListener('pointerleave',()=>{mx(0);my(0)})});
