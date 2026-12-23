@@ -107,7 +107,7 @@
       "preview": "/sites-completos/serena-estetica/",
       "entry": "index.html",
       "stack": "HTML estático publicado",
-      "status": "existente",
+      "status": "oculto",
       "tags": [
         "estetica"
       ],
