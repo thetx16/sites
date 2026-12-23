@@ -217,3 +217,8 @@ thais_out="portfolio/$thais_src"
 mkdir -p "$thais_out"
 for f in index.html style.css app.js; do cp "$thais_src/$f" "$thais_out/$f"; done
 cp -R "$thais_src/assets" "$thais_out/"
+
+# Publish the independent business LP02; shared identity and vendor assets are in the parent.
+mkdir -p "$thais_out/lp02"
+for f in index.html style.css app.js; do cp "$thais_src/lp02/$f" "$thais_out/lp02/$f"; done
+cp -R "$thais_src/lp02/assets" "$thais_out/lp02/"
