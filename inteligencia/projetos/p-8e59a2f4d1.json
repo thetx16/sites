@@ -12,7 +12,7 @@
     "scrolltrigger"
   ],
   "concluidoEm": "2026-12-22",
-  "atualizadoEm": "2026-12-22",
+  "atualizadoEm": "2026-12-23",
   "publicadoEm": "2026-12-22",
   "referencias": [
     {
@@ -117,10 +117,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "carrossel-arrastavel",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "spotlight-tilt",
       "aprovacao": "nao-confirmada"
     },
@@ -138,6 +134,26 @@
     },
     {
       "id": "manifesto-lente",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-mobile-enquadramento-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-horizontal-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "jornada-sticky-mobile",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "texto-digitacao-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "manifesto-film-mobile",
       "aprovacao": "nao-confirmada"
     }
   ],
@@ -162,6 +178,18 @@
     {
       "data": "2026-12-22",
       "tipo": "assets"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     }
   ]
 }
