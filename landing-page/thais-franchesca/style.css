@@ -98,7 +98,7 @@ html.tf-motion{scroll-behavior:auto}
 @media(min-width:900px) and (pointer:fine){.tf-motion .process .steps{padding-bottom:clamp(140px,20vh,220px)}.tf-motion .process .steps:before{bottom:calc(clamp(140px,20vh,220px) + 125px)}}
 
 /* TFBuilder V3 — mobile art direction and native scroll-driven scenes */
-.hero-mobile-brand{display:none}
+.hero-brand{display:none}
 .sr-copy{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;pointer-events:none}
 .eyebrow-label,.summary-label{display:inline!important;width:auto!important;height:auto!important;background:none!important;flex:initial!important;border:0!important;border-radius:0!important}
 .eyebrow-label{min-width:0}.summary-label{flex:1!important}
@@ -153,7 +153,7 @@ html.tf-motion{scroll-behavior:auto}
   .hero-light{display:none}
   .hero-inner{padding:clamp(295px,93vw,470px) 0 34px;position:relative;z-index:2}
   .hero-copy{width:100%;max-width:560px;margin:auto;text-align:center}
-  .hero-mobile-brand{display:block;width:clamp(141px,43vw,190px);height:auto;margin:0 auto 17px;filter:drop-shadow(0 2px 9px #1e100b60)}
+  .hero-brand{display:block;width:clamp(141px,43vw,190px);height:auto;margin:0 auto 17px;filter:drop-shadow(0 2px 9px #1e100b60)}
   .hero .eyebrow{justify-content:center;font-size:9px;letter-spacing:.155em;margin:0 auto 13px}
   .hero .eyebrow>span:not(.eyebrow-label){width:15px}
   .hero h1{font-size:clamp(41px,10.8vw,56px);line-height:.99;letter-spacing:-.02em;max-width:520px;margin-inline:auto;text-wrap:balance}
@@ -276,3 +276,10 @@ html.tf-motion{scroll-behavior:auto}
 
 /* V11 — native landscape film for wider devices; portrait retained below breakpoint. */
 @media(min-width:900px){.manifesto-image,.tf-motion .manifesto-image{background-image:url("assets/manifesto-hands-desktop-poster.webp");background-position:50% 62%}.manifesto-video{object-position:50% 62%}}
+
+/* V12 — desktop logo belongs to the hero copy, without floating navigation. */
+@media(min-width:721px){
+  .topbar{display:none}
+  .hero-inner{padding-top:16px;padding-bottom:16px}
+  .hero-brand{display:block;width:clamp(178px,15vw,235px);height:auto;margin:0 0 clamp(19px,2.2vw,30px);filter:drop-shadow(0 2px 9px #1e100b60)}
+}

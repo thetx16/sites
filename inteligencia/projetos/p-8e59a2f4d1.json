@@ -200,6 +200,10 @@
     {
       "id": "video-art-direction-responsiva",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-logo-integrada-desktop",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -292,6 +296,10 @@
     {
       "data": "2026-12-23",
       "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     }
   ]
 }

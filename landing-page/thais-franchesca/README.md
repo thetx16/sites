@@ -54,3 +54,6 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 
 ## V11 — enquadramento próprio para desktop
 - A tela a partir de 900 px usa o novo vídeo horizontal de origem, com poster correspondente, preservando o vídeo vertical em telas menores. Uma única mídia é carregada na aproximação da seção; mudanças de breakpoint selecionam o quadro equivalente do novo arquivo. A mesma timeline GSAP, a digitação, os gestos e a transição da V10 são preservados.
+
+## V12 — marca integrada à hero desktop
+- Retirado o menu flutuante no layout desktop (a partir de 721 px); a mesma logo original fica dentro da composição, imediatamente acima da identificação “Direito de Família • Chapecó/SC”, alinhada com a copy. Ajustado apenas o respiro vertical da hero para aproveitar a área do antigo menu. Mobile, vídeos e efeitos existentes preservados.
