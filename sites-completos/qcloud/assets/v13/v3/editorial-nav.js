@@ -5,6 +5,7 @@
   const toggle = header.querySelector('.qc-menu-toggle');
   const mobile = header.querySelector('.qc-mobile-nav');
   const desktop = matchMedia('(min-width: 1025px)');
+  let hoverGroup = null;
   // Match the current canonical route, without treating in-page anchors as pages.
   const canonicalPath = path => path.replace(/^\/qcloud(?=\/|$)/, '/sites-completos/qcloud')
     .replace(/\/index\.html$/, '/').replace(/\/$/, '');
@@ -17,6 +18,7 @@
   });
   function setGroup(group, open) {
     group.classList.toggle('open', open);
+    if (!open && hoverGroup === group) hoverGroup = null;
     group.querySelector('button').setAttribute('aria-expanded', String(open));
   }
   function closeGroups(except) { groups.forEach(g => { if (g !== except) setGroup(g, false); }); }
@@ -28,8 +30,20 @@
   }
   groups.forEach(group => {
     const button = group.querySelector('button');
+    group.addEventListener('pointerenter', event => {
+      if (!desktop.matches || event.pointerType !== 'mouse') return;
+      if (group.classList.contains('open')) return;
+      closeGroups(group);
+      hoverGroup = group;
+      setGroup(group, true);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (hoverGroup === group) setGroup(group, false);
+    });
     button.addEventListener('click', () => {
-      const open = !group.classList.contains('open');
+      // Clicking a hover-open menu keeps it open for interaction by keyboard.
+      const open = hoverGroup === group || !group.classList.contains('open');
+      hoverGroup = null;
       closeGroups(group); setGroup(group, open);
     });
     group.addEventListener('focusout', event => {

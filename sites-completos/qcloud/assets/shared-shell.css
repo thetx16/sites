@@ -1,4 +1,9 @@
 /* QCloud site-wide header and footer. The Home defines this visual system. */
+/* The legacy internal stylesheet reserves an extra scrollbar gutter, shifting
+   both shared components horizontally. Match the Home on overlay scrollbars
+   while retaining the browser's ordinary scrollbar on desktop. */
+html {scrollbar-gutter:auto}
+
 .qc-shared-header {
   position:fixed; z-index:120; top:15px; left:50%; transform:translateX(-50%);
   width:min(100% - 48px,1320px); background:#0b1c25; color:#fff;
