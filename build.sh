@@ -111,7 +111,7 @@ mkdir -p portfolio/sites-completos
 for d in portfolio/*/; do
   name=${d%/}
   name=${name##*/}
-  [ "$name" = sites-completos ] && continue
+  case "$name" in sites-completos|portfolio) continue;; esac
   [ -f "$d/index.html" ] || continue
   mkdir -p "portfolio/sites-completos/$name"
   cp -R "$d/." "portfolio/sites-completos/$name/"
@@ -226,3 +226,6 @@ cp -R "$thais_src/assets" "$thais_out/"
 mkdir -p "$thais_out/lp02"
 for f in index.html style.css app.js opening.js; do cp "$thais_src/lp02/$f" "$thais_out/lp02/$f"; done
 cp -R "$thais_src/lp02/assets" "$thais_out/lp02/"
+
+# Publish the editorial portfolio from the generated, filtered catalog.
+node biblioteca/portfolio/render.cjs
