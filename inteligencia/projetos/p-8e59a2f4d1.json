@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "p-8e59a2f4d1",
+  "status": "publicado",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-22",
+  "atualizadoEm": "2026-12-22",
+  "publicadoEm": "2026-12-22",
+  "referencias": [
+    {
+      "id": "triwailer",
+      "uso": "layout",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "triwailer",
+      "uso": "hero",
+      "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-fotografica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "parallax-suave",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "menu-glass",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "jornada-em-etapas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-acordeao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "setas-svg-canonicas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "webp-otimizado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "responsividade-adaptativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "logo",
+    "foto",
+    "webp",
+    "png-transparente",
+    "svg",
+    "fonte"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-22",
+      "tipo": "publicacao"
+    }
+  ]
+}
