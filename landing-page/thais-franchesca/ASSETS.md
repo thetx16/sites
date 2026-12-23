@@ -9,3 +9,10 @@
 | Institucional | assets/thais-retrato.webp | retrato original da LP antiga | WebP 620×615 | Recorte sem editar rosto. |
 | Contato | assets/perfil.jpg | foto pública atual do Instagram | JPG 150×150 | Real, mantida em escala reduzida. |
 | Marca | assets/logo.png | logotipo original da LP antiga | PNG 347×100 | Original. |
+
+## V2 — composição e jornada interativas
+
+- `hero-depth-bg.webp`: cenário limpo em WebP, gerado a partir do mesmo enquadramento da hero.
+- `hero-depth-person.webp`: recorte com canal alfa e os pixels do retrato aprovado na V1; a máscara foi produzida a partir do mesmo master, preservando o rosto.
+- `processo-analise.webp`, `processo-medidas.webp`, `processo-mediacao.webp`, `processo-acompanhamento.webp`: imagens editoriais conceituais, sem representar clientes/casos reais; quatro cenas distintas.
+- `assets/vendor/`: GSAP, ScrollTrigger e ScrollSmoother da configuração de referência; cabeçalhos de licença preservados.
