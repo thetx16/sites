@@ -1,6 +1,6 @@
 # Engenharia reversa — índice de implementação TF
 
-22 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+23 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
@@ -31,6 +31,7 @@
 | [`tf-crm`](tf-crm.md) | Aplicação interativa | Kanban com drag de cards e colunas, FLIP, auto-scroll, filtros e armazenamento local. |
 
 | [`thais-franchesca`](thais-franchesca.md) | Imersivo editorial | Hero multicamadas, carrossel horizontal com seção fixa, jornada com progresso, filme por scroll e FAQ ancorado. |
+| [`thais-franchesca-lp02`](thais-franchesca-lp02.md) | Imersivo editorial | LP empresarial; abertura SVG traçada, hero responsiva, carrossel de situações, filme sincronizado ao scroll, jornada de serviços e FAQ. |
 
 ## Fluxo rápido de consulta
 1. Resolva o ID em catalogo.json. Abra reverseEngineering.path (ou este índice). Leia primeiro estrutura, copy, efeitos e assets.
