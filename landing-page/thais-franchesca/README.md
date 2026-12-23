@@ -57,3 +57,7 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 
 ## V12 — marca integrada à hero desktop
 - Retirado o menu flutuante no layout desktop (a partir de 721 px); a mesma logo original fica dentro da composição, imediatamente acima da identificação “Direito de Família • Chapecó/SC”, alinhada com a copy. Ajustado apenas o respiro vertical da hero para aproveitar a área do antigo menu. Mobile, vídeos e efeitos existentes preservados.
+
+## V13 — FAQ editorial
+- Perguntas apresentadas em cartões marfim com borda quente, cantos suaves e ícone circular de expansão. O item aberto recebe destaque cobre, contraste reforçado e resposta separada por um traço sutil. Espaçamento e tipografia ajustados para desktop e mobile.
+- Os rótulos interativos das perguntas permanecem legíveis por inteiro, sem digitação vinculada à rolagem (evita palavras incompletas). Mantidas as respostas originais, animações de altura e opacidade, fechamento de uma resposta ao abrir outra, teclado nativo e fallback de movimento reduzido.

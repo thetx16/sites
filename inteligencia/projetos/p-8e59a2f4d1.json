@@ -204,6 +204,10 @@
     {
       "id": "hero-logo-integrada-desktop",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-cartoes-editoriais-legiveis",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -296,6 +300,10 @@
     {
       "data": "2026-12-23",
       "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     },
     {
       "data": "2026-12-23",

@@ -283,3 +283,52 @@ html.tf-motion{scroll-behavior:auto}
   .hero-inner{padding-top:16px;padding-bottom:16px}
   .hero-brand{display:block;width:clamp(178px,15vw,235px);height:auto;margin:0 0 clamp(19px,2.2vw,30px);filter:drop-shadow(0 2px 9px #1e100b60)}
 }
+
+/* V13 — FAQ editorial cards, with permanently readable interactive labels. */
+.faq-list,.tf-motion .faq-list{display:grid;gap:10px;border:0;min-width:0}
+.faq-list details,.tf-motion .faq-list details{
+  min-width:0;overflow:hidden;border:1px solid #d5c6b7;border-radius:12px;
+  background:#fcf8f0;color:var(--ink);box-shadow:0 3px 12px #49302106;
+  transition:background-color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)
+}
+.faq-list summary{
+  padding:17px 20px;min-height:66px;gap:16px;line-height:1.42;
+  font-size:clamp(15px,1.2vw,18px);font-weight:600;letter-spacing:-.014em;
+  border-radius:11px
+}
+.faq-list .summary-label{
+  display:block!important;flex:1 1 auto!important;min-width:0;overflow-wrap:break-word
+}
+.faq-list summary>.faq-icon,.tf-motion .faq-list summary>.faq-icon{
+  width:36px;height:36px;border-color:#d5bcaa;background:#f2e8db;color:#8b5036
+}
+.faq-list summary>.faq-icon::before,.faq-list summary>.faq-icon::after{width:12px;height:1.5px;border-radius:1px}
+.faq-list details[open]:not(.faq-closing),.tf-motion .faq-list details[open]:not(.faq-closing){
+  background:#fffaf2;border-color:#b68c70;box-shadow:inset 3px 0 #a96849,0 7px 24px #5433220c
+}
+.faq-list details[open]:not(.faq-closing) summary,.tf-motion .faq-list details[open]:not(.faq-closing) summary{color:#82462e}
+.faq-list details[open]:not(.faq-closing) summary>.faq-icon,.tf-motion .faq-list details[open]:not(.faq-closing) summary>.faq-icon{
+  background:#9a583d;border-color:#9a583d;color:#fffaf2
+}
+.faq-list details.faq-closing summary,.tf-motion .faq-list details.faq-closing summary{color:var(--ink)}
+.faq-list details p,.tf-motion .faq-list details p{
+  margin:0 20px;padding:15px 0 21px;border-top:1px solid #e1d4c5;
+  font-size:15px;line-height:1.7;color:#65574b
+}
+.faq-list summary:focus-visible{outline:2px solid #9a583d;outline-offset:-4px}
+@media(hover:hover){
+  .faq-list details:not([open]):hover,.tf-motion .faq-list details:not([open]):hover{
+    border-color:#b68c70;background:#fffaf2;box-shadow:0 6px 18px #5433220b
+  }
+  .faq-list summary:hover>.faq-icon{border-color:#ad8064}
+}
+@media(min-width:721px){
+  .faq-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(36px,5.3vw,90px)}
+}
+@media(max-width:720px){
+  .faq-list{gap:9px}
+  .faq-list summary{padding:14px 15px;min-height:64px;font-size:15px;gap:12px}
+  .faq-list summary>.faq-icon,.tf-motion .faq-list summary>.faq-icon{width:34px;height:34px}
+  .faq-list details p,.tf-motion .faq-list details p{margin:0 15px;padding:13px 0 18px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.faq-list details,.tf-motion .faq-list details{transition:none}}

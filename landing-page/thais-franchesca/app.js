@@ -199,7 +199,7 @@ function paintText(entry,p){
  for(let j=from;j<to;j++)entry.chars[j].style.visibility=j<k?'visible':'hidden';
  entry.last=k;entry.el.dataset.typed=k===n?'complete':String(k);
 }
-const targets=$$('main h1,main h2,main h3,main p:not(.eyebrow):not(.journey-word),.eyebrow-label,.summary-label,.about-details>span,.hero-credential,.photo-label strong,.photo-label span,.contact-links>span,.footer-note');
+const targets=$$('main h1,main h2,main h3,main p:not(.eyebrow):not(.journey-word),.eyebrow-label,.about-details>span,.hero-credential,.photo-label strong,.photo-label span,.contact-links>span,.footer-note');
 const opening=[],manifestEntries=[];
 for(const el of targets){
  if(el.closest('.hero')){const e=split(el);if(e)opening.push(e);continue}
