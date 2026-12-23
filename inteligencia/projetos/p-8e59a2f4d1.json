@@ -216,6 +216,10 @@
     {
       "id": "carrossel-scroll-secao-fixa-desktop",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cards-editoriais-iconografia-juridica",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -324,6 +328,10 @@
     {
       "data": "2026-12-23",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     }
   ]
 }

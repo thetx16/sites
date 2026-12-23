@@ -69,3 +69,7 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 ## V15 — carrossel de atuação com seção fixa no desktop
 - A composição completa de áreas de atuação permanece na viewport enquanto a rolagem vertical percorre os cinco cartões horizontalmente. A distância vertical é igual à distância horizontal efetiva; ao atingir o último cartão, o bloco segue no fluxo normal para a próxima seção. Scroll reversível, controles e navegação por teclado continuam disponíveis, vinculados à posição vertical.
 - A translação desktop usa a posição renderizada pelo ScrollSmoother, sem alterar nem ocultar seções adjacentes. A implementação sticky mobile existente foi preservada. Se toda a composição não couber na altura da viewport, permanecem os controles manuais; no modo de scroll vinculado, o arraste manual do mouse deixa de disputar com o scroll vertical.
+
+## V16 — cards editoriais com iconografia
+- Cinco ícones vetoriais originais em traço cobre representam guarda e convivência (família), pensão alimentícia (apoio financeiro), revisão de pensão (revisão documental), execução de alimentos (balança jurídica) e divórcio (alianças separadas). São decorativos e não alteram o nome acessível dos cards.
+- Cards refinados com superfícies marfim, bordas quentes, cantos suaves, ícones com fundo champanhe e ação circular no padrão da página. Organizados no topo no desktop e junto ao título em telas compactas, para preservar a altura do carrossel fixado. Conteúdo, navegação, spotlight/tilt e lógica do scroll permanecem intactos.
