@@ -56,6 +56,7 @@ const template = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8
 const html = template
   .replace('<title>Portfólio — Sites criados</title>', '<title>Portfólio de projetos | Theodoro Franco</title>')
   .replace('href="https://github.com/thetx16/sites" target="_blank" rel="noopener">GitHub', 'href="' + contact + '" target="_blank" rel="noopener">Solicitar orçamento')
+  .replace('</head>', '<style>.shell{grid-template-columns:minmax(0,1fr)}.shell>aside{display:none}</style></head>')
   .replace('<!-- TF_PRELOAD_POSTERS -->', preloads)
   .replace('<!-- TF_CATALOG_BOOT -->', '<script type="application/json" id="catalog-boot">' + compact + '</script>');
 
