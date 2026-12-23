@@ -35,3 +35,21 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
     observer.observe(frame);
   }
 }
+
+// A featured link always reveals its destination, even during a filtered search.
+for (const link of document.querySelectorAll('.showcase-shot')) {
+  link.addEventListener('click', () => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target?.hidden) {
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+  });
+}
+// Keep in-page destinations clear of the wrapped sticky header on small screens.
+if ('ResizeObserver' in window) {
+  const header = document.querySelector('.header');
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = `${header.offsetHeight + 18}px`;
+  }).observe(header);
+}
