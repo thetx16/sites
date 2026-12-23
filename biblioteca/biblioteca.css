@@ -137,3 +137,8 @@ header .github,.dialog-actions a{display:inline-flex;align-items:center;justify-
   @keyframes title-gradient-flow{from{background-position:0% 50%}to{background-position:200% 50%}}
   @media (prefers-reduced-motion:reduce){.title-gradient{animation:none;background-position:35% 50%}}
 }
+
+/* Typewriter reveal for the catalog title, with a blinking caret while typing. */
+.catalog-intro .intro h1.type-caret::after{content:"";display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.04em;border-radius:2px;background:#a05cff;box-shadow:0 0 10px rgba(160,92,255,.65);animation:type-caret-blink .8s steps(1) infinite}
+@keyframes type-caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.catalog-intro .intro h1.type-caret::after{animation:none}}
