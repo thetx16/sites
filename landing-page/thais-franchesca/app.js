@@ -233,11 +233,24 @@ function renderManifestFilm(p){
  if(!filmRAF)filmRAF=requestAnimationFrame(()=>{filmRAF=0;seekManifestFilm()});
 }
 if(manifestoVideo){
+ // Responsive art direction: only fetch the video matching the current viewport.
+ const filmWide=matchMedia('(min-width: 900px)');
+ const selectManifestSource=()=>{
+  if(!filmLoaded)return;
+  const source=filmWide.matches?manifestoVideo.dataset.desktopSrc:manifestoVideo.dataset.src;
+  if(manifestoVideo.dataset.activeSrc===source)return;
+  manifestoVideo.classList.remove('is-ready');
+  manifestoVideo.dataset.activeSrc=source;
+  manifestoVideo.poster=filmWide.matches?manifestoVideo.dataset.desktopPoster:manifestoVideo.dataset.poster;
+  manifestoVideo.src=source;manifestoVideo.load();
+ };
  const loadManifestFilm=()=>{
   if(filmLoaded)return;filmLoaded=true;
   manifestoVideo.muted=true;manifestoVideo.defaultMuted=true;manifestoVideo.preload='auto';
-  manifestoVideo.src=manifestoVideo.dataset.src;manifestoVideo.load();
+  selectManifestSource();
  };
+ if(filmWide.addEventListener)filmWide.addEventListener('change',selectManifestSource);
+ else filmWide.addListener(selectManifestSource);
  manifestoVideo.addEventListener('loadedmetadata',seekManifestFilm);
  manifestoVideo.addEventListener('loadeddata',()=>{manifestoVideo.classList.add('is-ready');seekManifestFilm()});
  manifestoVideo.addEventListener('seeked',()=>{if(manifestoVideo.readyState>=2)manifestoVideo.classList.add('is-ready');seekManifestFilm()});

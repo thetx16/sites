@@ -51,3 +51,6 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - Substituído o fundo estático “família” pelo vídeo de mãos fornecido pelo usuário. A fonte vertical é recortada responsivamente, sem deformação; a sobreposição escura protege a leitura.
 - O vídeo (10 s) é sincronizado à mesma timeline GSAP da expansão, da digitação e da retração: gesto inicial na expansão, ação principal durante a entrada dos caracteres e último quadro ao término. Voltar o scroll reverte os quadros. Sem autoplay, áudio ou loop.
 - H.264 com quadros-chave a cada 0,25 s, faststart e poster WebP; carregamento sob demanda ao se aproximar da seção. Se o vídeo falhar ou o movimento reduzido estiver ativo, o poster mantém a composição. Removida a lente que exibia a foto antiga por cima do fundo.
+
+## V11 — enquadramento próprio para desktop
+- A tela a partir de 900 px usa o novo vídeo horizontal de origem, com poster correspondente, preservando o vídeo vertical em telas menores. Uma única mídia é carregada na aproximação da seção; mudanças de breakpoint selecionam o quadro equivalente do novo arquivo. A mesma timeline GSAP, a digitação, os gestos e a transição da V10 são preservados.

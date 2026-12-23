@@ -273,3 +273,6 @@ html.tf-motion{scroll-behavior:auto}
 .manifesto-video.is-ready{opacity:1}
 @media(max-width:720px){.manifesto-video,.manifesto-image,.tf-motion .manifesto-image{object-position:50% 54%;background-position:50% 54%}}
 @media(prefers-reduced-motion:reduce){.manifesto-video{display:none}}
+
+/* V11 — native landscape film for wider devices; portrait retained below breakpoint. */
+@media(min-width:900px){.manifesto-image,.tf-motion .manifesto-image{background-image:url("assets/manifesto-hands-desktop-poster.webp");background-position:50% 62%}.manifesto-video{object-position:50% 62%}}

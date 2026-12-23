@@ -196,6 +196,10 @@
     {
       "id": "video-keyframes-otimizado",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "video-art-direction-responsiva",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -280,6 +284,14 @@
     {
       "data": "2026-12-23",
       "tipo": "assets"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "assets"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "responsividade"
     }
   ]
 }

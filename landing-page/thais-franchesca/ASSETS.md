@@ -28,3 +28,7 @@
 ## V10 — filme do manifesto
 - `assets/manifesto-hands-scroll.mp4`: vídeo fornecido pelo usuário (287225.mp4), otimizado para scrub; H.264, 540×960, 24 fps, 240 quadros, 10 s, sem áudio, keyframes a cada 6 quadros, faststart, 910.263 bytes.
 - `assets/manifesto-hands-poster.webp`: primeiro quadro do vídeo, 720×1280, WebP; fallback visual e de movimento reduzido.
+
+## V11 — versão horizontal do filme
+- `assets/manifesto-hands-desktop.mp4`: vídeo fornecido pelo usuário (287226.mp4), H.264, 960×540 (16:9), 24 fps, 240 quadros, 10 s, sem áudio, keyframes a cada 6 quadros, faststart, 836.427 bytes. Selecionado em telas a partir de 900 px; o arquivo vertical da V10 continua no mobile.
+- `assets/manifesto-hands-desktop-poster.webp`: primeiro quadro do vídeo horizontal, WebP 1280×720, fallback para desktop.
