@@ -37,3 +37,9 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 ## V7 — monograma e cena de áreas de atuação
 - Hero: iniciais TF em tipografia editorial e tom cobre da identidade, inseridas entre o plano do cenário e o retrato recortado, com movimento diferencial suave. No mobile/sem as camadas, marca lateral mascarada para proteger o rosto e a copy. Os masters fotográficos, posição do retrato, logo e cores originais foram preservados.
 - Áreas de atuação no mobile: a composição completa (introdução, descrição, cards e controles) ocupa uma janela sticky de altura medida; a rolagem vertical traduz a faixa horizontal proporcionalmente até o último card. As setas também navegam pelo avanço da cena; ela libera naturalmente ao fim, sem esconder nenhuma seção adjacente. Desktop permanece manual. Telas muito baixas ou movimento reduzido usam a navegação manual para garantir que nada seja cortado.
+
+
+## V8 — grafismo caligráfico customizado
+- Substitui as letras TF retas da V7 por uma composição única “Dra. Thais”, em curvas vetoriais, com capitais swash, hierarquia entre título e nome, inclinação editorial e arremate curvo. Não é uma assinatura pessoal/autógrafo. A composição usa a família aberta Mea Culpa, convertida em contornos, sem nova dependência de fonte no navegador.
+- Tons cobre e dourado suave já existentes. No desktop a arte fica entre o cenário e o recorte e conserva o tracking diferencial. No mobile, máscara alfa inversa derivada do recorte existente e alinhada ao master vertical de 690×941; protege o rosto, cabelo, corpo e preserva os pixels originais da foto. Sem alterar o enquadramento, cores, copy ou outras seções.
+- Composições ópticas revisadas localmente em desktop e mobile, incluindo o contorno do rosto. Validação visual do layout completo no navegador segue pendente.

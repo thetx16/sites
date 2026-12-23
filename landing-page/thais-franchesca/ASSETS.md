@@ -16,3 +16,8 @@
 - `hero-depth-person.webp`: recorte com canal alfa e os pixels do retrato aprovado na V1; a máscara foi produzida a partir do mesmo master, preservando o rosto.
 - `processo-analise.webp`, `processo-medidas.webp`, `processo-mediacao.webp`, `processo-acompanhamento.webp`: imagens editoriais conceituais, sem representar clientes/casos reais; quatro cenas distintas.
 - `assets/vendor/`: GSAP, ScrollTrigger e ScrollSmoother da configuração de referência; cabeçalhos de licença preservados.
+
+
+## V8 — arte caligráfica independente
+- `assets/hero-signature.svg`: arte decorativa “Dra. Thais”, 1280×510, vetorizada a partir da fonte Mea Culpa (Google Fonts, SIL OFL; https://github.com/googlefonts/mea-culpa), com composição, inclinação, arremate e gradação cobre próprios. Não representa autógrafo da advogada. Sem texto dinâmico ou dependência de fonte externa.
+- `assets/hero-signature-mask.png`: máscara alfa de proteção do retrato no mobile; 690×941, derivada do plano de recorte da V2 e registrada no crop vertical já existente (x=898, altura 941), com margem de proteção do contorno. Nenhum pixel da foto de origem foi regravado.

@@ -248,21 +248,28 @@ html.tf-motion{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.faq-list summary,.faq-list summary>span:not(.summary-label),.faq-list summary>span:not(.summary-label)::after{transition:none}}
 
 
-/* V7 — editorial initials, an optical plane behind the lawyer's real composition. */
-.hero-monogram,.hero-mark-static{position:absolute;pointer-events:none;user-select:none;display:flex;align-items:center;white-space:nowrap;font:400 clamp(400px,56vw,880px)/.78 var(--serif);letter-spacing:-.11em;color:#cfa27b;text-shadow:0 1px 2px #26191124;opacity:.42}
-.hero-monogram{z-index:1;left:35%;top:11%;height:79%;will-change:transform}
-.hero-monogram span+span,.hero-mark-static span+span{margin-left:-.14em}
+/* V8 — custom calligraphic artwork, not inline display lettering.
+   The optical plane is behind the original portrait. */
+.hero-monogram,.hero-mark-static{position:absolute;pointer-events:none;user-select:none}
+.hero-monogram{z-index:1;left:19.4%;top:2.7%;width:85%;opacity:.58;will-change:transform}
+.hero-monogram img{display:block;width:100%;height:auto;max-width:none}
 .hero-depth .depth-person{z-index:2}
 .hero-depth .depth-foreground{z-index:3}
-.hero-mark-static{z-index:-3;left:35%;top:11%;height:79%;opacity:.3;mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 65%)}
-.hero-depth.ready~.hero-mark-static{opacity:0}
-@media(max-width:720px){
- .hero-mark-static,.hero-depth.ready~.hero-mark-static{inset:0 0 auto;display:block;height:clamp(380px,136.4vw,650px);overflow:hidden;opacity:.38;font-size:clamp(190px,57vw,350px);line-height:.83;letter-spacing:0;mask-image:linear-gradient(90deg,#000 0%,#000 9%,transparent 26%,transparent 74%,#000 91%,#000 100%)}
- .hero-mark-static span{position:absolute;top:10%}
- .hero-mark-static span:first-child{left:-.13em}
- .hero-mark-static span+span{right:-.12em;margin-left:0;top:16%}
+.hero-mark-static{z-index:-3;inset:0;display:none;opacity:.45;overflow:hidden;transition:opacity .4s ease}
+.hero-mark-static img{position:absolute;left:19.4%;top:2.7%;width:85%;height:auto;max-width:none}
+@supports ((mask-image:linear-gradient(#000,#000)) or (-webkit-mask-image:linear-gradient(#000,#000))){
+ .hero-mark-static{display:block;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 65%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 65%)}
+ .hero-depth.ready~.hero-mark-static{opacity:0}
+ @media(max-width:720px){
+  .hero-mark-static,.hero-depth.ready~.hero-mark-static{
+   inset:0 0 auto;height:clamp(380px,136.4vw,650px);opacity:.59;
+   -webkit-mask-image:url("assets/hero-signature-mask.png");mask-image:url("assets/hero-signature-mask.png");
+   -webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:50% 0%;mask-position:50% 0%;
+   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
+  }
+  .hero-mark-static img{width:123.2%;left:-8.7%;top:3.2%}
+ }
 }
-
 /* Native sticky scene: only the COMPLETE services composition is pinned.
    Its predecessor and successor retain their normal dimensions and flow. */
 @media(max-width:720px){
