@@ -10,7 +10,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))close()});
 function headerState(){header.classList.toggle('stuck',window.scrollY>(innerWidth<=720?Math.min(390,innerWidth*.91):100))}
 addEventListener('scroll',headerState,{passive:true});headerState();
-$$('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.faq-list details[open]').filter(o=>o!==d).forEach(o=>o.open=false)}));
+// Native details remain accessible. Intercept the summary activation only to animate height.
+const faqItems=$$('.faq-list details'),faqStates=new Map(faqItems.map(d=>[d,{open:d.open,motion:null,answer:null}]));
+let onFaqAnswer=()=>{},onFaqLayout=()=>{};
+function setFaq(d,open){
+ const state=faqStates.get(d),summary=$('summary',d),answer=$('p',d);
+ if(state.open===open)return;
+ const from=d.getBoundingClientRect().height,wasOpen=d.open;
+ const fromOpacity=wasOpen?getComputedStyle(answer).opacity:'0';
+ const fromTransform=wasOpen?getComputedStyle(answer).transform:'translateY(-7px)';
+ state.motion?.cancel();state.answer?.cancel();state.open=open;
+ d.classList.toggle('faq-closing',!open);
+ d.style.removeProperty('height');d.style.removeProperty('overflow');
+ if(reduce.matches||!d.animate){d.open=open;d.classList.remove('faq-closing');if(open)onFaqAnswer(d);onFaqLayout();return}
+ if(open){d.open=true;onFaqAnswer(d)}
+ const borders=parseFloat(getComputedStyle(d).borderTopWidth)+parseFloat(getComputedStyle(d).borderBottomWidth);
+ const to=open?d.getBoundingClientRect().height:summary.getBoundingClientRect().height+borders;
+ d.style.height=from+'px';d.style.overflow='hidden';
+ const duration=Math.round(clamp(Math.abs(to-from)*1.55,250,420));
+ const motion=d.animate([{height:from+'px'},{height:to+'px'}],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ state.motion=motion;
+ state.answer=answer.animate([{opacity:fromOpacity,transform:fromTransform},{opacity:open?1:0,transform:open?'translateY(0)':'translateY(-7px)'}],{duration:open?duration:Math.round(duration*.72),easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ motion.onfinish=()=>{
+  if(state.motion!==motion)return;
+  d.open=open;d.style.removeProperty('height');d.style.removeProperty('overflow');d.classList.remove('faq-closing');
+  motion.cancel();state.answer?.cancel();state.motion=null;state.answer=null;onFaqLayout();
+ };
+}
+faqItems.forEach(d=>$('summary',d).addEventListener('click',e=>{
+ e.preventDefault();
+ const open=!faqStates.get(d).open;
+ if(open)faqItems.forEach(other=>{if(other!==d&&faqStates.get(other).open)setFaq(other,false)});
+ setFaq(d,open);
+}));
 // Manual carousel: ordinary touch/trackpad scrolling and optional discrete arrow controls.
 const track=$('.services'),cards=$$('.service'),controls=$('.service-controls');
 const prev=$('.service-prev'),next=$('.service-next'),bar=$('.service-progress>span');
@@ -50,8 +82,22 @@ root.classList.add('js','tf-motion');root.dataset.motionEngine='GSAP '+g.version
 const desktop=innerWidth>=900&&fine.matches,content=$('#smooth-content'),frame=$('.hero-frame'),manifestoFrame=$('.manifesto-frame');
 let stableWidth=document.documentElement.clientWidth,stableHeight=innerHeight;const vh=()=>desktop?innerHeight:stableHeight;
 let smoother=null;
-if(desktop&&window.ScrollSmoother){try{smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:.85,smoothTouch:0,effects:false,normalizeScroll:false});}catch(e){console.warn('Native scroll fallback',e)}}
-const scrollToElement=(el,offset=90)=>{if(!el)return;let dest=Math.max(0,el.getBoundingClientRect().top+(smoother?smoother.scrollTop():scrollY)-offset);if(smoother){smoother.scrollTo(dest,true)}else window.scrollTo({top:dest,behavior:'smooth'})};
+if(desktop&&window.ScrollSmoother){try{smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:1.12,smoothTouch:0,effects:false,normalizeScroll:false});}catch(e){console.warn('Native scroll fallback',e)}}
+// Smooth anchor navigation without replacing touch momentum or breaking native sticky.
+let anchorTween=null;
+function cancelAnchor(){anchorTween?.kill();anchorTween=null}
+['wheel','touchstart','pointerdown'].forEach(ev=>addEventListener(ev,cancelAnchor,{passive:true}));
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape'].includes(e.key))cancelAnchor()});
+const scrollToElement=(el,offset=90)=>{
+ if(!el)return;cancelAnchor();
+ const y=el.getBoundingClientRect().top;
+ const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ const dest=clamp(y+(smoother?-content.getBoundingClientRect().top:scrollY)-offset,0,max);
+ if(smoother){smoother.scrollTo(dest,true);return}
+ const state={y:scrollY},distance=Math.abs(dest-state.y);
+ if(distance<2){window.scrollTo({top:dest,behavior:'auto'});return}
+ anchorTween=g.to(state,{y:dest,duration:clamp(.32+distance/3200,.36,.86),ease:'power3.inOut',onUpdate:()=>window.scrollTo({top:state.y,behavior:'auto'}),onComplete:()=>{anchorTween=null}});
+};
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.getElementById(id.slice(1));if(!el)return;e.preventDefault();scrollToElement(el,id==='#inicio'?0:95);history.replaceState(null,'',id)}));
 // Film frames. Pin the unscaled section, animate only the internal frame, keeping text and
 // optical planes intact. On touch devices native scroll remains active, with a short scrub.
@@ -113,12 +159,12 @@ function paintText(entry,p){
  for(let j=from;j<to;j++)entry.chars[j].style.visibility=j<k?'visible':'hidden';
  entry.last=k;entry.el.dataset.typed=k===n?'complete':String(k);
 }
-const targets=$$('main h1,main h2,main h3,main p:not(.eyebrow),.eyebrow-label,.summary-label,.about-details>span,.hero-credential,.photo-label strong,.photo-label span,.contact-links>span,.footer-note');
+const targets=$$('main h1,main h2,main h3,main p:not(.eyebrow):not(.journey-word),.eyebrow-label,.summary-label,.about-details>span,.hero-credential,.photo-label strong,.photo-label span,.contact-links>span,.footer-note');
 const opening=[],manifestEntries=[];
 for(const el of targets){
  if(el.closest('.hero')){const e=split(el);if(e)opening.push(e);continue}
  if(el.closest('.manifesto')){const e=split(el);if(e)manifestEntries.push(e);continue}
- const entry=split(el);if(entry){entry.card=el.closest('.service');textEntries.push(entry)}
+ const entry=split(el);if(entry){entry.card=el.closest('.service');entry.footer=!!el.closest('footer');textEntries.push(entry)}
 }
 // Title first, supporting copy next; if navigation starts mid-page the opening never blocks reading.
 if(scrollY<50&&!location.hash&&!document.hidden){
@@ -149,16 +195,34 @@ m.to(manifestoFrame,{scale:1,borderRadius:0,duration:.28,ease:'sine.inOut'},0)
  .to({}, {duration:.07},.70)
  .to(manifestoFrame,{scale:desktop?.84:.92,borderRadius:desktop?28:18,duration:.23,ease:'sine.inOut'},.77);
 if(desktop)m.to($('.manifesto-image'),{scale:1.08,duration:.42,ease:'sine.inOut'},.28).to($('.manifesto-image'),{scale:1.035,duration:.23,ease:'sine.inOut'},.77);
+// Footer copy must finish even when no more scroll distance is available, including short screens.
+function startFooterTyping(entry){
+ if(entry.footerStarted)return;entry.footerStarted=true;
+ const state={p:Math.max(0,entry.last/Math.max(1,entry.count))};
+ paintText(entry,state.p);
+ g.to(state,{p:1,duration:clamp(entry.count*.011,.45,1.15),ease:'none',onUpdate:()=>paintText(entry,state.p),onComplete:()=>paintText(entry,1)});
+}
+const footerEntries=textEntries.filter(e=>e.footer);
+if(window.IntersectionObserver){
+ const footerTrigger=new IntersectionObserver(entries=>entries.forEach(item=>{
+  if(!item.isIntersecting)return;
+  const entry=footerEntries.find(e=>e.el===item.target);if(entry)startFooterTyping(entry);footerTrigger.unobserve(item.target);
+ }),{threshold:0.08});
+ footerEntries.forEach(e=>footerTrigger.observe(e.el));
+}
 let textPosition='';
 function updateText(force=false){
- const h=vh(),pos=content.getBoundingClientRect().top.toFixed(1)+'|'+($('.services')?.scrollLeft||0)+'|'+innerWidth;
+ const h=vh(),visibleH=innerHeight,contentBox=content.getBoundingClientRect();
+ const atEnd=scrollY>=document.documentElement.scrollHeight-visibleH-4||contentBox.bottom<=visibleH+4;
+ const pos=contentBox.top.toFixed(1)+'|'+($('.services')?.scrollLeft||0)+'|'+innerWidth+'|'+visibleH+'|'+atEnd;
  if(!force&&pos===textPosition)return;textPosition=pos;
  // Read all positions before writing visibility to avoid per-character layout measurements.
  const samples=[];
  for(const e of textEntries){const r=e.el.getBoundingClientRect();if(!r.width||!r.height)continue;
+  if(e.footer){if(!e.footerStarted&&(atEnd||(r.top<visibleH-8&&r.bottom>0)))startFooterTyping(e);else if(!e.footerStarted)paintText(e,0);continue}
   let p=clamp((h*.97-r.top)/(h*.29));
   if(e.card){const viewport=$('.services-viewport').getBoundingClientRect(),card=e.card.getBoundingClientRect();const across=clamp((viewport.right-card.left)/(Math.min(card.width,viewport.width)*.78));p=Math.min(p,across)}
-  if(e.el.closest('details[open]')&&e.el.matches('p')&&r.top<h*.87)p=1;
+  if(e.el.closest('details[open]')&&e.el.matches('p'))p=1;
   if(e.el.contains(document.activeElement)||e.card?.contains(document.activeElement))p=1;
   samples.push([e,1-(1-p)*(1-p)]);
  }
@@ -241,7 +305,9 @@ if(fine.matches){
  $$('.button').forEach(btn=>{const x=g.quickTo(btn,'x',{duration:.4,ease:'power3.out'}),y=g.quickTo(btn,'y',{duration:.4,ease:'power3.out'});btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.095);y((e.clientY-r.top-r.height/2)*.16)},{passive:true});btn.addEventListener('pointerleave',()=>{x(0);y(0)})});
 }
 $$('.button,.round-control,.service>a').forEach(el=>{el.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=el.getBoundingClientRect(),wave=document.createElement('span');wave.className='click-wave';wave.style.left=e.clientX-r.left-6+'px';wave.style.top=e.clientY-r.top-6+'px';el.append(wave);g.fromTo(wave,{scale:0,opacity:.2},{scale:Math.max(r.width,r.height)/5,opacity:0,duration:.65,ease:'power2.out',onComplete:()=>wave.remove()});g.fromTo(el,{scale:.965},{scale:1,duration:.55,ease:'elastic.out(1,.65)',overwrite:'auto'})})});
-$$('.faq-list details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){const entry=textEntries.find(e=>e.el===$('p',d));if(entry)paintText(entry,1)}ST.refresh()})});
+onFaqAnswer=d=>{const entry=textEntries.find(e=>e.el===$('p',d));if(entry)paintText(entry,1)};
+let faqRefreshTimer=0;
+onFaqLayout=()=>{clearTimeout(faqRefreshTimer);faqRefreshTimer=setTimeout(()=>{ST.refresh();measure();updateText(true)},70)};
 $$('.about-photo,.profile-card').forEach(el=>g.fromTo(el,{y:24,opacity:.55},{y:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',end:'top 55%',scrub:.65}}));
 // Re-evaluate breakpoint/assistive-motion changes to avoid stale pins.
 let wasDesktop=desktop;let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const width=document.documentElement.clientWidth;if((innerWidth>=900&&fine.matches)!==wasDesktop){location.reload();return}if(desktop||width!==stableWidth){stableWidth=width;stableHeight=innerHeight;if(nativeFilm)manifesto.style.setProperty('--manifesto-travel',manifestDistance()+'px');ST.refresh()}},280)},{passive:true});

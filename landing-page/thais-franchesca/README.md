@@ -26,3 +26,9 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - Referência complementar: renascenca-wifi (engenharia reversa no acervo, fonte ae67e47805ee6c5a848a5f62afd22bd88b7761fa), sequência de preenchimento do checklist e palavra final. Reimplementada com os marcadores e a tipografia da advocacia.
 - Linha vertical de cobre acompanha a posição real dos marcadores (incluindo dispositivos estreitos); as barras da foto e da navegação também avançam continuamente, sem saltos. Etapas percorridas recebem um estado concluído.
 - Após a linha chegar ao ponto final, “Cuidado.” entra progressivamente, seguida pelo traço editorial; o efeito se desfaz ao rolar para cima. Aproveita a folga que já existia no final da seção. Conserva a foto fixa, sem novo bloqueio de rolagem, e permanece legível sem JS ou com movimento reduzido.
+
+
+## V6 — acabamento de leitura, rolagem e FAQ
+- Rodapé: revelação tipográfica por tempo após entrada na viewport, com detecção adicional do limite da página e término independente da distância de scroll. Não volta a ocultar caracteres já apresentados.
+- ScrollSmoother desktop refinado; âncoras no touch têm interpolação com easing, cancelável por gesto/teclado. Gestos verticais continuam nativos para preservar sticky e acessibilidade.
+- FAQ: transições reais de altura, opacidade e deslocamento, tanto ao abrir quanto ao fechar; animação do ícone e clique/teclado via summary nativo. Uma resposta por vez; mudanças rápidas são tratadas e o layout do ScrollTrigger é atualizado no fim. Movimento reduzido mantém abertura direta.

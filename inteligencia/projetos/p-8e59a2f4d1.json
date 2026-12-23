@@ -176,6 +176,18 @@
     {
       "id": "jornada-palavra-final-reversivel",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "footer-digitacao-temporal",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "faq-acordeao-animado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "smooth-scroll-ancoras",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -223,6 +235,14 @@
     {
       "data": "2026-12-23",
       "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "responsividade"
     }
   ]
 }

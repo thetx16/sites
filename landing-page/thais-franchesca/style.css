@@ -235,3 +235,14 @@ html.tf-motion{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
  .tf-motion .journey-track{--journey-progress:1!important;--journey-word:1!important;--journey-underline:1!important}
 }
+
+
+/* V6 — animated FAQ interactions, independent of scroll-driven character reveals. */
+.faq-list summary{border-radius:2px;transition:color .25s,background-color .25s;touch-action:manipulation}
+.faq-list summary>span:not(.summary-label){transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.faq-list summary>span:not(.summary-label)::after{transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.faq-list details[open]:not(.faq-closing) summary>span:not(.summary-label){background:var(--motion-accent,#a26c4c);border-color:var(--motion-accent,#a26c4c);color:var(--paper,#f6f0e7)}
+.faq-list details.faq-closing summary>span:not(.summary-label)::after{transform:rotate(90deg)}
+.faq-list details.faq-closing summary{color:inherit}
+@media(hover:hover){.faq-list summary:hover>span:not(.summary-label){transform:scale(1.07)}.faq-list summary:active>span:not(.summary-label){transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.faq-list summary,.faq-list summary>span:not(.summary-label),.faq-list summary>span:not(.summary-label)::after{transition:none}}
