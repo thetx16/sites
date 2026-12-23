@@ -49,6 +49,11 @@
       "id": "triwailer",
       "uso": "transicao",
       "commit": "1e9653715b0d319273153d640c90071808aad3d7"
+    },
+    {
+      "id": "renascenca-wifi",
+      "uso": "animacao",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
     }
   ],
   "padroes": [
@@ -163,6 +168,14 @@
     {
       "id": "contato-whatsapp-flutuante",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "jornada-linha-progresso-scroll",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "jornada-palavra-final-reversivel",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -206,6 +219,10 @@
     {
       "data": "2026-12-23",
       "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
     }
   ]
 }

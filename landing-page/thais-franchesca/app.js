@@ -174,25 +174,44 @@ if(desktop){
  stage.addEventListener('pointerleave',()=>{active=false;g.to(lens,{opacity:0,duration:.3,overwrite:true})});
 }
 // Pinned journey + active step, predecoded crossfades, progress rail, clickable navigation.
-const process=$('#processo'),heading=$('.process-heading'),visual=$('.process-visual'),grid=$('.process-grid'),steps=$('.steps'),rail=$('.step-nav-rail i'),photoProgress=$('.photo-progress'),cap=$('.process-photo figcaption');
+const process=$('#processo'),heading=$('.process-heading'),visual=$('.process-visual'),grid=$('.process-grid'),steps=$('.steps'),journeyTrack=$('.journey-track'),journeyEnd=$('.journey-endpoint'),markers=$$('.step-number'),rail=$('.step-nav-rail i'),photoProgress=$('.photo-progress'),cap=$('.process-photo figcaption');
 let active=-1,requested=-1;
-function setStep(i){if(i===active)return;active=i;stepEls.forEach((el,j)=>el.classList.toggle('active',i===j));stepBtns.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));g.to(rail,{scaleX:i/(stepEls.length-1),duration:.35,ease:'power2.out'});g.to(photoProgress,{scaleX:(i+1)/stepEls.length,duration:.4});requested=i;const im=figs[i];im.loading='eager';const ready=im.decode?im.decode().catch(()=>{}):Promise.resolve();ready.then(()=>{if(requested!==i||!im.naturalWidth)return;figs.forEach((f,j)=>{if(j===i){f.classList.add('is-current');g.set(f,{visibility:'visible',zIndex:2});g.to(f,{opacity:1,duration:.55,overwrite:true});}else{f.classList.remove('is-current');g.set(f,{zIndex:1});g.to(f,{opacity:0,duration:.55,overwrite:true,onComplete:()=>{if(requested!==j)g.set(f,{visibility:'hidden'})}})}});cap.textContent=$('h3',stepEls[i]).dataset.readText||$('h3',stepEls[i]).textContent});}
+function setStep(i){if(i===active)return;active=i;stepEls.forEach((el,j)=>{el.classList.toggle('active',i===j);el.classList.toggle('is-complete',j<i)});stepBtns.forEach((b,j)=>{j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('is-complete',j<i)});requested=i;const im=figs[i];im.loading='eager';const ready=im.decode?im.decode().catch(()=>{}):Promise.resolve();ready.then(()=>{if(requested!==i||!im.naturalWidth)return;figs.forEach((f,j)=>{if(j===i){f.classList.add('is-current');g.set(f,{visibility:'visible',zIndex:2});g.to(f,{opacity:1,duration:.55,overwrite:true});}else{f.classList.remove('is-current');g.set(f,{zIndex:1});g.to(f,{opacity:0,duration:.55,overwrite:true,onComplete:()=>{if(requested!==j)g.set(f,{visibility:'hidden'})}})}});cap.textContent=$('h3',stepEls[i]).dataset.readText||$('h3',stepEls[i]).textContent});}
 setStep(0);
 let pin=null;
 if(desktop){
- pin=ST.create({id:'tf-pinned-journey',trigger:grid,start:'top top+=102',end:()=>'+='+Math.max(1,steps.offsetHeight-heading.offsetHeight),pin:heading,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:3});
+ pin=ST.create({id:'tf-pinned-journey',trigger:grid,start:'top top+=102',end:()=>'+='+Math.max(1,journeyTrack.offsetHeight-heading.offsetHeight),pin:heading,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:3});
 }
 let processVisible=false,pendingJump=null;
 new IntersectionObserver(([e])=>{processVisible=e.isIntersecting;if(processVisible){figs.forEach(im=>{im.loading='eager';im.decode?.().catch(()=>{})});updateStep()}},{rootMargin:'220px'}).observe(process);
 function stepFocal(){
  return desktop?clamp(heading.getBoundingClientRect().top+150,180,vh()*.58):clamp(visual.getBoundingClientRect().bottom+54,vh()*.42,vh()*.82);
 }
+// A continuous line follows the visitor, not discrete jumps between numbers.
+function journeyState(focal,start,last,end,wordDistance){
+ const track=clamp((focal-start)/Math.max(1,end-start));
+ const rail=clamp((focal-start)/Math.max(1,last-start));
+ const word=clamp((focal-end)/Math.max(1,wordDistance));
+ return {track,rail,word,underline:clamp((word-.57)/.43)};
+}
+let journeyGeometry='',journeyPaint='';
+function renderJourney(focal){
+ const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2};
+ const start=center(markers[0]),last=center(markers[markers.length-1]),end=center(journeyEnd);
+ const origin=journeyTrack.getBoundingClientRect().top,h=vh();
+ const geometry=Math.round(start-origin)+'|'+Math.round(end-start);
+ const state=journeyState(Math.max(focal,h*.67),start,last,end,Math.min(80,h*.11));
+ const paint=[state.track,state.rail,state.word,state.underline].map(p=>p.toFixed(4));
+ if(geometry!==journeyGeometry){journeyGeometry=geometry;journeyTrack.style.setProperty('--journey-start',Math.round(start-origin)+'px');journeyTrack.style.setProperty('--journey-height',Math.max(1,Math.round(end-start))+'px')}
+ if(paint.join('|')===journeyPaint)return;journeyPaint=paint.join('|');
+ journeyTrack.style.setProperty('--journey-progress',paint[0]);journeyTrack.style.setProperty('--journey-word',paint[2]);journeyTrack.style.setProperty('--journey-underline',paint[3]);
+ rail.style.transform='scaleX('+paint[1]+')';photoProgress.style.transform='scaleX('+(0.2+state.rail*.8).toFixed(4)+')';
+}
 function updateStep(){
  if(!processVisible)return;
- if(pendingJump!==null){setStep(pendingJump);return}
  const focal=stepFocal();let best=0;
  for(let i=stepEls.length-1;i>=0;i--){if(stepEls[i].getBoundingClientRect().top<=focal){best=i;break}}
- setStep(best);
+ renderJourney(focal);setStep(pendingJump===null?best:pendingJump);
 }
 stepBtns.forEach((btn,i)=>btn.addEventListener('click',()=>{
  pendingJump=i;setStep(i);clearTimeout(updateStep.jumpTimer);

@@ -20,3 +20,9 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - As áreas de atuação voltaram ao carrossel manual em todos os tamanhos: swipe natural, arraste com mouse, teclado, duas setas e indicador de posição. Nenhum pin, scrub ou altura artificial de rolagem nessa seção.
 - Botão flutuante de WhatsApp fora do wrapper de ScrollSmoother, com o mesmo telefone e mensagem inicial dos CTAs já existentes. Ícone acessível; abre conversa sem enviar automaticamente.
 - Demais efeitos, conteúdo e identidade preservados.
+
+
+## V5 — conclusão da jornada
+- Referência complementar: renascenca-wifi (engenharia reversa no acervo, fonte ae67e47805ee6c5a848a5f62afd22bd88b7761fa), sequência de preenchimento do checklist e palavra final. Reimplementada com os marcadores e a tipografia da advocacia.
+- Linha vertical de cobre acompanha a posição real dos marcadores (incluindo dispositivos estreitos); as barras da foto e da navegação também avançam continuamente, sem saltos. Etapas percorridas recebem um estado concluído.
+- Após a linha chegar ao ponto final, “Cuidado.” entra progressivamente, seguida pelo traço editorial; o efeito se desfaz ao rolar para cima. Aproveita a folga que já existia no final da seção. Conserva a foto fixa, sem novo bloqueio de rolagem, e permanece legível sem JS ou com movimento reduzido.
