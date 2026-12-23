@@ -43,3 +43,6 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - Substitui as letras TF retas da V7 por uma composição única “Dra. Thais”, em curvas vetoriais, com capitais swash, hierarquia entre título e nome, inclinação editorial e arremate curvo. Não é uma assinatura pessoal/autógrafo. A composição usa a família aberta Mea Culpa, convertida em contornos, sem nova dependência de fonte no navegador.
 - Tons cobre e dourado suave já existentes. No desktop a arte fica entre o cenário e o recorte e conserva o tracking diferencial. No mobile, máscara alfa inversa derivada do recorte existente e alinhada ao master vertical de 690×941; protege o rosto, cabelo, corpo e preserva os pixels originais da foto. Sem alterar o enquadramento, cores, copy ou outras seções.
 - Composições ópticas revisadas localmente em desktop e mobile, incluindo o contorno do rosto. Validação visual do layout completo no navegador segue pendente.
+
+## V9 — remoção do grafismo
+- Removidas somente as letras caligráficas no plano intermediário e no fallback mobile. Preservados os planos fotográficos, o tracking do cenário, a logo, o enquadramento, a copy e todas as demais seções/efeitos.

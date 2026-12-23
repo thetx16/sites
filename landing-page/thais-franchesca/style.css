@@ -248,28 +248,6 @@ html.tf-motion{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){.faq-list summary,.faq-list summary>span:not(.summary-label),.faq-list summary>span:not(.summary-label)::after{transition:none}}
 
 
-/* V8 — custom calligraphic artwork, not inline display lettering.
-   The optical plane is behind the original portrait. */
-.hero-monogram,.hero-mark-static{position:absolute;pointer-events:none;user-select:none}
-.hero-monogram{z-index:1;left:19.4%;top:2.7%;width:85%;opacity:.58;will-change:transform}
-.hero-monogram img{display:block;width:100%;height:auto;max-width:none}
-.hero-depth .depth-person{z-index:2}
-.hero-depth .depth-foreground{z-index:3}
-.hero-mark-static{z-index:-3;inset:0;display:none;opacity:.45;overflow:hidden;transition:opacity .4s ease}
-.hero-mark-static img{position:absolute;left:19.4%;top:2.7%;width:85%;height:auto;max-width:none}
-@supports ((mask-image:linear-gradient(#000,#000)) or (-webkit-mask-image:linear-gradient(#000,#000))){
- .hero-mark-static{display:block;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 65%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 65%)}
- .hero-depth.ready~.hero-mark-static{opacity:0}
- @media(max-width:720px){
-  .hero-mark-static,.hero-depth.ready~.hero-mark-static{
-   inset:0 0 auto;height:clamp(380px,136.4vw,650px);opacity:.59;
-   -webkit-mask-image:url("assets/hero-signature-mask.png");mask-image:url("assets/hero-signature-mask.png");
-   -webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:50% 0%;mask-position:50% 0%;
-   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
-  }
-  .hero-mark-static img{width:123.2%;left:-8.7%;top:3.2%}
- }
-}
 /* Native sticky scene: only the COMPLETE services composition is pinned.
    Its predecessor and successor retain their normal dimensions and flow. */
 @media(max-width:720px){
@@ -285,7 +263,6 @@ html.tf-motion{scroll-behavior:auto}
  .tf-motion #atuacao.is-scrollytelling .service p{font-size:clamp(13px,1.9svh,14px);line-height:1.55}
  .tf-motion #atuacao.is-scrollytelling .service-controls{margin-top:9px;padding-right:3px}
 }
-@media(prefers-reduced-motion:reduce){.hero-monogram,.hero-mark-static{will-change:auto}}
 
 @media(max-width:720px) and (max-height:680px){
  .tf-motion #atuacao.is-scrollytelling .service-controls{padding-right:62px}

@@ -192,14 +192,6 @@
     {
       "id": "carrossel-scroll-secao-sticky-mobile",
       "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "hero-grafismo-caligrafico-vetorial",
-      "aprovacao": "nao-confirmada"
-    },
-    {
-      "id": "hero-mascara-protecao-mobile",
-      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -271,6 +263,10 @@
     {
       "data": "2026-12-23",
       "tipo": "assets"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
     }
   ]
 }

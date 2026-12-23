@@ -21,3 +21,6 @@
 ## V8 — arte caligráfica independente
 - `assets/hero-signature.svg`: arte decorativa “Dra. Thais”, 1280×510, vetorizada a partir da fonte Mea Culpa (Google Fonts, SIL OFL; https://github.com/googlefonts/mea-culpa), com composição, inclinação, arremate e gradação cobre próprios. Não representa autógrafo da advogada. Sem texto dinâmico ou dependência de fonte externa.
 - `assets/hero-signature-mask.png`: máscara alfa de proteção do retrato no mobile; 690×941, derivada do plano de recorte da V2 e registrada no crop vertical já existente (x=898, altura 941), com margem de proteção do contorno. Nenhum pixel da foto de origem foi regravado.
+
+## V9
+- Grafismo e máscara exclusivos da V8 foram desativados por solicitação do usuário; permanecem no histórico e não são mais carregados pela página.

@@ -119,10 +119,9 @@ if(innerWidth>720){
 }
 if(fine.matches){
  const setters=planes.map(el=>({x:g.quickTo(el,'x',{duration:.85,ease:'power3.out'}),y:g.quickTo(el,'y',{duration:.85,ease:'power3.out'})}));
- const mark=$('.hero-monogram'),markX=g.quickTo(mark,'x',{duration:1.12,ease:'power3.out'}),markY=g.quickTo(mark,'y',{duration:1.12,ease:'power3.out'});
  let visible=true;new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)resetOptics()}).observe(hero);
- function resetOptics(){setters.forEach(p=>{p.x(0);p.y(0)});markX(0);markY(0)}
- hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});markX(x*17);markY(y*11);hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
+ function resetOptics(){setters.forEach(p=>{p.x(0);p.y(0)})}
+ hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
  hero.addEventListener('pointerleave',resetOptics);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOptics()});
 }
 // Mobile services: the whole viewport scene sticks while the track travels.
