@@ -135,7 +135,9 @@ cp biblioteca/biblioteca.css biblioteca/biblioteca.js biblioteca/logo-tf.svg por
 mkdir -p portfolio/efeitos/hover/cards-holofote
 cp efeitos/hover/cards-holofote/index.html efeitos/hover/cards-holofote/spotlight.css efeitos/hover/cards-holofote/spotlight.js portfolio/efeitos/hover/cards-holofote/
 # Restore the captured LP02 poster from the text-only repository transport.
-base64 -d biblioteca/miniaturas/thais-franchesca-lp02.webp.b64 > biblioteca/miniaturas/thais-franchesca-lp02.webp
+if [ ! -f biblioteca/miniaturas/thais-franchesca-lp02.webp ]; then
+  base64 -d biblioteca/miniaturas/thais-franchesca-lp02.webp.b64 > biblioteca/miniaturas/thais-franchesca-lp02.webp
+fi
 mkdir -p portfolio/miniaturas
 cp biblioteca/miniaturas/*.webp portfolio/miniaturas/
 mkdir -p portfolio/efeitos/fundos/grade-holofote
