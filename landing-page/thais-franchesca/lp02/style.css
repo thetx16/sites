@@ -497,3 +497,15 @@ html.tf-motion{scroll-behavior:auto}
  .lp02 .business-situations .services .service:hover{border-color:#bf9478;box-shadow:0 14px 32px #2b1a1638}
  .lp02 .business-situations .service:hover .service-icon{color:#fff;background:#ffffff1c;border-color:#dfb99b}
 }
+
+/* LP02 — fade the carousel's own edges without covering adjacent content. */
+.lp02 .business-situations .services-viewport{
+ -webkit-mask-image:linear-gradient(to right,transparent 0,#000 clamp(20px,3vw,46px),#000 calc(100% - clamp(20px,3vw,46px)),transparent 100%);
+ mask-image:linear-gradient(to right,transparent 0,#000 clamp(20px,3vw,46px),#000 calc(100% - clamp(20px,3vw,46px)),transparent 100%);
+}
+@media(max-width:720px){
+ .lp02 .business-situations .services-viewport{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 22px),transparent 100%);
+ }
+}
