@@ -509,3 +509,19 @@ html.tf-motion{scroll-behavior:auto}
   mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 22px),transparent 100%);
  }
 }
+
+/* LP02 — faixa de cards até as bordas da viewport. */
+.lp02 .business-situations .services-viewport{
+ width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);
+}
+.lp02 .business-situations .services-viewport .services,
+.tf-motion .lp02 .business-situations .services-viewport .services{
+ width:100%;margin-inline:0;padding-inline:clamp(18px,3.2vw,60px);
+ scroll-padding-inline:clamp(18px,3.2vw,60px);box-sizing:border-box;
+}
+@media(max-width:720px){
+ .lp02 .business-situations .services-viewport .services,
+ .tf-motion .lp02 .business-situations .services-viewport .services{
+  padding-inline:18px;scroll-padding-inline:18px;
+ }
+}
