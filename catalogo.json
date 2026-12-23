@@ -1126,6 +1126,42 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "thais-franchesca-lp02",
+      "title": "Dra. Thais Franchesca — Direito Empresarial",
+      "category": "sites-completos",
+      "path": "landing-page/thais-franchesca/lp02",
+      "preview": "/landing-page/thais-franchesca/lp02/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, GSAP, ScrollTrigger, ScrollSmoother, SVG e vídeo H.264",
+      "status": "existente",
+      "tags": [
+        "advocacia",
+        "direito-empresarial",
+        "landing-page",
+        "imersivo",
+        "scrollytelling",
+        "video-scroll",
+        "gsap",
+        "carrossel-horizontal",
+        "faq",
+        "responsividade",
+        "animacao-de-logo"
+      ],
+      "notes": "LP empresarial independente com abertura de marca SVG, hero editorial responsiva, carrossel de situações, filme por scroll, jornada de serviços e FAQ animado. Ativos e conteúdo específicos do projeto requerem autorização para reutilização.",
+      "updatedAt": "2026-12-23T15:28:38Z",
+      "updatedTree": "2331f4b4ad0e64bf8dd2f318b4570df5041ff4d1",
+      "thumbnail": "/miniaturas/thais-franchesca-lp02.webp",
+      "thumbnailType": "screenshot",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/thais-franchesca-lp02.md",
+        "sourceTree": "2331f4b4ad0e64bf8dd2f318b4570df5041ff4d1",
+        "sourceCommit": "366a351530d1079ed1cbb13940ce35d75a01ac0e",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
