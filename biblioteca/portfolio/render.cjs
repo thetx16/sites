@@ -12,7 +12,6 @@ const portfolioIds = new Set([
   'pousada-serra-clara',
   'renascenca-wifi',
   'triwailer',
-  'yellow-box',
   'new-moblly',
   'new-moblly-3d',
   'stel-energia',
