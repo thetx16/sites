@@ -1,0 +1,5 @@
+# Landing page — Direito de Família (V1)
+
+Prévia independente, sem substituir a LP antiga e sem contas de rastreamento.
+Referência TFBuilder: triwailer, engenharia reversa 1e9653715b0d319273153d640c90071808aad3d7; hero editorial, narrativa por etapas, transição de seções, manifesto visual, FAQ e CTA final. Reimplementação em HTML/CSS/JS, sem importar ativos ou integrações da referência. Mantém seta SVG canônica.
+Copy adaptada da LP de família: guarda, pensão, revisão, execução, divórcio, cinco etapas, apresentação e oito dúvidas. Uso informativo e discreto (sem gratuidade, casos de sucesso ou promessa de resultado). OAB/SC e telefone disponíveis na LP anterior; telefone coincide com o perfil atual. Endereço removido da prévia por divergência entre fontes. Figma indisponível por acesso. Revisar titularidade de marca, retrato editorial gerado, credenciais e endereço antes de campanha. WhatsApp abre conversa; nenhum lead enviado automaticamente.

@@ -210,3 +210,10 @@ account_out="portfolio/$account_src"
 mkdir -p "$account_out"
 for f in index.html style.css app.js; do cp "$account_src/$f" "$account_out/$f"; done
 cp -R "$account_src/assets" "$account_out/"
+
+# Publish landing page Direito de Familia V1 (runtime only).
+thais_src="landing-page/thais-franchesca"
+thais_out="portfolio/$thais_src"
+mkdir -p "$thais_out"
+for f in index.html style.css app.js; do cp "$thais_src/$f" "$thais_out/$f"; done
+cp -R "$thais_src/assets" "$thais_out/"
