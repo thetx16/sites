@@ -106,12 +106,8 @@ html.tf-motion{scroll-behavior:auto}
 .eyebrow-label{min-width:0}.summary-label{flex:1!important}
 .word-group{display:inline-block;white-space:nowrap}.motion-char{display:inline;white-space:pre;will-change:auto}
 .tf-motion .hero-copy,.tf-motion .hero h1,.tf-motion .hero-description{opacity:1;animation:none}
-.tf-motion .services{scroll-snap-type:none;overflow:hidden;margin:0;padding:8px 1px 18px;scrollbar-width:none;touch-action:pan-y}
-.tf-motion .services .service{scroll-snap-align:none}
 .services-viewport{width:100%;min-width:0;position:relative;overflow:visible}
-.tf-motion .services-shell{position:relative}
-.tf-motion .services-shell.is-native-scroll{height:calc(var(--cards-viewport-height,260px) + var(--cards-travel,0px))}
-.tf-motion .services-shell.is-native-scroll .services-viewport{position:sticky;top:var(--cards-pin-top,110px);z-index:2}
+.services-shell{position:relative}
 .tf-motion .process-visual{min-width:0}
 .tf-motion .process-intro>p:not(.eyebrow){color:var(--motion-muted,#dac8bb)}
 .tf-motion .manifesto-frame{height:max(500px,100svh);min-height:0;overflow:hidden;transform-origin:center center}
@@ -179,6 +175,34 @@ html.tf-motion{scroll-behavior:auto}
   .tf-motion .process-intro>p:not(.eyebrow){margin:15px 0 20px}
 }
 @media(max-width:360px){.hero h1{font-size:39px}.hero-description{font-size:14px}.hero-inner{padding-top:clamp(275px,93vw,335px)}.hero .eyebrow{font-size:8px}.tf-motion .manifesto h2{font-size:36px}}
-@media(prefers-reduced-motion:reduce){.motion-char{visibility:visible!important}.tf-motion .manifesto.is-native-film,.tf-motion .services-shell.is-native-scroll{height:auto!important}.tf-motion .manifesto.is-native-film .manifesto-frame,.tf-motion .services-shell.is-native-scroll .services-viewport,.tf-motion .process-visual{position:relative!important;top:auto!important}.tf-motion .services{overflow-x:auto;touch-action:auto}}
+@media(prefers-reduced-motion:reduce){.motion-char{visibility:visible!important}.tf-motion .manifesto.is-native-film{height:auto!important}.tf-motion .manifesto.is-native-film .manifesto-frame,.tf-motion .process-visual{position:relative!important;top:auto!important}.tf-motion .services{overflow-x:auto;touch-action:auto}}
 .hero-credential{display:block}.hero-credential i{display:inline-block;vertical-align:middle;margin-inline:4px}
 @media(max-width:720px){.hero-credential{text-align:center}}
+
+
+/* V4 — independent, manually operated carousel and persistent contact shortcut */
+.services,.tf-motion .services{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;gap:14px;margin:0;padding:8px 1px 16px;scrollbar-width:none;position:relative;-webkit-overflow-scrolling:touch}
+.services::-webkit-scrollbar{display:none}
+.services .service,.tf-motion .services .service{flex:0 0 calc((100% - 28px)/3);min-width:0;scroll-snap-align:start}
+.services:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.service-controls,.tf-motion .service-controls{display:flex;align-items:center;gap:12px;margin-top:9px}
+.service-controls[hidden],.tf-motion .service-controls[hidden]{display:none}
+.service-progress{margin-right:12px}
+.service-progress>span{position:absolute;top:0;left:0;transition:none}
+.round-control{flex:none;position:relative;overflow:hidden}
+.round-control:disabled:hover{background:transparent;color:var(--motion-fg,var(--ink))}
+.whatsapp-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;width:58px;height:58px;display:grid;place-items:center;color:#fff;background:#168648;border:1px solid #ffffff80;border-radius:50%;box-shadow:0 6px 24px #0a27194d;transition:transform .2s,background .2s,box-shadow .2s}
+.whatsapp-float svg{width:29px;height:29px;display:block}
+.whatsapp-float:hover{transform:translateY(-3px);background:#12763d;box-shadow:0 9px 25px #0a271963}
+.whatsapp-float:active{transform:scale(.96)}
+.whatsapp-float:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.footer-inner{padding-bottom:35px}
+@media(max-width:720px){
+ .services,.tf-motion .services{gap:12px;padding:5px 1px 10px}
+ .services .service,.tf-motion .services .service{flex-basis:min(86%,320px);min-height:235px;padding:24px 20px 55px}
+ .service-controls,.tf-motion .service-controls{margin-top:10px}
+ .whatsapp-float{width:53px;height:53px;right:max(13px,env(safe-area-inset-right));bottom:calc(13px + env(safe-area-inset-bottom,0px))}
+ .whatsapp-float svg{width:27px;height:27px}
+ .footer-inner{padding-bottom:42px}
+}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}

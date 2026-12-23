@@ -11,6 +11,38 @@ document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))close(
 function headerState(){header.classList.toggle('stuck',window.scrollY>(innerWidth<=720?Math.min(390,innerWidth*.91):100))}
 addEventListener('scroll',headerState,{passive:true});headerState();
 $$('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.faq-list details[open]').filter(o=>o!==d).forEach(o=>o.open=false)}));
+// Manual carousel: ordinary touch/trackpad scrolling and optional discrete arrow controls.
+const track=$('.services'),cards=$$('.service'),controls=$('.service-controls');
+const prev=$('.service-prev'),next=$('.service-next'),bar=$('.service-progress>span');
+if(track&&controls&&cards.length){
+ const maxScroll=()=>Math.max(0,track.scrollWidth-track.clientWidth);
+ function updateCarousel(){
+  const max=maxScroll(),left=clamp(track.scrollLeft,0,max);
+  controls.hidden=max<=2;
+  prev.disabled=left<=2;next.disabled=left>=max-2;
+  const ratio=track.clientWidth/Math.max(1,track.scrollWidth);
+  bar.style.width=(ratio*100)+'%';
+  bar.style.left=((1-ratio)*(max>0?left/max:0)*100)+'%';
+ }
+ function cardPositions(){return [...new Set([0,...cards.map(c=>Math.round(clamp(c.offsetLeft-cards[0].offsetLeft,0,maxScroll()))),maxScroll()])].sort((a,b)=>a-b)}
+ function go(dir){
+  const x=track.scrollLeft,positions=cardPositions(),target=dir>0?positions.find(p=>p>x+6):positions.slice().reverse().find(p=>p<x-6);
+  track.scrollTo({left:target??(dir>0?maxScroll():0),behavior:reduce.matches?'instant':'smooth'});
+ }
+ prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+ track.addEventListener('keydown',e=>{if(e.target!==track||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home'||e.key==='End')track.scrollTo({left:e.key==='End'?maxScroll():0,behavior:reduce.matches?'instant':'smooth'});else go(e.key==='ArrowRight'?1:-1)});
+ track.addEventListener('scroll',updateCarousel,{passive:true});
+ if(window.ResizeObserver)new ResizeObserver(updateCarousel).observe(track);
+ addEventListener('resize',updateCarousel,{passive:true});
+ document.fonts?.ready.then(updateCarousel);updateCarousel();
+ // Mouse can drag the cards, without intercepting vertical wheel or native touch.
+ let drag=null;
+ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false}});
+ track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved){drag.moved=true;track.classList.add('dragging');track.setPointerCapture(e.pointerId)}e.preventDefault();track.scrollLeft=drag.left-dx});
+ function releaseDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;track.classList.remove('dragging')}
+ track.addEventListener('pointerup',releaseDrag);track.addEventListener('pointercancel',releaseDrag);track.addEventListener('lostpointercapture',releaseDrag);
+ track.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)releaseDrag(e)});
+}
 if(reduce.matches||!window.gsap||!window.ScrollTrigger)return;
 const g=window.gsap,ST=window.ScrollTrigger;
 g.registerPlugin(ST);if(window.ScrollSmoother)g.registerPlugin(window.ScrollSmoother);ST.config({ignoreMobileResize:true});
@@ -185,34 +217,6 @@ if(desktop){
 }
 ST.addEventListener('refresh',measure);g.ticker.add(()=>{updateTheme();updateStep();updateText()});
 measure();
-// Vertical scroll drives the complete horizontal sequence. Only the card window is fixed,
-// with natural release after the final card. Native sticky on touch; GSAP pin on desktop.
-const track=$('.services'),cards=$$('.service'),cardsShell=$('.services-shell'),cardsViewport=$('.services-viewport');
-const useNativeCards=!desktop&&vh()>=360;
-if(useNativeCards)cardsShell.classList.add('is-native-scroll');
-let cardsTravel=0,cardsTop=0,cardTrigger=null;
-function measureCards(){
- cardsTravel=Math.max(0,track.scrollWidth-track.clientWidth);
- cardsTop=Math.max(desktop?102:70,Math.min(desktop?205:155,Math.round((vh()-cardsViewport.offsetHeight)/2)));
- cardsShell.style.setProperty('--cards-viewport-height',cardsViewport.offsetHeight+'px');
- cardsShell.style.setProperty('--cards-travel',cardsTravel+'px');cardsShell.style.setProperty('--cards-pin-top',cardsTop+'px');
-}
-measureCards();
-function paintCards(p){track.scrollLeft=Math.round(clamp(p)*cardsTravel);updateText()}
-if(cardsTravel>1){
- cardTrigger=ST.create({id:'tf-services-scroll',trigger:cardsShell,start:()=> 'top top+='+cardsTop,
-  end:()=>'+='+Math.max(1,cardsTravel),pin:desktop?cardsViewport:false,pinSpacing:desktop,
-  anticipatePin:desktop?1:0,invalidateOnRefresh:true,refreshPriority:8,
-  onUpdate:self=>paintCards(self.progress),onRefresh:self=>paintCards(self.progress)});
-}
-ST.addEventListener('refreshInit',measureCards);
-function seekCard(card){
- if(!cardTrigger||cardsTravel<1)return;
- const target=cardTrigger.start+clamp(card.offsetLeft/cardsTravel)*(cardTrigger.end-cardTrigger.start);
- if(smoother)smoother.scrollTo(target,true);else window.scrollTo({top:target,behavior:'smooth'});
-}
-track.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();let index=cards.findIndex(c=>c.offsetLeft>=track.scrollLeft-4);if(index<0)index=cards.length-1;seekCard(cards[clamp(index+(e.key==='ArrowRight'?1:-1),0,cards.length-1)])});
-track.addEventListener('focusin',e=>{const card=e.target.closest('.service');if(!card)return;const r=card.getBoundingClientRect(),v=cardsViewport.getBoundingClientRect();if(r.left<v.left-3||r.right>v.right+3)seekCard(card);updateText(true)});
 if(fine.matches){
  cards.forEach(card=>{const mx=g.quickTo(card,'rotationY',{duration:.35,ease:'power2.out'}),my=g.quickTo(card,'rotationX',{duration:.35,ease:'power2.out'});g.set(card,{transformPerspective:800});card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');mx((x-.5)*9);my((.5-y)*8)},{passive:true});card.addEventListener('pointerleave',()=>{mx(0);my(0)})});
  $$('.button').forEach(btn=>{const x=g.quickTo(btn,'x',{duration:.4,ease:'power3.out'}),y=g.quickTo(btn,'y',{duration:.4,ease:'power3.out'});btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.095);y((e.clientY-r.top-r.height/2)*.16)},{passive:true});btn.addEventListener('pointerleave',()=>{x(0);y(0)})});
@@ -221,7 +225,7 @@ $$('.button,.round-control,.service>a').forEach(el=>{el.addEventListener('pointe
 $$('.faq-list details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open){const entry=textEntries.find(e=>e.el===$('p',d));if(entry)paintText(entry,1)}ST.refresh()})});
 $$('.about-photo,.profile-card').forEach(el=>g.fromTo(el,{y:24,opacity:.55},{y:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',end:'top 55%',scrub:.65}}));
 // Re-evaluate breakpoint/assistive-motion changes to avoid stale pins.
-let wasDesktop=desktop;let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const width=document.documentElement.clientWidth;if((innerWidth>=900&&fine.matches)!==wasDesktop){location.reload();return}if(desktop||width!==stableWidth){stableWidth=width;stableHeight=innerHeight;if(nativeFilm)manifesto.style.setProperty('--manifesto-travel',manifestDistance()+'px');measureCards();ST.refresh()}},280)},{passive:true});
+let wasDesktop=desktop;let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const width=document.documentElement.clientWidth;if((innerWidth>=900&&fine.matches)!==wasDesktop){location.reload();return}if(desktop||width!==stableWidth){stableWidth=width;stableHeight=innerHeight;if(nativeFilm)manifesto.style.setProperty('--manifesto-travel',manifestDistance()+'px');ST.refresh()}},280)},{passive:true});
 reduce.addEventListener('change',()=>location.reload());
 Promise.allSettled([document.fonts?.ready,...figs.map(im=>im.decode?.())]).then(()=>{ST.refresh();measure();updateStep();updateText(true)});
 addEventListener('load',()=>{ST.refresh();measure()},{once:true});

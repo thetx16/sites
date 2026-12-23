@@ -14,3 +14,9 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - Jornada: bloco visual sticky no mobile, introdução e cinco etapas em fluxo; crossfade por linha focal, sem imagens repetidas no corpo das etapas.
 - Manifesto: sequência expandir → digitar → pausa → retrair em ambos os layouts, com transição cromática no encerramento.
 - Revelação tipográfica por caractere, sem fantasmas de opacidade; semântica preservada e controles funcionais legíveis, rolagem nativa no touch e fallback de movimento reduzido.
+
+
+## V4 — navegação livre e WhatsApp
+- As áreas de atuação voltaram ao carrossel manual em todos os tamanhos: swipe natural, arraste com mouse, teclado, duas setas e indicador de posição. Nenhum pin, scrub ou altura artificial de rolagem nessa seção.
+- Botão flutuante de WhatsApp fora do wrapper de ScrollSmoother, com o mesmo telefone e mensagem inicial dos CTAs já existentes. Ícone acessível; abre conversa sem enviar automaticamente.
+- Demais efeitos, conteúdo e identidade preservados.

@@ -141,10 +141,6 @@
       "aprovacao": "nao-confirmada"
     },
     {
-      "id": "carrossel-horizontal-scroll",
-      "aprovacao": "nao-confirmada"
-    },
-    {
       "id": "jornada-sticky-mobile",
       "aprovacao": "nao-confirmada"
     },
@@ -154,6 +150,18 @@
     },
     {
       "id": "manifesto-film-mobile",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-arrastavel",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-controle-manual",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "contato-whatsapp-flutuante",
       "aprovacao": "nao-confirmada"
     }
   ],
@@ -190,6 +198,14 @@
     {
       "data": "2026-12-23",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "responsividade"
     }
   ]
 }
