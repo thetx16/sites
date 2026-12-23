@@ -71,7 +71,7 @@ if(track&&controls&&cards.length){
  document.fonts?.ready.then(updateCarousel);updateCarousel();
  // Mouse can drag the cards, without intercepting vertical wheel or native touch.
  let drag=null;
- track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false}});
+ track.addEventListener('pointerdown',e=>{if(cardNavigation||e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false}});
  track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved){drag.moved=true;track.classList.add('dragging');track.setPointerCapture(e.pointerId)}e.preventDefault();track.scrollLeft=drag.left-dx});
  function releaseDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;track.classList.remove('dragging')}
  track.addEventListener('pointerup',releaseDrag);track.addEventListener('pointercancel',releaseDrag);track.addEventListener('lostpointercapture',releaseDrag);
@@ -124,25 +124,33 @@ if(fine.matches){
  hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
  hero.addEventListener('pointerleave',resetOptics);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOptics()});
 }
-// Mobile services: the whole viewport scene sticks while the track travels.
+// Services: the complete viewport scene stays anchored while the track travels.
 const servicesSection=$('#atuacao'),servicesScene=$('.services-scene');
-let scenePinned=false,servicesTravel=0;
+let scenePinned=false,servicesTravel=0,servicesShift=-1;
 function servicesScrollPosition(sectionTop,travel){return clamp(-sectionTop,0,Math.max(0,travel))}
 function syncServicesScene(){
  if(!scenePinned)return;
- const x=Math.round(servicesScrollPosition(servicesSection.getBoundingClientRect().top,servicesTravel));
+ const y=servicesScrollPosition(servicesSection.getBoundingClientRect().top,servicesTravel);
+ // Desktop uses the already-smoothed viewport coordinate, not native sticky inside a transformed wrapper.
+ if(desktop){
+  const shift=Math.round(y*10)/10;
+  if(shift!==servicesShift){servicesShift=shift;servicesScene.style.setProperty('--services-shift',shift+'px')}
+ }
+ const x=Math.round(y);
  if(Math.abs(track.scrollLeft-x)>.5)track.scrollLeft=x;
 }
 function configureServicesScene(){
- // Pin only where every part of the composition actually fits. Short screens retain manual swipe.
- const eligible=!desktop&&stableWidth<=720&&stableHeight>=520;
+ // Pin only where every part of the composition actually fits. Short screens retain manual navigation.
+ const screenHeight=desktop?innerHeight:stableHeight;
+ const eligible=screenHeight>=520&&(desktop||(!desktop&&stableWidth<=720));
  const wasPinned=scenePinned;
  scenePinned=false;cardNavigation=null;
  if(eligible){
-  servicesSection.style.setProperty('--services-screen-height',stableHeight+'px');
+  servicesSection.style.setProperty('--services-screen-height',screenHeight+'px');
   servicesSection.classList.add('is-scrollytelling');
+  servicesSection.classList.toggle('is-desktop-scene',desktop);
   const height=servicesScene.offsetHeight,travel=Math.max(0,track.scrollWidth-track.clientWidth);
-  if(height<=stableHeight+3&&travel>2){
+  if(height<=screenHeight+3&&travel>2){
    servicesTravel=travel;scenePinned=true;
    servicesSection.style.setProperty('--services-scene-height',height+'px');
    servicesSection.style.setProperty('--services-scroll-distance',travel+'px');
@@ -150,8 +158,9 @@ function configureServicesScene(){
    syncServicesScene();return;
   }
  }
- servicesSection.classList.remove('is-scrollytelling');
+ servicesSection.classList.remove('is-scrollytelling','is-desktop-scene');
  ['--services-screen-height','--services-scene-height','--services-scroll-distance'].forEach(k=>servicesSection.style.removeProperty(k));
+ servicesScene.style.removeProperty('--services-shift');servicesShift=-1;
  if(wasPinned)track.scrollLeft=0;
 }
 configureServicesScene();

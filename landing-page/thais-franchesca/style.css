@@ -332,3 +332,20 @@ html.tf-motion{scroll-behavior:auto}
   .faq-list details p,.tf-motion .faq-list details p{margin:0 15px;padding:13px 0 18px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.faq-list details,.tf-motion .faq-list details{transition:none}}
+
+/* V15 — full desktop services scene: same scroll distance as the horizontal track. */
+@media(min-width:900px){
+ .tf-motion #atuacao.is-desktop-scene{
+  padding:0;position:relative;height:calc(var(--services-scene-height,100svh) + var(--services-scroll-distance,0px))
+ }
+ .tf-motion #atuacao.is-desktop-scene .services-scene{
+  position:relative;min-height:var(--services-screen-height,100svh);
+  display:flex;align-items:center;width:100%;padding:clamp(20px,5svh,56px) 0;
+  transform:translate3d(0,var(--services-shift,0px),0);
+  background:var(--paper);color:var(--ink);
+  --motion-fg:#2a211c;--motion-muted:#72655a;--motion-accent:#8b5036;--motion-line:#d9cabc
+ }
+ .tf-motion #atuacao.is-desktop-scene .editorial-intro{margin-bottom:clamp(23px,5svh,54px)}
+ .tf-motion #atuacao.is-desktop-scene .services{overflow:hidden;scroll-snap-type:none;touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .tf-motion #atuacao.is-desktop-scene .service{min-height:clamp(215px,33svh,250px);scroll-snap-align:none}
+}

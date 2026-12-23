@@ -65,3 +65,7 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 ## V14 — introdução do FAQ acompanha a rolagem no desktop
 - Título, identificação e descrição do FAQ acompanham a viewport a partir de uma margem superior confortável enquanto os cartões de perguntas passam. A translação usa a posição já renderizada pelo ScrollSmoother e se limita à altura real do grid, liberando naturalmente o bloco ao terminar a seção. A altura é recalculada ao abrir/fechar perguntas, inclusive durante a transição, sem espaçadores, sem bloquear o scroll e sem modificar a composição mobile.
 - Em visores baixos demais para acomodar a introdução, o bloco permanece no fluxo para permitir a leitura completa.
+
+## V15 — carrossel de atuação com seção fixa no desktop
+- A composição completa de áreas de atuação permanece na viewport enquanto a rolagem vertical percorre os cinco cartões horizontalmente. A distância vertical é igual à distância horizontal efetiva; ao atingir o último cartão, o bloco segue no fluxo normal para a próxima seção. Scroll reversível, controles e navegação por teclado continuam disponíveis, vinculados à posição vertical.
+- A translação desktop usa a posição renderizada pelo ScrollSmoother, sem alterar nem ocultar seções adjacentes. A implementação sticky mobile existente foi preservada. Se toda a composição não couber na altura da viewport, permanecem os controles manuais; no modo de scroll vinculado, o arraste manual do mouse deixa de disputar com o scroll vertical.
