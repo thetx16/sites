@@ -532,3 +532,9 @@ html.tf-motion{scroll-behavior:auto}
 .lp02 .developer-credit strong{font-weight:600}
 .lp02 .developer-credit:hover,.lp02 .developer-credit:focus-visible{opacity:1}
 @media(max-width:720px){.lp02 .developer-credit{justify-content:center;font-size:11px}}
+
+/* Assinatura discreta com aparência de botão */
+.lp02 .developer-credit{padding:9px 13px;border:1px solid #d6b69b55;border-radius:6px;background:#ffffff0a;color:#fff;font-size:13px;opacity:.92;transition:background .2s,border-color .2s,opacity .2s}
+.lp02 .developer-credit img{width:19px;height:14px}
+.lp02 .developer-credit:hover,.lp02 .developer-credit:focus-visible{background:#ffffff17;border-color:#e7bd9caa;opacity:1}
+@media(max-width:720px){.lp02 .developer-credit{font-size:13px}}
