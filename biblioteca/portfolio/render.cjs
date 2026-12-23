@@ -14,7 +14,7 @@ const title = project => project.title || titles[project.id] || project.id;
 const safePreview = value => typeof value === 'string' && /^\/[a-z0-9/_-]+\/$/i.test(value) ? value : null;
 const projects = catalog.references.filter(project =>
   project.status === 'existente' && ['sites-completos', 'landing-page', 'apps'].includes(project.category) &&
-  project.id !== 'thais-franchesca' && safePreview(project.preview)
+  !['thais-franchesca', 'gem-voyage', 'new-moblly-playbook'].includes(project.id) && safePreview(project.preview)
 );
 const siteOrigin = 'https://sites-five-opal.vercel.app';
 const whatsapp = message => 'https://wa.me/5549988890220?text=' + encodeURIComponent(message);
