@@ -46,6 +46,8 @@ faqItems.forEach(d=>$('summary',d).addEventListener('click',e=>{
 // Manual carousel: ordinary touch/trackpad scrolling and optional discrete arrow controls.
 const track=$('.services'),cards=$$('.service'),controls=$('.service-controls');
 const prev=$('.service-prev'),next=$('.service-next'),bar=$('.service-progress>span');
+let cardNavigation=null;
+function navigateCards(left){if(cardNavigation)cardNavigation(left);else track.scrollTo({left,behavior:reduce.matches?'instant':'smooth'})}
 if(track&&controls&&cards.length){
  const maxScroll=()=>Math.max(0,track.scrollWidth-track.clientWidth);
  function updateCarousel(){
@@ -59,10 +61,10 @@ if(track&&controls&&cards.length){
  function cardPositions(){return [...new Set([0,...cards.map(c=>Math.round(clamp(c.offsetLeft-cards[0].offsetLeft,0,maxScroll()))),maxScroll()])].sort((a,b)=>a-b)}
  function go(dir){
   const x=track.scrollLeft,positions=cardPositions(),target=dir>0?positions.find(p=>p>x+6):positions.slice().reverse().find(p=>p<x-6);
-  track.scrollTo({left:target??(dir>0?maxScroll():0),behavior:reduce.matches?'instant':'smooth'});
+  navigateCards(target??(dir>0?maxScroll():0));
  }
  prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
- track.addEventListener('keydown',e=>{if(e.target!==track||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home'||e.key==='End')track.scrollTo({left:e.key==='End'?maxScroll():0,behavior:reduce.matches?'instant':'smooth'});else go(e.key==='ArrowRight'?1:-1)});
+ track.addEventListener('keydown',e=>{if(e.target!==track||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home'||e.key==='End')navigateCards(e.key==='End'?maxScroll():0);else go(e.key==='ArrowRight'?1:-1)});
  track.addEventListener('scroll',updateCarousel,{passive:true});
  if(window.ResizeObserver)new ResizeObserver(updateCarousel).observe(track);
  addEventListener('resize',updateCarousel,{passive:true});
@@ -117,11 +119,50 @@ if(innerWidth>720){
 }
 if(fine.matches){
  const setters=planes.map(el=>({x:g.quickTo(el,'x',{duration:.85,ease:'power3.out'}),y:g.quickTo(el,'y',{duration:.85,ease:'power3.out'})}));
+ const mark=$('.hero-monogram'),markX=g.quickTo(mark,'x',{duration:1.12,ease:'power3.out'}),markY=g.quickTo(mark,'y',{duration:1.12,ease:'power3.out'});
  let visible=true;new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)resetOptics()}).observe(hero);
- function resetOptics(){setters.forEach(p=>{p.x(0);p.y(0)})}
- hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
+ function resetOptics(){setters.forEach(p=>{p.x(0);p.y(0)});markX(0);markY(0)}
+ hero.addEventListener('pointermove',e=>{if(!visible||e.pointerType==='touch'||!depth.classList.contains('ready'))return;const r=frame.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width)*2-1,y=clamp((e.clientY-r.top)/r.height)*2-1;[-30,13,49].forEach((v,i)=>{setters[i].x(x*v);setters[i].y(y*v*.62)});markX(x*17);markY(y*11);hero.style.setProperty('--lx',((x+1)*50)+'%');hero.style.setProperty('--ly',((y+1)*50)+'%')},{passive:true});
  hero.addEventListener('pointerleave',resetOptics);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOptics()});
 }
+// Mobile services: the whole viewport scene sticks while the track travels.
+const servicesSection=$('#atuacao'),servicesScene=$('.services-scene');
+let scenePinned=false,servicesTravel=0;
+function servicesScrollPosition(sectionTop,travel){return clamp(-sectionTop,0,Math.max(0,travel))}
+function syncServicesScene(){
+ if(!scenePinned)return;
+ const x=Math.round(servicesScrollPosition(servicesSection.getBoundingClientRect().top,servicesTravel));
+ if(Math.abs(track.scrollLeft-x)>.5)track.scrollLeft=x;
+}
+function configureServicesScene(){
+ // Pin only where every part of the composition actually fits. Short screens retain manual swipe.
+ const eligible=!desktop&&stableWidth<=720&&stableHeight>=520;
+ const wasPinned=scenePinned;
+ scenePinned=false;cardNavigation=null;
+ if(eligible){
+  servicesSection.style.setProperty('--services-screen-height',stableHeight+'px');
+  servicesSection.classList.add('is-scrollytelling');
+  const height=servicesScene.offsetHeight,travel=Math.max(0,track.scrollWidth-track.clientWidth);
+  if(height<=stableHeight+3&&travel>2){
+   servicesTravel=travel;scenePinned=true;
+   servicesSection.style.setProperty('--services-scene-height',height+'px');
+   servicesSection.style.setProperty('--services-scroll-distance',travel+'px');
+   cardNavigation=x=>scrollToElement(servicesSection,-clamp(x,0,servicesTravel));
+   syncServicesScene();return;
+  }
+ }
+ servicesSection.classList.remove('is-scrollytelling');
+ ['--services-screen-height','--services-scene-height','--services-scroll-distance'].forEach(k=>servicesSection.style.removeProperty(k));
+ if(wasPinned)track.scrollLeft=0;
+}
+configureServicesScene();
+ST.addEventListener('refreshInit',configureServicesScene);
+track.addEventListener('focusin',e=>{
+ if(!scenePinned)return;
+ const card=e.target.closest('.service');if(!card)return;
+ const x=clamp(card.offsetLeft-cards[0].offsetLeft,0,servicesTravel),y=servicesScrollPosition(servicesSection.getBoundingClientRect().top,servicesTravel);
+ if(Math.abs(x-y)>6)cardNavigation(x);
+});
 // Text engine — real character-by-character visibility, no opacity ghosts and no layout reflow.
 // All editorial text is registered; visible navigation and action labels remain immediately operable.
 const textEntries=[];
@@ -221,7 +262,7 @@ function updateText(force=false){
  for(const e of textEntries){const r=e.el.getBoundingClientRect();if(!r.width||!r.height)continue;
   if(e.footer){if(!e.footerStarted&&(atEnd||(r.top<visibleH-8&&r.bottom>0)))startFooterTyping(e);else if(!e.footerStarted)paintText(e,0);continue}
   let p=clamp((h*.97-r.top)/(h*.29));
-  if(e.card){const viewport=$('.services-viewport').getBoundingClientRect(),card=e.card.getBoundingClientRect();const across=clamp((viewport.right-card.left)/(Math.min(card.width,viewport.width)*.78));p=Math.min(p,across)}
+  if(e.card){const viewport=$('.services-viewport').getBoundingClientRect(),card=e.card.getBoundingClientRect();const across=clamp((viewport.right-card.left)/(Math.min(card.width,viewport.width)*.78));if(scenePinned&&servicesSection.getBoundingClientRect().top<=1)p=1;p=Math.min(p,across)}
   if(e.el.closest('details[open]')&&e.el.matches('p'))p=1;
   if(e.el.contains(document.activeElement)||e.card?.contains(document.activeElement))p=1;
   samples.push([e,1-(1-p)*(1-p)]);
@@ -298,7 +339,7 @@ if(desktop){
  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.hidden)return;ax((e.clientX-innerWidth*.5)*.25);ay((e.clientY-innerHeight*.5)*.25)},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){ax(0);ay(0)}});
 }
-ST.addEventListener('refresh',measure);g.ticker.add(()=>{updateTheme();updateStep();updateText()});
+ST.addEventListener('refresh',measure);g.ticker.add(()=>{syncServicesScene();updateTheme();updateStep();updateText()});
 measure();
 if(fine.matches){
  cards.forEach(card=>{const mx=g.quickTo(card,'rotationY',{duration:.35,ease:'power2.out'}),my=g.quickTo(card,'rotationX',{duration:.35,ease:'power2.out'});g.set(card,{transformPerspective:800});card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width),y=clamp((e.clientY-r.top)/r.height);card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');mx((x-.5)*9);my((.5-y)*8)},{passive:true});card.addEventListener('pointerleave',()=>{mx(0);my(0)})});

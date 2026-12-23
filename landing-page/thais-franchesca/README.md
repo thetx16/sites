@@ -32,3 +32,8 @@ Consultados o guia de engenharia reversa e os módulos reais de hero 3D, motion 
 - Rodapé: revelação tipográfica por tempo após entrada na viewport, com detecção adicional do limite da página e término independente da distância de scroll. Não volta a ocultar caracteres já apresentados.
 - ScrollSmoother desktop refinado; âncoras no touch têm interpolação com easing, cancelável por gesto/teclado. Gestos verticais continuam nativos para preservar sticky e acessibilidade.
 - FAQ: transições reais de altura, opacidade e deslocamento, tanto ao abrir quanto ao fechar; animação do ícone e clique/teclado via summary nativo. Uma resposta por vez; mudanças rápidas são tratadas e o layout do ScrollTrigger é atualizado no fim. Movimento reduzido mantém abertura direta.
+
+
+## V7 — monograma e cena de áreas de atuação
+- Hero: iniciais TF em tipografia editorial e tom cobre da identidade, inseridas entre o plano do cenário e o retrato recortado, com movimento diferencial suave. No mobile/sem as camadas, marca lateral mascarada para proteger o rosto e a copy. Os masters fotográficos, posição do retrato, logo e cores originais foram preservados.
+- Áreas de atuação no mobile: a composição completa (introdução, descrição, cards e controles) ocupa uma janela sticky de altura medida; a rolagem vertical traduz a faixa horizontal proporcionalmente até o último card. As setas também navegam pelo avanço da cena; ela libera naturalmente ao fim, sem esconder nenhuma seção adjacente. Desktop permanece manual. Telas muito baixas ou movimento reduzido usam a navegação manual para garantir que nada seja cortado.

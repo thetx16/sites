@@ -188,6 +188,14 @@
     {
       "id": "smooth-scroll-ancoras",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "hero-monograma-plano-optico",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "carrossel-scroll-secao-sticky-mobile",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -243,6 +251,14 @@
     {
       "data": "2026-12-23",
       "tipo": "responsividade"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-23",
+      "tipo": "animacao"
     }
   ]
 }

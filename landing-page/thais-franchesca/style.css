@@ -246,3 +246,40 @@ html.tf-motion{scroll-behavior:auto}
 .faq-list details.faq-closing summary{color:inherit}
 @media(hover:hover){.faq-list summary:hover>span:not(.summary-label){transform:scale(1.07)}.faq-list summary:active>span:not(.summary-label){transform:scale(.94)}}
 @media(prefers-reduced-motion:reduce){.faq-list summary,.faq-list summary>span:not(.summary-label),.faq-list summary>span:not(.summary-label)::after{transition:none}}
+
+
+/* V7 — editorial initials, an optical plane behind the lawyer's real composition. */
+.hero-monogram,.hero-mark-static{position:absolute;pointer-events:none;user-select:none;display:flex;align-items:center;white-space:nowrap;font:400 clamp(400px,56vw,880px)/.78 var(--serif);letter-spacing:-.11em;color:#cfa27b;text-shadow:0 1px 2px #26191124;opacity:.42}
+.hero-monogram{z-index:1;left:35%;top:11%;height:79%;will-change:transform}
+.hero-monogram span+span,.hero-mark-static span+span{margin-left:-.14em}
+.hero-depth .depth-person{z-index:2}
+.hero-depth .depth-foreground{z-index:3}
+.hero-mark-static{z-index:-3;left:35%;top:11%;height:79%;opacity:.3;mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 65%)}
+.hero-depth.ready~.hero-mark-static{opacity:0}
+@media(max-width:720px){
+ .hero-mark-static,.hero-depth.ready~.hero-mark-static{inset:0 0 auto;display:block;height:clamp(380px,136.4vw,650px);overflow:hidden;opacity:.38;font-size:clamp(190px,57vw,350px);line-height:.83;letter-spacing:0;mask-image:linear-gradient(90deg,#000 0%,#000 9%,transparent 26%,transparent 74%,#000 91%,#000 100%)}
+ .hero-mark-static span{position:absolute;top:10%}
+ .hero-mark-static span:first-child{left:-.13em}
+ .hero-mark-static span+span{right:-.12em;margin-left:0;top:16%}
+}
+
+/* Native sticky scene: only the COMPLETE services composition is pinned.
+   Its predecessor and successor retain their normal dimensions and flow. */
+@media(max-width:720px){
+ .tf-motion #atuacao.is-scrollytelling{padding:0;position:relative;height:calc(var(--services-scene-height,100svh) + var(--services-scroll-distance,0px))}
+ .tf-motion #atuacao.is-scrollytelling .services-scene{position:sticky;top:0;min-height:var(--services-screen-height,100svh);display:flex;align-items:center;width:100%;padding:clamp(67px,10svh,84px) 0 clamp(52px,7.3svh,68px);background:var(--paper);color:var(--ink);--motion-fg:#2a211c;--motion-muted:#72655a;--motion-accent:#8b5036;--motion-line:#d9cabc}
+ .tf-motion #atuacao.is-scrollytelling .editorial-intro{margin-bottom:clamp(14px,2.7svh,23px)}
+ .tf-motion #atuacao.is-scrollytelling .editorial-intro .eyebrow{margin-bottom:clamp(10px,2.2svh,16px)}
+ .tf-motion #atuacao.is-scrollytelling .editorial-intro h2{font-size:clamp(34px,min(10.7vw,5.8svh),49px);line-height:1.02}
+ .tf-motion #atuacao.is-scrollytelling .editorial-intro>p{font-size:clamp(13.5px,2.02svh,16px);line-height:1.48;margin-top:clamp(11px,2.1svh,19px)}
+ .tf-motion #atuacao.is-scrollytelling .services{overflow:hidden;scroll-snap-type:none;touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .tf-motion #atuacao.is-scrollytelling .service{min-height:clamp(180px,29svh,235px);padding:20px 20px 50px;scroll-snap-align:none}
+ .tf-motion #atuacao.is-scrollytelling .service h3{font-size:clamp(26px,7.8vw,30px);margin-bottom:9px}
+ .tf-motion #atuacao.is-scrollytelling .service p{font-size:clamp(13px,1.9svh,14px);line-height:1.55}
+ .tf-motion #atuacao.is-scrollytelling .service-controls{margin-top:9px;padding-right:3px}
+}
+@media(prefers-reduced-motion:reduce){.hero-monogram,.hero-mark-static{will-change:auto}}
+
+@media(max-width:720px) and (max-height:680px){
+ .tf-motion #atuacao.is-scrollytelling .service-controls{padding-right:62px}
+}
