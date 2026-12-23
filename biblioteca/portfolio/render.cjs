@@ -53,10 +53,41 @@ const contact = 'https://wa.me/5549988890220?text=' + encodeURIComponent(
   'Olá, Theodoro! Conheci seu portfólio e quero conversar sobre um site para o meu negócio.'
 );
 const template = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const portfolioStyles = `
+/* Portfolio only: four columns and paired card actions. */
+.shell { grid-template-columns: minmax(0, 1fr); }
+.shell > aside { display: none; }
+#grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.item .idline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 6px;
+  align-items: stretch;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.item .idline > code { display: none; }
+.item .idline > .project-link,
+.item .idline > .request-site {
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+}
+@media (max-width: 1023px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #grid { grid-template-columns: minmax(0, 1fr); } }
+`;
 const html = template
   .replace('<title>Portfólio — Sites criados</title>', '<title>Portfólio de projetos | Theodoro Franco</title>')
   .replace('href="https://github.com/thetx16/sites" target="_blank" rel="noopener">GitHub', 'href="' + contact + '" target="_blank" rel="noopener">Solicitar orçamento')
-  .replace('</head>', '<style>.shell{grid-template-columns:minmax(0,1fr)}.shell>aside{display:none}</style></head>')
+  .replace('</head>', '<style>' + portfolioStyles + '</style></head>')
   .replace('<!-- TF_PRELOAD_POSTERS -->', preloads)
   .replace('<!-- TF_CATALOG_BOOT -->', '<script type="application/json" id="catalog-boot">' + compact + '</script>');
 
