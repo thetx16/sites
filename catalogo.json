@@ -1091,6 +1091,41 @@
         "animacao-svg"
       ],
       "notes": "Importação do ZIP Flutuantes Glass fornecido pelo usuário. Seção de quatro pilares, preservada como referência independente."
+    },
+    {
+      "id": "thais-franchesca",
+      "title": "Dra. Thais Franchesca — Direito de Família",
+      "category": "sites-completos",
+      "path": "landing-page/thais-franchesca",
+      "preview": "/landing-page/thais-franchesca/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, GSAP, ScrollTrigger, ScrollSmoother, SVG e vídeo H.264",
+      "status": "existente",
+      "tags": [
+        "advocacia",
+        "direito-de-familia",
+        "landing-page",
+        "imersivo",
+        "scrollytelling",
+        "video-scroll",
+        "gsap",
+        "carrossel-horizontal",
+        "faq",
+        "mobile-first"
+      ],
+      "notes": "Referência de LP editorial com hero multicamadas, carrossel de serviços fixado, jornada de etapas, filme sincronizado à digitação e FAQ animado. Ativos e textos específicos do projeto não devem ser transferidos a outros clientes.",
+      "updatedAt": "2026-12-23T05:05:34Z",
+      "updatedTree": "04343f5cbd2c5ae83cad3e22221c7b9a987e7dbe",
+      "thumbnail": "/miniaturas/thais-franchesca.webp",
+      "thumbnailType": "hero-poster",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/thais-franchesca.md",
+        "sourceTree": "04343f5cbd2c5ae83cad3e22221c7b9a987e7dbe",
+        "sourceCommit": "25608b2adfbccbab74060880238c3b92c76c47e5",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [
