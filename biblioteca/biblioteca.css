@@ -147,3 +147,15 @@ header .github,.dialog-actions a{display:inline-flex;align-items:center;justify-
 .idline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px;align-items:stretch;margin-top:auto;padding-top:10px}
 .idline > code{grid-column:1/-1;justify-self:start}
 .idline > .project-link,.idline > .request-site{justify-content:center;min-width:0;text-align:center}
+
+/* Dialog actions: paired side by side on every viewport (including mobile), with matching uppercase type. */
+.dialog-actions{display:flex;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:8px;padding:16px 20px}
+.dialog-actions > .dialog-open,.dialog-actions > .request-site{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;margin:0;padding:8px 14px;border-radius:8px;font-family:var(--font-body);font-size:11px;font-weight:800;line-height:1.2;letter-spacing:.045em;text-align:center;text-transform:uppercase;white-space:normal}
+.dialog-actions .action-chevron{flex:0 0 18px;width:18px;height:18px}
+.dialog-actions .action-chevron svg{width:10px;height:10px}
+@media(max-width:560px){
+  .dialog-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;padding:12px 14px}
+  .dialog-actions > .dialog-open,.dialog-actions > .request-site{font-size:10px;letter-spacing:.02em;gap:4px;padding:8px 4px;min-height:44px;border-radius:8px}
+  .dialog-actions .action-chevron{flex-basis:16px;width:16px;height:16px}
+  .dialog-actions .action-chevron svg{width:9px;height:9px}
+}
