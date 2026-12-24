@@ -84,7 +84,9 @@ const portfolioStyles = `
 @media (max-width: 560px) { #grid { grid-template-columns: minmax(0, 1fr); } }
 `;
 const html = template
-  .replace('<title>Portfólio — Sites criados</title>', '<title>Portfólio de projetos | Theodoro Franco</title>')
+  .replace('<title>Biblioteca — Sites criados</title>', '<title>Portfólio de projetos | Theodoro Franco</title>')
+  .replace('<span>Biblioteca</span>', '<span>Portfólio</span>')
+  .replace('<div class="eyebrow">BIBLIOTECA</div>', '<div class="eyebrow">PORTFÓLIO CRIATIVO</div>')
   .replace('href="https://github.com/thetx16/sites" target="_blank" rel="noopener">GitHub', 'href="' + contact + '" target="_blank" rel="noopener">Solicitar orçamento')
   .replace('</head>', '<style>' + portfolioStyles + '</style></head>')
   .replace('<!-- TF_PRELOAD_POSTERS -->', preloads)
