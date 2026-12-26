@@ -243,5 +243,14 @@ done
 node --check "$rose_lp_src/model.mjs"
 node --check "$rose_lp_src/app.mjs"
 
+# LOVE IN CODE — independent ASCII letter with particle envelope and licensed rose.
+letter_src="sites-completos/love-letter-ascii"
+for letter_out in "portfolio/love-letter-ascii" "portfolio/$letter_src"; do
+  mkdir -p "$letter_out"
+  for f in index.html style.css app.mjs model.mjs envelope-poster.webp rose-poster.webp LICENSE LICENSE-THREE; do cp "$letter_src/$f" "$letter_out/"; done
+done
+node --check "$letter_src/model.mjs"
+node --check "$letter_src/app.mjs"
+
 # Publish the editorial portfolio from the generated, filtered catalog.
 node biblioteca/portfolio/render.cjs

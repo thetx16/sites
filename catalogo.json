@@ -4,6 +4,43 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "love-letter-ascii",
+      "title": "LOVE IN CODE — Uma carta para você",
+      "category": "sites-completos",
+      "path": "sites-completos/love-letter-ascii",
+      "preview": "/sites-completos/love-letter-ascii/",
+      "legacyPreview": "/love-letter-ascii/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, Canvas 2D, Three.js r170/WebGL",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "imersivo",
+        "arte-digital",
+        "particulas",
+        "ascii",
+        "3d",
+        "webgl",
+        "threejs",
+        "particle-assembly",
+        "animacao-digitacao",
+        "canvas-fallback",
+        "reduced-motion",
+        "layout-responsivo"
+      ],
+      "notes": "Experiência independente: envelope em caracteres com selo animado, carta digitada e rosa 3D em florescimento. Três estados interativos com replay, poster e fallback Canvas. Validação WebGL real pendente.",
+      "thumbnail": "/miniaturas/love-letter-ascii.webp",
+      "thumbnailType": "render",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/love-letter-ascii.md",
+        "sourceTree": "5fd7472bfa721b88a54e0ba1aad28ee14ce76727",
+        "sourceCommit": "9e7f4a6d55e9ff5ecaf7b901e2f8729e17ec99b1",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
+    },
+    {
       "id": "rose-immersive",
       "title": "ROSE — O código floresce",
       "category": "sites-completos",

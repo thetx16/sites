@@ -24,3 +24,5 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [Rose — caracteres em superfícies 3D](../efeitos/efeitos-3d/rose-particulas/README.md): port da geometria procedural MIT, atlas de caracteres, instâncias GPU e florescimento interativo; estudo em validação visual.
 
 - [ROSE — landing page imersiva](engenharia-reversa/rose-immersive.md): sincronização de lettering por silhueta e escultura 3D persistente por scroll.
+
+- [Love in code — carta em partículas ASCII](engenharia-reversa/love-letter-ascii.md): abertura articulada, texto digitado, montagem por face e rosa paramétrica.

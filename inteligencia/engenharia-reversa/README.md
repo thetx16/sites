@@ -54,3 +54,5 @@ Quando uma LP for escolhida como base de outro negócio, use o [modelo de modela
 - [mario-particulas](mario-particulas.md) — máscara vetorial sobre WebP, articulação pela mandíbula e distribuição progressiva no volume.
 - [stitch-particulas](stitch-particulas.md) — imagem frontal com volume 2.5D, cabeça móvel, contorno reforçado, módulos e testes para adaptar a outras silhuetas.
 - [avatar-particulas](../../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md) — hero WebGL, formato de pontos, interação, produção de assets e morphing proposto. Runtime original preservado; technicalStudy no catálogo.
+
+- [Love in code](love-letter-ascii.md) — máquina de estados, envelope ASCII procedural e florescimento 3D.
