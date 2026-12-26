@@ -22,3 +22,5 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [Animações de logo por anatomia SVG](estudos/animacoes-logo-svg.md): modelagem por peças, eixos, contornos, partículas, Light Trace e morph; referência técnica obrigatória para aberturas. Estudo de biblioteca, não registro de aprovação de projeto.
 
 - [Rose — caracteres em superfícies 3D](../efeitos/efeitos-3d/rose-particulas/README.md): port da geometria procedural MIT, atlas de caracteres, instâncias GPU e florescimento interativo; estudo em validação visual.
+
+- [ROSE — landing page imersiva](engenharia-reversa/rose-immersive.md): sincronização de lettering por silhueta e escultura 3D persistente por scroll.

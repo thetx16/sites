@@ -234,5 +234,14 @@ for f in index.html style.css app.mjs model.mjs LICENSE LICENSE-THREE; do cp "$r
 node --check "$rose_src/model.mjs"
 node --check "$rose_src/app.mjs"
 
+# ROSE immersive — new LP; preserve standalone Rose experiment.
+rose_lp_src="sites-completos/rose-immersive"
+for rose_lp_out in "portfolio/rose-immersive" "portfolio/$rose_lp_src"; do
+  mkdir -p "$rose_lp_out"
+  for f in index.html style.css app.mjs model.mjs rose-poster.webp LICENSE LICENSE-THREE; do cp "$rose_lp_src/$f" "$rose_lp_out/"; done
+done
+node --check "$rose_lp_src/model.mjs"
+node --check "$rose_lp_src/app.mjs"
+
 # Publish the editorial portfolio from the generated, filtered catalog.
 node biblioteca/portfolio/render.cjs

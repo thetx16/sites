@@ -1,9 +1,10 @@
 # Engenharia reversa — índice de implementação TF
 
-23 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
+24 referências completas com guias técnicos no catálogo atual. O catálogo é a lista oficial; os guias são mapas derivados do código, não um novo acervo de templates. O Studio 3D, Renascença e Yellow Box têm função distinta de uma LP comercial.
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
+| [`rose-immersive`](rose-immersive.md) | Imersivo experimental | Tipografia reconstruída e escultura de glifos sincronizadas; scrollytelling sticky e reversível. |
 | [`arquitetura-moura`](arquitetura-moura.md) | Imersivo | Editorial premium; vídeo que vira quadro, galeria horizontal pinada, comparador e processo contínuo. |
 | [`buffet-confete`](buffet-confete.md) | Estrutural com motion leve | LP comercial de eventos, hero central fotográfica, tipografia híbrida e narrativa de visita. |
 | [`pousada-serra-clara`](pousada-serra-clara.md) | Estrutural com motion leve | Hospitalidade, hero editorial com cartão de oferta, catálogo de acomodações e reserva simples. |

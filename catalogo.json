@@ -4,6 +4,45 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "rose-immersive",
+      "title": "ROSE — O código floresce",
+      "category": "sites-completos",
+      "path": "sites-completos/rose-immersive",
+      "preview": "/sites-completos/rose-immersive/",
+      "legacyPreview": "/rose-immersive/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, Three.js r170/WebGL e Canvas",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "imersivo",
+        "arte-digital",
+        "hero-multicamadas",
+        "tipografia-editorial",
+        "particulas",
+        "3d",
+        "webgl",
+        "threejs",
+        "scrollytelling",
+        "scroll-progress-raf",
+        "particle-assembly",
+        "canvas-fallback",
+        "reduced-motion",
+        "layout-responsivo"
+      ],
+      "notes": "Landing page conceitual independente: palavra ROSE reconstruída em partículas em sincronia com a rosa procedural; escultura persistente, três cenas por scroll e fechamento com replay, fallback Canvas e poster. Experimento original preservado.",
+      "thumbnail": "/miniaturas/rose-immersive.webp",
+      "thumbnailType": "render",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/rose-immersive.md",
+        "sourceTree": "cdb042ca9300d22872937651647d15ee38e87dc0",
+        "sourceCommit": "96b28bbf369327060b9d8f4c7e260c44098351d8",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
+    },
+    {
       "id": "rose-particulas",
       "title": "Rose — Flor em caracteres 3D",
       "category": "efeitos/efeitos-3d",
