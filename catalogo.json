@@ -4,6 +4,43 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "rose-particulas",
+      "title": "Rose — Flor em caracteres 3D",
+      "category": "efeitos/efeitos-3d",
+      "path": "efeitos/efeitos-3d/rose-particulas",
+      "preview": "/efeitos/efeitos-3d/rose-particulas/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, Three.js r170 / WebGL / Canvas",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "3d",
+        "threejs",
+        "webgl",
+        "particulas",
+        "ascii",
+        "glyph-atlas",
+        "modelagem-procedural",
+        "particle-assembly",
+        "florescimento",
+        "dispersao",
+        "rotacao-3-eixos",
+        "zoom",
+        "densidade-adaptativa",
+        "reduced-motion",
+        "fallback"
+      ],
+      "notes": "Adaptação MIT de FORM//FLUX: 42 pétalas, caule, folhas e sépalas procedurais; caracteres instanciados, montagem, florescimento, dispersão e rotação interativos. Capa derivada do modelo; validação visual WebGL pendente.",
+      "thumbnail": "/miniaturas/rose-particulas.webp",
+      "thumbnailType": "render",
+      "technicalStudy": {
+        "path": "efeitos/efeitos-3d/rose-particulas/README.md",
+        "scope": "superficies-parametricas-tiposet-ascii-gpu-instancing-bloom-fallback",
+        "status": "em-validacao",
+        "version": 1
+      }
+    },
+    {
       "id": "arquitetura-moura",
       "category": "sites-completos",
       "path": "sites-completos/arquitetura-moura",

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="description" content="Uma rosa tridimensional composta por caracteres, em uma experiência WebGL interativa."><title>Rose — TF Motion Lab</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><a class="back" href="/portfolio/"><svg viewBox="115 110 282 292" aria-hidden="true"><path fill="currentColor" d="m200.56 395.87-32.95-32.95a5.56 5.56 0 0 1 0-7.86l95.16-95.13a5.56 5.56 0 0 0 0-7.86l-95.16-95.13a5.56 5.56 0 0 1 0-7.86l32.95-33a5.56 5.56 0 0 1 7.86 0l136 135.94a5.56 5.56 0 0 1 0 7.86l-136 135.94a5.56 5.56 0 0 1 -7.86.05z"/></svg> Portfólio</a><span class="brand">TF / MOTION LAB</span></header>
+<main>
+<section class="intro"><p class="eyebrow">ESTUDO DE FORMA DIGITAL</p><h1>Rose<span>.</span></h1><p>Uma rosa que floresce a partir do próprio código.</p><div class="actions"><button id="replay" type="button">Reconstruir</button><button id="pause" type="button" aria-pressed="false">Pausar</button></div></section>
+<section class="viewer" aria-label="Rosa tridimensional interativa">
+<div id="stage" tabindex="0" role="application" aria-label="Modelo da rosa. Arraste ou use as setas do teclado para girar; mais e menos para aproximar."><canvas id="fallback" aria-hidden="true"></canvas><div id="gpu"></div><div class="aura"></div><div class="view-label"><span class="dot"></span><span id="mode">Carregando modelo</span></div><div class="hint">Arraste para girar · Role para aproximar</div></div>
+<div class="controls"><label>Florescimento <output id="bloom-val">100%</output><input id="bloom" type="range" min="0" max="100" value="100"></label><label>Dispersão <output id="scatter-val">0%</output><input id="scatter" type="range" min="0" max="100" value="0"></label><button id="reset" type="button">Restaurar vista</button></div>
+</section>
+</main>
+<footer><span>42 pétalas · geometria procedural</span><a href="./LICENSE" target="_blank" rel="noopener">Base: Form//Flux · Sxnjiq · MIT</a></footer>
+<noscript>Ative o JavaScript para visualizar a escultura 3D.</noscript><script type="module" src="./app.mjs"></script></body></html>

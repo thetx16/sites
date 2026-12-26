@@ -227,5 +227,12 @@ mkdir -p "$thais_out/lp02"
 for f in index.html style.css app.js opening.js; do cp "$thais_src/lp02/$f" "$thais_out/lp02/$f"; done
 cp -R "$thais_src/lp02/assets" "$thais_out/lp02/"
 
+# Rose — self-contained procedural character sculpture, with both MIT notices.
+rose_src="efeitos/efeitos-3d/rose-particulas"
+mkdir -p "portfolio/$rose_src"
+for f in index.html style.css app.mjs model.mjs LICENSE LICENSE-THREE; do cp "$rose_src/$f" "portfolio/$rose_src/"; done
+node --check "$rose_src/model.mjs"
+node --check "$rose_src/app.mjs"
+
 # Publish the editorial portfolio from the generated, filtered catalog.
 node biblioteca/portfolio/render.cjs
