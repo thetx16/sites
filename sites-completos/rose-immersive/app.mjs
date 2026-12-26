@@ -31,7 +31,7 @@ function drawWord(progress){
 }
 const tile=30,cols=16,rows=6,bins=8,sprite=document.createElement('canvas');sprite.width=cols*tile;sprite.height=rows*tile*bins*2;const sc=sprite.getContext('2d');sc.font='bold 24px monospace';sc.textAlign='center';sc.textBaseline='middle';
 for(let kind=0;kind<2;kind++)for(let b=0;b<bins;b++){const t=b/(bins-1);sc.fillStyle=kind?'rgb('+Math.round(31+97*t)+','+Math.round(80+165*t)+','+Math.round(48+133*t)+')':'rgb('+Math.round(125+130*t)+','+Math.round(18+133*t)+','+Math.round(46+146*t)+')';for(let i=0;i<alphabet.length;i++)sc.fillText(alphabet[i],(i%cols+.5)*tile,((kind*bins+b)*rows+Math.floor(i/cols)+.51)*tile)}
-const glist=data.glyphs.filter((_,i)=>i%(small?3:4)===0).map(g=>({...g,ox:.22*Math.sin(g.seed*43),oy:.20*Math.cos(g.seed*29),oz:.22*Math.sin(g.seed*73),arcX:Math.cos(g.seed*15)}));
+const glist=data.glyphs.filter((_,i)=>i%(small?2:3)===0).map(g=>({...g,ox:.22*Math.sin(g.seed*43),oy:.20*Math.cos(g.seed*29),oz:.22*Math.sin(g.seed*73),arcX:Math.cos(g.seed*15)}));
 function fallback(){
  const w=sculpture.clientWidth,h=sculpture.clientHeight;if(!w||!h||!ctx)return;const d=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*d),ch=Math.round(h*d);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
  const cy=Math.cos(state.yaw),sy=Math.sin(state.yaw),cx=Math.cos(state.pitch),sx=Math.sin(state.pitch),scale=Math.min(h/3.22,w/2.1)*state.zoom,cells=4,gw=Math.ceil(w/cells),gh=Math.ceil(h/cells),depthMap=new Float32Array(gw*gh).fill(-100),pts=[];
@@ -39,7 +39,7 @@ function fallback(){
  if(g.seed<.2){x=mix((g.seed-.1)*4,x,e);y=mix(-2.35,y,e);z*=e}else{x+=g.ox*(1-e);y+=g.oy*(1-e);z+=g.oz*(1-e)}x+=arc*g.arcX;y+=arc+.53;const xx=x*cy+z*sy,zz=-x*sy+z*cy,yy=y*cx-zz*sx,depth=y*sx+zz*cx,pers=5.2/(5.2-depth),px=w*.5+xx*scale*pers,py=h*.49-yy*scale*pers;
  if(px<0||py<0||px>=w||py>=h)continue;const c=Math.floor(py/cells)*gw+Math.floor(px/cells);depthMap[c]=Math.max(depthMap[c],depth);pts.push({px,py,depth,c,g,q,pers})}
  pts.sort((a,b)=>a.depth-b.depth);
- for(const p of pts){if(p.depth<depthMap[p.c]-.37&&p.q>.95)continue;const g=p.g,t=clamp(g.tone*.70+.3*clamp((p.depth+.9)/1.8)),b=Math.round(t*(bins-1)),sz=Math.max(3.3,scale*g.size*p.pers*.83);ctx.globalAlpha=Math.min(1,p.q*2)*(.60+.40*clamp((p.depth+.9)/1.8));ctx.drawImage(sprite,(g.char%cols)*tile,((g.kind*bins+b)*rows+Math.floor(g.char/cols))*tile,tile,tile,p.px-sz/2,p.py-sz/2,sz,sz)}
+ for(const p of pts){if(p.depth<depthMap[p.c]-.37&&p.q>.95)continue;const g=p.g,t=clamp(g.tone*.70+.3*clamp((p.depth+.9)/1.8)),b=Math.round(t*(bins-1)),sz=Math.max(3.3,scale*g.size*p.pers*.94);ctx.globalAlpha=Math.min(1,p.q*2)*(.60+.40*clamp((p.depth+.9)/1.8));ctx.drawImage(sprite,(g.char%cols)*tile,((g.kind*bins+b)*rows+Math.floor(g.char/cols))*tile,tile,tile,p.px-sz/2,p.py-sz/2,sz,sz)}
  ctx.globalAlpha=1;
 }
 function makeAtlas(T){const c=document.createElement('canvas'),cell=64;c.width=16*cell;c.height=6*cell;const c2=c.getContext('2d');c2.clearRect(0,0,c.width,c.height);c2.fillStyle='white';c2.font='bold 53px monospace';c2.textAlign='center';c2.textBaseline='middle';for(let i=0;i<alphabet.length;i++)c2.fillText(alphabet[i],(i%16+.5)*cell,(Math.floor(i/16)+.51)*cell);const t=new T.CanvasTexture(c);t.minFilter=T.LinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=false;return t;}
@@ -79,7 +79,7 @@ function animate(now){
  requestAnimationFrame(animate);const dt=Math.min(.2,(now-last)/1000);last=now;if(document.hidden||!visible)return;
  if(!paused&&elapsed<duration){elapsed=Math.min(duration,elapsed+dt);dirty=true;if(elapsed>=duration)syncButtons()}
  const p=clamp(elapsed/duration),s=heroScroll,move1=smooth(0,.45,s),move2=smooth(.52,1,s);
- const shift=small?0:move1*26-move2*52,sz=small?(1-.16*move1+.04*move2):(1+.16*move1-.06*move2);
+ const shift=small?0:move1*22-move2*44,sz=small?(1-.16*move1+.04*move2):(1-.10*move1+.04*move2);
  const factor=reduced?1:1-Math.exp(-8*dt);
  const targetX=paused||reduced?0:pointerX,targetY=paused||reduced?0:pointerY;
  const active=Math.abs(actualX-targetX)+Math.abs(actualY-targetY)+Math.abs(actualShift-shift)+Math.abs(actualScale-sz)>.001;

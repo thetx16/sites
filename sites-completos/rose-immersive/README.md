@@ -17,4 +17,4 @@ Landing page experimental independente. A versão de laboratório `efeitos/efeit
 - avatar-particulas: densidade adaptativa, visibilidade, fallback e prefers-reduced-motion.
 
 ## Testes
-Node --check dos módulos e geometria original testada previamente. Capa estática inspecionada visualmente; navegador e WebGL ainda serão verificados separadamente. Não usar como benchmark de FPS.
+Node --check dos módulos e geometria original testada previamente. Capa estática inspecionada visualmente; deploy READY no Vercel, página aberta em navegador remoto. A entrada em partículas, estado formado de ROSE, skip e transição do primeiro capítulo foram observados no fallback Canvas. Three.js carregou, mas o ambiente não fornece contexto WebGL. Refinamento de escala e deslocamento aplicado após a observação para reduzir corte nas cenas; teste em dispositivo móvel, WebGL e PageSpeed permanecem pendentes. Não usar como benchmark de FPS.
