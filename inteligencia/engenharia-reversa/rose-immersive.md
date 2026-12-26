@@ -1,5 +1,5 @@
 # ROSE — O código floresce | Mapa de engenharia reversa V2
-- ID: rose-immersive. Fonte: sites-completos/rose-immersive. Commit: 1522b905287dd5c2764fc879ec0cd2c1afc309ae. Árvore: e294991d3146f067be8e4a9c91885bb99b03e2d2. Projeto conceitual independente; nenhuma alteração na demonstração rose-particulas.
+- ID: rose-immersive. Fonte: sites-completos/rose-immersive. Commit: 9a89f4069fb5e7f0491363469ba5b2d6febee50f. Árvore: d79afca9fd78f97c85106e4b0283a9df2ab8700c. Projeto conceitual independente; nenhuma alteração na demonstração rose-particulas.
 - Stack: HTML/CSS/JS, Three.js r170, Canvas 2D; licenças MIT no destino. Copy de demonstração proposta, não comercial.
 - Referências: rose-particulas (geometria e renderer), logo-particulas (amostra por silhueta por peça), creatine-interactive (objeto persistente entre cenas), avatar-particulas (fallback/performance). Referências não modificadas.
 
@@ -25,3 +25,6 @@ Navegação por âncoras, footer com portfólio, experimento original e licença
 | Fundo | CSS | gradientes e ruído | responsivo |
 ## Validação
 Sintaxe Node e shell confirmada; render estático inspecionado. Deploy inicial READY, página inspecionada no navegador remoto: estado de montagem, lettering completo, skip e scroll para a segunda cena confirmados no Canvas. Contexto WebGL indisponível naquele navegador (Three.js carregado). Refinamento de enquadramento e densidade após inspeção; WebGL, mobile real e PageSpeed não presumidos.
+
+## V2 — refinamento solicitado
+Menu superior removido; controles de reconstrução permanecem na parte inferior da hero e no fechamento. A escultura tem margem superior maior e altura ajustada em desktop e mobile; estado e cronograma de montagem preservados.

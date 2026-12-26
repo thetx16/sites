@@ -35,8 +35,8 @@
       "thumbnailType": "render",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/rose-immersive.md",
-        "sourceTree": "e294991d3146f067be8e4a9c91885bb99b03e2d2",
-        "sourceCommit": "1522b905287dd5c2764fc879ec0cd2c1afc309ae",
+        "sourceTree": "d79afca9fd78f97c85106e4b0283a9df2ab8700c",
+        "sourceCommit": "9a89f4069fb5e7f0491363469ba5b2d6febee50f",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
