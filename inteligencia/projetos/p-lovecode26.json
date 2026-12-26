@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "p-lovecode26",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "threejs",
+    "webgl"
+  ],
+  "concluidoEm": "2026-12-26",
+  "atualizadoEm": "2026-12-26",
+  "publicadoEm": "2026-12-26",
+  "referencias": [
+    {
+      "id": "rose-immersive",
+      "uso": "3d",
+      "commit": "9a89f4069fb5e7f0491363469ba5b2d6febee50f"
+    },
+    {
+      "id": "rose-particulas",
+      "uso": "3d"
+    },
+    {
+      "id": "logo-particulas",
+      "uso": "animacao"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "particle-assembly",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canvas-fallback",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "animacao-digitacao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "ascii-particle-envelope",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "state-machine",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "poster",
+    "textura"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-26",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "refinamento-visual"
+    }
+  ]
+}

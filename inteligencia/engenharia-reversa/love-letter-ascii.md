@@ -1,5 +1,5 @@
 # Love in code — engenharia reversa V2
-Fonte: `sites-completos/love-letter-ascii`, árvore `5fd7472bfa721b88a54e0ba1aad28ee14ce76727`, commit `9e7f4a6d55e9ff5ecaf7b901e2f8729e17ec99b1`. Estudo do projeto novo, não engenharia reversa do código proprietário do Reel.
+Fonte: `sites-completos/love-letter-ascii`, árvore `7b34a8fb81b6e335fe76620f5112b1490abadd88`, commit `90e498868df8c6b4927edd15b1a6bb84863f4b36`. Estudo do projeto novo, não engenharia reversa do código proprietário do Reel.
 ## Sequência e componentes
 | Cena | Composição | Movimento | Interação |
 |---|---|---|---|
@@ -20,3 +20,5 @@ Fonte: `sites-completos/love-letter-ascii`, árvore `5fd7472bfa721b88a54e0ba1aad
 Máquina de estados; integração progressiva (poster → Canvas → WebGL); atlas de caracteres; densidade adaptativa; abertura por eixo; tipografia acessível; replay; movimento reduzido; requestAnimationFrame e visibilidade; assets locais e licenças MIT; layout sem menu flutuante; nenhum áudio.
 ## Validação
 Sintaxe JavaScript verificada. Teste de dispositivo físico, desempenho e WebGL real pendentes. Os projetos de rosa anteriores permanecem intactos.
+
+Deploy Vercel READY; teste desktop em navegador: envelope montado, aba aberta, carta digitada, botão surpresa, florescimento e replay funcionais via Canvas. Ajuste de espaçamento e limite de tempo entre quadros após teste. WebGL real e teste físico mobile não confirmados.
