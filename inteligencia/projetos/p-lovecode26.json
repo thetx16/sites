@@ -56,6 +56,10 @@
     {
       "id": "state-machine",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layered-envelope-paper-extraction",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
@@ -75,6 +79,10 @@
     {
       "data": "2026-12-26",
       "tipo": "refinamento-visual"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "animacao"
     }
   ]
 }

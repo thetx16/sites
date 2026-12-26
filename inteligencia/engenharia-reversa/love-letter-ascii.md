@@ -1,5 +1,5 @@
 # Love in code — engenharia reversa V2
-Fonte: `sites-completos/love-letter-ascii`, árvore `7b34a8fb81b6e335fe76620f5112b1490abadd88`, commit `90e498868df8c6b4927edd15b1a6bb84863f4b36`. Estudo do projeto novo, não engenharia reversa do código proprietário do Reel.
+Fonte: `sites-completos/love-letter-ascii`, árvore `359f8cc6d2e21dba7cf1c8ad64fd9e2e2e8a5735`, commit `3287025d354e48da52218006f677158087520a8e`. Estudo do projeto novo, não engenharia reversa do código proprietário do Reel.
 ## Sequência e componentes
 | Cena | Composição | Movimento | Interação |
 |---|---|---|---|
@@ -22,3 +22,6 @@ Máquina de estados; integração progressiva (poster → Canvas → WebGL); atl
 Sintaxe JavaScript verificada. Teste de dispositivo físico, desempenho e WebGL real pendentes. Os projetos de rosa anteriores permanecem intactos.
 
 Deploy Vercel READY; teste desktop em navegador: envelope montado, aba aberta, carta digitada, botão surpresa, florescimento e replay funcionais via Canvas. Ajuste de espaçamento e limite de tempo entre quadros após teste. WebGL real e teste físico mobile não confirmados.
+
+## Refinamento — extração da carta
+Envelope separado em dois planos Canvas (aba/fundo e bolso frontal opaco). A folha HTML nasce entre os planos, dimensionada ao bolso, sobe progressivamente e se amplia para fora. Posição e escala derivadas da geometria da abertura; texto começa após a extração. Cursor de digitação e bloqueio da surpresa até a conclusão; movimento reduzido preservado. Sintaxe JS validada.
