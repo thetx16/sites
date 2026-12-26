@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "p-u6oqi70c",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "threejs",
+    "webgl"
+  ],
+  "concluidoEm": "2026-12-26",
+  "atualizadoEm": "2026-12-26",
+  "publicadoEm": "2026-12-26",
+  "referencias": [
+    {
+      "id": "rose-particulas",
+      "uso": "3d",
+      "commit": "fb7e0476d0531d112e58513bbb38b86ee0f8454b"
+    },
+    {
+      "id": "logo-particulas",
+      "uso": "animacao"
+    },
+    {
+      "id": "creatine-interactive",
+      "uso": "layout",
+      "commit": "a40640023c095ae5a84adc9683dd0e7a9d6a0cd6"
+    },
+    {
+      "id": "avatar-particulas",
+      "uso": "3d",
+      "commit": "42211105e999b413ac840486675922516ab6688c"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "hero-multicamadas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "montagem-sincronizada",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "silhouette-particle-assembly",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-progress-raf",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scrollytelling-sticky",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "densidade-adaptativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canvas-fallback",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "seta-svg-canonica",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "textura"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-26",
+      "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "refinamento-visual"
+    }
+  ]
+}

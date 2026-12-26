@@ -1,5 +1,5 @@
 # ROSE — O código floresce | Mapa de engenharia reversa V2
-- ID: rose-immersive. Fonte: sites-completos/rose-immersive. Commit: 96b28bbf369327060b9d8f4c7e260c44098351d8. Árvore: cdb042ca9300d22872937651647d15ee38e87dc0. Projeto conceitual independente; nenhuma alteração na demonstração rose-particulas.
+- ID: rose-immersive. Fonte: sites-completos/rose-immersive. Commit: 1522b905287dd5c2764fc879ec0cd2c1afc309ae. Árvore: e294991d3146f067be8e4a9c91885bb99b03e2d2. Projeto conceitual independente; nenhuma alteração na demonstração rose-particulas.
 - Stack: HTML/CSS/JS, Three.js r170, Canvas 2D; licenças MIT no destino. Copy de demonstração proposta, não comercial.
 - Referências: rose-particulas (geometria e renderer), logo-particulas (amostra por silhueta por peça), creatine-interactive (objeto persistente entre cenas), avatar-particulas (fallback/performance). Referências não modificadas.
 
@@ -24,4 +24,4 @@ Navegação por âncoras, footer com portfólio, experimento original e licença
 | Prévia | biblioteca/miniaturas/rose-immersive.webp | WebP 720×405 | render estático, não screenshot |
 | Fundo | CSS | gradientes e ruído | responsivo |
 ## Validação
-Sintaxe Node e shell confirmada; render estático inspecionado. Status de deploy e validação visual do navegador devem ser registrados após publicação; WebGL e PageSpeed não presumidos.
+Sintaxe Node e shell confirmada; render estático inspecionado. Deploy inicial READY, página inspecionada no navegador remoto: estado de montagem, lettering completo, skip e scroll para a segunda cena confirmados no Canvas. Contexto WebGL indisponível naquele navegador (Three.js carregado). Refinamento de enquadramento e densidade após inspeção; WebGL, mobile real e PageSpeed não presumidos.
