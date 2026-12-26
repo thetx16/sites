@@ -1,7 +1,7 @@
 // Letter geometry and interaction: original TFBuilder implementation.
 // Rose model and WebGL renderer adapted from FORM//FLUX (c) 2026 Sxnjiq, MIT.
 import {makeRose,alphabet,smooth,mix} from './model.mjs';
-const $=id=>document.getElementById(id),experience=$('experience'),stage=$('stage'),envelope=$('envelope'),ec=envelope.getContext('2d'),sculpture=$('sculpture'),canvas=$('fallback'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id),experience=$('experience'),stage=$('stage'),envelope=$('envelope'),ec=envelope.getContext('2d'),front=$('envelope-front'),fc=front.getContext('2d'),paper=$('letter'),sculpture=$('sculpture'),canvas=$('fallback'),ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,embedded=window.top!==window,small=matchMedia('(max-width:740px)').matches||navigator.deviceMemory<=4;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),rand=i=>((Math.sin(i*137.12+17.2)*43758.5453)%1+1)%1,ease=x=>1-(1-clamp(x))**3;
 const MESSAGE=$('message-accessible').textContent.trim(),letters=Array.from(MESSAGE);
@@ -26,24 +26,36 @@ const envAtlas=document.createElement('canvas'),et=24,ecols=16,erows=Math.ceil(s
 envAtlas.width=ecols*et;envAtlas.height=erows*et*palette.length;const ac=envAtlas.getContext('2d');ac.font='bold 19px monospace';ac.textAlign='center';ac.textBaseline='middle';
 palette.forEach((color,k)=>{ac.fillStyle=color;[...symbols].forEach((c,j)=>ac.fillText(c,(j%ecols+.5)*et,((k*erows+Math.floor(j/ecols))+.52)*et))});
 function drawEnvelope(){
- if(!ec)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*d),ch=Math.round(h*d);if(envelope.width!==cw||envelope.height!==ch){envelope.width=cw;envelope.height=ch}ec.setTransform(d,0,0,d,0,0);ec.clearRect(0,0,w,h);
- let open=scene==='sealed'?0:scene==='opening'?smooth(0,1.45,clock):1;
- const formed=scene==='sealed'?smooth(0,2.35,clock):1,spread=scene==='flower'?smooth(0,.65,clock):0,scale=Math.min(w/(small?4.05:4.4),h/4.65)*(1-.27*open),centerY=h*(.325+.405*open);
+ if(!ec)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*d),ch=Math.round(h*d);if(envelope.width!==cw||envelope.height!==ch){envelope.width=cw;envelope.height=ch}ec.setTransform(d,0,0,d,0,0);ec.clearRect(0,0,w,h);if(front.width!==cw||front.height!==ch){front.width=cw;front.height=ch}fc.setTransform(d,0,0,d,0,0);fc.clearRect(0,0,w,h);
+ let open=scene==='sealed'?0:scene==='opening'?smooth(0,1.18,clock):1;
+ const formed=scene==='sealed'?smooth(0,2.35,clock):1,spread=scene==='flower'?smooth(0,.65,clock):0,scale=Math.min(w/(small?4.05:4.4),h/4.65)*(1-.27*open),centerY=h*(.325+.475*open);
  const yaw=.015+ax*.13*(1-open),pitch=.015+ay*.065*(1-open),cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch),angle=open*Math.PI*.91;
  function project(x,y,z,part){if(part.flap){const v=1-y;y=1-v*Math.cos(angle);z+=v*Math.sin(angle)}
  const xx=x*cy+z*sy,zz=-x*sy+z*cy,yy=y*cx-zz*sx,depth=y*sx+zz*cx,p=7/(7-depth);return [w/2+xx*scale*p,centerY-yy*scale*p,p]}
- function face(part){
+ let layer=ec;
+ function face(part,opaque=false){
   if(part.heart&&open>.6)return;
   const alpha=part.heart?1-smooth(0,.55,open):1;
   if(alpha<=0)return;const fill=smooth(.45,1,formed)*(1-spread)*alpha;
-  if(fill>0){ec.globalAlpha=fill*.91;ec.fillStyle=part.fill;ec.beginPath();part.verts.forEach(([x,y],i)=>{const p=project(x,y,part.z,part);if(i)ec.lineTo(p[0],p[1]);else ec.moveTo(p[0],p[1])});ec.closePath();ec.fill();ec.strokeStyle=part.heart?'#e05e7c66':'#f5c6d04d';ec.lineWidth=part.heart?1.5:.65;ec.stroke()}
+  if(fill>0){layer.globalAlpha=opaque?1:fill*.91;layer.fillStyle=part.fill;layer.beginPath();part.verts.forEach(([x,y],i)=>{const p=project(x,y,part.z,part);if(i)layer.lineTo(p[0],p[1]);else layer.moveTo(p[0],p[1])});layer.closePath();layer.fill();layer.strokeStyle=part.heart?'#e05e7c66':'#f5c6d04d';layer.lineWidth=part.heart?1.5:.65;layer.stroke()}
   for(const pt of part.points){
    const k=scene==='sealed'?clamp((formed-pt.seed*.28)/(.72)):1;if(k<=0)continue;const a=1-ease(k),scatter=spread*(.25+pt.seed);let x=pt.x+a*(Math.cos(pt.i*2.3)*2.4+pt.x*.4)+scatter*Math.cos(pt.i*2),y=pt.y+a*Math.sin(pt.i*1.7)*1.7+scatter*Math.sin(pt.i*1.3),z=part.z+a*(pt.seed-.5)*1.8;
    if(part.heart&&open>0){x+=Math.sin(pt.i)*open*.23;y+=Math.cos(pt.i*1.3)*open*.23;}
-   const p=project(x,y,z,part),size=Math.max(2.1,scale*(small?.064:.046)*p[2]*1.12);ec.globalAlpha=alpha*smooth(0,.25,k)*(1-spread)*(.73+.27*pt.seed);ec.drawImage(envAtlas,(pt.ch%ecols)*et,(pt.shade*erows+Math.floor(pt.ch/ecols))*et,et,et,p[0]-size/2,p[1]-size/2,size,size);
+   const p=project(x,y,z,part),size=Math.max(2.1,scale*(small?.064:.046)*p[2]*1.12);layer.globalAlpha=alpha*smooth(0,.25,k)*(1-spread)*(.73+.27*pt.seed);layer.drawImage(envAtlas,(pt.ch%ecols)*et,(pt.shade*erows+Math.floor(pt.ch/ecols))*et,et,et,p[0]-size/2,p[1]-size/2,size,size);
   }
  }
- if(open>.5)face(envParts[4]);for(let i=0;i<4;i++)face(envParts[i]);if(open<=.5)face(envParts[4]);face(envParts[5]);ec.globalAlpha=1;
+ const extraction=scene==='opening'&&clock>=1.15||scene==='letter';
+ if(extraction){
+   // The paper is physically occluded by a second canvas containing the pocket.
+   face(envParts[4]);face(envParts[0]);layer=fc;face(envParts[0],true);for(let i=1;i<4;i++)face(envParts[i]);
+   const p=scene==='letter'?1:smooth(1.15,2.95,clock),top=centerY-scale, pw=paper.offsetWidth||1,ph=paper.offsetHeight||1;
+   const startScale=Math.min(.88,scale*2.95/pw,scale*1.70/ph);
+   const endScale=Math.min(1,Math.max(.65,(top-30)/ph)),endY=top-12-ph*endScale/2;
+   paper.style.setProperty('--paper-y',mix(centerY,endY,p)+'px');
+   paper.style.setProperty('--paper-scale',mix(startScale,endScale,smooth(.22,1,p)));
+   paper.style.setProperty('--paper-opacity','1');
+ }else{if(open>.5)face(envParts[4]);for(let i=0;i<4;i++)face(envParts[i]);if(open<=.5)face(envParts[4]);face(envParts[5]);}
+ ec.globalAlpha=fc.globalAlpha=1;
 }
 const tile=30,cols=16,rows=6,bins=8,sprite=document.createElement('canvas');sprite.width=cols*tile;sprite.height=rows*tile*bins*2;const sc=sprite.getContext('2d');sc.font='bold 24px monospace';sc.textAlign='center';sc.textBaseline='middle';
 for(let kind=0;kind<2;kind++)for(let b=0;b<bins;b++){const t=b/(bins-1);sc.fillStyle=kind?'rgb('+Math.round(31+97*t)+','+Math.round(80+165*t)+','+Math.round(48+133*t)+')':'rgb('+Math.round(125+130*t)+','+Math.round(18+133*t)+','+Math.round(46+146*t)+')';for(let i=0;i<alphabet.length;i++)sc.fillText(alphabet[i],(i%cols+.5)*tile,((kind*bins+b)*rows+Math.floor(i/cols)+.51)*tile)}
@@ -85,11 +97,11 @@ function initGPU(T){
 
 function prepareRose(){if(data||preparing)return;preparing=true;try{data=makeRose(small||embedded);cacheGlyphs();roseReady=true;sculpture.classList.add('render-ready');fallback();dirty=true;}catch(e){console.warn('Modelo 3D indisponível',e);sculpture.classList.add('poster-only');return}import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(T=>{try{renderGPU=initGPU(T)}catch(e){$('gpu').replaceChildren();sculpture.classList.remove('gpu-ready');console.warn('WebGL indisponível; usando Canvas',e)}dirty=true}).catch(()=>{dirty=true})}
 function setScene(next){scene=next;clock=0;last=performance.now();experience.dataset.scene=next;experience.classList.remove('flower-complete');document.querySelectorAll('.progress span').forEach((el,i)=>el.classList.toggle('on',i===(next==='sealed'||next==='opening'?0:next==='letter'?1:2)));dirty=true}
-function openLetter(){if(scene!=='sealed')return;setScene('opening');$('open').disabled=true;$('envelope-hit').disabled=true;$('intro').setAttribute('aria-hidden','true');$('status').textContent='Abrindo a carta';if(reduced)showLetter()}
-function showLetter(){setScene('letter');$('letter').hidden=false;$('letter').removeAttribute('aria-hidden');$('message').textContent='';$('reveal').disabled=true;messageDone=false;lastText=-1;$('status').textContent='Carta aberta';$('letter-title').setAttribute('tabindex','-1');$('letter-title').focus({preventScroll:true});if(reduced){$('message').textContent=MESSAGE;$('reveal').disabled=false;messageDone=true}setTimeout(()=>{if(scene==='letter'&&!data)prepareRose()},700)}
+function openLetter(){if(scene!=='sealed')return;setScene('opening');paper.style.setProperty('--paper-opacity','0');paper.hidden=false;paper.setAttribute('aria-hidden','true');$('message').textContent='';$('reveal').disabled=true;experience.classList.remove('message-complete');$('open').disabled=true;$('envelope-hit').disabled=true;$('intro').setAttribute('aria-hidden','true');$('status').textContent='Abrindo a carta';if(reduced)showLetter()}
+function showLetter(){setScene('letter');$('letter').hidden=false;$('letter').removeAttribute('aria-hidden');$('message').textContent='';$('reveal').disabled=true;messageDone=false;lastText=-1;$('status').textContent='Carta aberta';$('letter-title').setAttribute('tabindex','-1');$('letter-title').focus({preventScroll:true});if(reduced){$('message').textContent=MESSAGE;$('reveal').disabled=false;messageDone=true;experience.classList.add('message-complete')}setTimeout(()=>{if(scene==='letter'&&!data)prepareRose()},700)}
 function reveal(){if(scene!=='letter'||!messageDone)return;state.time=0;state.bloom=0;if(!data)prepareRose();if(roseReady){if(renderGPU)renderGPU.draw();else fallback()}setScene('flower');$('letter').setAttribute('aria-hidden','true');$('reveal').disabled=true;$('final').hidden=false;$('final').setAttribute('aria-hidden','true');$('status').textContent='A rosa está florescendo';if(reduced||!roseReady){clock=5.3;completeFlower()}}
 function completeFlower(){if(experience.classList.contains('flower-complete'))return;experience.classList.add('flower-complete');$('letter').hidden=true;$('final').removeAttribute('aria-hidden');$('status').textContent='Uma rosa para você';$('replay').focus({preventScroll:true});dirty=true}
-function replay(){setScene('sealed');$('letter').hidden=true;$('letter').setAttribute('aria-hidden','true');$('final').hidden=true;$('final').setAttribute('aria-hidden','true');$('intro').removeAttribute('aria-hidden');$('open').disabled=false;$('envelope-hit').disabled=false;state.time=0;state.bloom=0;clock=reduced?2.5:0;$('status').textContent='Carta fechada novamente';$('open').focus({preventScroll:true})}
+function replay(){setScene('sealed');experience.classList.remove('message-complete');paper.style.setProperty('--paper-opacity','0');$('letter').hidden=true;$('letter').setAttribute('aria-hidden','true');$('final').hidden=true;$('final').setAttribute('aria-hidden','true');$('intro').removeAttribute('aria-hidden');$('open').disabled=false;$('envelope-hit').disabled=false;state.time=0;state.bloom=0;clock=reduced?2.5:0;$('status').textContent='Carta fechada novamente';$('open').focus({preventScroll:true})}
 $('open').onclick=openLetter;$('envelope-hit').onclick=openLetter;$('reveal').onclick=reveal;$('replay').onclick=replay;
 addEventListener('pointermove',e=>{if(reduced||e.pointerType==='touch')return;px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2;dirty=true},{passive:true});
 new ResizeObserver(()=>{renderGPU?.resize();dirty=true}).observe(stage);
@@ -97,8 +109,8 @@ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.is
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true});
 function loop(now){
  requestAnimationFrame(loop);const dt=Math.min(.5,(now-last)/1000);last=now;if(document.hidden||!visible)return;clock+=dt;
- if(scene==='opening'){dirty=true;if(clock>=1.65)showLetter()}
- if(scene==='letter'&&!messageDone){const n=reduced?letters.length:Math.min(letters.length,Math.floor(Math.max(0,clock-.25)*48));if(n!==lastText){$('message').textContent=letters.slice(0,n).join('');lastText=n}if(n===letters.length){messageDone=true;$('reveal').disabled=false;$('status').textContent='Mensagem completa. A última surpresa está disponível.'}}
+ if(scene==='opening'){dirty=true;if(clock>=3.02)showLetter()}
+ if(scene==='letter'&&!messageDone){const n=reduced?letters.length:Math.min(letters.length,Math.floor(Math.max(0,clock-.25)*48));if(n!==lastText){$('message').textContent=letters.slice(0,n).join('');lastText=n}if(n===letters.length){messageDone=true;experience.classList.add('message-complete');$('reveal').disabled=false;$('status').textContent='Mensagem completa. A última surpresa está disponível.'}}
  const f=reduced?1:1-Math.exp(-7*dt),moving=Math.abs(px-ax)+Math.abs(py-ay)>.001;
  if(moving){ax=mix(ax,px,f);ay=mix(ay,py,f);dirty=true}
  if(scene==='sealed'&&clock<2.4)dirty=true;
