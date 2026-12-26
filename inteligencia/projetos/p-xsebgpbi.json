@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "p-xsebgpbi",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "threejs",
+    "webgl"
+  ],
+  "concluidoEm": "2026-12-26",
+  "atualizadoEm": "2026-12-26",
+  "publicadoEm": "2026-12-26",
+  "referencias": [
+    {
+      "id": "avatar-particulas",
+      "uso": "3d",
+      "commit": "42211105e999b413ac840486675922516ab6688c"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "geometria-parametrica",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "atlas-de-caracteres",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "gpu-instancing",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "particle-assembly",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "florescimento-procedural",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "rotacao-interativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "densidade-adaptativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canvas-fallback",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "thumbnail-render-procedural",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "textura"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-26",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "publicacao"
+    }
+  ]
+}
