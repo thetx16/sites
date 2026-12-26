@@ -18,3 +18,6 @@ Landing page experimental independente. A versão de laboratório `efeitos/efeit
 
 ## Testes
 Node --check dos módulos e geometria original testada previamente. Capa estática inspecionada visualmente; deploy READY no Vercel, página aberta em navegador remoto. A entrada em partículas, estado formado de ROSE, skip e transição do primeiro capítulo foram observados no fallback Canvas. Three.js carregou, mas o ambiente não fornece contexto WebGL. Refinamento de escala e deslocamento aplicado após a observação para reduzir corte nas cenas; teste em dispositivo móvel, WebGL e PageSpeed permanecem pendentes. Não usar como benchmark de FPS.
+
+## V2 — ajuste de composição
+Menu superior removido, sem barra flutuante; replay transferido para os controles inferiores da hero. Área da escultura deslocada para baixo com margem superior de 13% desktop / 7% mobile, mantendo enquadramento e sincronização. A mudança é exclusiva desta LP; experimento original preservado.
