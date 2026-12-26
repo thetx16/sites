@@ -28,7 +28,7 @@ palette.forEach((color,k)=>{ac.fillStyle=color;[...symbols].forEach((c,j)=>ac.fi
 function drawEnvelope(){
  if(!ec)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*d),ch=Math.round(h*d);if(envelope.width!==cw||envelope.height!==ch){envelope.width=cw;envelope.height=ch}ec.setTransform(d,0,0,d,0,0);ec.clearRect(0,0,w,h);
  let open=scene==='sealed'?0:scene==='opening'?smooth(0,1.45,clock):1;
- const formed=scene==='sealed'?smooth(0,2.35,clock):1,spread=scene==='flower'?smooth(0,.65,clock):0,scale=Math.min(w/(small?4.05:4.4),h/4.65)*(1-.27*open),centerY=h*(.36+.37*open);
+ const formed=scene==='sealed'?smooth(0,2.35,clock):1,spread=scene==='flower'?smooth(0,.65,clock):0,scale=Math.min(w/(small?4.05:4.4),h/4.65)*(1-.27*open),centerY=h*(.325+.405*open);
  const yaw=.015+ax*.13*(1-open),pitch=.015+ay*.065*(1-open),cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch),angle=open*Math.PI*.91;
  function project(x,y,z,part){if(part.flap){const v=1-y;y=1-v*Math.cos(angle);z+=v*Math.sin(angle)}
  const xx=x*cy+z*sy,zz=-x*sy+z*cy,yy=y*cx-zz*sx,depth=y*sx+zz*cx,p=7/(7-depth);return [w/2+xx*scale*p,centerY-yy*scale*p,p]}
@@ -96,13 +96,13 @@ new ResizeObserver(()=>{renderGPU?.resize();dirty=true}).observe(stage);
 if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=performance.now();dirty=true}).observe(stage);
 document.addEventListener('visibilitychange',()=>{last=performance.now();dirty=true});
 function loop(now){
- requestAnimationFrame(loop);const dt=Math.min(.2,(now-last)/1000);last=now;if(document.hidden||!visible)return;clock+=dt;
+ requestAnimationFrame(loop);const dt=Math.min(.5,(now-last)/1000);last=now;if(document.hidden||!visible)return;clock+=dt;
  if(scene==='opening'){dirty=true;if(clock>=1.65)showLetter()}
  if(scene==='letter'&&!messageDone){const n=reduced?letters.length:Math.min(letters.length,Math.floor(Math.max(0,clock-.25)*48));if(n!==lastText){$('message').textContent=letters.slice(0,n).join('');lastText=n}if(n===letters.length){messageDone=true;$('reveal').disabled=false;$('status').textContent='Mensagem completa. A última surpresa está disponível.'}}
  const f=reduced?1:1-Math.exp(-7*dt),moving=Math.abs(px-ax)+Math.abs(py-ay)>.001;
  if(moving){ax=mix(ax,px,f);ay=mix(ay,py,f);dirty=true}
  if(scene==='sealed'&&clock<2.4)dirty=true;
- if(scene==='flower'){const p=clamp(clock/5.3);state.time=p*12;state.bloom=smooth(4.5,11.4,state.time);state.yaw=-.48+ax*.25+.45*smooth(0,1,p);state.pitch=.30+ay*.10;state.zoom=.91;if(p<1||moving)dirty=true;if(p>=1)completeFlower()}
+ if(scene==='flower'){const p=clamp(clock/5.3);state.time=p*12;state.bloom=smooth(4.5,11.4,state.time);state.yaw=-.48+ax*.25+.45*smooth(0,1,p);state.pitch=.30+ay*.10;state.zoom=.79;if(p<1||moving)dirty=true;if(p>=1)completeFlower()}
  if(!dirty||now-lastDraw<30)return;
  if(scene!=='flower'||clock<.7)drawEnvelope();
  if(scene==='flower'&&roseReady){if(renderGPU)renderGPU.draw();else fallback()}
