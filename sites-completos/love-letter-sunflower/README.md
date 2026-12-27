@@ -1,0 +1,2 @@
+# Love in Code — girassol
+Versão independente da carta ASCII: envelope em camadas, extração da folha, mensagem demonstrativa digitada, florescimento de girassol procedural. Modelo original com 54 pétalas, disco em filotaxia, caule e folhas. Renderizador derivado da edição rosa (FORM//FLUX MIT), com três famílias de cores e fallback Canvas. Poster local. Sem audio. Licenças preservadas. Sintaxe e geometria verificadas; teste WebGL e mobile pendentes.
