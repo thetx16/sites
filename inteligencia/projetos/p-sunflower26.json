@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "p-sunflower26",
+  "status": "publicado",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "threejs",
+    "webgl"
+  ],
+  "concluidoEm": "2026-12-26",
+  "atualizadoEm": "2026-12-26",
+  "publicadoEm": "2026-12-26",
+  "referencias": [
+    {
+      "id": "love-letter-ascii",
+      "uso": "animacao"
+    },
+    {
+      "id": "rose-immersive",
+      "uso": "3d"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "particle-assembly",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layered-envelope-paper-extraction",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "canvas-fallback",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "animacao-digitacao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "phyllotaxis",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "state-machine",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "webp",
+    "poster",
+    "textura"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-26",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-26",
+      "tipo": "publicacao"
+    }
+  ]
+}
