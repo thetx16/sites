@@ -252,5 +252,14 @@ done
 node --check "$letter_src/model.mjs"
 node --check "$letter_src/app.mjs"
 
+# SUNFLOWER — independent companion edition.
+sun_src="sites-completos/love-letter-sunflower"
+for sun_out in "portfolio/love-letter-sunflower" "portfolio/$sun_src"; do
+  mkdir -p "$sun_out"
+  for f in index.html style.css app.mjs model.mjs envelope-poster.webp sunflower-poster.webp LICENSE LICENSE-THREE; do cp "$sun_src/$f" "$sun_out/"; done
+done
+node --check "$sun_src/model.mjs"
+node --check "$sun_src/app.mjs"
+
 # Publish the editorial portfolio from the generated, filtered catalog.
 node biblioteca/portfolio/render.cjs

@@ -26,3 +26,5 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [ROSE — landing page imersiva](engenharia-reversa/rose-immersive.md): sincronização de lettering por silhueta e escultura 3D persistente por scroll.
 
 - [Love in code — carta em partículas ASCII](engenharia-reversa/love-letter-ascii.md): abertura articulada, texto digitado, montagem por face e rosa paramétrica.
+
+- [Girassol em ASCII](engenharia-reversa/love-letter-sunflower.md): filotaxia, pétalas radiais e atlas multicolor.

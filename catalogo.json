@@ -4,6 +4,43 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "love-letter-sunflower",
+      "title": "LOVE IN CODE — Um girassol para você",
+      "category": "sites-completos",
+      "path": "sites-completos/love-letter-sunflower",
+      "preview": "/sites-completos/love-letter-sunflower/",
+      "legacyPreview": "/love-letter-sunflower/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript, Canvas 2D, Three.js r170/WebGL",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "imersivo",
+        "arte-digital",
+        "particulas",
+        "ascii",
+        "3d",
+        "webgl",
+        "threejs",
+        "particle-assembly",
+        "animacao-digitacao",
+        "canvas-fallback",
+        "reduced-motion",
+        "layout-responsivo"
+      ],
+      "notes": "Edição independente da carta ASCII com girassol procedural de pétalas douradas, disco em filotaxia e folhas verdes; extração por camadas, digitação e florescimento. Canvas e Three/WebGL; validação visual pendente.",
+      "thumbnail": "/miniaturas/love-letter-sunflower.webp",
+      "thumbnailType": "render",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/love-letter-sunflower.md",
+        "sourceTree": "74544c6127a4a87c1b7b418307750258760e6a44",
+        "sourceCommit": "9ea9b175b7098aa31b9a0b84ddd0fb0997f28697",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
+    },
+    {
       "id": "love-letter-ascii",
       "title": "LOVE IN CODE — Uma carta para você",
       "category": "sites-completos",

@@ -56,3 +56,5 @@ Quando uma LP for escolhida como base de outro negócio, use o [modelo de modela
 - [avatar-particulas](../../secoes/hero/avatar-particulas/ENGENHARIA-REVERSA.md) — hero WebGL, formato de pontos, interação, produção de assets e morphing proposto. Runtime original preservado; technicalStudy no catálogo.
 
 - [Love in code](love-letter-ascii.md) — máquina de estados, envelope ASCII procedural e florescimento 3D.
+
+- [Girassol em ASCII](love-letter-sunflower.md): carta em camadas e geometria floral nova.
