@@ -4,6 +4,36 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "essencia-arquetipos",
+      "title": "Essência — Teste de Arquétipos",
+      "category": "sites-completos",
+      "path": "sites-completos/essencia-arquetipos",
+      "preview": "/sites-completos/essencia-arquetipos/",
+      "legacyPreview": "/essencia-arquetipos/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript",
+      "status": "existente",
+      "tags": [
+        "questionario",
+        "autoconhecimento",
+        "teste-interativo",
+        "multi-etapas",
+        "barra-de-progresso",
+        "ranking",
+        "layout-responsivo",
+        "reduced-motion"
+      ],
+      "notes": "Questionário original com 24 afirmações e 12 arquétipos, pontuação individual, empate, revisão e reinício. Sem backend. Cálculo validado; revisão visual pendente.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/essencia-arquetipos.md",
+        "sourceTree": "62e85055beb775f47ceb32042b598bce699dc96f",
+        "sourceCommit": "bcaa04cdbc87ffe0b949b3744a7c2a117c3ddba4",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
+    },
+    {
       "id": "love-letter-sunflower",
       "title": "LOVE IN CODE — Um girassol para você",
       "category": "sites-completos",

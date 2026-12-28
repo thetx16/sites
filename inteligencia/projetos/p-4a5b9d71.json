@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "p-4a5b9d71",
+  "status": "publicado",
+  "nivel": "dinamico",
+  "stack": [
+    "html",
+    "css",
+    "javascript"
+  ],
+  "concluidoEm": "2026-12-27",
+  "atualizadoEm": "2026-12-27",
+  "publicadoEm": "2026-12-27",
+  "referencias": [],
+  "padroes": [
+    {
+      "id": "questionario-multi-etapas",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "barra-de-progresso",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "ranking-com-pontuacao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tratamento-de-empates",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "validacao-de-pontuacao-local",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [],
+  "revisoes": [
+    {
+      "data": "2026-12-27",
+      "tipo": "entrega"
+    },
+    {
+      "data": "2026-12-27",
+      "tipo": "publicacao"
+    }
+  ]
+}

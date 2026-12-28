@@ -90,6 +90,10 @@ cp -R "$src/gigante-hidrotec/assets" portfolio/gigante-hidrotec/
 mkdir -p portfolio/tf-crm
 cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/
 
+# Publish Essência — standalone questionnaire; runtime only.
+mkdir -p portfolio/essencia-arquetipos
+cp "$src/essencia-arquetipos/index.html" "portfolio/essencia-arquetipos/"
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 # Forno Vivo — authorized reference, credits preserved.
