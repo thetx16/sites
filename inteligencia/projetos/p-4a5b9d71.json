@@ -44,6 +44,26 @@
     {
       "id": "validacao-de-pontuacao-local",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "puzzles-visuais-css",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "ordenacao-interativa",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "gabarito-comentado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "resultados-modulares",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "animacao-de-entrada",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [],
@@ -55,6 +75,14 @@
     {
       "data": "2026-12-27",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-27",
+      "tipo": "estrutura"
+    },
+    {
+      "data": "2026-12-27",
+      "tipo": "animacao"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "references": [
     {
       "id": "essencia-arquetipos",
-      "title": "Essência — Teste de Arquétipos",
+      "title": "Essência — Mente & Arquétipos",
       "category": "sites-completos",
       "path": "sites-completos/essencia-arquetipos",
       "preview": "/sites-completos/essencia-arquetipos/",
@@ -21,13 +21,19 @@
         "barra-de-progresso",
         "ranking",
         "layout-responsivo",
-        "reduced-motion"
+        "reduced-motion",
+        "desafios-cognitivos",
+        "puzzles-visuais",
+        "raciocinio-logico",
+        "ordenacao-interativa",
+        "animacao-css",
+        "gabarito-comentado"
       ],
-      "notes": "Questionário original com 24 afirmações e 12 arquétipos, pontuação individual, empate, revisão e reinício. Sem backend. Cálculo validado; revisão visual pendente.",
+      "notes": "Experiência com 40 questões: 16 desafios cognitivos (lógica, números, verbal, espacial) com padrões, matrizes, rotação e ordenação interativa, e 24 afirmações para 12 arquétipos. Dois resultados, gabarito comentado e revisão. Não estima QI clínico. Cálculos e fluxo simulado validados; QA visual pendente.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/essencia-arquetipos.md",
-        "sourceTree": "62e85055beb775f47ceb32042b598bce699dc96f",
-        "sourceCommit": "bcaa04cdbc87ffe0b949b3744a7c2a117c3ddba4",
+        "sourceTree": "02e7bc0214a52ca205bab1b1408904b8d7c391a2",
+        "sourceCommit": "bb855e0500a5b61bf55d5b250830a664197a6f12",
         "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"

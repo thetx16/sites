@@ -4,7 +4,7 @@
 
 | ID e guia | Perfil | Onde reutilizar |
 |---|---|---|
-| [`essencia-arquetipos`](essencia-arquetipos.md) | Aplicação interativa | Questionário multi-etapas, pontuação equilibrada por perfil, barra de progresso, ranking e tratamento de empate. |
+| [`essencia-arquetipos`](essencia-arquetipos.md) | Aplicação interativa | 16 desafios cognitivos animados e 24 afirmações; resultados separados, ranking, gabarito, ordenação e tratamento de empate. |
 | [`rose-immersive`](rose-immersive.md) | Imersivo experimental | Tipografia reconstruída e escultura de glifos sincronizadas; scrollytelling sticky e reversível. |
 | [`arquitetura-moura`](arquitetura-moura.md) | Imersivo | Editorial premium; vídeo que vira quadro, galeria horizontal pinada, comparador e processo contínuo. |
 | [`buffet-confete`](buffet-confete.md) | Estrutural com motion leve | LP comercial de eventos, hero central fotográfica, tipografia híbrida e narrativa de visita. |
