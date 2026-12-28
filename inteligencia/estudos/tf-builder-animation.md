@@ -44,3 +44,8 @@ Este documento complementa [a skill de execução](../../skills/tf-builder-anima
 
 ## Registro por produção (modelo)
 Versão/data; objetivo; aprovação do roteiro; resolução interna/saída; fps real/saída; métodos; licença/origem; shot list; sprints por status e evidência; limitações; áudio/LUFS/true peak; testes; decisão do usuário; próximo passo. Atualize somente com fatos verificados. Publique apenas metadados genéricos e não sensíveis no repositório público.
+
+## Estudo incremental — cena aquática e atuação animal (prévia não aprovada)
+- Teste procedural em Three.js: geometria de peixes com nadadeiras articuladas, textura de escamas, felino estilizado com olhos/pupilas, orelhas, bigodes, cauda e membro anterior articulado. A direção de câmera alterna macro, contexto, interação e reação; o close revelou a necessidade de centralizar ação em 9:16.
+- Testados visualmente: transparência estilizada do vidro, superfície de água com ondulação, caustics aproximadas em shader, bolhas, partículas, vegetação oscilante, iluminação colorida, sombras de contato, DOF via depth buffer e grão no pós. Não houve refração/SSS/HDRI/espelho planar físicos nem motion blur por vetores; preservar essa distinção.
+- Para melhorar próximos estudos de animais, priorizar anatomia contínua e malha rigada, contato preciso de patas e superfícies, materiais sem padrões repetidos e contraste entre água e ambiente. Renderizar o frame de interação e o plano de reação antes de lançar sequência completa. A prévia não constitui aprovação de qualidade final.
