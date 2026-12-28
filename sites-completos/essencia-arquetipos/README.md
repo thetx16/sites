@@ -1,9 +1,13 @@
-# Essência — Teste de Arquétipos
+# Essência — Mente & Arquétipos
 
-Questionário interativo de autoconhecimento com 24 afirmações, cinco opções de resposta e 12 perfis. Ao terminar, mostra a afinidade individual, trata empates e permite revisar ou reiniciar.
+Experiência interativa de 40 questões, em dois módulos:
+- 16 desafios cognitivos: lógica, raciocínio numérico, verbal e espacial; sequências e matrizes visuais, rotação/espelhamento e ordenação por clique.
+- 24 afirmações de autoconhecimento, para 12 arquétipos.
+
+Resultados separados: acertos de 0 a 16, acertos por habilidade e gabarito comentado; afinidade individual por arquétipo e tratamento de empate. Não estima QI psicométrico nem compara inteligência à população.
 
 ## Uso
-Abra `index.html` em um navegador. HTML, CSS e JavaScript autocontidos; não exige backend, bibliotecas externas ou assets. Não coleta nem envia respostas. Design e implementação originais produzidos para este projeto; não deriva de template externo.
+Abra `index.html`. HTML, CSS e JavaScript autocontidos; sem backend ou dependências externas. Respostas em memória, sem coleta. Design e código originais; não deriva de template externo.
 
 ## Validação
-Sintaxe JavaScript e cálculo verificados: duas afirmações por perfil, pontuações de 0 a 100, empate neutro e predominância esperada dos 12 perfis. Validação visual em navegador pendente. Ferramenta de reflexão, não instrumento psicológico validado.
+Sintaxe, quantidade/distribuição das questões, gabarito das rotações e espelhamento, pontuações extremas e empates, todos os 12 perfis, fluxo de 40 questões com DOM simulado e revisão. Validação visual em navegador pendente devido à indisponibilidade do Chromium local.
