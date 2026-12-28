@@ -28,3 +28,5 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [Love in code — carta em partículas ASCII](engenharia-reversa/love-letter-ascii.md): abertura articulada, texto digitado, montagem por face e rosa paramétrica.
 
 - [Girassol em ASCII](engenharia-reversa/love-letter-sunflower.md): filotaxia, pétalas radiais e atlas multicolor.
+
+- [TFBuilder Animation — direção cinematográfica e sprints](estudos/tf-builder-animation.md): roteiro, ganchos, storyboard, anatomia e acting, materiais, reflexos, luz, atmosfera, pós-produção, áudio e exportação determinística. [Skill de execução](../skills/tf-builder-animation/SKILL.md). Estudo cumulativo; aprovação depende da validação de cada produção.
