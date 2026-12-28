@@ -117,3 +117,6 @@ Quando criar, aplicar ou revisar uma abertura de site ou animação de marca, co
 
 ### 11.1 Curadoria de aberturas
 No acervo atual, priorize Light Trace (`logo-light-trace`) ou construção em partículas (`logo-particulas`), conforme a anatomia da marca. Evite variações redundantes de traçado e não reintroduza Fluid Morph ou outros efeitos removidos sem pedido explícito. Esta seleção não dispensa modelagem individual nem validação visual.
+
+## 12. TFBuilder Animation — vídeo narrativo por código
+Para produção de vídeo cinematográfico autoral (não apenas efeitos de interface), roteiro, ganchos, câmera, acting, render por frames, materiais, atmosfera e pós-produção, use [TFBuilder Animation](../tf-builder-animation/SKILL.md) e seu [estudo de inteligência](../../inteligencia/estudos/tf-builder-animation.md). Os gates de anatomia e rig da seção 10 continuam aplicáveis. Quando for um vídeo para validação, não aplique automaticamente o fluxo de publicação de sites: respeite a aprovação e o destino autorizados.
