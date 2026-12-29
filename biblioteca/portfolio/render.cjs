@@ -9,7 +9,6 @@ const catalog = JSON.parse(fs.readFileSync(path.join(output, 'catalogo.json'), '
 const portfolioIds = new Set([
   'essencia-arquetipos',
   'rose-immersive',
-  'rose-particulas',
   'arquitetura-moura',
   'buffet-confete',
   'pousada-serra-clara',
