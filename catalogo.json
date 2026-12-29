@@ -5,7 +5,7 @@
   "references": [
     {
       "id": "ritmo-meu-treino",
-      "title": "Ritmo — Meu treino",
+      "title": "Ritmo — Meu treino · V2",
       "category": "sites-completos",
       "path": "sites-completos/ritmo-meu-treino",
       "preview": "/sites-completos/ritmo-meu-treino/",
@@ -22,14 +22,19 @@
         "cronometro",
         "localstorage",
         "responsividade",
-        "exportacao-json-csv"
+        "exportacao-json-csv",
+        "onboarding",
+        "treino-guiado",
+        "microinteracoes",
+        "persistencia-local",
+        "progresso"
       ],
-      "notes": "MVP funcional: calendário editável, quatro fichas de treino, registro de séries, cronômetros, histórico, metas opcionais e exportação. Sem dados pessoais pré-cadastrados. Banco de dados online e automação de servidor pendentes.",
+      "notes": "MVP funcional V2: acesso de demonstração, cadastro progressivo, agenda editável, treino guiado por exercício e série com ilustrações, temporizadores persistentes, retomada de sessão, resumo, evolução e exportação. Banco online e autenticação real pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ritmo-meu-treino.md",
-        "sourceTree": "5df50fa95ed7eff19cef95501c261779833f3e55",
-        "sourceCommit": "4368b7fcafde74e58e0d15481dd463f9c5663f76",
-        "scope": "mapa-estatico-layout-interacao-persistencia-assets-slots-desktop-mobile",
+        "sourceTree": "69c14db1a05b1c4d6f5281c1085e79c7ebea1fc8",
+        "sourceCommit": "5a6aa86a1f0f778954edc415ea4b3136a9cacae0",
+        "scope": "mapa-estatico-onboarding-treino-guiado-persistencia-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
