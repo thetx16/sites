@@ -99,7 +99,9 @@ cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/
 
 # Publish Essência — standalone questionnaire; runtime only.
 mkdir -p portfolio/essencia-arquetipos
-cp "$src/essencia-arquetipos/index.html" "portfolio/essencia-arquetipos/"
+for file in index.html style.css script.js orb-3d.js; do
+  cp "$src/essencia-arquetipos/$file" "portfolio/essencia-arquetipos/$file"
+done
 
 # Pedido de Namoro — runtime only.
 mkdir -p portfolio/pedido-namoro
