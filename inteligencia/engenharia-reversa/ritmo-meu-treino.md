@@ -28,3 +28,6 @@ Revisão: acesso sem senha validado por execução do JavaScript com estados nov
 
 ## Revisão V3: design premium
 Superfícies neutras, contraste grafite e ameixa, ícones lineares inline, navegação inferior fixa e compacta, calendário semanal de cartões, hero de treino com CTA e metadados, miniaturas de exercícios e indicador semanal derivado dos registros. Tela inicial personalizada por nome e ficha de treino com hierarquia de tempo/séries. Sem dependências ou imagens novas. Mantida chave ritmo.v1. Sintaxe e onboarding testados por execução JS; renderização local impedida por ausência do executável Chromium.
+
+## V4 — usabilidade e fluxo
+Paleta rosa suave das fichas, com azul claro e azul escuro para estados interativos. Home com calendário compacto, cartão do dia com CTA único e prévia de exercícios sempre visível. Quatro abas com histórico em Evolução. Plano com fichas expansíveis e edição de agenda recolhida. Execução com série atual, campos numéricos com incrementos, lista de séries, sequência de exercícios e descanso no rodapé fixo. Chave de armazenamento e fichas preservadas. Validação de sintaxe e fluxo por simulação JS (nome, início, série, descanso, histórico).
