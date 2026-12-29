@@ -5,7 +5,7 @@
   "references": [
     {
       "id": "ritmo-meu-treino",
-      "title": "Ritmo — Meu treino · V2",
+      "title": "Ritmo — Meu treino · V3",
       "category": "sites-completos",
       "path": "sites-completos/ritmo-meu-treino",
       "preview": "/sites-completos/ritmo-meu-treino/",
@@ -29,13 +29,13 @@
         "persistencia-local",
         "progresso"
       ],
-      "notes": "MVP funcional V2: acesso temporariamente aberto, cadastro progressivo, agenda editável, treino guiado por exercício e série com ilustrações, temporizadores persistentes, retomada de sessão, resumo, evolução e exportação. Banco online e autenticação real pendentes.",
+      "notes": "MVP V3: interface fitness premium, entrada por nome sem senha, quatro fichas pré-configuradas, treino guiado por exercício e série, cronômetros, histórico, progresso e exportação local. Banco online e autenticação real pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ritmo-meu-treino.md",
-        "sourceTree": "c042a48b1d12d468028b290bc0eed6c21292dd29",
-        "sourceCommit": "1e33d8bb8b6fe52a0e8599b2bb1203c20446b669",
+        "sourceTree": "f7ac7644b6663dc39ae9879a8a30f29c72683cc6",
+        "sourceCommit": "8a3dc2fa57c46eb9b99ca37c9294ce6de9a0416a",
         "scope": "mapa-estatico-onboarding-treino-guiado-persistencia-assets-slots-desktop-mobile",
-        "version": 2,
+        "version": 3,
         "assetMap": "inline-markdown-v2"
       }
     },
