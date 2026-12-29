@@ -94,6 +94,10 @@ cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/
 mkdir -p portfolio/essencia-arquetipos
 cp "$src/essencia-arquetipos/index.html" "portfolio/essencia-arquetipos/"
 
+# Pedido de Namoro — runtime only.
+mkdir -p portfolio/pedido-namoro
+for f in index.html styles.css script.js; do cp "$src/pedido-namoro/$f" portfolio/pedido-namoro/; done
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 # Forno Vivo — authorized reference, credits preserved.
