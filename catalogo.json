@@ -29,11 +29,11 @@
         "persistencia-local",
         "progresso"
       ],
-      "notes": "MVP funcional V2: acesso de demonstração, cadastro progressivo, agenda editável, treino guiado por exercício e série com ilustrações, temporizadores persistentes, retomada de sessão, resumo, evolução e exportação. Banco online e autenticação real pendentes.",
+      "notes": "MVP funcional V2: acesso temporariamente aberto, cadastro progressivo, agenda editável, treino guiado por exercício e série com ilustrações, temporizadores persistentes, retomada de sessão, resumo, evolução e exportação. Banco online e autenticação real pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ritmo-meu-treino.md",
-        "sourceTree": "69c14db1a05b1c4d6f5281c1085e79c7ebea1fc8",
-        "sourceCommit": "5a6aa86a1f0f778954edc415ea4b3136a9cacae0",
+        "sourceTree": "c042a48b1d12d468028b290bc0eed6c21292dd29",
+        "sourceCommit": "1e33d8bb8b6fe52a0e8599b2bb1203c20446b669",
         "scope": "mapa-estatico-onboarding-treino-guiado-persistencia-assets-slots-desktop-mobile",
         "version": 2,
         "assetMap": "inline-markdown-v2"
