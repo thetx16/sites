@@ -5,7 +5,7 @@
   "references": [
     {
       "id": "ritmo-meu-treino",
-      "title": "Ritmo — Meu treino · V4",
+      "title": "Ritmo — Meu treino · V4.1",
       "category": "sites-completos",
       "path": "sites-completos/ritmo-meu-treino",
       "preview": "/sites-completos/ritmo-meu-treino/",
@@ -29,11 +29,11 @@
         "persistencia-local",
         "progresso"
       ],
-      "notes": "MVP V4: experiência centrada no treino, calendário compacto, CTA inicial, lista de exercícios, registro de séries simplificado, descanso em rodapé fixo, navegação reduzida e paleta rosa/azul. Dados locais preservados; banco/autenticação pendentes.",
+      "notes": "MVP V4: experiência centrada no treino, calendário compacto, CTA inicial, lista de exercícios, registro de séries simplificado, descanso em rodapé fixo, navegação reduzida e paleta rosa suave e rosa intenso. Dados locais preservados; banco/autenticação pendentes.",
       "reverseEngineering": {
         "path": "inteligencia/engenharia-reversa/ritmo-meu-treino.md",
-        "sourceTree": "a9ee63f26e43a1533fb4cbe13bf7d7e23c2d81bb",
-        "sourceCommit": "27ad2ed560c1a6ed950fba6e361e2387186355c7",
+        "sourceTree": "7281b8467b9cc9a0fab7e0018f8fc71140144cab",
+        "sourceCommit": "a84157ca4116d085ce6f832b47c60f65f58c51bf",
         "scope": "mapa-estatico-onboarding-treino-guiado-persistencia-assets-slots-desktop-mobile",
         "version": 4,
         "assetMap": "inline-markdown-v2"
