@@ -13,7 +13,7 @@ camera.position.set(0, 0, 8.2);
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
 renderer.setClearColor(0x141326, 0);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.25;
@@ -73,7 +73,7 @@ for (let i = 0; i < 9; i++) {
   orbitGroup.add(orbit);
 }
 
-const particleCount = window.innerWidth < 680 ? 900 : 2600;
+const particleCount = window.innerWidth < 680 ? 1400 : 4200;
 const particlePositions = new Float32Array(particleCount * 3);
 const particleColors = new Float32Array(particleCount * 3);
 const colorA = new THREE.Color(0x8f79ff);
@@ -97,7 +97,7 @@ const particleGeometry = new THREE.BufferGeometry();
 particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
 const particleMaterial = new THREE.PointsMaterial({
-  size: window.innerWidth < 680 ? 0.026 : 0.018,
+  size: window.innerWidth < 680 ? 0.022 : 0.014,
   vertexColors: true,
   transparent: true,
   opacity: 0.82,
@@ -107,6 +107,14 @@ const particleMaterial = new THREE.PointsMaterial({
 });
 const particles = new THREE.Points(particleGeometry, particleMaterial);
 root.add(particles);
+
+scene.add(new THREE.HemisphereLight(0xbbaaff, 0x17112a, 1.25));
+const keyLight = new THREE.PointLight(0xdacfff, 22, 18);
+keyLight.position.set(4, 3, 5);
+scene.add(keyLight);
+const rimLight = new THREE.PointLight(0x70e1c1, 12, 14);
+rimLight.position.set(-4, -2, 3);
+scene.add(rimLight);
 
 const ringCount = 3;
 const satellites = [];
