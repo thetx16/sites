@@ -9,7 +9,7 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x141326, 0.055);
 
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-camera.position.set(0, 0, 8.2);
+camera.position.set(0, 0, 9.8);
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
 renderer.setClearColor(0x141326, 0);
@@ -106,6 +106,7 @@ const particleMaterial = new THREE.PointsMaterial({
   blending: THREE.AdditiveBlending
 });
 const particles = new THREE.Points(particleGeometry, particleMaterial);
+root.scale.setScalar(window.innerWidth < 680 ? 0.82 : 0.92);
 root.add(particles);
 
 scene.add(new THREE.HemisphereLight(0xbbaaff, 0x17112a, 1.25));
@@ -142,6 +143,7 @@ function resize() {
   if (!rect.width || !rect.height) return;
   renderer.setSize(rect.width, rect.height, false);
   camera.aspect = rect.width / rect.height;
+  root.scale.setScalar(rect.width < 680 ? 0.78 : rect.width < 900 ? 0.86 : 0.92);
   camera.updateProjectionMatrix();
 }
 
