@@ -30,3 +30,6 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 - [Girassol em ASCII](engenharia-reversa/love-letter-sunflower.md): filotaxia, pétalas radiais e atlas multicolor.
 
 - [TFBuilder Animation — direção cinematográfica e sprints](estudos/tf-builder-animation.md): roteiro, ganchos, storyboard, anatomia e acting, materiais, reflexos, luz, atmosfera, pós-produção, áudio e exportação determinística. [Skill de execução](../skills/tf-builder-animation/SKILL.md). Estudo cumulativo; aprovação depende da validação de cada produção.
+
+## Evolução entre agentes
+O [Protocolo de evolução compartilhada](PROTOCOLO-EVOLUCAO.md) define consulta por versão, registro de uso, manutenção de engenharia reversa, novos estudos e promoção de regras. O [guia OpenCode](../integracoes/opencode/README.md) instala a skill de acesso global sem duplicar essa inteligência. A base GitHub permanece a fonte canônica de qualquer agente com acesso autorizado.
