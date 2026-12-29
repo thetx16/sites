@@ -4,7 +4,7 @@
 Aplicação estrutural responsiva com transições leves e fluxo progressivo. HTML/CSS/JS sem framework. Código em `sites-completos/ritmo-meu-treino/`. Evolução da V1 com referência técnica tf-crm (arquitetura de dashboard original).
 
 ## Mapa de interação e layout
-1. Bloqueio local de demonstração. Hash no cliente e sessão local, não autenticação real.
+1. Acesso aberto temporariamente. A tela de senha demonstrativa está desativada por flag; a autenticação real segue pendente.
 2. Onboarding em três telas: nome, meta de peso opcional e agenda semanal. Indicador de etapa e persistência do avanço. Usuário já cadastrado inicia em Hoje.
 3. Hoje: calendário compacto, treino selecionado, início/retomada, lista de exercícios sob demanda.
 4. Treino: um exercício ilustrado por vez, séries selecionáveis, carga/repetições/segundos reais, barra de progresso, cronômetro de sessão, exercício e série temporizada, descanso após séries, pausa e retomada. Navegação inferior fixa com ação principal.
@@ -19,7 +19,9 @@ Aplicação estrutural responsiva com transições leves e fluxo progressivo. HT
 - Gráficos: barras CSS e SVG, baseados nos registros. Fonte system-ui; nenhuma dependência externa.
 
 ## Persistência e limites
-LocalStorage versionado e compatível com a V1 (mesma chave), estado ativo e timestamps de cronômetros persistentes. SessionStorage é usado só para bloqueio inicial demonstrativo; não é controle de acesso real. Não enviar dados a servidor nesta versão. Supabase Auth, RLS e sincronização pendentes; horários de lembretes em página aberta e ICS.
+LocalStorage versionado e compatível com a V1 (mesma chave), estado ativo e timestamps de cronômetros persistentes. Bloqueio inicial demonstrativo temporariamente desativado; não há controle de acesso real. Não enviar dados a servidor nesta versão. Supabase Auth, RLS e sincronização pendentes; horários de lembretes em página aberta e ICS.
 
 ## Validação
 Sintaxe JS verificada; no navegador desktop local, senha incorreta e correta, onboarding nome/meta/agenda, recuperação de registros V1, cronômetros, carga, série, descanso, recarga e atualização de progresso e meta verificados. CSS responsivo e reduced motion implementados; dispositivo móvel físico, alertas em segundo plano e integração de servidor não validados.
+
+Revisão: acesso sem senha validado por execução do JavaScript com estados novo e existente; onboarding e registros preservados.

@@ -2,7 +2,7 @@
 Painel pessoal de treino com onboarding progressivo, planejamento semanal, execução de um exercício por vez, cronômetros de sessão/exercício/série/descanso, resumo, evolução e exportação. HTML/CSS/JS buildless. 
 ## Estado e persistência
 Mantém chave local ritmo.v1 (mesma chave da versão anterior), com schemaVersion lógico 2. As sessões e pesos existentes permanecem; novo perfil, cursor de onboarding e runtime são adicionados. Temporizadores usam timestamps persistidos, sem depender da frequência de setInterval.
-O bloqueio local de demonstração valida por hash no cliente e usa sessionStorage; **não é autenticação de servidor, pode ser contornado e não protege dados sensíveis**. Não usar como segurança real.
+Acesso temporariamente aberto por ACCESS_GATE_ENABLED=false. Quando habilitado, o bloqueio local de demonstração valida por hash no cliente e usa sessionStorage; **não é autenticação de servidor, pode ser contornado e não protege dados sensíveis**. Não usar como segurança real.
 ## Assets
 Quatro fichas ilustradas fornecidas para o projeto. Arquivos WebP codificados em base64 no Git, restaurados pelo build.sh para a pasta assets. As imagens são mostradas em janelas de recorte CSS, sem gerar novas instruções de exercício. 
 ## Próxima etapa
