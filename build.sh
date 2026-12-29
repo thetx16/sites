@@ -93,6 +93,11 @@ mkdir -p portfolio/gigante-hidrotec
 cp "$src/gigante-hidrotec/index.html" portfolio/gigante-hidrotec/
 cp -R "$src/gigante-hidrotec/assets" portfolio/gigante-hidrotec/
 
+# Publish Ritmo — personal training dashboard (runtime only).
+mkdir -p portfolio/ritmo-meu-treino
+for file in index.html style.css app.js; do cp "$src/ritmo-meu-treino/$file" portfolio/ritmo-meu-treino/; done
+node --check "$src/ritmo-meu-treino/app.js"
+
 # Publish TF CRM V02 (demonstration runtime only).
 mkdir -p portfolio/tf-crm
 cp "$src/tf-crm/index.html" "$src/tf-crm/app.js" portfolio/tf-crm/

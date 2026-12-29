@@ -1,0 +1,4 @@
+# Ritmo · MVP
+Painel pessoal mobile-first, buildless HTML/CSS/JS. Treinos e descansos transcritos das quatro referências; exercícios combinados separados para registro individual. Agenda inicial segunda, terça, quinta e sexta, editável. LocalStorage com schemaVersion 1, exportação de estado JSON e séries CSV. Lembretes locais ou calendário ICS; sem backend.
+Fase seguinte: autenticação, tabelas workout_templates, scheduled_days, workout_sessions, exercise_sets, weight_entries, goals e reminders, com user_id e RLS por proprietário; migração do backup local; automação agendada de lembretes e relatórios. A meta de peso calcula a diferença real, sem prescrição alimentar ou estimativa de prazo.
+TFBuilder: referência técnica tf-crm (arquitetura dashboard sidebar, persistência local e exportação); estilo e código próprios. 
