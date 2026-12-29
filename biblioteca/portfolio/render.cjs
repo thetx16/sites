@@ -8,8 +8,6 @@ const catalog = JSON.parse(fs.readFileSync(path.join(output, 'catalogo.json'), '
 // Preserve the projects already published at /portfolio/ in catalog order.
 const portfolioIds = new Set([
   'essencia-arquetipos',
-  'love-letter-sunflower',
-  'love-letter-ascii',
   'rose-immersive',
   'rose-particulas',
   'arquitetura-moura',

@@ -333,6 +333,9 @@ html.tf-motion{scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:reduce){.faq-list details,.tf-motion .faq-list details{transition:none}}
 
+/* Prevent opening and section transitions from scaling the viewport or exposing the page behind. */
+html.has-brand-opening,body:has(.brand-opening){overflow:hidden!important;overscroll-behavior:none}.brand-opening{inset:0 0 0 0;width:100vw;height:100vh;height:100dvh}.brand-opening-art{backface-visibility:hidden;contain:layout paint}.brand-opening.is-leaving{pointer-events:none}
+
 /* V15 — full desktop services scene: same scroll distance as the horizontal track. */
 @media(min-width:900px){
  .tf-motion #atuacao.is-desktop-scene{
@@ -552,6 +555,6 @@ html.tf-motion{scroll-behavior:auto}
 .brand-opening-art svg{display:block;width:100%;height:auto;overflow:visible}
 .brand-opening-art .brand-fill{opacity:0}
 .brand-opening-art .brand-trace{fill:none;stroke:#e7b793;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #f8d4aa)}
-.brand-opening.is-leaving .brand-opening-art{transform:scale(7);opacity:0;transition:transform 1s cubic-bezier(.48,.02,.42,1),opacity .8s ease .15s}
+.brand-opening.is-leaving .brand-opening-art{transform:scale(1.12);opacity:0;transition:transform 1s cubic-bezier(.48,.02,.42,1),opacity .8s ease .15s}
 .brand-opening.is-leaving{opacity:0;transition:opacity .7s ease .28s}
 @media(prefers-reduced-motion:reduce){.brand-opening{display:none!important}}
