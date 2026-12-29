@@ -76,9 +76,16 @@ for d in "$src/qcloud"/*/; do
   cp -R "$d" "portfolio/qcloud/$name"
 done
 # Reconstitute the binary hero media from the text-only repository transport.
+qcloud_assets="sites-completos/qcloud/assets"
 for media in hero-qcloud.mp4 hero-qcloud-mobile.mp4 hero-video-poster.webp; do
-  cat "portfolio/qcloud/assets/$media".b64.* | base64 -d > "portfolio/qcloud/assets/$media"
-  rm "portfolio/qcloud/assets/$media".b64.*
+  out="portfolio/qcloud/assets/$media"
+  parts=""
+  for part in $(ls "$qcloud_assets"/$media.b64.* 2>/dev/null | sort -V); do
+    parts="$parts $part"
+  done
+  if [ -n "$parts" ]; then
+    cat $parts | tr -d '\r\n' | base64 -d > "$out"
+  fi
 done
 
 # Publish Gigante Hidrotec (runtime only).
