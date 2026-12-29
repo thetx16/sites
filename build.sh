@@ -107,6 +107,11 @@ done
 mkdir -p portfolio/pedido-namoro
 for f in index.html styles.css script.js; do cp "$src/pedido-namoro/$f" portfolio/pedido-namoro/; done
 
+# Publish Ateliê Lume demo (runtime only); the loop below also creates its organized URL.
+mkdir -p portfolio/atelier-lume
+cp sites-completos/atelier-lume/index.html sites-completos/atelier-lume/styles.css sites-completos/atelier-lume/app.js portfolio/atelier-lume/
+cp -R sites-completos/atelier-lume/assets portfolio/atelier-lume/
+
 # Publish the organized URLs from the same finished output as the legacy URLs.
 # No duplicate source files are kept in Git. Keep this after image optimization.
 # Forno Vivo — authorized reference, credits preserved.
@@ -153,7 +158,7 @@ mkdir -p portfolio/efeitos/hover/cards-holofote
 cp efeitos/hover/cards-holofote/index.html efeitos/hover/cards-holofote/spotlight.css efeitos/hover/cards-holofote/spotlight.js portfolio/efeitos/hover/cards-holofote/
 # Restore the captured LP02 poster from the text-only repository transport.
 if [ ! -f biblioteca/miniaturas/thais-franchesca-lp02.webp ]; then
-  base64 -d biblioteca/miniaturas/thais-franchesca-lp02.webp.b64 > biblioteca/miniaturas/thais-franchesca-lp02.webp
+  node -e 'const fs=require("node:fs");const source=fs.readFileSync(process.argv[1],"utf8").replace(/\s/g,"");if(source.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(source))throw new Error("Invalid base64 thumbnail source");fs.writeFileSync(process.argv[2],Buffer.from(source,"base64"));' biblioteca/miniaturas/thais-franchesca-lp02.webp.b64 biblioteca/miniaturas/thais-franchesca-lp02.webp
 fi
 mkdir -p portfolio/miniaturas
 cp biblioteca/miniaturas/*.webp portfolio/miniaturas/
