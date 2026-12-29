@@ -7,6 +7,7 @@
 | [`essencia-arquetipos`](essencia-arquetipos.md) | Aplicação interativa | 16 desafios cognitivos animados e 24 afirmações; resultados separados, ranking, gabarito, ordenação e tratamento de empate. |
 | [`rose-immersive`](rose-immersive.md) | Imersivo experimental | Tipografia reconstruída e escultura de glifos sincronizadas; scrollytelling sticky e reversível. |
 | [`arquitetura-moura`](arquitetura-moura.md) | Imersivo | Editorial premium; vídeo que vira quadro, galeria horizontal pinada, comparador e processo contínuo. |
+| [`atelier-lume`](atelier-lume.md) | Imersivo demonstrativo | Estúdio de arquitetura conceitual; hero vetorial autoral, trilha horizontal, comparador de desenho/volume e navegação responsiva. |
 | [`buffet-confete`](buffet-confete.md) | Estrutural com motion leve | LP comercial de eventos, hero central fotográfica, tipografia híbrida e narrativa de visita. |
 | [`pousada-serra-clara`](pousada-serra-clara.md) | Estrutural com motion leve | Hospitalidade, hero editorial com cartão de oferta, catálogo de acomodações e reserva simples. |
 | [`renascenca-wifi`](renascenca-wifi.md) | Imersivo editorial | Scrollytelling em oito cenas, HUD narrativo, pin/scrub, temas e contraste histórico/contemporâneo. |

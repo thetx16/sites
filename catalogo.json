@@ -1360,6 +1360,41 @@
         "version": 2,
         "assetMap": "inline-markdown-v2"
       }
+    },
+    {
+      "id": "atelier-lume",
+      "title": "Ateliê Lume — Arquitetura Contemporânea",
+      "category": "sites-completos",
+      "path": "sites-completos/atelier-lume",
+      "preview": "/sites-completos/atelier-lume/",
+      "legacyPreview": "/atelier-lume/",
+      "entry": "index.html",
+      "stack": "HTML, CSS, JavaScript e SVG",
+      "status": "existente",
+      "projectStatus": "finalizado",
+      "tags": [
+        "arquitetura",
+        "residencial",
+        "interiores",
+        "paisagismo",
+        "imersivo",
+        "editorial",
+        "ilustracao-vetorial",
+        "responsividade",
+        "reduced-motion"
+      ],
+      "notes": "Demonstração de estúdio fictício. Estudos e imagens são ilustrações vetoriais autorais, não obras ou serviços reais; sem formulário ou integração comercial.",
+      "thumbnail": "/miniaturas/atelier-lume.webp",
+      "thumbnailType": "render",
+      "updatedTree": "a0040919f2104807ef37a76c2af7704e7202e376",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/atelier-lume.md",
+        "sourceTree": "a0040919f2104807ef37a76c2af7704e7202e376",
+        "sourceCommit": "4deab88ef3ef3d3784d41663d534525bba7a50e7",
+        "scope": "mapa-estatico-layout-copy-motion-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
     }
   ],
   "categories": [

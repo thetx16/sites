@@ -29,6 +29,8 @@ Nenhum projeto histórico foi retroativamente contabilizado: o catálogo não pr
 
 - [Girassol em ASCII](engenharia-reversa/love-letter-sunflower.md): filotaxia, pétalas radiais e atlas multicolor.
 
+- [Hero vetorial editorial responsiva](estudos/hero-vetorial-editorial-responsiva.md): SVG local autoral, composição responsiva, comparador 2D e limites de uso como demonstração.
+
 - [TFBuilder Animation — direção cinematográfica e sprints](estudos/tf-builder-animation.md): roteiro, ganchos, storyboard, anatomia e acting, materiais, reflexos, luz, atmosfera, pós-produção, áudio e exportação determinística. [Skill de execução](../skills/tf-builder-animation/SKILL.md). Estudo cumulativo; aprovação depende da validação de cada produção.
 
 ## Evolução entre agentes

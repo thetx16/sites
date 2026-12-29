@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p-a7f3b92c",
+  "status": "concluido",
+  "nivel": "imersivo",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-29",
+  "atualizadoEm": "2026-12-29",
+  "referencias": [
+    {
+      "id": "arquitetura-moura",
+      "uso": "layout",
+      "commit": "ae67e47805ee6c5a848a5f62afd22bd88b7761fa"
+    },
+    {
+      "id": "ouze-2",
+      "uso": "animacao",
+      "commit": "a4fa8b00119c4af645e4c85a0d18fb26f5cb3023"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "carrossel-controle-manual",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "desenho-tecnico-svg",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "layout-responsivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reveal-intersection-observer",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "scroll-progress-raf",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "tipografia-editorial",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "svg"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-29",
+      "tipo": "entrega"
+    }
+  ]
+}
