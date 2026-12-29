@@ -2,6 +2,7 @@
 
 - ID: `atelier-lume`
 - Fonte: `sites-completos/atelier-lume/`
+- Prévia publicada: https://sites-five-opal.vercel.app/sites-completos/atelier-lume/
 - Commit da fonte: `4deab88ef3ef3d3784d41663d534525bba7a50e7`
 - Árvore da fonte: `a0040919f2104807ef37a76c2af7704e7202e376`
 - Perfil: imersivo editorial, demonstração conceitual
