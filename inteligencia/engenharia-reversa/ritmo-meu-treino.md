@@ -5,7 +5,7 @@ Aplicação estrutural responsiva com transições leves e fluxo progressivo. HT
 
 ## Mapa de interação e layout
 1. Acesso aberto temporariamente. A tela de senha demonstrativa está desativada por flag; a autenticação real segue pendente.
-2. Onboarding em três telas: nome, meta de peso opcional e agenda semanal. Indicador de etapa e persistência do avanço. Usuário já cadastrado inicia em Hoje.
+2. Onboarding somente pelo nome. A meta e a agenda podem ser ajustadas posteriormente, sem bloquear o acesso ao plano pré-configurado. Usuário já cadastrado inicia em Hoje.
 3. Hoje: calendário compacto, treino selecionado, início/retomada, lista de exercícios sob demanda.
 4. Treino: um exercício ilustrado por vez, séries selecionáveis, carga/repetições/segundos reais, barra de progresso, cronômetro de sessão, exercício e série temporizada, descanso após séries, pausa e retomada. Navegação inferior fixa com ação principal.
 5. Conclusão: resumo por exercício, cargas e tempo. Evolução: períodos dia/semana/mês, cálculo da meta, pesagens e progressão de cargas. Plano, histórico, ajustes, backup JSON/CSV e agenda ICS são telas separadas.
@@ -25,3 +25,6 @@ LocalStorage versionado e compatível com a V1 (mesma chave), estado ativo e tim
 Sintaxe JS verificada; no navegador desktop local, senha incorreta e correta, onboarding nome/meta/agenda, recuperação de registros V1, cronômetros, carga, série, descanso, recarga e atualização de progresso e meta verificados. CSS responsivo e reduced motion implementados; dispositivo móvel físico, alertas em segundo plano e integração de servidor não validados.
 
 Revisão: acesso sem senha validado por execução do JavaScript com estados novo e existente; onboarding e registros preservados.
+
+## Revisão V3: design premium
+Superfícies neutras, contraste grafite e ameixa, ícones lineares inline, navegação inferior fixa e compacta, calendário semanal de cartões, hero de treino com CTA e metadados, miniaturas de exercícios e indicador semanal derivado dos registros. Tela inicial personalizada por nome e ficha de treino com hierarquia de tempo/séries. Sem dependências ou imagens novas. Mantida chave ritmo.v1. Sintaxe e onboarding testados por execução JS; renderização local impedida por ausência do executável Chromium.
