@@ -4,6 +4,18 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "pedido-namoro",
+      "title": "Pedido de Namoro — Nossa História",
+      "category": "sites-completos",
+      "path": "sites-completos/pedido-namoro",
+      "preview": "/sites-completos/pedido-namoro/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "tags": ["romantico", "memorias", "pedido-de-namoro", "interativo"],
+      "notes": "Site romântico com linha do tempo de memórias, pergunta de namoro, botão que foge do clique e animação de coração."
+    },
+    {
       "id": "essencia-arquetipos",
       "title": "Essência — Mente & Arquétipos",
       "category": "sites-completos",
