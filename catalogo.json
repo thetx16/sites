@@ -4,6 +4,37 @@
   "description": "Biblioteca de referências web. Preview preferencial e URL legada são relativos ao domínio Vercel.",
   "references": [
     {
+      "id": "ritmo-meu-treino",
+      "title": "Ritmo — Meu treino",
+      "category": "sites-completos",
+      "path": "sites-completos/ritmo-meu-treino",
+      "preview": "/sites-completos/ritmo-meu-treino/",
+      "legacyPreview": "/ritmo-meu-treino/",
+      "entry": "index.html",
+      "stack": "HTML, CSS e JavaScript",
+      "status": "existente",
+      "projectStatus": "em-construcao",
+      "tags": [
+        "dashboard",
+        "academia",
+        "treino",
+        "calendario",
+        "cronometro",
+        "localstorage",
+        "responsividade",
+        "exportacao-json-csv"
+      ],
+      "notes": "MVP funcional: calendário editável, quatro fichas de treino, registro de séries, cronômetros, histórico, metas opcionais e exportação. Sem dados pessoais pré-cadastrados. Banco de dados online e automação de servidor pendentes.",
+      "reverseEngineering": {
+        "path": "inteligencia/engenharia-reversa/ritmo-meu-treino.md",
+        "sourceTree": "5df50fa95ed7eff19cef95501c261779833f3e55",
+        "sourceCommit": "4368b7fcafde74e58e0d15481dd463f9c5663f76",
+        "scope": "mapa-estatico-layout-interacao-persistencia-assets-slots-desktop-mobile",
+        "version": 2,
+        "assetMap": "inline-markdown-v2"
+      }
+    },
+    {
       "id": "pedido-namoro",
       "title": "Pedido de Namoro — Nossa História",
       "category": "sites-completos",
@@ -12,7 +43,12 @@
       "entry": "index.html",
       "stack": "HTML, CSS e JavaScript",
       "status": "existente",
-      "tags": ["romantico", "memorias", "pedido-de-namoro", "interativo"],
+      "tags": [
+        "romantico",
+        "memorias",
+        "pedido-de-namoro",
+        "interativo"
+      ],
       "notes": "Site romântico com linha do tempo de memórias, pergunta de namoro, botão que foge do clique e animação de coração."
     },
     {
