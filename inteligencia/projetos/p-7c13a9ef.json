@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "p-7c13a9ef",
+  "status": "publicado",
+  "nivel": "estrutural",
+  "stack": [
+    "html",
+    "css",
+    "javascript",
+    "svg"
+  ],
+  "concluidoEm": "2026-12-29",
+  "atualizadoEm": "2026-12-29",
+  "publicadoEm": "2026-12-29",
+  "referencias": [
+    {
+      "id": "tf-crm",
+      "uso": "layout"
+    }
+  ],
+  "padroes": [
+    {
+      "id": "dashboard-sidebar",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "mobile-first",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "localstorage-versionado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "cronometro-por-timestamp",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "exportacao-json-csv",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "calendario-semanal",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "reduced-motion",
+      "aprovacao": "nao-confirmada"
+    }
+  ],
+  "assetsTipos": [
+    "svg"
+  ],
+  "revisoes": [
+    {
+      "data": "2026-12-29",
+      "tipo": "publicacao"
+    }
+  ]
+}
