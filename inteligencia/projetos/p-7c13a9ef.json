@@ -46,15 +46,44 @@
     {
       "id": "reduced-motion",
       "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "onboarding-progressivo",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "treino-fluxo-guiado",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "persistencia-cursor-e-timestamps",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "recorte-css-ilustracao",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "navegacao-inferior-mobile",
+      "aprovacao": "nao-confirmada"
+    },
+    {
+      "id": "feedback-microinteracao",
+      "aprovacao": "nao-confirmada"
     }
   ],
   "assetsTipos": [
-    "svg"
+    "svg",
+    "webp"
   ],
   "revisoes": [
     {
       "data": "2026-12-29",
       "tipo": "publicacao"
+    },
+    {
+      "data": "2026-12-29",
+      "tipo": "estrutura"
     }
   ]
 }

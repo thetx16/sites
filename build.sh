@@ -97,6 +97,10 @@ cp -R "$src/gigante-hidrotec/assets" portfolio/gigante-hidrotec/
 mkdir -p portfolio/ritmo-meu-treino
 for file in index.html style.css app.js; do cp "$src/ritmo-meu-treino/$file" portfolio/ritmo-meu-treino/; done
 node --check "$src/ritmo-meu-treino/app.js"
+mkdir -p portfolio/ritmo-meu-treino/assets
+for file in day1 day2 day3 day4; do
+  base64 -d "$src/ritmo-meu-treino/assets/$file.webp.b64" > "portfolio/ritmo-meu-treino/assets/$file.webp"
+done
 
 # Publish TF CRM V02 (demonstration runtime only).
 mkdir -p portfolio/tf-crm

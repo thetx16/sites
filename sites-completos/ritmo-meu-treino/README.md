@@ -1,4 +1,9 @@
-# Ritmo · MVP
-Painel pessoal mobile-first, buildless HTML/CSS/JS. Treinos e descansos transcritos das quatro referências; exercícios combinados separados para registro individual. Agenda inicial segunda, terça, quinta e sexta, editável. LocalStorage com schemaVersion 1, exportação de estado JSON e séries CSV. Lembretes locais ou calendário ICS; sem backend.
-Fase seguinte: autenticação, tabelas workout_templates, scheduled_days, workout_sessions, exercise_sets, weight_entries, goals e reminders, com user_id e RLS por proprietário; migração do backup local; automação agendada de lembretes e relatórios. A meta de peso calcula a diferença real, sem prescrição alimentar ou estimativa de prazo.
-TFBuilder: referência técnica tf-crm (arquitetura dashboard sidebar, persistência local e exportação); estilo e código próprios. 
+# Ritmo · V2
+Painel pessoal de treino com onboarding progressivo, planejamento semanal, execução de um exercício por vez, cronômetros de sessão/exercício/série/descanso, resumo, evolução e exportação. HTML/CSS/JS buildless. 
+## Estado e persistência
+Mantém chave local ritmo.v1 (mesma chave da versão anterior), com schemaVersion lógico 2. As sessões e pesos existentes permanecem; novo perfil, cursor de onboarding e runtime são adicionados. Temporizadores usam timestamps persistidos, sem depender da frequência de setInterval.
+O bloqueio local de demonstração valida por hash no cliente e usa sessionStorage; **não é autenticação de servidor, pode ser contornado e não protege dados sensíveis**. Não usar como segurança real.
+## Assets
+Quatro fichas ilustradas fornecidas para o projeto. Arquivos WebP codificados em base64 no Git, restaurados pelo build.sh para a pasta assets. As imagens são mostradas em janelas de recorte CSS, sem gerar novas instruções de exercício. 
+## Próxima etapa
+Supabase Auth, tabelas de usuário, planos/sessões/séries/pesagens/metas, RLS por usuário, migração do backup local e lembretes por servidor. Registro técnico TFBuilder: referência tf-crm (arquitetura original), experiência V2 própria.

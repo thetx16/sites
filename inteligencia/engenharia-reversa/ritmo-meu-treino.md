@@ -1,26 +1,25 @@
-# Ritmo — painel de treino pessoal
+# Ritmo V2 — treino guiado
 
 ## Perfil e fonte
-Aplicação responsiva estrutural, HTML/CSS/JS sem framework. Código em `sites-completos/ritmo-meu-treino/`. Referência técnica: tf-crm (arquitetura de dashboard, sidebar e armazenamento local). Design e implementação próprios.
+Aplicação estrutural responsiva com transições leves e fluxo progressivo. HTML/CSS/JS sem framework. Código em `sites-completos/ritmo-meu-treino/`. Evolução da V1 com referência técnica tf-crm (arquitetura de dashboard original).
 
-## Mapa de layout e fluxo
-- Desktop: sidebar fixa, cabeçalho de data, calendário semanal, card do treino e progresso circular; lista de exercícios expansível e painel de meta.
-- Mobile: navegação inferior fixa, calendário compacto, cards em coluna e cronômetro flutuante acima da navegação.
-- Planejamento: seleção recorrente do treino por dia da semana, preservando registros já iniciados.
-- Sessões: registro de carga, repetições/segundos e séries; início/pausa/finalização; descanso configurável; cronômetro por exercício.
-- Evolução: contagens diária/semanal/mensal e histórico de peso; objetivo opcional e diferença calculada com dados reais.
-- Histórico e configurações: backup JSON, CSV e agenda ICS.
+## Mapa de interação e layout
+1. Bloqueio local de demonstração. Hash no cliente e sessão local, não autenticação real.
+2. Onboarding em três telas: nome, meta de peso opcional e agenda semanal. Indicador de etapa e persistência do avanço. Usuário já cadastrado inicia em Hoje.
+3. Hoje: calendário compacto, treino selecionado, início/retomada, lista de exercícios sob demanda.
+4. Treino: um exercício ilustrado por vez, séries selecionáveis, carga/repetições/segundos reais, barra de progresso, cronômetro de sessão, exercício e série temporizada, descanso após séries, pausa e retomada. Navegação inferior fixa com ação principal.
+5. Conclusão: resumo por exercício, cargas e tempo. Evolução: períodos dia/semana/mês, cálculo da meta, pesagens e progressão de cargas. Plano, histórico, ajustes, backup JSON/CSV e agenda ICS são telas separadas.
+6. Desktop: shell centralizado, cards e navegação inferior. Mobile: uma coluna, controles de toque, ilustrações limitadas em altura, barra de ações acima da área segura.
 
-## Layout, tokens e assets (V2)
-Paleta creme/rosa/vinho, bordas e raios de 12–20 px, fonte system-ui. Anel de progresso CSS, barras e gráfico leve em SVG. Não precisa de fotos, vídeo, logo externo ou fontes remotas. Todos os assets são CSS/HTML/SVG inline e se adaptam por viewport; nenhum arquivo de imagem é exigido.
-- Header e menu: marca textual e ícone SVG inline.
-- Hero funcional: gradiente CSS e anel conic-gradient; sem banner.
-- Exercícios: texto e controles nativos; sem foto, incluindo no mobile.
-- Gráficos: SVG inline e barras CSS; dados locais reais.
-- Fallback: controles e conteúdo HTML; prefers-reduced-motion.
+## Mapa de assets V2
+- Fonte: quatro WebP autorizados de 864×1536 px, 69–86 kB cada. `assets/day1.webp.b64` a `day4.webp.b64` preservam os bytes; build descodifica para WebP. As janelas CSS de cada exercício mostram recortes das fichas e mantêm proporção em desktop e mobile. Nos exercícios combinados, reutilização da mesma ilustração dupla. Não foram geradas imagens novas.
+- Header: marca textual e ícones SVG inline, setas canônicas TFBuilder.
+- Hero: gradiente CSS vinho/rosa e imagem recortada do primeiro exercício.
+- Treino: imagem CSS com enquadramento por exercício, caracteres e controles acessíveis.
+- Gráficos: barras CSS e SVG, baseados nos registros. Fonte system-ui; nenhuma dependência externa.
 
 ## Persistência e limites
-LocalStorage versionado, sem dados pessoais pré-cadastrados e sem tráfego de dados de treino para servidor. Dados isolados por origem do navegador, exportação para migração futura. Banco, login e alertas de servidor são pendentes. Lembrete local funciona com a página aberta ou via agenda ICS importada pelo usuário. 
+LocalStorage versionado e compatível com a V1 (mesma chave), estado ativo e timestamps de cronômetros persistentes. SessionStorage é usado só para bloqueio inicial demonstrativo; não é controle de acesso real. Não enviar dados a servidor nesta versão. Supabase Auth, RLS e sincronização pendentes; horários de lembretes em página aberta e ICS.
 
 ## Validação
-Código JS verificado por node --check; no navegador da versão original, início de sessão, série marcada, descanso automático, mudança de progresso e navegação de evolução verificados. Revisão pública preserva o mesmo runtime. QA em dispositivo móvel real e sincronização de backend não efetuados.
+Sintaxe JS verificada; no navegador desktop local, senha incorreta e correta, onboarding nome/meta/agenda, recuperação de registros V1, cronômetros, carga, série, descanso, recarga e atualização de progresso e meta verificados. CSS responsivo e reduced motion implementados; dispositivo móvel físico, alertas em segundo plano e integração de servidor não validados.
