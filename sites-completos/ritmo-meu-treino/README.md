@@ -13,3 +13,6 @@ Acesso por nome somente e plano pré-configurado. Sistema visual grafite/plum, s
 
 ## V4 — usabilidade e fluxo
 Paleta rosa suave das fichas, com azul claro e azul escuro para estados interativos. Home com calendário compacto, cartão do dia com CTA único e prévia de exercícios sempre visível. Quatro abas com histórico em Evolução. Plano com fichas expansíveis e edição de agenda recolhida. Execução com série atual, campos numéricos com incrementos, lista de séries, sequência de exercícios e descanso no rodapé fixo. Chave de armazenamento e fichas preservadas. Validação de sintaxe e fluxo por simulação JS (nome, início, série, descanso, histórico).
+
+### Revisão da paleta V4.1
+Acentos azuis substituídos por rosa intenso (#a43d63) e rosa suave (#f8e1e8), com contraste branco nos botões. Calendário, estados ativos, temporizadores, progresso, seleção de séries e controles usam a mesma família de cores; verde de conclusão preservado. Fluxo, JavaScript e registros intactos.
