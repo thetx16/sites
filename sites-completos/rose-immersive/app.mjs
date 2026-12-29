@@ -65,7 +65,7 @@ function initGPU(T){
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();renderGPU=null;sculpture.classList.remove('gpu-ready');renderer.domElement.remove();dirty=true});
  resize();draw();sculpture.classList.add('gpu-ready');return {draw,resize};
 }
-function scrollState(){const h=stage.clientHeight,range=Math.max(1,story.offsetHeight-h);heroScroll=clamp(-story.getBoundingClientRect().top/range);$('story-progress').style.transform='scaleX('+heroScroll+')';if(heroScroll>.08&&elapsed<duration){elapsed=duration;syncButtons()}dirty=true}
+function scrollState(){const h=stage.clientHeight,range=Math.max(1,story.offsetHeight-h);heroScroll=clamp(-story.getBoundingClientRect().top/range);if(heroScroll>.08&&elapsed<duration){elapsed=duration;syncButtons()}dirty=true}
 function syncButtons(){$('skip').hidden=elapsed>=duration;$('pause').textContent=paused?'Retomar movimento':'Pausar movimento';$('pause').setAttribute('aria-pressed',String(paused))}
 function replay(){window.scrollTo({top:0,behavior:'instant'});scrollState();elapsed=0;paused=false;last=performance.now();syncButtons();dirty=true}
 $('replay').onclick=replay;$('replay-end').onclick=replay;$('replay-link').onclick=e=>{e.preventDefault();replay()};$('skip').onclick=()=>{elapsed=duration;syncButtons();dirty=true};
